@@ -1,0 +1,90 @@
+/* Sticker kit shared by every graphic scene (linked from each compositions/sNN.html).
+   Medium: paper stickers on a chalkboard. Ink outlines, flat pastel paper with a faint grid,
+   hard offset shadows (never blur/glow), one red accent, gold only for the guarantee/offer. */
+.k-scene {
+  position: absolute; inset: 0;
+  --ink: #1d1a17;
+  --chalk: #f6f0df;
+  --red: #e5402a;
+  --gold: #f6b93b;
+  --mint: #bfe5c6;
+  --peach: #f8cdb9;
+  --lav: #d3c8f4;
+  --sky: #c3e0f2;
+  --butter: #f7e29b;
+  --teal: #9ed8cb;
+  --paper: #fbf7ec;
+  font-family: "Lalezar", "Rubik", sans-serif;
+  color: var(--ink);
+}
+.k-scene * { box-sizing: border-box; }
+.k-scene svg { overflow: visible; }
+
+/* a paper sticker: position/size it inline (left/top/width/height) */
+.stk {
+  position: absolute;
+  border-radius: 24px;
+  border: 4px solid var(--chalk);
+  background-color: var(--c, var(--paper));
+  background-image:
+    linear-gradient(rgba(29, 26, 23, 0.075) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(29, 26, 23, 0.075) 2px, transparent 2px);
+  background-size: 36px 36px;
+  background-position: 10px 12px;
+  box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.5);
+}
+.stk > svg.art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stk .lbl {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-size: 46px; line-height: 1.15; color: var(--ink); white-space: nowrap;
+}
+.c-mint { --c: var(--mint); } .c-peach { --c: var(--peach); } .c-lav { --c: var(--lav); }
+.c-sky { --c: var(--sky); } .c-butter { --c: var(--butter); } .c-teal { --c: var(--teal); }
+.c-paper { --c: var(--paper); } .c-red { --c: var(--red); } .c-gold { --c: var(--gold); } .c-ink { --c: #191a1f; }
+
+/* ink line art defaults inside stickers */
+.art .ln, .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.art .fl { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.art .sh { fill: rgba(29, 26, 23, 0.22); stroke: none; } /* offset drop shape under an object */
+
+/* red X badge that stamps onto a sticker corner */
+.xb {
+  position: absolute; width: 74px; height: 74px; border-radius: 50%;
+  background: var(--paper); border: 5px solid var(--red); box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.45);
+}
+.xb::before, .xb::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 8px; margin: -4px 0 0 -22px;
+  background: var(--red); border-radius: 4px;
+}
+.xb::before { rotate: 45deg; } .xb::after { rotate: -45deg; }
+
+/* green tick badge */
+.tb {
+  position: absolute; width: 74px; height: 74px; border-radius: 50%;
+  background: #2fae66; border: 5px solid var(--chalk); box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.45);
+}
+.tb::after {
+  content: ""; position: absolute; left: 21px; top: 12px; width: 20px; height: 34px;
+  border: solid #fff; border-width: 0 8px 8px 0; rotate: 42deg; border-radius: 3px;
+}
+
+/* chalk text written straight on the board */
+.chalk { position: absolute; color: var(--chalk); white-space: nowrap; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+.chalk-line { fill: none; stroke: var(--chalk); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pill chip (offer / tag) */
+.chip {
+  position: absolute; padding: 6px 34px 2px; border-radius: 22px; font-size: 54px; line-height: 1.3; white-space: nowrap;
+  background: var(--c, var(--paper)); color: var(--ink); border: 4px solid var(--ink); box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.5);
+}
+.hl-red { background: var(--red); color: #fff; border-radius: 8px; padding: 0 12px; }
+.num { font-family: "Rubik", sans-serif; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+/* crayon texture: diagonal hatching printed on every paper sticker, and a hand-cut wobble on its edge */
+.stk::after {
+  content: ""; position: absolute; inset: 0; border-radius: 20px; pointer-events: none;
+  background:
+    repeating-linear-gradient(118deg, rgba(29, 26, 23, 0.06) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(31deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 14px);
+}
+.stk { filter: url(#kwob1); }

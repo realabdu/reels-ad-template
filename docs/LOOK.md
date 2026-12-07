@@ -1,0 +1,48 @@
+# The look: paper stickers on a chalkboard
+
+Every ad made here shares this look. `docs/look.jpg` shows it; `ads/ai-course/` is the worked example.
+The speaker's voice is the clock: every graphic lands on the word that says it.
+
+## Materials
+
+- Ground: `assets/board.png` (slate #2b2c32, chalk-dust clouds, 90 px cream grid at 6%). Never a flat void: the board is always behind.
+- Ink #1d1a17 (outlines, labels on paper). Chalk #f6f0df (text and lines drawn on the board, sticker edge). ONE accent: red #e5402a (highlights, X, alerts, the key number). Gold #f6b93b only for a guarantee or an offer. Sticker papers: mint #bfe5c6, peach #f8cdb9, lavender #d3c8f4, sky #c3e0f2, butter #f7e29b, teal #9ed8cb, paper #fbf7ec.
+- Type: Lalezar (Arabic display, every Arabic label and caption), Rubik 800/900 (Latin words and numerals). Sticker labels 40-50 px, chalk headlines 60-110 px, hero numbers 160-260 px. Nothing readable under 34 px.
+- Stickers (`.stk`): rounded paper (radius 24), 4 px chalk edge, faint ink grid, HARD offset shadow `8px 10px 0 rgba(0,0,0,.5)`. No blur shadows, no glow, no gradients (except real brand marks), no glass.
+- Illustration: flat fills + 5 px ink outline, round caps and joins, an offset darker "drop" shape under objects (class `sh`), small highlight ticks. Detailed enough to read without its label (a calculator has a display and keys; a briefcase has a handle and a clasp). No emoji.
+- Western digits (100, 1%, 4, 50, 2:00).
+- Real brand marks when a brand is named (`kit/logos/`, or the inline paths in `ads/ai-course/compositions/s01.html`), on their brand colour.
+
+## Layout
+
+The engine owns the footage. It has two modes, set per stretch in `config.mjs` (`modes`):
+
+- **CARD**: a framed speaker card on top, the caption headline under it, and a **board** for the scene's graphics.
+  Scene files are always AUTHORED on a board at **x 60-1020, y 986-1500**; the engine shifts every CARD scene as a block to fit the layout
+  (`layout: "full"`: card y 200-850, headline y 876-974, board on screen y 1010-1524; `"safe"`: card y 150-645, headline y 673-770, board y 807-1321, all above Meta's bottom 35%).
+  Keep every label and numeral above y 1427 in scene coordinates; only wordless art may reach 1500.
+- **TALL**: a close-up fills the frame from y 470 down; a title plate at x 96-984, y 280-464 holds the captions.
+  The face sits roughly x 280-800, y 520-1080: NEVER cover it. Scene graphics may use: the band above the plate (y 70-270, decoration only),
+  beside the head (x 16-250 or x 830-1064, y 500-1000), over the shoulders and chest (y 1080-1250). Nothing readable below y 1250 (the Reels overlay covers it),
+  nothing within 30 px of a frame edge. Stickers may overlap the plate's corners, never its text.
+  A TALL scene's `#root` needs `z-index: 3` so its stickers sit above the footage.
+
+## Motion
+
+- Enter: playful spring, `K.pop` (`back.out(1.9)`, 0.42 s) or `K.slide`; stamps hit with `K.stamp` (0.16 s `power3.in` + shake). Draw strokes with `K.draw`. Numbers count with `K.count`.
+- Stagger list items 80-140 ms. One hero move per beat; a landed sticker holds still (no floating, breathing or pulsing loops). Hand-drawn line boil (`K.boil`) is the only continuous motion, on icon art only.
+- Exit: every scene clears its stickers in its LAST 0.22 s (`K.out`, 0.2 s), because the next scene's stickers pop in on its first frame and, at a CARD <-> TALL change, the footage is already moving over the board. The last scene of the film holds to the final frame instead.
+- Something new at least every ~1 s, each on its word (cue sheet: `ads/<slug>/cues.txt`, seconds inside the scene).
+- The first frame of a scene is not empty for more than 0.3 s.
+
+## Captions
+
+- CARD: one headline line, right-aligned under the card, words appear as spoken. Key words sit in a red box that grows word by word.
+- TALL: a plate page with two lines (line 1 short and big, line 2 the rest).
+- Highlight the one to three words the graphic lands on, never a whole line. Over a red button (the call to action) leave the caption plain so the button is the only red.
+
+## Banned
+
+Dark void with small floating elements; glow, bloom, neon, particles; purple/blue gradients; glass cards; everything centred or everything fading up the same way;
+text that moves while it is read; idle float/pulse loops; emoji as icons; copy the speaker did not say (labels name objects, they do not add claims);
+anything over the speaker's face; essential words below y 1430 or outside x 60-1020 (scene coordinates).

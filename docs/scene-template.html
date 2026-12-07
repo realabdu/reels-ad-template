@@ -1,0 +1,41 @@
+<!-- Copy to ads/<slug>/compositions/sNN.html and replace every "sNN" with the scene id from config.mjs.
+     Coordinates are the full 1080 x 1920 frame. CARD scene: draw on the board, x 60-1020, y 986-1500.
+     TALL scene: see docs/LOOK.md, and give #root `z-index: 3`. Seconds are seconds inside the scene (cues.txt). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* every id starts with the scene id; things that pop in start at opacity 0 */
+    #sNN-a { left: 80px; top: 1020px; width: 300px; height: 300px; opacity: 0; }
+    #sNN-title { right: 70px; top: 1040px; font-size: 96px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- a paper sticker with an ink drawing and a label -->
+    <div id="sNN-a" class="stk c-mint">
+      <svg class="art" viewBox="0 0 300 300">
+        <rect class="sh" x="88" y="78" width="140" height="120" rx="14" />
+        <rect class="fl" x="80" y="70" width="140" height="120" rx="14" fill="#fbf7ec" />
+        <path class="ln" d="M104 110h92M104 140h60" />
+      </svg>
+      <div class="lbl">التسمية</div>
+    </div>
+    <!-- chalk text written on the board -->
+    <div id="sNN-title" class="chalk">كلمة <span class="num">100</span></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues (from cues.txt): كلمة 0.00 · كلمة 0.72 · كلمة 1.50
+      K.pop(tl, "#sNN-a", 0.05, { rot: -3 });
+      K.slide(tl, "#sNN-title", 0.72, { x: 80, y: 0 });
+      // leave in the scene's last 0.22 s (LEN = the scene length in cues.txt)
+      const LEN = 2.5;
+      K.out(tl, "#sNN-a", LEN - 0.22, { y: 60 }).out(tl, "#sNN-title", LEN - 0.22, { x: 60 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

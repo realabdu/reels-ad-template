@@ -1,0 +1,395 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* a job tile: wrapper (hangs / falls) > flipper (scaleX) > front sticker (the job, pops) + back sticker (the same job gone grey),
+       and a red AI badge stamped on the wrapper's top-left corner */
+    .s02-t { position: absolute; width: 300px; height: 218px; transform-origin: 150px 0px; }
+    .s02-f { position: absolute; inset: 0; }
+    .s02-k { left: 0; top: 0; width: 300px; height: 218px; }
+    .s02-k .lbl { font-size: 52px; bottom: 0; }
+    .s02-pin { position: absolute; top: -16px; left: 133px; width: 26px; height: 26px; border-radius: 50%; background: #8a94a6; border: 4px solid #1d1a17; box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.4); }
+    .s02-b { opacity: 0; filter: url(#kwob1) grayscale(1) brightness(0.82); }
+    .s02-x { position: absolute; left: -18px; top: -20px; width: 108px; height: 108px; border-radius: 30px; background: #fbf7ec; border: 6px solid #e5402a; box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.5); opacity: 0; }
+    .s02-x svg { position: absolute; left: 0; top: 0; width: 96px; height: 96px; }
+    .s02-fl { fill: #f6f0df; opacity: 0; }
+    .s02-art .s02-th { stroke-width: 3.5; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the AI chip of s04, drawn once for the six "taken by AI" badges (each badge adds its own red core on top) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><g id="s02-chip">
+        <g stroke="#1d1a17" stroke-width="3.5" fill="#c9cdd6">
+        <rect x="-78" y="-42" width="18" height="12" rx="3" /><rect x="-78" y="-18" width="18" height="12" rx="3" /><rect x="-78" y="6" width="18" height="12" rx="3" /><rect x="-78" y="30" width="18" height="12" rx="3" /><rect x="60" y="-42" width="18" height="12" rx="3" /><rect x="60" y="-18" width="18" height="12" rx="3" /><rect x="60" y="6" width="18" height="12" rx="3" /><rect x="60" y="30" width="18" height="12" rx="3" />
+        <rect x="-42" y="-78" width="12" height="18" rx="3" /><rect x="-18" y="-78" width="12" height="18" rx="3" /><rect x="6" y="-78" width="12" height="18" rx="3" /><rect x="30" y="-78" width="12" height="18" rx="3" /><rect x="-42" y="60" width="12" height="18" rx="3" /><rect x="-18" y="60" width="12" height="18" rx="3" /><rect x="6" y="60" width="12" height="18" rx="3" /><rect x="30" y="60" width="12" height="18" rx="3" />
+        </g>
+        <rect x="-64" y="-64" width="128" height="128" rx="16" fill="#1d1a17" opacity="0.22" transform="translate(8 9)" /><rect x="-64" y="-64" width="128" height="128" rx="16" fill="#23252c" stroke="#1d1a17" stroke-width="7" stroke-linejoin="round" /><circle cx="-53" cy="-53" r="4" fill="#f6f0df" />
+    </g></defs></svg>
+    <!-- 1 writer -->
+    <div id="s02-t1" class="s02-t" style="left: 720px; top: 986px">
+     <div id="s02-f1" class="s02-f">
+      <div id="s02-k1" class="stk c-butter s02-k">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(140 84)">
+            <path class="sh" d="M-70 -72h74l32 32v112h-106z" transform="translate(8 9)" />
+            <path class="fl" fill="#fbf7ec" d="M-70 -72h74l32 32v112h-106z" />
+            <path class="fl" fill="#e6dcc0" d="M4 -72v32h32z" />
+            <path class="ln s02-th" d="M-52 -46h38M-52 -22h70M-52 0h70M-52 22h46" />
+            <path class="ln s02-th" stroke="#e5402a" d="M-54 50c7 -12 13 10 20 0s13 10 20 0s10 6 14 0" />
+            <g transform="translate(2 50) rotate(-40)">
+              <path class="sh" d="M0 0l24 -11h106v22h-106z" transform="translate(9 6)" />
+              <path class="fl" fill="#f6b93b" d="M24 -11h80v22h-80z" />
+              <path class="fl" fill="#f1d3a4" d="M0 0l24 -11v22z" />
+              <path d="M0 0l10 -4.5v9z" fill="#1d1a17" />
+              <path class="fl" fill="#c9cdd6" d="M104 -11h11v22h-11z" />
+              <path class="fl" fill="#ef8a8a" d="M115 -11h9a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-9z" />
+              <path class="ln s02-th" stroke="#fff" opacity="0.75" d="M32 -4h64" />
+            </g>
+          </g>
+        </svg>
+        <div class="lbl">كاتب</div>
+        <div class="s02-pin"></div>
+      </div>
+      <div id="s02-b1" class="stk c-butter s02-k s02-b">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(140 84)">
+            <path class="sh" d="M-70 -72h74l32 32v112h-106z" transform="translate(8 9)" />
+            <path class="fl" fill="#fbf7ec" d="M-70 -72h74l32 32v112h-106z" />
+            <path class="fl" fill="#e6dcc0" d="M4 -72v32h32z" />
+            <path class="ln s02-th" d="M-52 -46h38M-52 -22h70M-52 0h70M-52 22h46" />
+            <path class="ln s02-th" stroke="#e5402a" d="M-54 50c7 -12 13 10 20 0s13 10 20 0s10 6 14 0" />
+            <g transform="translate(2 50) rotate(-40)">
+              <path class="sh" d="M0 0l24 -11h106v22h-106z" transform="translate(9 6)" />
+              <path class="fl" fill="#f6b93b" d="M24 -11h80v22h-80z" />
+              <path class="fl" fill="#f1d3a4" d="M0 0l24 -11v22z" />
+              <path d="M0 0l10 -4.5v9z" fill="#1d1a17" />
+              <path class="fl" fill="#c9cdd6" d="M104 -11h11v22h-11z" />
+              <path class="fl" fill="#ef8a8a" d="M115 -11h9a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-9z" />
+              <path class="ln s02-th" stroke="#fff" opacity="0.75" d="M32 -4h64" />
+            </g>
+          </g>
+        </svg>
+        <div class="lbl">كاتب</div>
+        <div class="s02-pin"></div>
+      </div>
+     </div>
+     <div id="s02-x1" class="s02-x">
+      <svg class="s02-art" viewBox="-86 -86 172 172">
+        <use href="#s02-chip" /><g id="s02-c1"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="4" /><rect id="s02-g1" class="s02-fl" x="-44" y="-44" width="88" height="88" rx="12" /><text x="0" y="21" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="58" fill="#f6f0df">AI</text></g>
+      </svg>
+     </div>
+    </div>
+
+    <!-- 2 accountant -->
+    <div id="s02-t2" class="s02-t" style="left: 390px; top: 986px">
+     <div id="s02-f2" class="s02-f">
+      <div id="s02-k2" class="stk c-mint s02-k">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(158 84)">
+            <rect class="sh" x="-96" y="-74" width="112" height="148" rx="14" transform="translate(8 9)" />
+            <rect class="fl" x="-96" y="-74" width="112" height="148" rx="14" fill="#3f4a5a" />
+            <rect class="fl s02-th" x="-84" y="-62" width="88" height="36" rx="6" fill="#d9f2c4" />
+            <text x="-2" y="-35" text-anchor="end" font-family="Rubik" font-weight="800" font-size="25" fill="#1d1a17">1,250</text>
+            <g class="s02-th" stroke="#1d1a17" stroke-linejoin="round" fill="#fbf7ec">
+              <rect x="-84" y="-16" width="24" height="22" rx="5" /><rect x="-52" y="-16" width="24" height="22" rx="5" /><rect x="-20" y="-16" width="24" height="22" rx="5" fill="#f7e29b" />
+              <rect x="-84" y="12" width="24" height="22" rx="5" /><rect x="-52" y="12" width="24" height="22" rx="5" /><rect x="-20" y="12" width="24" height="22" rx="5" fill="#f7e29b" />
+              <rect x="-84" y="40" width="24" height="22" rx="5" /><rect x="-52" y="40" width="24" height="22" rx="5" /><rect x="-20" y="40" width="24" height="22" rx="5" fill="#e5402a" />
+            </g>
+            <!-- coin stack -->
+            <ellipse class="sh" cx="82" cy="68" rx="40" ry="13" />
+            <g class="s02-th" stroke="#1d1a17" stroke-linejoin="round">
+              <path fill="#d9952a" d="M38 46v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="74" cy="46" rx="36" ry="12" fill="#f6b93b" />
+              <path fill="#d9952a" d="M42 32v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="78" cy="32" rx="36" ry="12" fill="#f6b93b" />
+              <path fill="#d9952a" d="M36 18v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="72" cy="18" rx="36" ry="12" fill="#f6b93b" />
+              <path fill="#d9952a" d="M40 4v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="76" cy="4" rx="36" ry="12" fill="#f6b93b" />
+              <ellipse cx="76" cy="4" rx="20" ry="6" fill="none" stroke-width="2.5" />
+            </g>
+            <!-- receipt slip -->
+            <path class="fl s02-th" fill="#fbf7ec" d="M46 -70h56v52l-7 -6l-7 6l-7 -6l-7 6l-7 -6l-7 6l-7 -6l-7 6z" />
+            <path class="ln s02-th" stroke-width="3" d="M56 -56h36M56 -44h36M56 -32h20" />
+          </g>
+        </svg>
+        <div class="lbl">محاسب</div>
+        <div class="s02-pin"></div>
+      </div>
+      <div id="s02-b2" class="stk c-mint s02-k s02-b">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(158 84)">
+            <rect class="sh" x="-96" y="-74" width="112" height="148" rx="14" transform="translate(8 9)" />
+            <rect class="fl" x="-96" y="-74" width="112" height="148" rx="14" fill="#3f4a5a" />
+            <rect class="fl s02-th" x="-84" y="-62" width="88" height="36" rx="6" fill="#d9f2c4" />
+            <text x="-2" y="-35" text-anchor="end" font-family="Rubik" font-weight="800" font-size="25" fill="#1d1a17">1,250</text>
+            <g class="s02-th" stroke="#1d1a17" stroke-linejoin="round" fill="#fbf7ec">
+              <rect x="-84" y="-16" width="24" height="22" rx="5" /><rect x="-52" y="-16" width="24" height="22" rx="5" /><rect x="-20" y="-16" width="24" height="22" rx="5" fill="#f7e29b" />
+              <rect x="-84" y="12" width="24" height="22" rx="5" /><rect x="-52" y="12" width="24" height="22" rx="5" /><rect x="-20" y="12" width="24" height="22" rx="5" fill="#f7e29b" />
+              <rect x="-84" y="40" width="24" height="22" rx="5" /><rect x="-52" y="40" width="24" height="22" rx="5" /><rect x="-20" y="40" width="24" height="22" rx="5" fill="#e5402a" />
+            </g>
+            <!-- coin stack -->
+            <ellipse class="sh" cx="82" cy="68" rx="40" ry="13" />
+            <g class="s02-th" stroke="#1d1a17" stroke-linejoin="round">
+              <path fill="#d9952a" d="M38 46v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="74" cy="46" rx="36" ry="12" fill="#f6b93b" />
+              <path fill="#d9952a" d="M42 32v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="78" cy="32" rx="36" ry="12" fill="#f6b93b" />
+              <path fill="#d9952a" d="M36 18v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="72" cy="18" rx="36" ry="12" fill="#f6b93b" />
+              <path fill="#d9952a" d="M40 4v12a36 12 0 0 0 72 0v-12z" /><ellipse cx="76" cy="4" rx="36" ry="12" fill="#f6b93b" />
+              <ellipse cx="76" cy="4" rx="20" ry="6" fill="none" stroke-width="2.5" />
+            </g>
+            <!-- receipt slip -->
+            <path class="fl s02-th" fill="#fbf7ec" d="M46 -70h56v52l-7 -6l-7 6l-7 -6l-7 6l-7 -6l-7 6l-7 -6l-7 6z" />
+            <path class="ln s02-th" stroke-width="3" d="M56 -56h36M56 -44h36M56 -32h20" />
+          </g>
+        </svg>
+        <div class="lbl">محاسب</div>
+        <div class="s02-pin"></div>
+      </div>
+     </div>
+     <div id="s02-x2" class="s02-x">
+      <svg class="s02-art" viewBox="-86 -86 172 172">
+        <use href="#s02-chip" /><g id="s02-c2"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="4" /><rect id="s02-g2" class="s02-fl" x="-44" y="-44" width="88" height="88" rx="12" /><text x="0" y="21" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="58" fill="#f6f0df">AI</text></g>
+      </svg>
+     </div>
+    </div>
+
+    <!-- 3 translator -->
+    <div id="s02-t3" class="s02-t" style="left: 60px; top: 986px">
+     <div id="s02-f3" class="s02-f">
+      <div id="s02-k3" class="stk c-sky s02-k">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(146 78)">
+            <path class="sh" d="M-6 -70h100a18 18 0 0 1 18 18v52a18 18 0 0 1 -18 18h-8l6 24l-32 -24h-66a18 18 0 0 1 -18 -18v-52a18 18 0 0 1 18 -18z" transform="translate(8 9)" />
+            <path class="fl" fill="#fbf7ec" d="M-6 -70h100a18 18 0 0 1 18 18v52a18 18 0 0 1 -18 18h-8l6 24l-32 -24h-66a18 18 0 0 1 -18 -18v-52a18 18 0 0 1 18 -18z" />
+            <text x="46" y="-4" text-anchor="middle" font-family="Lalezar" font-size="80" fill="#1d1a17">ع</text>
+            <path class="sh" d="M-96 -12h84a18 18 0 0 1 18 18v48a18 18 0 0 1 -18 18h-52l-30 22l6 -22h-8a18 18 0 0 1 -18 -18v-48a18 18 0 0 1 18 -18z" transform="translate(8 9)" />
+            <path class="fl" fill="#e5402a" d="M-96 -12h84a18 18 0 0 1 18 18v48a18 18 0 0 1 -18 18h-52l-30 22l6 -22h-8a18 18 0 0 1 -18 -18v-48a18 18 0 0 1 18 -18z" />
+            <text x="-54" y="56" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="62" fill="#fff">A</text>
+            <!-- swap arrows -->
+            <path class="ln" d="M96 42a46 46 0 0 1 -56 36" /><path class="ln" d="M58 64l-18 14l20 10" />
+          </g>
+        </svg>
+        <div class="lbl">مترجم</div>
+        <div class="s02-pin"></div>
+      </div>
+      <div id="s02-b3" class="stk c-sky s02-k s02-b">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(146 78)">
+            <path class="sh" d="M-6 -70h100a18 18 0 0 1 18 18v52a18 18 0 0 1 -18 18h-8l6 24l-32 -24h-66a18 18 0 0 1 -18 -18v-52a18 18 0 0 1 18 -18z" transform="translate(8 9)" />
+            <path class="fl" fill="#fbf7ec" d="M-6 -70h100a18 18 0 0 1 18 18v52a18 18 0 0 1 -18 18h-8l6 24l-32 -24h-66a18 18 0 0 1 -18 -18v-52a18 18 0 0 1 18 -18z" />
+            <text x="46" y="-4" text-anchor="middle" font-family="Lalezar" font-size="80" fill="#1d1a17">ع</text>
+            <path class="sh" d="M-96 -12h84a18 18 0 0 1 18 18v48a18 18 0 0 1 -18 18h-52l-30 22l6 -22h-8a18 18 0 0 1 -18 -18v-48a18 18 0 0 1 18 -18z" transform="translate(8 9)" />
+            <path class="fl" fill="#e5402a" d="M-96 -12h84a18 18 0 0 1 18 18v48a18 18 0 0 1 -18 18h-52l-30 22l6 -22h-8a18 18 0 0 1 -18 -18v-48a18 18 0 0 1 18 -18z" />
+            <text x="-54" y="56" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="62" fill="#fff">A</text>
+            <!-- swap arrows -->
+            <path class="ln" d="M96 42a46 46 0 0 1 -56 36" /><path class="ln" d="M58 64l-18 14l20 10" />
+          </g>
+        </svg>
+        <div class="lbl">مترجم</div>
+        <div class="s02-pin"></div>
+      </div>
+     </div>
+     <div id="s02-x3" class="s02-x">
+      <svg class="s02-art" viewBox="-86 -86 172 172">
+        <use href="#s02-chip" /><g id="s02-c3"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="4" /><rect id="s02-g3" class="s02-fl" x="-44" y="-44" width="88" height="88" rx="12" /><text x="0" y="21" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="58" fill="#f6f0df">AI</text></g>
+      </svg>
+     </div>
+    </div>
+
+    <!-- 4 programmer -->
+    <div id="s02-t4" class="s02-t" style="left: 720px; top: 1214px">
+     <div id="s02-f4" class="s02-f">
+      <div id="s02-k4" class="stk c-lav s02-k">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(150 76)">
+            <path class="sh" d="M-96 -66h192v120h26l-12 24h-220l-12 -24h26z" transform="translate(8 9)" />
+            <rect class="fl" x="-96" y="-66" width="192" height="122" rx="12" fill="#23252c" />
+            <circle cx="-78" cy="-50" r="5.5" fill="#e5402a" /><circle cx="-61" cy="-50" r="5.5" fill="#f6b93b" /><circle cx="-44" cy="-50" r="5.5" fill="#2fae66" />
+            <path d="M-94 -36h188" stroke="#4a5263" stroke-width="3" />
+            <g fill="none" stroke-linecap="round" stroke-width="8">
+              <path stroke="#e5402a" d="M-76 -20h30" /><path stroke="#f6f0df" d="M-32 -20h46" />
+              <path stroke="#bfe5c6" d="M-58 -2h52" /><path stroke="#f7e29b" d="M8 -2h26" />
+              <path stroke="#c3e0f2" d="M-58 16h24" /><path stroke="#f6f0df" d="M-20 16h38" />
+              <path stroke="#e5402a" d="M-76 34h20" />
+            </g>
+            <text x="60" y="40" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="34" fill="#f6f0df">&lt;/&gt;</text>
+            <path class="fl" fill="#c9cdd6" d="M-122 56h244l-10 20a6 6 0 0 1 -5 3h-214a6 6 0 0 1 -5 -3z" />
+            <path class="ln s02-th" d="M-24 66h48" />
+          </g>
+        </svg>
+        <div class="lbl">مبرمج</div>
+        <div class="s02-pin"></div>
+      </div>
+      <div id="s02-b4" class="stk c-lav s02-k s02-b">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(150 76)">
+            <path class="sh" d="M-96 -66h192v120h26l-12 24h-220l-12 -24h26z" transform="translate(8 9)" />
+            <rect class="fl" x="-96" y="-66" width="192" height="122" rx="12" fill="#23252c" />
+            <circle cx="-78" cy="-50" r="5.5" fill="#e5402a" /><circle cx="-61" cy="-50" r="5.5" fill="#f6b93b" /><circle cx="-44" cy="-50" r="5.5" fill="#2fae66" />
+            <path d="M-94 -36h188" stroke="#4a5263" stroke-width="3" />
+            <g fill="none" stroke-linecap="round" stroke-width="8">
+              <path stroke="#e5402a" d="M-76 -20h30" /><path stroke="#f6f0df" d="M-32 -20h46" />
+              <path stroke="#bfe5c6" d="M-58 -2h52" /><path stroke="#f7e29b" d="M8 -2h26" />
+              <path stroke="#c3e0f2" d="M-58 16h24" /><path stroke="#f6f0df" d="M-20 16h38" />
+              <path stroke="#e5402a" d="M-76 34h20" />
+            </g>
+            <text x="60" y="40" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="34" fill="#f6f0df">&lt;/&gt;</text>
+            <path class="fl" fill="#c9cdd6" d="M-122 56h244l-10 20a6 6 0 0 1 -5 3h-214a6 6 0 0 1 -5 -3z" />
+            <path class="ln s02-th" d="M-24 66h48" />
+          </g>
+        </svg>
+        <div class="lbl">مبرمج</div>
+        <div class="s02-pin"></div>
+      </div>
+     </div>
+     <div id="s02-x4" class="s02-x">
+      <svg class="s02-art" viewBox="-86 -86 172 172">
+        <use href="#s02-chip" /><g id="s02-c4"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="4" /><rect id="s02-g4" class="s02-fl" x="-44" y="-44" width="88" height="88" rx="12" /><text x="0" y="21" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="58" fill="#f6f0df">AI</text></g>
+      </svg>
+     </div>
+    </div>
+
+    <!-- 5 designer -->
+    <div id="s02-t5" class="s02-t" style="left: 390px; top: 1214px">
+     <div id="s02-f5" class="s02-f">
+      <div id="s02-k5" class="stk c-peach s02-k">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(142 80)">
+            <path class="sh" d="M0 -74c58 0 100 32 100 72c0 28 -22 38 -46 34c-20 -3 -30 8 -24 22c6 14 -6 24 -30 24c-58 0 -100 -32 -100 -76s42 -76 100 -76z" transform="translate(8 9)" />
+            <path class="fl" fill="#fbf7ec" d="M0 -74c58 0 100 32 100 72c0 28 -22 38 -46 34c-20 -3 -30 8 -24 22c6 14 -6 24 -30 24c-58 0 -100 -32 -100 -76s42 -76 100 -76z" />
+            <ellipse class="fl s02-th" cx="-58" cy="32" rx="15" ry="12" fill="#f8cdb9" />
+            <g class="s02-th" stroke="#1d1a17">
+              <circle cx="-66" cy="-16" r="15" fill="#e5402a" /><circle cx="-30" cy="-46" r="15" fill="#f6b93b" />
+              <circle cx="14" cy="-50" r="15" fill="#2fae66" /><circle cx="56" cy="-30" r="15" fill="#4a90d9" /><circle cx="-12" cy="46" r="13" fill="#8d7be0" />
+            </g>
+            <path class="ln s02-th" stroke="#fff" opacity="0.8" d="M-72 -22a9 9 0 0 1 8 -4M-36 -52a9 9 0 0 1 8 -4M8 -56a9 9 0 0 1 8 -4M50 -36a9 9 0 0 1 8 -4" />
+            <!-- brush -->
+            <g transform="translate(6 -8) rotate(33)">
+              <path class="sh" d="M0 0c10 -12 26 -12 34 -9h88a9 9 0 0 1 0 18h-88c-8 3 -24 3 -34 -9z" transform="translate(4 10)" />
+              <path class="fl" fill="#7a5233" d="M52 -8h70a8 8 0 0 1 0 16h-70z" />
+              <path class="fl" fill="#c9cdd6" d="M34 -9h18v18h-18z" />
+              <path class="fl" fill="#e5402a" d="M0 0c10 -12 26 -12 34 -9v18c-8 3 -24 3 -34 -9z" />
+              <path class="ln s02-th" stroke="#fff" opacity="0.6" d="M60 -2h52" />
+            </g>
+          </g>
+        </svg>
+        <div class="lbl">مصمم</div>
+        <div class="s02-pin"></div>
+      </div>
+      <div id="s02-b5" class="stk c-peach s02-k s02-b">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(142 80)">
+            <path class="sh" d="M0 -74c58 0 100 32 100 72c0 28 -22 38 -46 34c-20 -3 -30 8 -24 22c6 14 -6 24 -30 24c-58 0 -100 -32 -100 -76s42 -76 100 -76z" transform="translate(8 9)" />
+            <path class="fl" fill="#fbf7ec" d="M0 -74c58 0 100 32 100 72c0 28 -22 38 -46 34c-20 -3 -30 8 -24 22c6 14 -6 24 -30 24c-58 0 -100 -32 -100 -76s42 -76 100 -76z" />
+            <ellipse class="fl s02-th" cx="-58" cy="32" rx="15" ry="12" fill="#f8cdb9" />
+            <g class="s02-th" stroke="#1d1a17">
+              <circle cx="-66" cy="-16" r="15" fill="#e5402a" /><circle cx="-30" cy="-46" r="15" fill="#f6b93b" />
+              <circle cx="14" cy="-50" r="15" fill="#2fae66" /><circle cx="56" cy="-30" r="15" fill="#4a90d9" /><circle cx="-12" cy="46" r="13" fill="#8d7be0" />
+            </g>
+            <path class="ln s02-th" stroke="#fff" opacity="0.8" d="M-72 -22a9 9 0 0 1 8 -4M-36 -52a9 9 0 0 1 8 -4M8 -56a9 9 0 0 1 8 -4M50 -36a9 9 0 0 1 8 -4" />
+            <!-- brush -->
+            <g transform="translate(6 -8) rotate(33)">
+              <path class="sh" d="M0 0c10 -12 26 -12 34 -9h88a9 9 0 0 1 0 18h-88c-8 3 -24 3 -34 -9z" transform="translate(4 10)" />
+              <path class="fl" fill="#7a5233" d="M52 -8h70a8 8 0 0 1 0 16h-70z" />
+              <path class="fl" fill="#c9cdd6" d="M34 -9h18v18h-18z" />
+              <path class="fl" fill="#e5402a" d="M0 0c10 -12 26 -12 34 -9v18c-8 3 -24 3 -34 -9z" />
+              <path class="ln s02-th" stroke="#fff" opacity="0.6" d="M60 -2h52" />
+            </g>
+          </g>
+        </svg>
+        <div class="lbl">مصمم</div>
+        <div class="s02-pin"></div>
+      </div>
+     </div>
+     <div id="s02-x5" class="s02-x">
+      <svg class="s02-art" viewBox="-86 -86 172 172">
+        <use href="#s02-chip" /><g id="s02-c5"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="4" /><rect id="s02-g5" class="s02-fl" x="-44" y="-44" width="88" height="88" rx="12" /><text x="0" y="21" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="58" fill="#f6f0df">AI</text></g>
+      </svg>
+     </div>
+    </div>
+
+    <!-- 6 tech support -->
+    <div id="s02-t6" class="s02-t" style="left: 60px; top: 1214px">
+     <div id="s02-f6" class="s02-f">
+      <div id="s02-k6" class="stk c-teal s02-k">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(138 88)">
+            <circle class="sh" cx="8" cy="9" r="56" />
+            <circle class="fl" cx="0" cy="0" r="52" fill="#f1c9a5" />
+            <path class="fl" fill="#1d1a17" d="M-50 -10c-2 -30 22 -44 50 -44s52 14 50 44c-12 -16 -28 -24 -50 -24s-38 8 -50 24z" />
+            <circle cx="-18" cy="4" r="5" fill="#1d1a17" /><circle cx="18" cy="4" r="5" fill="#1d1a17" />
+            <path class="ln" d="M-15 24q15 13 30 0" />
+            <path d="M-62 2v-6a62 62 0 0 1 124 0v6" fill="none" stroke="#1d1a17" stroke-width="17" stroke-linecap="round" />
+            <path d="M-62 2v-6a62 62 0 0 1 124 0v6" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" />
+            <rect class="fl" x="-80" y="-12" width="30" height="50" rx="12" fill="#3f4a5a" />
+            <rect class="fl" x="50" y="-12" width="30" height="50" rx="12" fill="#3f4a5a" />
+            <path class="ln" d="M-65 38q2 16 30 10" />
+            <rect class="fl s02-th" x="-38" y="38" width="26" height="17" rx="8.5" fill="#e5402a" />
+            <!-- chat bubble -->
+            <path class="sh" d="M92 -34h46a12 12 0 0 1 12 12v24a12 12 0 0 1 -12 12h-26l-16 14l2 -14h-6a12 12 0 0 1 -12 -12v-24a12 12 0 0 1 12 -12z" transform="translate(5 6)" />
+            <path class="fl s02-th" fill="#fbf7ec" d="M92 -34h46a12 12 0 0 1 12 12v24a12 12 0 0 1 -12 12h-26l-16 14l2 -14h-6a12 12 0 0 1 -12 -12v-24a12 12 0 0 1 12 -12z" />
+            <circle cx="100" cy="-10" r="4.5" fill="#1d1a17" /><circle cx="115" cy="-10" r="4.5" fill="#1d1a17" /><circle cx="130" cy="-10" r="4.5" fill="#1d1a17" />
+          </g>
+        </svg>
+        <div class="lbl">دعم فني</div>
+        <div class="s02-pin"></div>
+      </div>
+      <div id="s02-b6" class="stk c-teal s02-k s02-b">
+        <svg class="art s02-art" viewBox="0 0 300 218">
+          <g transform="translate(138 88)">
+            <circle class="sh" cx="8" cy="9" r="56" />
+            <circle class="fl" cx="0" cy="0" r="52" fill="#f1c9a5" />
+            <path class="fl" fill="#1d1a17" d="M-50 -10c-2 -30 22 -44 50 -44s52 14 50 44c-12 -16 -28 -24 -50 -24s-38 8 -50 24z" />
+            <circle cx="-18" cy="4" r="5" fill="#1d1a17" /><circle cx="18" cy="4" r="5" fill="#1d1a17" />
+            <path class="ln" d="M-15 24q15 13 30 0" />
+            <path d="M-62 2v-6a62 62 0 0 1 124 0v6" fill="none" stroke="#1d1a17" stroke-width="17" stroke-linecap="round" />
+            <path d="M-62 2v-6a62 62 0 0 1 124 0v6" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" />
+            <rect class="fl" x="-80" y="-12" width="30" height="50" rx="12" fill="#3f4a5a" />
+            <rect class="fl" x="50" y="-12" width="30" height="50" rx="12" fill="#3f4a5a" />
+            <path class="ln" d="M-65 38q2 16 30 10" />
+            <rect class="fl s02-th" x="-38" y="38" width="26" height="17" rx="8.5" fill="#e5402a" />
+            <!-- chat bubble -->
+            <path class="sh" d="M92 -34h46a12 12 0 0 1 12 12v24a12 12 0 0 1 -12 12h-26l-16 14l2 -14h-6a12 12 0 0 1 -12 -12v-24a12 12 0 0 1 12 -12z" transform="translate(5 6)" />
+            <path class="fl s02-th" fill="#fbf7ec" d="M92 -34h46a12 12 0 0 1 12 12v24a12 12 0 0 1 -12 12h-26l-16 14l2 -14h-6a12 12 0 0 1 -12 -12v-24a12 12 0 0 1 12 -12z" />
+            <circle cx="100" cy="-10" r="4.5" fill="#1d1a17" /><circle cx="115" cy="-10" r="4.5" fill="#1d1a17" /><circle cx="130" cy="-10" r="4.5" fill="#1d1a17" />
+          </g>
+        </svg>
+        <div class="lbl">دعم فني</div>
+        <div class="s02-pin"></div>
+      </div>
+     </div>
+     <div id="s02-x6" class="s02-x">
+      <svg class="s02-art" viewBox="-86 -86 172 172">
+        <use href="#s02-chip" /><g id="s02-c6"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="4" /><rect id="s02-g6" class="s02-fl" x="-44" y="-44" width="88" height="88" rx="12" /><text x="0" y="21" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="58" fill="#f6f0df">AI</text></g>
+      </svg>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: وقاعد 0.00 · ياخذ 0.44 · وظائف 0.80 · ناس 1.18 · مرة 1.54 · كثير 1.82 · ومتأكد 2.18 · إنك 2.88 · أنت 3.12 · ما 3.36 · تحس 3.52
+      const swing = [-6, 5, -4, 7, -5, 6]; // each tile swings its own way on its single pin
+      for (let i = 1; i <= 6; i++) {
+        const r = swing[i - 1] < 0;
+        // tiles pop one by one
+        K.pop(tl, "#s02-k" + i, 0.04 + (i - 1) * 0.1, { rot: 0, from: i % 2 ? -10 : 10 });
+        // one flip per tile, "وظائف" (0.80) -> "كثير" (1.82): the job turns over and comes back grey.
+        // The faces swap edge-on, exactly on the beat; then the red AI badge stamps its corner as the flip settles.
+        const hit = 0.8 + (i - 1) * 0.204;
+        tl.fromTo("#s02-f" + i, { scaleX: 1 }, { keyframes: [{ scaleX: 0, duration: 0.12, ease: "power2.in" }, { scaleX: 1, duration: 0.12, ease: "back.out(2.2)" }] }, hit - 0.12);
+        tl.set("#s02-k" + i, { opacity: 0 }, hit).set("#s02-b" + i, { opacity: 1 }, hit);
+        K.stamp(tl, "#s02-x" + i, hit - 0.04, { rot: -8, fromScale: 2.2, shake: "#s02-f" + i, amp: 5 });
+        // "ومتأكد" (2.18): the six badge cores fire one after another, 60 ms apart, done by 2.68
+        const tw = 2.18 + (i - 1) * 0.06;
+        tl.fromTo("#s02-c" + i, { scale: 1, transformOrigin: "50% 50%" }, { keyframes: [{ scale: 1.3, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.13, ease: "power2.inOut" }] }, tw);
+        tl.fromTo("#s02-g" + i, { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.06 }, { opacity: 0, duration: 0.14 }], ease: "none" }, tw);
+        // "ما تحس": every tile comes loose and swings on its pin
+        tl.fromTo("#s02-t" + i, { rotation: 0, y: 0 }, { rotation: swing[i - 1], y: 14, duration: 0.6, ease: "elastic.out(1.1, 0.35)" }, 3.3 + (i - 1) * 0.045);
+        // ... and they all fall off the board
+        K.out(tl, "#s02-t" + i, 3.9 + (i - 1) * 0.005, { y: 460, rot: r ? -26 : 26, scale: 0.92 });
+      }
+      K.boil(tl, ".s02-art", 0, 3.9);
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

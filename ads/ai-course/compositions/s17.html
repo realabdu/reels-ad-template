@@ -1,0 +1,107 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s17-btn {
+      position: absolute; left: 130px; top: 990px; width: 820px; height: 156px; opacity: 0;
+      border-radius: 44px; background: var(--red); border: 6px solid var(--ink);
+      box-shadow: inset 0 -14px 0 #b02c1a, inset 0 6px 0 #ff6a4d, 0 0 0 5px var(--chalk), 10px 14px 0 5px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: center; padding-left: 110px;
+      font-size: 108px; line-height: 1; color: #fff; text-shadow: 0 5px 0 rgba(0, 0, 0, 0.3); white-space: nowrap;
+    }
+    #s17-btn span { margin-top: -8px; }
+    #s17-chev { position: absolute; left: 40px; top: 33px; } /* the press target: far (left) end, clear of the words */
+    /* mini profile: avatar + the one link row */
+    #s17-prof { left: 150px; top: 1188px; width: 780px; height: 166px; --c: var(--paper); opacity: 0; }
+    #s17-av { position: absolute; right: 22px; top: 17px; }
+    #s17-row { position: absolute; left: 22px; top: 31px; width: 584px; height: 96px; }
+    #s17-row-bg { position: absolute; inset: 0; border-radius: 26px; background: var(--butter); border: 5px solid var(--ink); overflow: hidden; }
+    #s17-sheen { position: absolute; left: 0; top: -30px; width: 64px; height: 160px; background: #fff; opacity: 0; }
+    #s17-row-sel { position: absolute; inset: -6px; border-radius: 31px; border: 7px solid var(--red); opacity: 0; }
+    #s17-row-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 62px; line-height: 1; white-space: nowrap; padding-top: 6px; }
+    #s17-row-in svg { margin-top: -6px; }
+    #s17-hand { position: absolute; left: 159px; top: 1070px; opacity: 0; }
+    #s17-click { position: absolute; left: 153px; top: 996px; opacity: 0; }
+    #s17-arrow { position: absolute; left: 489px; top: 1374px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the call to action -->
+    <div id="s17-btn" dir="rtl">
+      <span>سجّلوا الآن</span>
+      <svg id="s17-chev" width="74" height="74" viewBox="-37 -37 74 74"><circle r="31" fill="#fff" stroke="#1d1a17" stroke-width="5" /><path d="M10 -14L-8 0L10 14" fill="none" stroke="#e5402a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+    <svg id="s17-click" width="120" height="120" viewBox="-60 -60 120 120"><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round" /></svg>
+    <!-- "down there": thick red arrow, same build as the press arrows in s11 -->
+    <svg id="s17-arrow" width="103" height="112" viewBox="0 0 174 190">
+      <g opacity=".5" transform="translate(10 12)"><path d="M60 16V96H22L86 174L150 96H112V16Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" /></g>
+      <path d="M60 16V96H22L86 174L150 96H112V16Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <path d="M60 16V96H22L86 174L150 96H112V16Z" fill="#e5402a" stroke="#1d1a17" stroke-width="7" stroke-linejoin="round" />
+      <path d="M75 30V98" fill="none" stroke="#f58a78" stroke-width="8" stroke-linecap="round" />
+    </svg>
+    <!-- the profile: a person placeholder (no name, no handle) and its link row -->
+    <div id="s17-prof" class="stk">
+      <svg id="s17-av" width="124" height="124" viewBox="-62 -62 124 124">
+        <circle cx="4" cy="5" r="57" fill="rgba(29,26,23,.25)" />
+        <circle r="57" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" />
+        <path d="M-36 38c2 -25 17 -35 36 -35s34 10 36 35a51 51 0 0 1 -72 0z" fill="#6f7888" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cy="-18" r="21" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+        <circle r="57" fill="none" stroke="#1d1a17" stroke-width="5" />
+      </svg>
+      <div id="s17-row">
+        <div id="s17-row-bg"><div id="s17-sheen"></div></div>
+        <div id="s17-row-sel"></div>
+        <div id="s17-row-in" dir="rtl">
+          <svg width="62" height="62" viewBox="-35 -35 70 70"><g transform="rotate(-45)" fill="none" stroke-linecap="round">
+            <rect x="-30" y="-12" width="36" height="24" rx="12" stroke="#1d1a17" stroke-width="8" /><rect x="-6" y="-12" width="36" height="24" rx="12" stroke="#e5402a" stroke-width="8" />
+            <path d="M-6 0a12 12 0 0 1 12 -12" stroke="#1d1a17" stroke-width="8" />
+          </g></svg>
+          <span>الرابط في البايو</span>
+        </div>
+      </div>
+    </div>
+    <!-- hand cursor: fingertip at (54, 6) of this svg -->
+    <svg id="s17-hand" width="150" height="190" viewBox="0 0 150 190">
+      <defs>
+        <g id="s17-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+        </g>
+      </defs>
+      <use href="#s17-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s17-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s17-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: سجّلوا 0.12 · الآن 0.44 · الرابط 1.32 · في 1.62 · البايو 1.72
+      K.pop(tl, "#s17-btn", 0.07, { rot: -1.5, from: -8 });
+      // "الآن": the cursor presses the button at its chevron end (the words stay clear)
+      K.slide(tl, "#s17-hand", 0.2, { x: -70, y: 240, dur: 0.24, ease: "power3.out" });
+      tl.fromTo("#s17-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut" }, 0.4);
+      tl.fromTo("#s17-btn", { scaleX: 1, scaleY: 1, y: 0 }, { keyframes: [{ scaleX: 1.04, scaleY: 0.84, y: 10, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, y: 0, duration: 0.3, ease: "back.out(3)" }], immediateRender: false }, 0.42);
+      tl.fromTo("#s17-click", { scale: 0.4, opacity: 0, transformOrigin: "50% 58%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.12 }, { scale: 1.35, opacity: 0, duration: 0.18 }], ease: "power1.out" }, 0.44);
+      // "الرابط": the profile with its link row
+      K.slide(tl, "#s17-prof", 1.27, { y: 150, from: 3, rot: 1 });
+      // "البايو": the cursor goes to the link row and taps under the word; the row answers, the arrow lands
+      const HX = 112, HY = 238;
+      tl.fromTo("#s17-hand", { x: 0, y: 0 }, { x: HX, y: HY, duration: 0.28, ease: "power3.inOut", immediateRender: false }, 1.4);
+      tl.fromTo("#s17-hand", { scale: 1 }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, 1.68);
+      tl.fromTo("#s17-row", { scale: 1 }, { keyframes: [{ scale: 1.07, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "back.out(2.4)" }] }, 1.72);
+      tl.fromTo("#s17-row-sel", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, 1.72);
+      K.slide(tl, "#s17-arrow", 1.7, { y: -70, dur: 0.34, ease: "back.out(2.2)" });
+      K.out(tl, "#s17-hand", 2.04, { x: HX - 60, y: HY + 230, scale: 1, dur: 0.24 });
+      // late beat: one sheen sweeps the link row, then everything holds to the last frame (no exit)
+      tl.fromTo("#s17-sheen", { x: -110, skewX: -20, opacity: 0.7 }, { x: 640, skewX: -20, opacity: 0.7, duration: 0.5, ease: "power1.inOut" }, 2.55);
+      window.__timelines["s17"] = K.retime("s17", tl);
+    })();
+  </script>
+</template>

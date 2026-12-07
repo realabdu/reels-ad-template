@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+# per-ad build output and footage (rebuilt by `node ad.mjs build <slug>`; footage stays on your disk)
+ads/*/assets/
+ads/*/work/
+ads/*/renders/
+ads/*/snapshots/
+ads/*/index.html
+ads/*/cues.txt
+ads/*/compositions/captions.html
+ads/*/.hyperframes/
+ads/*/.media/
+ads/*/.thumbnails/
+ads/*/.transcode-cache/
+ads/*/.waveform-cache/

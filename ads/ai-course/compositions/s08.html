@@ -1,0 +1,84 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage (#vwrap is z-index 2) */
+    /* "أنت": beside the head, left (the head drifts left later, so it leaves before the warning lands) */
+    #s08-you { left: 38px; top: 500px; width: 236px; height: 300px; overflow: hidden; opacity: 0; } /* the sleeve runs off the tile's top-right corner */
+    #s08-you .lbl { font-size: 62px; bottom: 0; left: 64px; }
+    #s08-hand .fl, #s08-hand .ln { stroke-width: 6; }
+    /* "خبر سيّء": beside the head, right. It scales about its left edge (grows off-frame to the right) so the stamp never crosses the face */
+    #s08-warn { position: absolute; left: 786px; top: 600px; width: 262px; height: 245px; transform-origin: 0% 50%; opacity: 0; }
+    #s08-ticks { position: absolute; left: 786px; top: 600px; width: 262px; height: 245px; }
+    #s08-ticks path { opacity: 0; stroke-width: 8; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- pointing hand in side view: sleeve + cuff top-right, a long index finger aimed down-left (away from the speaker, out of the frame, at "you") -->
+    <div id="s08-you" class="stk c-sky">
+      <svg class="art" viewBox="0 0 228 292">
+       <!-- drawn pointing along +x, turned 48 deg, then mirrored; the fingertip lands at (14, 214) -->
+       <g id="s08-hand" transform="translate(228 0) scale(-1 1) translate(214 214) rotate(48) scale(0.9) translate(-186 32)">
+        <!-- sleeve and shirt cuff -->
+        <rect class="fl" x="-250" y="-46" width="180" height="92" fill="#3a9e8c" />
+        <rect class="sh" x="-92" y="-56" width="48" height="112" rx="12" transform="translate(12 0)" />
+        <rect class="fl" x="-92" y="-56" width="48" height="112" rx="12" fill="#fbf7ec" />
+        <circle cx="-68" cy="32" r="6" fill="#1d1a17" />
+        <!-- drop shape under the hand -->
+        <g class="sh" transform="translate(12 0)">
+          <rect x="-52" y="-54" width="96" height="110" rx="32" /><rect x="-6" y="-54" width="192" height="44" rx="22" />
+        </g>
+        <!-- thumb, up and forward -->
+        <rect class="fl" x="-40" y="-80" width="78" height="36" rx="18" fill="#f4bd8b" transform="rotate(-32 -36 -46)" />
+        <!-- back of the hand -->
+        <rect class="fl" x="-52" y="-54" width="96" height="110" rx="32" fill="#e9a66d" />
+        <!-- the long extended index finger -->
+        <rect class="fl" x="-6" y="-54" width="192" height="44" rx="22" fill="#f4bd8b" />
+        <rect class="fl" x="150" y="-51" width="32" height="17" rx="8.5" fill="#fbe6d2" style="stroke-width: 4" />
+        <path class="ln" style="stroke-width: 4" d="M96 -20v-8M106 -20v-8" />
+        <path d="M18 -42H124" fill="none" stroke="#fbe6d2" stroke-width="6" stroke-linecap="round" />
+        <!-- three curled fingers -->
+        <rect class="fl" x="-4" y="-12" width="62" height="25" rx="12.5" fill="#f4bd8b" />
+        <rect class="fl" x="-4" y="10" width="56" height="25" rx="12.5" fill="#f4bd8b" />
+        <rect class="fl" x="-4" y="32" width="48" height="24" rx="12" fill="#f4bd8b" />
+       </g>
+      </svg>
+      <div class="lbl">أنت</div>
+    </div>
+    <!-- warning triangle (die-cut sticker) -->
+    <svg id="s08-warn" viewBox="0 0 284 266">
+      <g opacity=".5" transform="translate(8 10)"><path d="M142 36L254 228H30Z" fill="#000" stroke="#000" stroke-width="38" stroke-linejoin="round" /></g>
+      <path d="M142 36L254 228H30Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="38" stroke-linejoin="round" />
+      <path d="M142 36L254 228H30Z" fill="#1d1a17" stroke="#1d1a17" stroke-width="28" stroke-linejoin="round" />
+      <path d="M142 36L254 228H30Z" fill="#e5402a" stroke="#e5402a" stroke-width="18" stroke-linejoin="round" />
+      <path d="M142 84L214 208H70Z" fill="#ffd84a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M100 196L142 124" fill="none" stroke="#fff1b0" stroke-width="7" stroke-linecap="round" />
+      <path d="M130 114h24l-5 54h-14z" fill="#1d1a17" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      <circle cx="142" cy="190" r="11" fill="#1d1a17" />
+      <path d="M60 204L98 138" fill="none" stroke="#f58a78" stroke-width="7" stroke-linecap="round" />
+      <circle cx="142" cy="44" r="4" fill="#1d1a17" /><circle cx="42" cy="218" r="4" fill="#1d1a17" /><circle cx="242" cy="218" r="4" fill="#1d1a17" />
+    </svg>
+    <!-- chalk alert ticks -->
+    <svg id="s08-ticks" viewBox="0 0 284 266">
+      <path class="chalk-line" d="M72 66L46 34" /><path class="chalk-line" d="M100 34L88 -6" /><path class="chalk-line" d="M48 106L10 92" />
+      <path class="chalk-line" d="M212 66L238 34" /><path class="chalk-line" d="M184 34L196 -6" /><path class="chalk-line" d="M236 106L272 92" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: أنت 0.30 · هذا 0.54 · الشخص 0.64 · عندي 1.06 · لك 1.44 · خبر 1.60 · سيّء 1.88
+      K.pop(tl, "#s08-you", 0.25, { rot: -3, from: 14, ease: "back.out(1.3)" }); // soft overshoot: it sits 30 px from the frame edge
+      K.boil(tl, "#s08-you svg", 0.25, 1.4);
+      K.out(tl, "#s08-you", 1.34, { x: -40, rot: -6 });
+      K.stamp(tl, "#s08-warn", 1.5, { rot: 5, fromScale: 1.9, shake: "#s08-warn", amp: 10 });
+      tl.fromTo("#s08-ticks path", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 1.68);
+      K.draw(tl, "#s08-ticks path", 1.68, 0.18);
+      K.out(tl, "#s08-warn", 2.25, { x: 20 });
+      tl.to("#s08-ticks", { opacity: 0, duration: 0.12 }, 2.25);
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

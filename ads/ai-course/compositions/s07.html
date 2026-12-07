@@ -1,0 +1,122 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the viewer's avatar + message bubble (tail right) */
+    #s07-me { left: 898px; top: 1112px; width: 122px; height: 122px; border-radius: 50%; overflow: hidden; }
+    #s07-bubble { left: 60px; top: 986px; width: 814px; height: 250px; border-radius: 40px 40px 10px 40px; transform-origin: 100% 90%; opacity: 0; }
+    #s07-tail { position: absolute; right: -34px; bottom: 6px; width: 38px; height: 54px; }
+    #s07-dots { position: absolute; left: 290px; top: 84px; width: 230px; height: 84px; }
+    #s07-txt { position: absolute; right: 40px; top: 2px; font-size: 96px; line-height: 1.25; white-space: nowrap; transform-origin: 100% 50%; opacity: 0; }
+    #s07-ticks { position: absolute; left: 40px; top: 44px; width: 96px; height: 56px; }
+    #s07-ticks path { opacity: 0; fill: none; stroke: #1f7a4c; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .s07-chip {
+      position: absolute; top: 132px; height: 100px; border-radius: 22px; border: 5px solid var(--ink);
+      box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; gap: 12px;
+      direction: ltr; font-family: "Rubik", sans-serif; font-weight: 800; font-size: 46px; opacity: 0;
+    }
+    .s07-chip svg { width: 66px; height: 66px; flex: none; }
+    #s07-cg { right: 34px; width: 344px; background: #74aa9c; color: #fff; }
+    #s07-gm { left: 34px; width: 296px; background: var(--paper); color: var(--ink); }
+    #s07-or { position: absolute; left: 336px; width: 84px; top: 140px; text-align: center; font-size: 62px; line-height: 1.3; opacity: 0; }
+    /* the result card (its "0" and label end above y 1427, clear of the Reels overlay) */
+    #s07-res { left: 60px; top: 1262px; width: 960px; height: 196px; opacity: 0; }
+    #s07-flat { opacity: 0; fill: none; stroke: var(--red); stroke-width: 11; stroke-linecap: round; }
+    #s07-dot { opacity: 0; }
+    #s07-zero { position: absolute; right: 250px; top: 8px; font-size: 176px; line-height: 1; color: var(--red); text-shadow: 6px 7px 0 var(--ink); opacity: 0; }
+    #s07-rlbl { position: absolute; right: 34px; top: 44px; font-size: 76px; line-height: 1.25; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the viewer -->
+    <div id="s07-me" class="stk c-lav">
+      <svg class="art" viewBox="0 0 114 114">
+        <path class="fl" fill="#fbf7ec" d="M14 122c0 -34 18 -50 43 -50s43 16 43 50z" />
+        <path class="ln" d="M47 76l10 12l10 -12" />
+        <circle class="fl" cx="57" cy="46" r="23" fill="#f0b27a" />
+        <path class="fl" fill="#1d1a17" d="M33 44c-3 -20 10 -30 25 -30s27 9 23 29c-5 -10 -12 -14 -22 -14s-20 5 -26 15z" />
+        <path class="ln" d="M49 56q8 6 16 0" stroke-width="4" />
+      </svg>
+    </div>
+    <!-- the message -->
+    <div id="s07-bubble" class="stk c-mint">
+      <svg id="s07-tail" viewBox="0 0 38 54">
+        <path fill="rgba(0,0,0,.5)" d="M10 12L38 54L10 46z" />
+        <path fill="#bfe5c6" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M2 0L30 42L2 36" />
+      </svg>
+      <svg id="s07-dots" viewBox="0 0 230 84">
+        <circle id="s07-d1" cx="35" cy="50" r="23" fill="#1d1a17" />
+        <circle id="s07-d2" cx="115" cy="50" r="23" fill="#1d1a17" />
+        <circle id="s07-d3" cx="195" cy="50" r="23" fill="#1d1a17" />
+      </svg>
+      <div id="s07-txt">استخدمت</div>
+      <svg id="s07-ticks" viewBox="0 0 96 56">
+        <path id="s07-tk1" d="M6 30l16 16l34 -38" />
+        <path id="s07-tk2" d="M40 40l6 6l34 -38" />
+      </svg>
+      <div id="s07-cg" class="s07-chip">
+        <svg viewBox="0 0 24 24"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg>
+        <span>ChatGPT</span>
+      </div>
+      <div id="s07-or">ولا</div>
+      <div id="s07-gm" class="s07-chip">
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="s07-gg" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#s07-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+        </svg>
+        <span>Gemini</span>
+      </div>
+    </div>
+    <!-- "وما صار شي": the result, dead flat at zero -->
+    <div id="s07-res" class="stk c-paper">
+      <svg class="art" viewBox="0 8 952 188">
+        <g stroke="rgba(29,26,23,.2)" stroke-width="3" stroke-dasharray="9 11" fill="none">
+          <path d="M60 126H540" /><path d="M60 92H540" /><path d="M60 58H540" />
+        </g>
+        <path class="ln" d="M56 22V162H556" />
+        <path class="ln" d="M46 34L56 20L66 34" /><path class="ln" d="M544 152L558 162L544 172" />
+        <path class="ln" stroke-width="4" d="M46 126h10M46 92h10M46 58h10M154 162v10M252 162v10M350 162v10M448 162v10" />
+        <path id="s07-flat" d="M66 147H520" />
+        <circle id="s07-dot" class="fl" cx="520" cy="147" r="14" fill="#e5402a" />
+      </svg>
+      <div id="s07-zero" class="num">0</div>
+      <div id="s07-rlbl">النتيجة</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: بتقول 0.23 · لي 0.61 · استخدمت 1.23 · ChatGPT 1.67 · ولا 2.19 · Gemini 2.33 · وما 3.33 · صار 3.53 · شي 3.73
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      tl.fromTo("#s07-me", { rotation: 4 }, { rotation: 4, duration: 0.01 }, 0); // on screen at frame 0
+      // 814 px wide and anchored on its right edge, so all the overshoot goes left: back.out(0.8) peaks at +2.3% (19 px), left edge stays >= x 36
+      K.pop(tl, "#s07-bubble", 0.18, { rot: -0.8, from: 4, ease: "back.out(0.8)" });
+      // typing dots: two bounces, then the text replaces them
+      ["#s07-d1", "#s07-d2", "#s07-d3"].forEach(function (d, i) {
+        tl.fromTo(d, { y: 0 }, { keyframes: [{ y: -24 }, { y: 0 }, { y: -24 }, { y: 0 }], duration: 0.56, ease: "sine.inOut" }, 0.46 + i * 0.09);
+      });
+      tl.to("#s07-dots", { opacity: 0, duration: 0.08 }, 1.12);
+      K.pop(tl, "#s07-txt", 1.18, { from: -3, dur: 0.3 });
+      K.pop(tl, "#s07-cg", 1.62, { rot: -2 });
+      K.pop(tl, "#s07-or", 2.14, { dur: 0.25, from: 0 });
+      K.pop(tl, "#s07-gm", 2.28, { rot: 2, from: 10 });
+      show("#s07-tk1", 2.74); K.draw(tl, "#s07-tk1", 2.74, 0.16);
+      show("#s07-tk2", 2.88); K.draw(tl, "#s07-tk2", 2.88, 0.16);
+      // nothing happened
+      K.slide(tl, "#s07-res", 3.28, { y: 150, rot: 0.7, from: -2, dur: 0.36 });
+      show("#s07-flat", 3.4); K.draw(tl, "#s07-flat", 3.4, 0.3, "none");
+      K.stamp(tl, "#s07-zero", 3.44, { rot: -4, shake: "#s07-res", amp: 9, fromScale: 2.2 });
+      tl.fromTo("#s07-dot", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.5)" }, 3.68);
+      // leave
+      K.out(tl, "#s07-bubble", 3.91, { y: -30 }).out(tl, "#s07-me", 3.92, { y: -30 }).out(tl, "#s07-res", 3.91, { y: 60 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

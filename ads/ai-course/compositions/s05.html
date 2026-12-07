@@ -1,0 +1,78 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s05-chart { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s05-chart .s05-bar rect:nth-child(1) { fill: rgba(0, 0, 0, 0.5); }
+    #s05-chart .s05-bar rect:nth-child(2) { stroke: #f6f0df; stroke-width: 4; }
+    #s05-chart .s05-bar path { fill: none; stroke: rgba(29, 26, 23, 0.16); stroke-width: 4; stroke-linecap: round; }
+    #s05-ar-o, #s05-ar-i, #s05-ar-h, #s05-burst path { opacity: 0; }
+    #s05-num { left: 58px; top: 952px; font-size: 262px; line-height: 1; letter-spacing: -4px; color: #f6f0df; -webkit-text-stroke: 6px #f6f0df; paint-order: stroke fill; text-shadow: 9px 11px 0 rgba(0, 0, 0, 0.55); transform-origin: 30% 60%; }
+    #s05-tag { left: 62px; top: 1262px; width: 290px; height: 92px; opacity: 0; }
+    #s05-tag .lbl { font-size: 56px; bottom: 6px; left: 0; right: 34px; }
+    #s05-tag i { position: absolute; right: 20px; top: 32px; width: 22px; height: 22px; border-radius: 50%; background: #2b2c32; border: 4px solid #1d1a17; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg id="s05-chart" viewBox="0 0 1080 1920">
+      <g id="s05-bars">
+        <path class="chalk-line" d="M46 1434h988" />
+        <g id="s05-b1" class="s05-bar"><rect x="68" y="1396" width="140" height="44" rx="10" /><rect x="60" y="1386" width="140" height="44" rx="10" fill="#bfe5c6" /></g>
+        <g id="s05-b2" class="s05-bar"><rect x="232" y="1370" width="140" height="70" rx="10" /><rect x="224" y="1360" width="140" height="70" rx="10" fill="#c3e0f2" /><path d="M240 1394h108" /></g>
+        <g id="s05-b3" class="s05-bar"><rect x="396" y="1340" width="140" height="100" rx="10" /><rect x="388" y="1330" width="140" height="100" rx="10" fill="#d3c8f4" /><path d="M404 1364h108M404 1398h108" /></g>
+        <g id="s05-b4" class="s05-bar"><rect x="560" y="1304" width="140" height="136" rx="10" /><rect x="552" y="1294" width="140" height="136" rx="10" fill="#f7e29b" /><path d="M568 1328h108M568 1362h108M568 1396h108" /></g>
+        <g id="s05-b5" class="s05-bar"><rect x="724" y="1240" width="140" height="200" rx="10" /><rect x="716" y="1230" width="140" height="200" rx="10" fill="#f8cdb9" /><path d="M732 1264h108M732 1298h108M732 1332h108M732 1366h108M732 1400h108" /></g>
+        <g id="s05-b6" class="s05-bar"><rect x="888" y="1106" width="140" height="334" rx="10" /><rect x="880" y="1096" width="140" height="334" rx="10" fill="#e5402a" /><path d="M896 1130h108M896 1164h108M896 1198h108M896 1232h108M896 1266h108M896 1300h108M896 1334h108M896 1368h108M896 1402h108" /></g>
+      </g>
+      <!-- the arrow that shoots up-right -->
+      <path id="s05-ar-o" d="M392 1316C610 1316 860 1262 968 1040" fill="none" stroke="#f6f0df" stroke-width="34" stroke-linecap="round" />
+      <path id="s05-ar-i" d="M392 1316C610 1316 860 1262 968 1040" fill="none" stroke="#e5402a" stroke-width="22" stroke-linecap="round" />
+      <g transform="translate(970 1036) rotate(-64)"><path id="s05-ar-h" d="M-16 -40L50 0L-16 40z" fill="#e5402a" stroke="#f6f0df" stroke-width="6" stroke-linejoin="round" /></g>
+      <!-- chalk burst on the landing -->
+      <g id="s05-burst" class="chalk-line">
+        <path d="M770 1046l40 -22" /><path d="M778 1090h48" /><path d="M770 1134l40 22" />
+        <path d="M44 1046l-28 -16" /><path d="M40 1090h-30" /><path d="M44 1134l-28 16" />
+      </g>
+    </svg>
+    <div id="s05-tag" class="stk c-butter"><i></i><div class="lbl">الإنتاجية</div></div>
+    <div id="s05-num" class="chalk num" dir="ltr">×<span id="s05-n">1</span></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // K.draw tweens a 0..1 dash offset, which GSAP's autoRound snaps to whole px (the stroke pops on at 50%), so draw here with autoRound off
+      function draw(sel, t, dur, ease) {
+        gsap.utils.toArray(sel).forEach(function (el) {
+          el.setAttribute("pathLength", "1");
+          el.style.strokeDasharray = "1";
+          tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: ease, autoRound: false }, t);
+        });
+      }
+      // cues: ومضاعفة 0.00 · إنتاجيتهم 0.72 · 100 1.50 · ضعف 1.78
+      K.pop(tl, "#s05-num", 0, { dur: 0.3, from: -4 });
+      for (let i = 1; i <= 6; i++) tl.fromTo("#s05-b" + i, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.36, ease: "back.out(1.6)" }, 0.06 + (i - 1) * 0.09);
+      K.pop(tl, "#s05-tag", 0.66, { rot: -3, from: 8 });
+      // ×1 -> ×100, accelerating, landing on "100" (1.50)
+      const n = document.querySelector("#s05-n");
+      const p = { v: 1 };
+      tl.fromTo(p, { v: 1 }, { v: 100, duration: 1.12, ease: "power2.in", onUpdate: function () { n.textContent = String(Math.round(p.v)); } }, 0.38);
+      tl.fromTo("#s05-ar-o, #s05-ar-i", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 1.0);
+      draw("#s05-ar-o, #s05-ar-i", 1.0, 0.46, "power2.in");
+      tl.fromTo("#s05-ar-h", { scale: 0, opacity: 0, transformOrigin: "20% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.4)" }, 1.42);
+      // landing
+      tl.fromTo("#s05-num", { color: "#f6f0df" }, { color: "#e5402a", duration: 0.06, ease: "none" }, 1.5);
+      tl.fromTo("#s05-num", { scale: 1.16 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)", immediateRender: false }, 1.5);
+      K.shake(tl, "#s05-bars", 1.5, 10);
+      tl.fromTo("#s05-burst path", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 1.5);
+      draw("#s05-burst path", 1.5, 0.2, "power2.out");
+      tl.to("#s05-burst path", { opacity: 0, duration: 0.25 }, 1.86);
+      // leave
+      K.out(tl, "#s05-chart", 2.29, { scale: 1, y: 60 }).out(tl, "#s05-tag", 2.29, { y: 60 });
+      K.out(tl, "#s05-num", 2.29);
+      window.__timelines["s05"] = K.retime("s05", tl);
+    })();
+  </script>
+</template>

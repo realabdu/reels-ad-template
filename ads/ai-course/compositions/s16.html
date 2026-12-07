@@ -1,0 +1,69 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s16-grid { left: 420px; top: 986px; width: 600px; height: 450px; --c: var(--paper); }
+    .s16-d { opacity: 0; }
+    #s16-num { position: absolute; left: 44px; top: 1010px; width: 366px; text-align: center; font-size: 232px; line-height: 1; color: var(--red); -webkit-text-stroke: 12px var(--chalk); paint-order: stroke fill; text-shadow: 9px 11px 0 rgba(0, 0, 0, 0.5); opacity: 0; }
+    #s16-lbl { left: 44px; top: 1262px; width: 366px; text-align: center; font-size: 84px; line-height: 1.2; opacity: 0; }
+    #s16-only { background: var(--gold); color: var(--ink); border-radius: 8px; padding: 0 12px; text-shadow: none; } /* gold like the seats: only the 50 is red */
+    #s16-burst { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the room: 10 x 5 seats -->
+    <div id="s16-grid" class="stk">
+      <svg class="art" viewBox="0 0 592 442">
+        <defs>
+          <g id="s16-se"><rect x="-17" y="-25" width="34" height="30" rx="9" fill="#e9e3d2" stroke="#1d1a17" stroke-width="4" /><rect x="-23" y="0" width="46" height="19" rx="8" fill="#e9e3d2" stroke="#1d1a17" stroke-width="4" /></g>
+          <g id="s16-sf"><rect x="-17" y="-25" width="34" height="30" rx="9" fill="#f6b93b" stroke="#1d1a17" stroke-width="4" /><rect x="-23" y="0" width="46" height="19" rx="8" fill="#e09a1a" stroke="#1d1a17" stroke-width="4" /><path d="M-9 -17h10" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" /></g>
+        </defs>
+        <use href="#s16-se" x="548" y="77" /><use href="#s16-se" x="492" y="77" /><use href="#s16-se" x="436" y="77" /><use href="#s16-se" x="380" y="77" /><use href="#s16-se" x="324" y="77" /><use href="#s16-se" x="268" y="77" /><use href="#s16-se" x="212" y="77" /><use href="#s16-se" x="156" y="77" /><use href="#s16-se" x="100" y="77" /><use href="#s16-se" x="44" y="77" />
+        <use href="#s16-se" x="548" y="149" /><use href="#s16-se" x="492" y="149" /><use href="#s16-se" x="436" y="149" /><use href="#s16-se" x="380" y="149" /><use href="#s16-se" x="324" y="149" /><use href="#s16-se" x="268" y="149" /><use href="#s16-se" x="212" y="149" /><use href="#s16-se" x="156" y="149" /><use href="#s16-se" x="100" y="149" /><use href="#s16-se" x="44" y="149" />
+        <use href="#s16-se" x="548" y="221" /><use href="#s16-se" x="492" y="221" /><use href="#s16-se" x="436" y="221" /><use href="#s16-se" x="380" y="221" /><use href="#s16-se" x="324" y="221" /><use href="#s16-se" x="268" y="221" /><use href="#s16-se" x="212" y="221" /><use href="#s16-se" x="156" y="221" /><use href="#s16-se" x="100" y="221" /><use href="#s16-se" x="44" y="221" />
+        <use href="#s16-se" x="548" y="293" /><use href="#s16-se" x="492" y="293" /><use href="#s16-se" x="436" y="293" /><use href="#s16-se" x="380" y="293" /><use href="#s16-se" x="324" y="293" /><use href="#s16-se" x="268" y="293" /><use href="#s16-se" x="212" y="293" /><use href="#s16-se" x="156" y="293" /><use href="#s16-se" x="100" y="293" /><use href="#s16-se" x="44" y="293" />
+        <use href="#s16-se" x="548" y="365" /><use href="#s16-se" x="492" y="365" /><use href="#s16-se" x="436" y="365" /><use href="#s16-se" x="380" y="365" /><use href="#s16-se" x="324" y="365" /><use href="#s16-se" x="268" y="365" /><use href="#s16-se" x="212" y="365" /><use href="#s16-se" x="156" y="365" /><use href="#s16-se" x="100" y="365" /><use href="#s16-se" x="44" y="365" />
+        <g transform="translate(548 77)"><use id="s16-d01" class="s16-d" href="#s16-sf" /></g><g transform="translate(492 77)"><use id="s16-d02" class="s16-d" href="#s16-sf" /></g><g transform="translate(436 77)"><use id="s16-d03" class="s16-d" href="#s16-sf" /></g><g transform="translate(380 77)"><use id="s16-d04" class="s16-d" href="#s16-sf" /></g><g transform="translate(324 77)"><use id="s16-d05" class="s16-d" href="#s16-sf" /></g><g transform="translate(268 77)"><use id="s16-d06" class="s16-d" href="#s16-sf" /></g><g transform="translate(212 77)"><use id="s16-d07" class="s16-d" href="#s16-sf" /></g><g transform="translate(156 77)"><use id="s16-d08" class="s16-d" href="#s16-sf" /></g><g transform="translate(100 77)"><use id="s16-d09" class="s16-d" href="#s16-sf" /></g><g transform="translate(44 77)"><use id="s16-d10" class="s16-d" href="#s16-sf" /></g>
+        <g transform="translate(548 149)"><use id="s16-d11" class="s16-d" href="#s16-sf" /></g><g transform="translate(492 149)"><use id="s16-d12" class="s16-d" href="#s16-sf" /></g><g transform="translate(436 149)"><use id="s16-d13" class="s16-d" href="#s16-sf" /></g><g transform="translate(380 149)"><use id="s16-d14" class="s16-d" href="#s16-sf" /></g><g transform="translate(324 149)"><use id="s16-d15" class="s16-d" href="#s16-sf" /></g><g transform="translate(268 149)"><use id="s16-d16" class="s16-d" href="#s16-sf" /></g><g transform="translate(212 149)"><use id="s16-d17" class="s16-d" href="#s16-sf" /></g><g transform="translate(156 149)"><use id="s16-d18" class="s16-d" href="#s16-sf" /></g><g transform="translate(100 149)"><use id="s16-d19" class="s16-d" href="#s16-sf" /></g><g transform="translate(44 149)"><use id="s16-d20" class="s16-d" href="#s16-sf" /></g>
+        <g transform="translate(548 221)"><use id="s16-d21" class="s16-d" href="#s16-sf" /></g><g transform="translate(492 221)"><use id="s16-d22" class="s16-d" href="#s16-sf" /></g><g transform="translate(436 221)"><use id="s16-d23" class="s16-d" href="#s16-sf" /></g><g transform="translate(380 221)"><use id="s16-d24" class="s16-d" href="#s16-sf" /></g><g transform="translate(324 221)"><use id="s16-d25" class="s16-d" href="#s16-sf" /></g><g transform="translate(268 221)"><use id="s16-d26" class="s16-d" href="#s16-sf" /></g><g transform="translate(212 221)"><use id="s16-d27" class="s16-d" href="#s16-sf" /></g><g transform="translate(156 221)"><use id="s16-d28" class="s16-d" href="#s16-sf" /></g><g transform="translate(100 221)"><use id="s16-d29" class="s16-d" href="#s16-sf" /></g><g transform="translate(44 221)"><use id="s16-d30" class="s16-d" href="#s16-sf" /></g>
+        <g transform="translate(548 293)"><use id="s16-d31" class="s16-d" href="#s16-sf" /></g><g transform="translate(492 293)"><use id="s16-d32" class="s16-d" href="#s16-sf" /></g><g transform="translate(436 293)"><use id="s16-d33" class="s16-d" href="#s16-sf" /></g><g transform="translate(380 293)"><use id="s16-d34" class="s16-d" href="#s16-sf" /></g><g transform="translate(324 293)"><use id="s16-d35" class="s16-d" href="#s16-sf" /></g><g transform="translate(268 293)"><use id="s16-d36" class="s16-d" href="#s16-sf" /></g><g transform="translate(212 293)"><use id="s16-d37" class="s16-d" href="#s16-sf" /></g><g transform="translate(156 293)"><use id="s16-d38" class="s16-d" href="#s16-sf" /></g><g transform="translate(100 293)"><use id="s16-d39" class="s16-d" href="#s16-sf" /></g><g transform="translate(44 293)"><use id="s16-d40" class="s16-d" href="#s16-sf" /></g>
+        <g transform="translate(548 365)"><use id="s16-d41" class="s16-d" href="#s16-sf" /></g><g transform="translate(492 365)"><use id="s16-d42" class="s16-d" href="#s16-sf" /></g><g transform="translate(436 365)"><use id="s16-d43" class="s16-d" href="#s16-sf" /></g><g transform="translate(380 365)"><use id="s16-d44" class="s16-d" href="#s16-sf" /></g><g transform="translate(324 365)"><use id="s16-d45" class="s16-d" href="#s16-sf" /></g><g transform="translate(268 365)"><use id="s16-d46" class="s16-d" href="#s16-sf" /></g><g transform="translate(212 365)"><use id="s16-d47" class="s16-d" href="#s16-sf" /></g><g transform="translate(156 365)"><use id="s16-d48" class="s16-d" href="#s16-sf" /></g><g transform="translate(100 365)"><use id="s16-d49" class="s16-d" href="#s16-sf" /></g><g transform="translate(44 365)"><use id="s16-d50" class="s16-d" href="#s16-sf" /></g>
+      </svg>
+    </div>
+    <!-- hero number -->
+    <svg id="s16-burst" viewBox="0 0 1080 1920"><path id="s16-burst-p" class="chalk-line" stroke-width="8" d="M70 1040L44 1014M52 1130H20M392 1034L414 1008M228 1010V980" /></svg>
+    <div id="s16-num" class="num">0</div>
+    <div id="s16-lbl" class="chalk" dir="rtl">مقعد <span id="s16-only">فقط</span></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: ما 0.26 · أقدر 0.38 · آخذ 0.68 · أكثر 0.94 · من 1.18 · 50 1.40 · واحد 1.62
+      const T0 = 0.63, STEP = 0.015; // seat k fills at T0 + k * STEP; the 50th lands on "50"
+      tl.fromTo("#s16-grid", { scale: 0.6, rotation: 4 }, { scale: 1, rotation: 0.6, duration: 0.3, ease: "back.out(1.9)" }, 0);
+      K.pop(tl, "#s16-num", 0.3, { rot: -3 });
+      // "آخذ ... 50": seats fill (gold: taken, not "sold out" red) right-to-left, row by row, and the number follows them
+      const seats = gsap.utils.toArray(".s16-d");
+      gsap.set(seats, { transformOrigin: "50% 50%" });
+      seats.slice(0, 49).forEach(function (el, k) {
+        tl.fromTo(el, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.6)" }, T0 + (k + 1) * STEP - 0.05);
+      });
+      const num = document.querySelector("#s16-num"), p = { v: 0 };
+      tl.fromTo(p, { v: 0 }, { v: 50, duration: 50 * STEP, ease: "none", onUpdate: function () { num.textContent = String(Math.min(50, Math.floor(p.v + 0.0001))); } }, T0);
+      // the last seat stamps in on "50"
+      K.stamp(tl, seats[49], T0 + 50 * STEP - 0.16, { fromScale: 5, shake: "#s16-grid", amp: 9 });
+      tl.fromTo("#s16-num", { scale: 1 }, { keyframes: [{ scale: 1.2 }, { scale: 1 }], duration: 0.26, ease: "power1.inOut", immediateRender: false }, T0 + 50 * STEP);
+      tl.fromTo("#s16-burst", { opacity: 0 }, { opacity: 1, duration: 0.01 }, T0 + 50 * STEP);
+      K.draw(tl, "#s16-burst-p", T0 + 50 * STEP, 0.2);
+      // "واحد"
+      K.pop(tl, "#s16-lbl", 1.56, { rot: -2 });
+      // leave
+      const T = 2.14;
+      K.out(tl, "#s16-grid", T, { y: 50 }).out(tl, "#s16-num", T).out(tl, "#s16-lbl", T).out(tl, "#s16-burst", T);
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

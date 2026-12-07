@@ -1,0 +1,224 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s12-top { position: absolute; inset: 0; }
+    #s12-course { left: 60px; top: 986px; width: 960px; height: 214px; --c: var(--sky); opacity: 0; }
+    #s12-title { position: absolute; right: 26px; top: 16px; font-size: 62px; line-height: 1.08; white-space: nowrap; color: var(--ink); }
+    #s12-ai-hl { display: inline-block; border-radius: 10px; padding: 2px 5px 0; margin: 0 -3px; }
+    #s12-dur {
+      position: absolute; left: 236px; top: 1118px; direction: ltr; opacity: 0;
+      display: flex; align-items: center; gap: 10px;
+      font-family: "Rubik", sans-serif; font-weight: 900; font-size: 54px; line-height: 1; color: #fff;
+      background: var(--red); border: 5px solid var(--ink); border-radius: 16px; padding: 9px 18px 9px 12px;
+      box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.5);
+    }
+    #s12-zero { left: 846px; top: 1254px; width: 174px; height: 178px; --c: var(--peach); opacity: 0; }
+    #s12-zero .num { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 98px; line-height: 1; }
+    #s12-pro { left: 60px; top: 1224px; width: 290px; height: 208px; --c: var(--butter); opacity: 0; }
+    #s12-zero .lbl, #s12-pro .lbl { font-size: 56px; bottom: 4px; }
+    #s12-ruler { position: absolute; left: 0; top: -50px; width: 1080px; height: 1920px; opacity: 0; }
+    #s12-board { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s12-step, #s12-ball, .s12-tk, .s12-spark, .s12-trail { opacity: 0; }
+    #s12-chip { position: absolute; left: 152px; top: 12px; width: 112px; height: 112px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the course: a video card -->
+    <div id="s12-top">
+    <div id="s12-course" class="stk">
+      <svg class="art" viewBox="0 0 952 206">
+        <!-- thumbnail: a chalkboard lesson -->
+        <rect class="sh" x="16" y="14" width="318" height="178" rx="16" transform="translate(7 8)" />
+        <rect class="fl" x="16" y="14" width="318" height="178" rx="16" fill="#2b2c32" />
+        <path d="M36 40h92M36 62h58" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" opacity=".85" />
+        <path d="M282 30l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#f6b93b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <path d="M40 118q20 -22 40 0t40 0" fill="none" stroke="#f6f0df" stroke-width="5" stroke-linecap="round" opacity=".5" />
+        <path d="M232 118q20 -22 40 0t40 0" fill="none" stroke="#f6f0df" stroke-width="5" stroke-linecap="round" opacity=".5" />
+        <!-- play button -->
+        <circle cx="181" cy="98" r="46" fill="rgba(0,0,0,.45)" />
+        <circle class="fl" cx="175" cy="92" r="46" fill="#e5402a" />
+        <path d="M161 68v48l40 -24z" fill="#fff" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <!-- progress bar -->
+        <rect x="34" y="164" width="282" height="12" rx="6" fill="#f6f0df" opacity=".35" />
+        <rect id="s12-prog" x="34" y="164" width="282" height="12" rx="6" fill="#e5402a" />
+        <g transform="translate(34 170)"><circle id="s12-knob" r="11" fill="#fff" stroke="#1d1a17" stroke-width="4" /></g>
+        <!-- lessons: four small thumbnails, first on the right; three get ticked off -->
+        <rect class="sh" x="840" y="106" width="92" height="78" rx="11" transform="translate(5 6)" /><rect x="840" y="106" width="92" height="78" rx="11" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" /><circle cx="886" cy="143" r="19" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M880 133v20l17 -10z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <rect class="sh" x="736" y="106" width="92" height="78" rx="11" transform="translate(5 6)" /><rect x="736" y="106" width="92" height="78" rx="11" fill="#bfe5c6" stroke="#1d1a17" stroke-width="4" /><circle cx="782" cy="143" r="19" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M776 133v20l17 -10z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <rect class="sh" x="632" y="106" width="92" height="78" rx="11" transform="translate(5 6)" /><rect x="632" y="106" width="92" height="78" rx="11" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" /><circle cx="678" cy="143" r="19" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M672 133v20l17 -10z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <rect class="sh" x="528" y="106" width="92" height="78" rx="11" transform="translate(5 6)" /><rect x="528" y="106" width="92" height="78" rx="11" fill="#d3c8f4" stroke="#1d1a17" stroke-width="4" /><circle cx="574" cy="143" r="19" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M568 133v20l17 -10z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <g transform="translate(924 178)"><g id="s12-tk1" class="s12-tk"><circle r="15" fill="#2fae66" stroke="#1d1a17" stroke-width="4" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+        <g transform="translate(820 178)"><g id="s12-tk2" class="s12-tk"><circle r="15" fill="#2fae66" stroke="#1d1a17" stroke-width="4" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+        <g transform="translate(716 178)"><g id="s12-tk3" class="s12-tk"><circle r="15" fill="#2fae66" stroke="#1d1a17" stroke-width="4" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+      </svg>
+      <div id="s12-title" dir="rtl">كورس <span id="s12-ai-hl">الذكاء الاصطناعي</span></div>
+    </div>
+    <!-- red duration badge -->
+    <div id="s12-dur">
+      <svg width="50" height="50" viewBox="-25 -25 50 50"><circle r="20" fill="#fff" stroke="#1d1a17" stroke-width="5" /><path d="M0 -11v11l8 6" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>2:00:00</span>
+    </div>
+
+    </div>
+
+    <!-- phase 1: the two hours as a chalk ruler -->
+    <svg id="s12-ruler" viewBox="0 0 1080 1920">
+      <path id="s12-rl" class="chalk-line" d="M130 1400H950" />
+      <path class="chalk-line" stroke-width="5" d="M130 1378v46M540 1378v46M950 1378v46M232 1400v20M335 1400v20M437 1400v20M642 1400v20M745 1400v20M847 1400v20" />
+      <path id="s12-rp" d="M130 1400H950" fill="none" stroke="#e5402a" stroke-width="14" stroke-linecap="round" />
+      <g font-family="Rubik, sans-serif" font-weight="900" font-size="46" fill="#f6f0df">
+        <text x="120" y="1364">0:00</text><text x="540" y="1364" text-anchor="middle">1:00</text><text id="s12-r2" x="962" y="1364" text-anchor="end">2:00</text>
+      </g>
+    </svg>
+
+    <!-- from zero ... -->
+    <div id="s12-zero" class="stk">
+      <div class="num">0</div>
+      <div class="lbl">الصفر</div>
+    </div>
+    <!-- ... to pro: the trophy -->
+    <div id="s12-pro" class="stk">
+      <svg class="art" viewBox="0 0 282 200">
+        <!-- the trophy sits centred in the tile, then steps left (x 63 -> 0) to make room for the AI chip -->
+        <g id="s12-trophy"><g transform="translate(78 6) scale(0.8)">
+          <path class="sh" d="M-40 26h80v26c0 28 -16 46 -40 48c-24 -2 -40 -20 -40 -48z" transform="translate(7 8)" />
+          <rect class="sh" x="-46" y="122" width="92" height="20" rx="5" transform="translate(7 8)" />
+          <path class="ln" d="M-40 36h-12a14 14 0 0 0 -14 14c0 18 14 28 34 30" />
+          <path class="ln" d="M40 36h12a14 14 0 0 1 14 14c0 18 -14 28 -34 30" />
+          <rect class="fl" x="-9" y="96" width="18" height="18" fill="#d98a1c" />
+          <rect class="fl" x="-30" y="110" width="60" height="14" rx="4" fill="#f6b93b" />
+          <rect class="fl" x="-46" y="122" width="92" height="20" rx="5" fill="#8a5a33" />
+          <rect x="-18" y="128" width="36" height="8" rx="3" fill="#f6b93b" stroke="#1d1a17" stroke-width="3" />
+          <path class="fl" d="M-40 26h80v26c0 28 -16 46 -40 48c-24 -2 -40 -20 -40 -48z" fill="#f6b93b" />
+          <path d="M-40 26h80v12h-80z" fill="#ffd978" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <path d="M-28 48c0 18 6 30 18 38" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8" />
+          <path d="M6 50l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+          <g class="ln" stroke-width="5">
+            <path id="s12-sp1" class="s12-spark" d="M-68 20l-12 -9" /><path id="s12-sp2" class="s12-spark" d="M-76 48h-12" />
+            <path id="s12-sp3" class="s12-spark" d="M-52 8l-8 -16" />
+          </g>
+        </g></g>
+      </svg>
+      <!-- the film's AI chip (same drawing as s04) stamps beside the trophy, fully inside the tile -->
+      <svg id="s12-chip" viewBox="-79 -79 158 158">
+        <g stroke="#1d1a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#c9cdd6">
+          <rect x="-78" y="-42" width="18" height="12" rx="3" /><rect x="-78" y="-18" width="18" height="12" rx="3" /><rect x="-78" y="6" width="18" height="12" rx="3" /><rect x="-78" y="30" width="18" height="12" rx="3" />
+          <rect x="60" y="-42" width="18" height="12" rx="3" /><rect x="60" y="-18" width="18" height="12" rx="3" /><rect x="60" y="6" width="18" height="12" rx="3" /><rect x="60" y="30" width="18" height="12" rx="3" />
+          <rect x="-42" y="-78" width="12" height="18" rx="3" /><rect x="-18" y="-78" width="12" height="18" rx="3" /><rect x="6" y="-78" width="12" height="18" rx="3" /><rect x="30" y="-78" width="12" height="18" rx="3" />
+          <rect x="-42" y="60" width="12" height="18" rx="3" /><rect x="-18" y="60" width="12" height="18" rx="3" /><rect x="6" y="60" width="12" height="18" rx="3" /><rect x="30" y="60" width="12" height="18" rx="3" />
+        </g>
+        <rect x="-64" y="-64" width="128" height="128" rx="16" fill="rgba(29,26,23,.3)" transform="translate(8 9)" />
+        <rect x="-64" y="-64" width="128" height="128" rx="16" fill="#23252c" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="3.5" />
+        <text x="0" y="18" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="50" fill="#f6f0df">AI</text>
+        <circle cx="-53" cy="-53" r="4" fill="#f6f0df" />
+      </svg>
+      <div class="lbl">الاحتراف</div>
+    </div>
+
+    <!-- the staircase + the red marker (board level) -->
+    <svg id="s12-board" viewBox="0 0 1080 1920">
+      <g transform="translate(790 1432)"><g id="s12-st1" class="s12-step">
+        <rect x="-38" y="-26" width="92" height="36" fill="rgba(0,0,0,.5)" />
+        <rect x="-46" y="-36" width="92" height="36" fill="#9ed8cb" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-32 -6v6M-14 -6v6" stroke="#1d1a17" stroke-width="3" opacity=".18" />
+        <rect x="-51" y="-40" width="102" height="20" rx="6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g></g>
+      <g transform="translate(694 1432)"><g id="s12-st2" class="s12-step">
+        <rect x="-38" y="-62" width="92" height="72" fill="rgba(0,0,0,.5)" />
+        <rect x="-46" y="-72" width="92" height="72" fill="#9ed8cb" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-32 -42v42M-14 -42v42" stroke="#1d1a17" stroke-width="3" opacity=".18" />
+        <rect x="-51" y="-76" width="102" height="20" rx="6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g></g>
+      <g transform="translate(598 1432)"><g id="s12-st3" class="s12-step">
+        <rect x="-38" y="-98" width="92" height="108" fill="rgba(0,0,0,.5)" />
+        <rect x="-46" y="-108" width="92" height="108" fill="#9ed8cb" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-32 -78v78M-14 -78v78" stroke="#1d1a17" stroke-width="3" opacity=".18" />
+        <rect x="-51" y="-112" width="102" height="20" rx="6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g></g>
+      <g transform="translate(502 1432)"><g id="s12-st4" class="s12-step">
+        <rect x="-38" y="-134" width="92" height="144" fill="rgba(0,0,0,.5)" />
+        <rect x="-46" y="-144" width="92" height="144" fill="#9ed8cb" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-32 -114v114M-14 -114v114" stroke="#1d1a17" stroke-width="3" opacity=".18" />
+        <rect x="-51" y="-148" width="102" height="20" rx="6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g></g>
+      <g transform="translate(406 1432)"><g id="s12-st5" class="s12-step">
+        <rect x="-38" y="-170" width="92" height="180" fill="rgba(0,0,0,.5)" />
+        <rect x="-46" y="-180" width="92" height="180" fill="#9ed8cb" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-32 -150v150M-14 -150v150" stroke="#1d1a17" stroke-width="3" opacity=".18" />
+        <rect x="-51" y="-184" width="102" height="20" rx="6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g></g>
+      <g class="chalk-line" stroke-width="5" opacity=".85">
+        <path id="s12-tr1" class="s12-trail" d="M900 1232Q845 1132 790 1375" /> <path id="s12-tr2" class="s12-trail" d="M790 1375Q742 1265 694 1339" /> <path id="s12-tr3" class="s12-trail" d="M694 1339Q646 1229 598 1303" /> <path id="s12-tr4" class="s12-trail" d="M598 1303Q550 1193 502 1267" /> <path id="s12-tr5" class="s12-trail" d="M502 1267Q454 1157 406 1231" /> <path id="s12-tr6" class="s12-trail" d="M406 1231Q305 1172 205 1235" />
+      </g>
+      <g id="s12-ball">
+        <circle cx="4" cy="5" r="21" fill="rgba(0,0,0,.45)" />
+        <circle r="21" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M-10 -6a12 12 0 0 1 8 -7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+      </g>
+    </svg>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: كورس 0.22 · مدتها 0.60 · ساعتين 1.30 · راح 2.51 · ياخذك 2.67 · من 3.05 · الصفر 3.15 · للاحتراف 3.43 · الذكاء 4.41 · الاصطناعي 4.77
+      K.pop(tl, "#s12-course", 0.02, { rot: -0.8 }); // on screen within 3 frames of the cut: no empty board
+      // "مدتها": the bar runs
+      tl.fromTo("#s12-prog", { scaleX: 0.02, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.62, ease: "power1.inOut" }, 0.56);
+      tl.fromTo("#s12-knob", { x: 0 }, { x: 282, duration: 0.62, ease: "power1.inOut" }, 0.56);
+      tl.fromTo("#s12-ruler", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.12 }, 0.5);
+      K.draw(tl, "#s12-rl", 0.5, 0.3);
+      K.draw(tl, "#s12-rp", 0.56, 0.62, "power1.inOut");
+      tl.fromTo("#s12-r2", { scale: 1, fill: "#f6f0df", transformOrigin: "100% 100%" }, { keyframes: [{ scale: 1.35, fill: "#ff6a4d", duration: 0.12 }, { scale: 1.15, duration: 0.1 }] }, 1.16);
+      tl.to("#s12-ruler", { opacity: 0, y: 40, duration: 0.2, ease: "power2.in" }, 2.12);
+      // "ساعتين": duration badge
+      K.stamp(tl, "#s12-dur", 1.1, { rot: -5, shake: "#s12-dur", amp: 7 }); // the card itself never moves: its title is being read
+      // lessons tick off
+      ["#s12-tk1", "#s12-tk2", "#s12-tk3"].forEach(function (id, i) {
+        tl.fromTo(id, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, 1.62 + i * 0.2);
+      });
+      // "راح ياخذك": the path builds under the card (the card stays where it is)
+      K.pop(tl, "#s12-zero", 2.46, { rot: 2 });
+      ["#s12-st1", "#s12-st2", "#s12-st3", "#s12-st4", "#s12-st5"].forEach(function (id, i) {
+        tl.fromTo(id, { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" }, { scaleY: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }, 2.5 + i * 0.09);
+      });
+      K.pop(tl, "#s12-pro", 2.92, { rot: -2, from: 8 });
+      // the marker: sits on zero, then hops up to the trophy
+      const pts = [[900, 1232], [790, 1375], [694, 1339], [598, 1303], [502, 1267], [406, 1231], [205, 1235]];
+      tl.fromTo("#s12-ball", { x: pts[0][0], y: pts[0][1], scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { x: pts[0][0], y: pts[0][1], scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 2.66);
+      tl.fromTo("#s12-zero", { scale: 1 }, { keyframes: [{ scale: 1.1 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, 3.08);
+      let t = 3.12;
+      const d = 0.1;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], peak = i === 1 ? a[1] - 14 : Math.min(a[1], b[1]) - 28;
+        tl.fromTo("#s12-tr" + i, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t);
+        K.draw(tl, "#s12-tr" + i, t, d, "none");
+        tl.fromTo("#s12-ball", { x: a[0] }, { x: b[0], duration: d, ease: "none", immediateRender: false }, t);
+        tl.fromTo("#s12-ball", { y: a[1] }, { y: peak, duration: d / 2, ease: "power1.out", immediateRender: false }, t);
+        tl.fromTo("#s12-ball", { y: peak }, { y: b[1], duration: d / 2, ease: "power1.in", immediateRender: false }, t + d / 2);
+        t += d;
+      }
+      // landed (3.72, inside "للاحتراف")
+      K.shake(tl, "#s12-pro", t, 8);
+      tl.fromTo(".s12-spark", { opacity: 0 }, { opacity: 1, duration: 0.01 }, t);
+      K.draw(tl, ".s12-spark", t, 0.22);
+      // "الذكاء الاصطناعي"
+      tl.to(".s12-trail", { opacity: 0, duration: 0.2, ease: "power1.in" }, 4.0);
+      // the trophy (and the marker on it) steps aside, then the chip stamps into the free half of the tile
+      tl.fromTo("#s12-trophy", { x: 63 }, { x: 0, duration: 0.22, ease: "power2.inOut" }, 4.08);
+      tl.to("#s12-ball", { x: 142, duration: 0.22, ease: "power2.inOut" }, 4.08);
+      K.stamp(tl, "#s12-chip", 4.2, { rot: 4, fromScale: 1.9, shake: "#s12-pro", amp: 6 });
+      tl.fromTo("#s12-ai-hl", { backgroundColor: "rgba(229,64,42,0)", color: "#1d1a17" }, { backgroundColor: "rgba(229,64,42,1)", color: "#ffffff", duration: 0.18, ease: "power2.out" }, 4.38);
+      // leave
+      const T = 5.31;
+      K.out(tl, "#s12-dur", T).out(tl, "#s12-course", T, { y: -30 }).out(tl, "#s12-zero", T, { y: 50 }).out(tl, "#s12-pro", T, { y: 50 });
+      tl.to(".s12-step, #s12-ball, .s12-trail", { opacity: 0, duration: 0.18, ease: "power2.in" }, T);
+      window.__timelines["s12"] = K.retime("s12", tl);
+    })();
+  </script>
+</template>

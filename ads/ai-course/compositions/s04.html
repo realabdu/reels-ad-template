@@ -1,0 +1,177 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s04-person { left: 770px; top: 1040px; width: 250px; height: 330px; }
+    #s04-chip { left: 452px; top: 1040px; width: 250px; height: 330px; opacity: 0; }
+    #s04-person .lbl, #s04-chip .lbl { font-size: 50px; bottom: 4px; }
+    #s04-chip .lbl span { font-family: "Rubik", sans-serif; font-weight: 900; font-size: 44px; }
+    .s04-op { width: 80px; margin-left: -40px; text-align: center; font-family: "Rubik", sans-serif; font-weight: 900; font-size: 108px; line-height: 1; opacity: 0; z-index: 2; }
+    #s04-plus { left: 736px; top: 1056px; }
+    #s04-eq { left: 422px; top: 1150px; }
+    .s04-slot { position: absolute; border: 5px dashed rgba(246, 240, 223, 0.5); border-radius: 26px; color: rgba(246, 240, 223, 0.45); font-size: 170px; text-align: center; opacity: 0; }
+    #s04-slot1 { left: 456px; top: 1044px; width: 242px; height: 322px; line-height: 322px; }
+    #s04-slot2 { left: 64px; top: 1006px; width: 324px; height: 420px; line-height: 420px; }
+    #s04-wire { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s04-plug, #s04-sparks path, #s04-cab-o, #s04-cab-i, .s04-ck { opacity: 0; }
+    #s04-tasks { left: 60px; top: 1002px; width: 332px; height: 428px; opacity: 0; }
+    #s04-tasks .lbl { bottom: auto; top: 36px; font-size: 56px; }
+    .s04-art .s04-th { stroke-width: 3.5; }
+    .s04-ck { fill: none; stroke: #2fae66; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the open slots of the equation -->
+    <div id="s04-slot1" class="s04-slot">؟</div>
+    <div id="s04-slot2" class="s04-slot">؟</div>
+    <!-- the people -->
+    <div id="s04-person" class="stk c-butter">
+      <svg class="art s04-art" viewBox="0 0 250 330">
+        <g id="s04-p2">
+          <path class="fl" fill="#a99bd8" d="M12 270v-32c0 -42 18 -62 46 -62s46 20 46 62v32z" />
+          <circle class="fl" cx="58" cy="146" r="28" fill="#e4b48c" />
+          <path class="fl" fill="#5a3a22" d="M30 144c-4 -24 12 -36 28 -36s32 12 28 36c-6 -10 -14 -18 -28 -18s-22 8 -28 18z" />
+          <circle cx="48" cy="150" r="3.5" fill="#1d1a17" /><circle cx="68" cy="150" r="3.5" fill="#1d1a17" />
+        </g>
+        <g id="s04-p3">
+          <path class="fl" fill="#7fb2d6" d="M150 270v-32c0 -42 18 -62 46 -62s46 20 46 62v32z" />
+          <circle class="fl" cx="196" cy="146" r="28" fill="#c98d5e" />
+          <path class="fl" fill="#1d1a17" d="M168 146c-6 -8 -4 -20 4 -24c0 -10 10 -16 18 -12c6 -8 18 -6 22 2c8 0 14 8 12 16c4 6 4 14 0 20c-4 -12 -12 -18 -28 -18s-24 6 -28 16z" />
+          <circle cx="186" cy="150" r="3.5" fill="#1d1a17" /><circle cx="206" cy="150" r="3.5" fill="#1d1a17" />
+        </g>
+        <path class="sh" d="M54 270c0 -56 30 -86 74 -86s74 30 74 86z" transform="translate(8 0)" />
+        <path class="fl" fill="#3a9e8c" d="M54 270c0 -56 30 -86 74 -86s74 30 74 86z" />
+        <path class="fl" fill="#f1c9a5" d="M114 158h28v24a14 14 0 0 1 -28 0z" />
+        <path class="fl s04-th" fill="#fbf7ec" d="M104 190l24 30l24 -30l-10 -8l-14 16l-14 -16z" />
+        <circle class="fl" cx="128" cy="122" r="44" fill="#f1c9a5" />
+        <path class="fl" fill="#1d1a17" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+        <circle cx="112" cy="128" r="5" fill="#1d1a17" /><circle cx="144" cy="128" r="5" fill="#1d1a17" />
+        <path class="ln s04-th" d="M103 114q9 -6 17 -2M136 112q9 -4 17 2" />
+        <path class="ln" d="M114 146q14 12 28 0" />
+        <!-- the arm that holds the cable -->
+        <path d="M78 220c-22 0 -40 6 -50 18" fill="none" stroke="#1d1a17" stroke-width="30" stroke-linecap="round" />
+        <path d="M78 220c-22 0 -40 6 -50 18" fill="none" stroke="#3a9e8c" stroke-width="20" stroke-linecap="round" />
+        <circle class="fl" cx="26" cy="242" r="15" fill="#f1c9a5" />
+        <path class="ln s04-th" d="M19 238h12M19 246h12" />
+        <path class="ln" d="M10 270h230" />
+      </svg>
+      <div class="lbl">الأشخاص</div>
+    </div>
+
+    <div id="s04-plus" class="chalk s04-op">+</div>
+
+    <!-- the AI chip -->
+    <div id="s04-chip" class="stk c-sky">
+      <svg class="art s04-art" viewBox="0 0 250 330">
+        <g transform="translate(125 135)">
+          <!-- traces -->
+          <path class="ln" d="M-76 -36h-22v-40M-76 36h-28v48M-36 -76v-26h-44M36 -76v-30M36 76v34h46M-36 76v24" />
+          <g class="s04-th" stroke="#1d1a17" fill="#fbf7ec">
+            <circle cx="-98" cy="-82" r="8" /><circle cx="-104" cy="90" r="8" /><circle cx="-86" cy="-102" r="8" /><circle cx="36" cy="-112" r="8" /><circle cx="88" cy="110" r="8" /><circle cx="-36" cy="106" r="8" />
+          </g>
+          <!-- pins -->
+          <g class="s04-th" stroke="#1d1a17" fill="#c9cdd6">
+            <rect x="-78" y="-42" width="18" height="12" rx="3" /><rect x="-78" y="-18" width="18" height="12" rx="3" /><rect x="-78" y="6" width="18" height="12" rx="3" /><rect x="-78" y="30" width="18" height="12" rx="3" />
+            <rect x="60" y="-42" width="18" height="12" rx="3" /><rect x="60" y="-18" width="18" height="12" rx="3" /><rect x="60" y="6" width="18" height="12" rx="3" /><rect x="60" y="30" width="18" height="12" rx="3" />
+            <rect x="-42" y="-78" width="12" height="18" rx="3" /><rect x="-18" y="-78" width="12" height="18" rx="3" /><rect x="6" y="-78" width="12" height="18" rx="3" /><rect x="30" y="-78" width="12" height="18" rx="3" />
+            <rect x="-42" y="60" width="12" height="18" rx="3" /><rect x="-18" y="60" width="12" height="18" rx="3" /><rect x="6" y="60" width="12" height="18" rx="3" /><rect x="30" y="60" width="12" height="18" rx="3" />
+          </g>
+          <rect class="sh" x="-64" y="-64" width="128" height="128" rx="16" transform="translate(8 9)" />
+          <rect class="fl" x="-64" y="-64" width="128" height="128" rx="16" fill="#23252c" />
+          <rect id="s04-core" x="-44" y="-44" width="88" height="88" rx="12" fill="#4a5263" stroke="#f6f0df" stroke-width="3.5" />
+          <text x="0" y="18" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="50" fill="#f6f0df">AI</text>
+          <circle cx="-53" cy="-53" r="4" fill="#f6f0df" />
+        </g>
+      </svg>
+      <div class="lbl" dir="rtl">الـ<span>AI</span></div>
+    </div>
+
+    <div id="s04-eq" class="chalk s04-op">=</div>
+
+    <!-- the finished tasks -->
+    <div id="s04-tasks" class="stk c-paper">
+      <svg class="art s04-art" viewBox="0 0 340 428">
+        <rect class="sh" x="110" y="-20" width="120" height="48" rx="12" transform="translate(6 7)" />
+        <rect class="fl" x="110" y="-20" width="120" height="48" rx="12" fill="#8a94a6" />
+        <circle class="fl s04-th" cx="170" cy="-4" r="9" fill="#fbf7ec" />
+        <path class="ln" d="M36 112h268" />
+        <g>
+          <rect id="s04-b1" class="fl" x="258" y="138" width="50" height="50" rx="11" fill="#fbf7ec" />
+          <path d="M232 154H74" class="ln" stroke-width="9" /><path d="M232 176H128" class="ln s04-th" opacity="0.45" stroke-width="6" />
+          <rect id="s04-b2" class="fl" x="258" y="208" width="50" height="50" rx="11" fill="#fbf7ec" />
+          <path d="M232 224H110" class="ln" stroke-width="9" /><path d="M232 246H90" class="ln s04-th" opacity="0.45" stroke-width="6" />
+          <rect id="s04-b3" class="fl" x="258" y="278" width="50" height="50" rx="11" fill="#fbf7ec" />
+          <path d="M232 294H58" class="ln" stroke-width="9" /><path d="M232 316H150" class="ln s04-th" opacity="0.45" stroke-width="6" />
+          <rect id="s04-b4" class="fl" x="258" y="348" width="50" height="50" rx="11" fill="#fbf7ec" />
+          <path d="M232 364H96" class="ln" stroke-width="9" /><path d="M232 386H120" class="ln s04-th" opacity="0.45" stroke-width="6" />
+        </g>
+        <path id="s04-c1" class="s04-ck" d="M267 162l13 14l26 -34" />
+        <path id="s04-c2" class="s04-ck" d="M267 232l13 14l26 -34" />
+        <path id="s04-c3" class="s04-ck" d="M267 302l13 14l26 -34" />
+        <path id="s04-c4" class="s04-ck" d="M267 372l13 14l26 -34" />
+      </svg>
+      <div class="lbl">المهام</div>
+    </div>
+
+    <!-- the cable: the people harness the AI -->
+    <svg id="s04-wire" viewBox="0 0 1080 1920">
+      <path id="s04-cab-o" d="M795 1296C790 1420 736 1436 736 1320C736 1220 760 1175 698 1175" fill="none" stroke="#1d1a17" stroke-width="19" stroke-linecap="round" />
+      <path id="s04-cab-i" d="M795 1296C790 1420 736 1436 736 1320C736 1220 760 1175 698 1175" fill="none" stroke="#e5402a" stroke-width="9" stroke-linecap="round" />
+      <g id="s04-plug">
+        <path d="M662 1166h-14M662 1184h-14" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" />
+        <rect x="662" y="1156" width="38" height="38" rx="9" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M674 1166v18" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <g id="s04-sparks" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round">
+        <path d="M688 1140l8 -22" /><path d="M672 1136l-6 -20" /><path d="M690 1210l8 22" /><path d="M672 1214l-6 20" />
+      </g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // K.draw tweens a 0..1 dash offset, which GSAP's autoRound snaps to whole px (the stroke pops on at 50%), so draw here with autoRound off
+      function draw(sel, t, dur, ease) {
+        gsap.utils.toArray(sel).forEach(function (el) {
+          el.setAttribute("pathLength", "1");
+          el.style.strokeDasharray = "1";
+          tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: ease, autoRound: false }, t);
+        });
+      }
+      // cues: هم 0.06 · الأشخاص 0.36 · اللي 1.12 · يسخّرون 1.48 · الـAI 2.10 · لإنجاز 2.88 · مهامهم 3.42
+      K.pop(tl, "#s04-person", 0.03, { rot: 2 });
+      tl.fromTo("#s04-p2", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.33);
+      tl.fromTo("#s04-p3", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.45);
+      K.pop(tl, "#s04-slot1", 0.16, { from: 0, dur: 0.3 }).pop(tl, "#s04-slot2", 0.26, { from: 0, dur: 0.3 });
+      K.out(tl, "#s04-slot1", 2.04, { scale: 1, dur: 0.12 }).out(tl, "#s04-slot2", 2.9, { scale: 1, dur: 0.14 });
+      K.pop(tl, "#s04-plus", 1.07, { from: -90, dur: 0.36 });
+      // "يسخّرون": the cable runs from the hand to where the AI lands
+      draw("#s04-cab-o, #s04-cab-i", 1.43, 0.62, "power2.inOut");
+      tl.fromTo("#s04-cab-o, #s04-cab-i", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 1.43);
+      K.pop(tl, "#s04-chip", 2.04, { rot: -2, from: 10 });
+      tl.fromTo("#s04-plug", { x: 46, opacity: 0 }, { x: 0, opacity: 1, duration: 0.16, ease: "power3.in" }, 2.2);
+      // plugged in: the chip switches on
+      tl.fromTo("#s04-core", { fill: "#4a5263" }, { fill: "#e5402a", duration: 0.1, ease: "none" }, 2.36);
+      K.shake(tl, "#s04-chip", 2.36, 7);
+      tl.fromTo("#s04-sparks path", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out", stagger: 0.02 }, 2.36);
+      tl.to("#s04-sparks path", { opacity: 0, duration: 0.2 }, 2.62);
+      // = tasks done
+      K.pop(tl, "#s04-eq", 2.8, { from: 0, dur: 0.34 });
+      K.slide(tl, "#s04-tasks", 2.86, { x: -300, y: 0, from: -6, rot: -1.5 });
+      for (let i = 1; i <= 4; i++) {
+        const t = 3.36 + (i - 1) * 0.12;
+        draw("#s04-c" + i, t, 0.13, "power2.out");
+        tl.fromTo("#s04-c" + i, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t);
+        tl.fromTo("#s04-b" + i, { fill: "#fbf7ec" }, { fill: "#bfe5c6", duration: 0.1 }, t);
+      }
+      K.boil(tl, ".s04-art", 0, 3.9);
+      // leave
+      K.out(tl, "#s04-wire", 3.94, { scale: 1 }).out(tl, "#s04-plus", 3.94).out(tl, "#s04-eq", 3.94);
+      K.out(tl, "#s04-person", 3.94, { y: 50 }).out(tl, "#s04-chip", 3.95, { y: 50 }).out(tl, "#s04-tasks", 3.96, { y: 50 });
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,64 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s14-slot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; transform-origin: 866px 206px; }
+    #s14-seal { position: absolute; left: 666px; top: 6px; opacity: 0; transform-origin: 200px 200px; }
+    #s14-rays { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; transform-origin: 866px 206px; }
+    #s14-tick { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "ضمان": the open slot the seal will stamp into (band above the plate, right) -->
+    <svg id="s14-slot" viewBox="0 0 1080 1920"><circle cx="866" cy="206" r="156" fill="none" stroke="#f6f0df" stroke-width="5" stroke-dasharray="16 15" stroke-linecap="round" opacity=".55" /></svg>
+
+    <!-- the golden guarantee seal, 343 px: centre (866, 206). Ring text and "100%" sit above the plate (y < 280);
+         the caption plate is above it in the stack, so the seal's foot tucks behind the plate's top-right corner
+         and one ribbon hangs in the gap right of the plate (x 992-1038) -->
+    <svg id="s14-rays" viewBox="0 0 1080 1920"><path id="s14-rays-p" class="chalk-line" stroke-width="8" d="M678.3 176.3L636.9 169.7M689.8 134.8L660.2 122.8M710.4 97L677.6 74.1M738.9 64.8L722.8 47" /></svg>
+    <svg id="s14-seal" width="400" height="480" viewBox="-200 -200 400 480">
+      <g stroke-linejoin="round">
+        <path d="M124 40L128 248L150 226L172 248L170 40Z" fill="rgba(0,0,0,.5)" transform="translate(6 8)" />
+        <path d="M-52 60L-58 246L-30 224L-2 246L-4 60Z" fill="#e5402a" stroke="#f6f0df" stroke-width="13" />
+        <path d="M124 40L128 248L150 226L172 248L170 40Z" fill="#e5402a" stroke="#f6f0df" stroke-width="13" />
+        <path d="M-52 60L-58 246L-30 224L-2 246L-4 60Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M124 40L128 248L150 226L172 248L170 40Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      </g>
+      <path d="M0 -151.3A29.4 29.4 0 0 1 51.7 -142.2A29.4 29.4 0 0 1 97.2 -115.9A29.4 29.4 0 0 1 131 -75.6A29.4 29.4 0 0 1 149 -26.3A29.4 29.4 0 0 1 149 26.3A29.4 29.4 0 0 1 131 75.6A29.4 29.4 0 0 1 97.2 115.9A29.4 29.4 0 0 1 51.7 142.2A29.4 29.4 0 0 1 0 151.3A29.4 29.4 0 0 1 -51.7 142.2A29.4 29.4 0 0 1 -97.2 115.9A29.4 29.4 0 0 1 -131 75.6A29.4 29.4 0 0 1 -149 26.3A29.4 29.4 0 0 1 -149 -26.3A29.4 29.4 0 0 1 -131 -75.6A29.4 29.4 0 0 1 -97.2 -115.9A29.4 29.4 0 0 1 -51.7 -142.2A29.4 29.4 0 0 1 0 -151.3Z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <path d="M0 -151.3A29.4 29.4 0 0 1 51.7 -142.2A29.4 29.4 0 0 1 97.2 -115.9A29.4 29.4 0 0 1 131 -75.6A29.4 29.4 0 0 1 149 -26.3A29.4 29.4 0 0 1 149 26.3A29.4 29.4 0 0 1 131 75.6A29.4 29.4 0 0 1 97.2 115.9A29.4 29.4 0 0 1 51.7 142.2A29.4 29.4 0 0 1 0 151.3A29.4 29.4 0 0 1 -51.7 142.2A29.4 29.4 0 0 1 -97.2 115.9A29.4 29.4 0 0 1 -131 75.6A29.4 29.4 0 0 1 -149 26.3A29.4 29.4 0 0 1 -149 -26.3A29.4 29.4 0 0 1 -131 -75.6A29.4 29.4 0 0 1 -97.2 -115.9A29.4 29.4 0 0 1 -51.7 -142.2A29.4 29.4 0 0 1 0 -151.3Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <path d="M0 -151.3A29.4 29.4 0 0 1 51.7 -142.2A29.4 29.4 0 0 1 97.2 -115.9A29.4 29.4 0 0 1 131 -75.6A29.4 29.4 0 0 1 149 -26.3A29.4 29.4 0 0 1 149 26.3A29.4 29.4 0 0 1 131 75.6A29.4 29.4 0 0 1 97.2 115.9A29.4 29.4 0 0 1 51.7 142.2A29.4 29.4 0 0 1 0 151.3A29.4 29.4 0 0 1 -51.7 142.2A29.4 29.4 0 0 1 -97.2 115.9A29.4 29.4 0 0 1 -131 75.6A29.4 29.4 0 0 1 -149 26.3A29.4 29.4 0 0 1 -149 -26.3A29.4 29.4 0 0 1 -131 -75.6A29.4 29.4 0 0 1 -97.2 -115.9A29.4 29.4 0 0 1 -51.7 -142.2A29.4 29.4 0 0 1 0 -151.3Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <circle r="139.1" fill="#e09a1a" stroke="#1d1a17" stroke-width="5" />
+      <path id="s14-arc" d="M-89.4 32.5A95.2 95.2 0 1 1 89.4 32.5" fill="none" />
+      <text font-size="54.9" fill="#1d1a17" text-anchor="middle"><textPath href="#s14-arc" startOffset="50%">ضمان ذهبي</textPath></text>
+      <path d="M49.4 72.2L52.9 80.7L62.2 81.5L55.1 87.5L57.3 96.5L49.4 91.6L41.5 96.5L43.7 87.5L36.6 81.5L45.9 80.7ZM0 85.4L3.5 93.9L12.8 94.7L5.7 100.7L7.9 109.7L0 104.8L-7.9 109.7L-5.7 100.7L-12.8 94.7L-3.5 93.9ZM-49.4 72.2L-45.9 80.7L-36.6 81.5L-43.7 87.5L-41.5 96.5L-49.4 91.6L-57.3 96.5L-55.1 87.5L-62.2 81.5L-52.9 80.7Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+      <circle r="58.6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      <circle r="53.7" fill="none" stroke="#e09a1a" stroke-width="3" />
+      <text id="s14-pct" x="0" y="13.2" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="36.6" fill="#1d1a17">100%</text>
+      <path d="M-122.4 -82.5A147.6 147.6 0 0 1 -69.3 -130.3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75" />
+      <g transform="translate(-153.7 29.3)"><g id="s14-tick"><circle cx="4" cy="5" r="37.8" fill="rgba(0,0,0,.4)" /><circle r="37.8" fill="#2fae66" stroke="#f6f0df" stroke-width="5" /><circle r="40.3" fill="none" stroke="#1d1a17" stroke-width="3" /><path d="M-17.1 0l12.2 12.2 21.9 -25.6" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: ضمان 0.45 · ذهبي 1.01 · لو 1.49 · صار 1.85 · أي 2.13 · شي 2.39 (the film plays authored 0 -> 2.9)
+      // "ضمان": a dashed slot waits in the band above the plate
+      K.pop(tl, "#s14-slot", 0.38, { from: -20, dur: 0.34 });
+      tl.to("#s14-slot", { opacity: 0, duration: 0.06 }, 0.94);
+      // "ذهبي": the seal stamps into it; chalk rays stay as its shine
+      K.stamp(tl, "#s14-seal", 0.82, { fromScale: 1.4, shake: "#s14-seal", amp: 8 });
+      tl.fromTo("#s14-rays", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.98);
+      K.draw(tl, "#s14-rays-p", 0.98, 0.2);
+      // "لو صار أي شي": covered
+      tl.fromTo("#s14-tick", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(2.4)" }, 1.8);
+      tl.fromTo("#s14-pct", { scale: 1, transformOrigin: "50% 50%" }, { keyframes: [{ scale: 1.14 }, { scale: 1 }], duration: 0.3, ease: "power1.inOut" }, 2.3);
+      // leave before the plate does (the layout starts moving ~0.15 s ahead of the cut; s14b's bigger seal pops on the board)
+      const T = 2.62;
+      K.out(tl, "#s14-seal", T).out(tl, "#s14-rays", T, { scale: 1 });
+      window.__timelines["s14"] = K.retime("s14", tl);
+    })();
+  </script>
+</template>
