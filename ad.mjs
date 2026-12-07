@@ -80,6 +80,7 @@ export function draft(silences, words, duration) {
   // over the pause before it, so a word's end is the reliable side.
   const dist = (s, x) => (x < s.a ? s.a - x : x > s.b ? x - s.b : 0);
   for (const w of words) {
+    if (w.end - w.start < 0.03 || (w.probability ?? 1) < 0.15) continue; // whisper's stutter: a repeated word with no length
     const x = Math.max(w.start, w.end - 0.06);
     spans.reduce((best, s) => (dist(s, x) < dist(best, x) ? s : best)).words.push(w);
   }
@@ -88,6 +89,9 @@ export function draft(silences, words, duration) {
   spans.forEach((s, i) => { s.major = i === 0 || s.a - spans[i - 1].b >= 0.6; });
   const cuts = spans.map((s, i) => {
     const endsSentence = i + 1 === spans.length || spans[i + 1].major;
+    // sound that runs on long after the last word is a breath or a filler, not speech
+    const tail = s.b - s.words.at(-1).end;
+    if (tail > 0.45) { s.trimmed = r3(tail - 0.18); s.b = s.words.at(-1).end + 0.18; }
     return [r3(Math.max(0, s.a - (s.major ? 0.06 : 0.04))), r3(Math.min(duration, s.b + (endsSentence ? 0.09 : 0.04))), s.major];
   });
   cuts.forEach((c, i) => { if (i && c[0] < cuts[i - 1][1]) c[0] = cuts[i - 1][1]; });
@@ -122,7 +126,7 @@ function writeDraft(dir, video, size, lang) {
   const words = JSON.parse(readFileSync(join(dir, "words.json"), "utf8")).segments.flatMap((s) => s.words ?? []);
   const d = draft(silences, words, duration);
   const q = JSON.stringify;
-  const cutLines = d.cuts.map(([a, b, major], i) => `    [${a}, ${b}${major ? ", 1" : ""}], // ${d.spans[i].words.map((w) => w.word.trim()).join(" ")}`);
+  const cutLines = d.cuts.map(([a, b, major], i) => `    [${a}, ${b}${major ? ", 1" : ""}], // ${d.spans[i].words.map((w) => w.word.trim()).join(" ")}${d.spans[i].trimmed ? `   (cut ${d.spans[i].trimmed} s of sound after the last word)` : ""}`);
   const capLines = d.caps.map((g) => `    { m: "card", l: [[${g.l[0].map(([w, t]) => `[${q(w)}, ${t}]`).join(", ")}]] },`);
   writeFileSync(join(dir, "config.mjs"), `// Drafted by \`node ad.mjs new\`. Every time below is a SOURCE second of assets/talk.mp4.
 // Edit this file, then: node ad.mjs build ${dir.split("/").pop()}      (how to finish the ad: .claude/skills/make-ad/SKILL.md)
@@ -132,6 +136,7 @@ export default {
   lang: ${q(lang)},
   size: [${size.join(", ")}], // talk.mp4 pixels
   face: [${size[0] / 2}, ${Math.round(size[1] * 0.3)}], // TODO measure: where the speaker's face sits in talk.mp4 (x, y)
+  // cardZoom: ${size[0] < size[1] ? 0.8 : 1}, // lower it when the head does not fit the speaker card: more footage in a narrower card
   layout: "full", // "full" fills the frame; "safe" keeps everything above Meta's bottom 35%
   rate: 1.08, // speech speed-up, pitch kept (1 = as recorded)
 

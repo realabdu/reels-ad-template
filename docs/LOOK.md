@@ -22,9 +22,11 @@ The engine owns the footage. It has two modes, set per stretch in `config.mjs` (
   (`layout: "full"`: card y 200-850, headline y 876-974, board on screen y 1010-1524; `"safe"`: card y 150-645, headline y 673-770, board y 807-1321, all above Meta's bottom 35%).
   Keep every label and numeral above y 1427 in scene coordinates; only wordless art may reach 1500.
 - **TALL**: a close-up fills the frame from y 470 down; a title plate at x 96-984, y 280-464 holds the captions.
-  The face sits roughly x 280-800, y 520-1080: NEVER cover it. Scene graphics may use: the band above the plate (y 70-270, decoration only),
-  beside the head (x 16-250 or x 830-1064, y 500-1000), over the shoulders and chest (y 1080-1250). Nothing readable below y 1250 (the Reels overlay covers it),
-  nothing within 30 px of a frame edge. Stickers may overlap the plate's corners, never its text.
+  NEVER cover the face. Where it sits depends on the footage, so read a TALL frame of the ad first: with landscape footage it is roughly
+  x 280-800, y 520-1080, which leaves room beside the head (x 16-250 or x 830-1064, y 500-1000) and over the shoulders (y 1080-1250);
+  a portrait close-up can fill the whole width and leave no side room at all. Always free: the band above the plate (y 70-270: small supporting
+  stickers, never the caption or a label the viewer must read) and the plate's corners (never its text).
+  Nothing readable below y 1250 (the Reels overlay covers it), nothing within 30 px of a frame edge.
   A TALL scene's `#root` needs `z-index: 3` so its stickers sit above the footage.
 
 ## Motion
@@ -39,7 +41,7 @@ The engine owns the footage. It has two modes, set per stretch in `config.mjs` (
 
 - CARD: one headline line, right-aligned under the card, words appear as spoken. Key words sit in a red box that grows word by word.
 - TALL: a plate page with two lines (line 1 short and big, line 2 the rest).
-- Highlight the one to three words the graphic lands on, never a whole line. Over a red button (the call to action) leave the caption plain so the button is the only red.
+- Highlight the one to three words the graphic lands on, not a whole sentence (a punch line of up to three words may be boxed whole). Over a red button (the call to action) leave the caption plain so the button is the only red.
 
 ## Banned
 

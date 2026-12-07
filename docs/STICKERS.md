@@ -2,7 +2,8 @@
 
 The example ad is the sticker library. Each drawing below is plain inline SVG/HTML inside the named file in
 `ads/ai-course/compositions/`. Copy the markup and its CSS into your scene, rename the ids to your scene's prefix,
-restyle the paper colour and label. Redraw only what is not here.
+restyle the paper colour and label. Redraw only what is not here. Copy drawings, not timelines: write every timeline
+against your own ad's `cues.txt` (the example's seconds belong to its own speech).
 
 | Drawing | File | Notes |
 | --- | --- | --- |

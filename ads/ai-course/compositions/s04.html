@@ -133,7 +133,7 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      // K.draw tweens a 0..1 dash offset, which GSAP's autoRound snaps to whole px (the stroke pops on at 50%), so draw here with autoRound off
+      // same as K.draw (this copy predates the kit helper turning autoRound off); new scenes just call K.draw
       function draw(sel, t, dur, ease) {
         gsap.utils.toArray(sel).forEach(function (el) {
           el.setAttribute("pathLength", "1");

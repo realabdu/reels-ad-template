@@ -32,6 +32,9 @@ const RATE = cfg.rate ?? 1; // constant speed-up of the speech, pitch kept (1 = 
 const CUTS = cfg.cuts;
 const AUTHORED = cfg.authored ? cfg.authored.cuts : CUTS;
 const LAST = CUTS[CUTS.length - 1][1];
+// Deleting a cut row is enough to remove a flub: whatever pointed into it (caption words, a scene, a sound) is dropped here, with a note.
+const gone = [];
+const inCut = (t) => CUTS.some(([a, b]) => t >= a - 0.3 && t <= b + 0.05); // 0.3: whisper starts a word early, in the pause before it
 const build = (cuts, rate) => {
   let frame = 0; // whole frames, so clips butt exactly
   const segs = cuts.map(([a, b, major], i) => {
@@ -55,12 +58,16 @@ const srcAt1 = (t) => { const s = [...OLD.segs].reverse().find((x) => t >= x.sta
 const segs = NEW.segs, TOTAL = NEW.total;
 
 // ── 2. Layout modes of the speaker footage, by source second. CARD = card above the board, TALL = big crop under the title plate
-const MODES = (cfg.modes ?? [["card", CUTS[0][0]]]).map(([m, src, fx]) => [m, T(src), fx]);
+const live = (what, list, src) => list.filter((x) => src(x) <= LAST || (gone.push(`${what} at ${src(x)}`), false));
+const MODES = live("layout change", cfg.modes ?? [["card", CUTS[0][0]]], (x) => x[1]).map(([m, src, fx]) => [m, T(src), fx]);
 // slow follow inside a TALL stretch when the speaker drifts: [timeline start, seconds, face x]
-const PANS = (cfg.pans ?? []).map(([src, d, fx]) => [T(src), r3(d / RATE), fx]);
+const PANS = live("pan", cfg.pans ?? [], (x) => x[0]).map(([src, d, fx]) => [T(src), r3(d / RATE), fx]);
 
-// ── 3. Scenes (graphics), by the source second each one starts on
-const SCSRC = cfg.scenes ?? [];
+// ── 3. Scenes (graphics), by the source second each one starts on. A scene left with under 0.3 s of film sat in removed footage.
+const SCSRC = live("scene", cfg.scenes ?? [], (x) => x[1]).filter(([id, src], i, all) => {
+  const end = i + 1 < all.length ? T(all[i + 1][1]) : TOTAL;
+  return end - T(src) >= 0.3 || (gone.push(`scene ${id}`), false);
+});
 const SC = SCSRC.map(([id, src], i) => [id, T(src), i + 1 < SCSRC.length ? T(SCSRC[i + 1][1]) : TOTAL]);
 const SC1 = SCSRC.map(([id, src], i) => [id, T1(src), i + 1 < SCSRC.length ? T1(SCSRC[i + 1][1]) : OLD.total]); // authored
 // RETIME: how each scene's authored timeline is driven in the film. [authoredFrom, authoredTo, newFrom, newTo] in scene seconds.
@@ -89,23 +96,21 @@ if (cfg.authored) SC1.forEach(([id, a0, a1], i) => {
 
 // ── 4. Captions. Each group: mode, lines of [word, sourceStart, highlight?]. A TALL group is a plate page (line 1 big, line 2 small).
 // `end` (source second the group leaves) is optional: by default a group stays until the next one comes in.
-const CAPS = cfg.caps ?? [];
+const CAPS = (cfg.caps ?? [])
+  .map((g) => ({ ...g, l: g.l.map((line) => line.filter(([w, t]) => inCut(t) || (gone.push(`"${w}"`), false))).filter((line) => line.length) }))
+  .filter((g) => g.l.length);
 
 // ── 5. Sound effects (kit/sfx). Few and exact: a whoosh on each layout move,
 // a pop/click/impact only where a sticker visibly lands. [file, timeline second of the picture, volume]
 const SFX_LEN = { pop: 0.72, whoosh: 0.575, "click-soft": 0.366, impact: 2.116, ping: 1.32 };
 const SFX_LEAD = { pop: 0.02, whoosh: 0.2, "click-soft": 0.0, impact: 0.02, ping: 0.0 }; // seconds before the picture to start the file
-const at = (scene, local) => { // authored scene second -> film second
-  const sc = SC1.find(([id]) => id === scene);
-  if (!sc) throw new Error(`sfx names a scene that is not in scenes: ${scene}`);
-  return T(srcAt1(sc[1] + local));
-};
+const at = (scene, local) => T(srcAt1(SC1.find(([id]) => id === scene)[1] + local)); // authored scene second -> film second
 const SFX = [
   ...MODES.slice(1).map(([, t]) => ["whoosh", t, 0.2]),
-  ...(cfg.sfx ?? []).map(([file, scene, local, v]) => {
+  ...(cfg.sfx ?? []).filter(([file, scene]) => {
     if (!(file in SFX_LEN)) throw new Error(`unknown sfx "${file}" (have: ${Object.keys(SFX_LEN).join(", ")})`);
-    return [file, at(scene, local), v];
-  }),
+    return SC1.some(([id]) => id === scene) || (gone.push(`sound in ${scene}`), false);
+  }).map(([file, scene, local, v]) => [file, at(scene, local), v]),
 ];
 const lanes = []; // lowest Studio lane where the clip overlaps nothing
 const sfxHtml = SFX.map(([f, t, v]) => {
@@ -226,11 +231,14 @@ const tallGeo = (fx0) => {
   const fx = clamp(fx0 ?? FACE_X, HALF, W - HALF);
   return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, Math.round(TVIS) + 45, 0] };
 };
-// CARD: a source crop CW wide around the face, shown 1000 px wide with its top-left at (40, CARD_TOP)
-const CW = Math.min(W, 1600), CS = 1000 / CW, CH = Math.round(L.h / CS), CR = Math.round(34 / CS);
+// CARD: a source crop around the face in the card slot (1000 px wide, top-left at (40, CARD_TOP)).
+// cardZoom below 1 shows more of the footage in a narrower, centred card. Portrait footage has no width to spare, so it starts at 0.8.
+const CZ = cfg.cardZoom ?? (W < H ? 0.8 : 1);
+const CS = (1000 / Math.min(W, 1600)) * CZ, CW = Math.min(W, Math.round(1000 / CS)), CH = Math.min(H, Math.round(L.h / CS)), CR = Math.round(34 / CS);
+const CL = 40 + (1000 - CW * CS) / 2; // the card's left edge on screen
 const CX = clamp(Math.round(FACE_X - CW / 2), 0, W - CW), CY = clamp(Math.round(FACE_Y - CH * 0.4), 0, H - CH);
 const GEO = {
-  card: { s: CS, x: 40 - CX * CS, y: CARD_TOP - CY * CS, clip: [CY, W - CX - CW, H - CY - CH, CX, CR], rect: [CX, CY, CW, CH, CR] },
+  card: { s: CS, x: CL - CX * CS, y: CARD_TOP - CY * CS, clip: [CY, W - CX - CW, H - CY - CH, CX, CR], rect: [CX, CY, CW, CH, CR] },
 };
 // each layout state on the timeline: [time, duration, geometry]
 const D = 0.5;
@@ -401,6 +409,7 @@ writeFileSync(join(dir, "cues.txt"), cues + "\n");
 
 // ── report
 const missing = SC.filter(([id]) => !existsSync(join(dir, `compositions/${id}.html`))).map(([id]) => id);
+if (gone.length) console.warn(`${slug}: dropped because the footage under them is cut: ${gone.join(", ")}`);
 console.log(`${slug}: ${TOTAL} s, ${segs.length} cuts, ${CAPS.length} caption groups, ${SC.length - missing.length}/${SC.length} scenes` + (missing.length ? ` (not written yet: ${missing.join(" ")})` : ""));
 return { total: TOTAL, segs, scenes: SC, modes: MODES, retime: RETIME };
 }
