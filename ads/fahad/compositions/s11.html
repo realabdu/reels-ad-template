@@ -1,0 +1,240 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* beat 1: the four years stand exactly where s10 left them (2 x 2 on the left) at frame 0; two big red arrows fly in
+       and press them into one deck (each year 1.7x) at the middle of the board (540, 1236), then press twice more */
+    #s11-pack { position: absolute; inset: 0; transform-origin: 540px 1236px; }
+    .s11-cal { width: 196px; height: 220px; }
+    #s11-c1 { left: 274px; top: 1012px; color: #bfe5c6; }
+    #s11-c2 { left: 60px; top: 1012px; color: #f8cdb9; }
+    #s11-c3 { left: 274px; top: 1258px; color: #d3c8f4; }
+    #s11-c4 { left: 60px; top: 1258px; color: #f7e29b; }
+    .s11-ar { position: absolute; top: 1136px; width: 220px; height: 201px; opacity: 0; }
+    #s11-arL { left: 123px; transform-origin: 100% 50%; }
+    #s11-arR { left: 737px; transform-origin: 0% 50%; }
+    #s11-sq { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s11-sq path { opacity: 0; stroke-width: 9; }
+    /* beat 2: the course card (inner art 640 x 412) grows out of the deck */
+    /* (right rail: the card sits on the right with its wordless lesson thumbnails at the edge; its title and the stopwatch's
+       reading are well left of x 940) */
+    #s11-course { left: 366px; top: 1000px; width: 648px; height: 420px; --c: var(--sky); transform-origin: 174px 236px; opacity: 0; }
+    #s11-title { position: absolute; left: 30px; top: 286px; font-size: 96px; line-height: 1.08; white-space: nowrap; color: var(--ink); }
+    .s11-tk { opacity: 0; }
+    /* beat 3: the stopwatch, left of the card; dial centre at (160, 183) of its box = frame (200, 1229) */
+    #s11-sw { position: absolute; left: 40px; top: 1046px; width: 320px; height: 336px; transform-origin: 160px 183px; opacity: 0; }
+    #s11-burst { position: absolute; left: 40px; top: 1046px; width: 320px; height: 336px; }
+    #s11-burst path { opacity: 0; stroke-width: 9; }
+    #s11-arc { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <!-- one calendar year, exactly as s10 leaves it: binder rings, tall slate header, 8 ticked cells (cell tint = currentColor) -->
+        <symbol id="s11-cal" viewBox="0 0 200 224" overflow="visible">
+          <path fill="#3f4352" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" d="M-2 106V18a20 20 0 0 1 20 -20h164a20 20 0 0 1 20 20V106Z" />
+          <path fill="none" stroke="#757b8e" stroke-width="5" stroke-linecap="round" d="M14 20a8 8 0 0 1 8 -8h20" />
+          <circle cx="54" cy="16" r="9" fill="#1d1a17" /><circle cx="146" cy="16" r="9" fill="#1d1a17" />
+          <rect x="46" y="-20" width="16" height="38" rx="8" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+          <rect x="138" y="-20" width="16" height="38" rx="8" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+          <g fill="currentColor" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+            <rect x="18" y="120" width="35" height="38" rx="7" /><rect x="61" y="120" width="35" height="38" rx="7" /><rect x="104" y="120" width="35" height="38" rx="7" /><rect x="147" y="120" width="35" height="38" rx="7" />
+            <rect x="18" y="168" width="35" height="38" rx="7" /><rect x="61" y="168" width="35" height="38" rx="7" /><rect x="104" y="168" width="35" height="38" rx="7" /><rect x="147" y="168" width="35" height="38" rx="7" />
+          </g>
+          <!-- every month ticked off -->
+          <path fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M27 140l6 6l11 -13M70 140l6 6l11 -13M113 140l6 6l11 -13M156 140l6 6l11 -13M27 188l6 6l11 -13M70 188l6 6l11 -13M113 188l6 6l11 -13M156 188l6 6l11 -13" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- the four years (سنة 4 ends on top of the deck) -->
+    <div id="s11-pack">
+      <div id="s11-c1" class="stk c-paper s11-cal" data-layout-allow-occlusion>
+        <svg class="art" viewBox="0 0 200 224"><use href="#s11-cal" /><text class="s11-ct" data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">1</tspan></text></svg>
+      </div>
+      <div id="s11-c2" class="stk c-paper s11-cal" data-layout-allow-occlusion>
+        <svg class="art" viewBox="0 0 200 224"><use href="#s11-cal" /><text class="s11-ct" data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">2</tspan></text></svg>
+      </div>
+      <div id="s11-c3" class="stk c-paper s11-cal" data-layout-allow-occlusion>
+        <svg class="art" viewBox="0 0 200 224"><use href="#s11-cal" /><text class="s11-ct" data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">3</tspan></text></svg>
+      </div>
+      <div id="s11-c4" class="stk c-paper s11-cal" data-layout-allow-occlusion>
+        <svg class="art" viewBox="0 0 200 224"><use href="#s11-cal" /><text class="s11-ct" data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">4</tspan></text></svg>
+      </div>
+    </div>
+
+    <!-- chalk squeeze marks off the corners of the pressed deck -->
+    <svg id="s11-sq" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="chalk-line" d="M398 1050L360 1020" /><path class="chalk-line" d="M388 1096L340 1082" />
+      <path class="chalk-line" d="M682 1050L720 1020" /><path class="chalk-line" d="M692 1096L740 1082" />
+      <path class="chalk-line" d="M398 1410L360 1440" /><path class="chalk-line" d="M388 1366L340 1380" />
+      <path class="chalk-line" d="M682 1410L720 1440" /><path class="chalk-line" d="M692 1366L740 1380" />
+    </svg>
+
+    <!-- red press arrows -->
+    <svg id="s11-arL" class="s11-ar" viewBox="0 0 190 174" data-layout-ignore>
+      <g opacity=".5" transform="translate(8 10)"><path d="M16 60H96V22L174 86L96 150V112H16Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" /></g>
+      <path d="M16 60H96V22L174 86L96 150V112H16Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <path d="M16 60H96V22L174 86L96 150V112H16Z" fill="#e5402a" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      <path d="M30 74H98" fill="none" stroke="#f58a78" stroke-width="7" stroke-linecap="round" />
+    </svg>
+    <svg id="s11-arR" class="s11-ar" viewBox="0 0 190 174" data-layout-ignore>
+      <g opacity=".5" transform="translate(8 10)"><path d="M174 60H94V22L16 86L94 150V112H174Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" /></g>
+      <path d="M174 60H94V22L16 86L94 150V112H174Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <path d="M174 60H94V22L16 86L94 150V112H174Z" fill="#e5402a" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      <path d="M92 74H160" fill="none" stroke="#f58a78" stroke-width="7" stroke-linecap="round" />
+    </svg>
+
+    <!-- the course: a video card (same drawing as the example ad) -->
+    <div id="s11-course" class="stk">
+      <svg class="art" viewBox="0 0 640 412">
+        <!-- thumbnail: a chalkboard lesson -->
+        <rect class="sh" x="16" y="14" width="608" height="236" rx="16" transform="translate(7 8)" />
+        <rect class="fl" x="16" y="14" width="608" height="236" rx="16" fill="#2b2c32" />
+        <path d="M42 46h150M42 74h96" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round" opacity=".85" />
+        <path d="M566 36l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="#f6b93b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <path d="M46 152q22 -24 44 0t44 0" fill="none" stroke="#f6f0df" stroke-width="6" stroke-linecap="round" opacity=".5" />
+        <path d="M506 152q22 -24 44 0t44 0" fill="none" stroke="#f6f0df" stroke-width="6" stroke-linecap="round" opacity=".5" />
+        <!-- play button -->
+        <circle cx="327" cy="123" r="58" fill="rgba(0,0,0,.45)" />
+        <circle class="fl" cx="320" cy="116" r="58" fill="#e5402a" />
+        <path d="M303 86v60l50 -30z" fill="#fff" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <!-- progress bar: runs on "مدته" -->
+        <rect x="40" y="212" width="560" height="14" rx="7" fill="#f6f0df" opacity=".35" />
+        <rect id="s11-prog" x="40" y="212" width="560" height="14" rx="7" fill="#f6f0df" />
+        <g transform="translate(40 219)"><circle id="s11-knob" r="13" fill="#fff" stroke="#1d1a17" stroke-width="4" /></g>
+        <!-- lessons: three small thumbnails at the right end, first on the right; they get ticked off -->
+        <rect class="sh" x="548" y="310" width="76" height="70" rx="11" transform="translate(5 6)" /><rect x="548" y="310" width="76" height="70" rx="11" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" /><circle cx="586" cy="345" r="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M581 336v18l15 -9z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <rect class="sh" x="462" y="310" width="76" height="70" rx="11" transform="translate(5 6)" /><rect x="462" y="310" width="76" height="70" rx="11" fill="#bfe5c6" stroke="#1d1a17" stroke-width="4" /><circle cx="500" cy="345" r="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M495 336v18l15 -9z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <rect class="sh" x="376" y="310" width="76" height="70" rx="11" transform="translate(5 6)" /><rect x="376" y="310" width="76" height="70" rx="11" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" /><circle cx="414" cy="345" r="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><path d="M409 336v18l15 -9z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+        <g transform="translate(618 376)"><g id="s11-tk1" class="s11-tk"><circle r="16" fill="#2fae66" stroke="#1d1a17" stroke-width="4" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+        <g transform="translate(532 376)"><g id="s11-tk2" class="s11-tk"><circle r="16" fill="#2fae66" stroke="#1d1a17" stroke-width="4" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+        <g transform="translate(446 376)"><g id="s11-tk3" class="s11-tk"><circle r="16" fill="#2fae66" stroke="#1d1a17" stroke-width="4" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+      </svg>
+      <div id="s11-title" dir="rtl">كورس</div>
+    </div>
+
+    <!-- small chalk burst over the stopwatch -->
+    <svg id="s11-burst" viewBox="-200 -229 400 420" data-layout-ignore>
+      <path class="chalk-line" d="M-157.2 -146.6L-179.2 -167.1" /><path class="chalk-line" d="M-120.9 -186.2L-140.5 -216.4" /><path class="chalk-line" d="M-64.9 -212.3L-75.4 -246.7" />
+      <path class="chalk-line" d="M64.9 -212.3L75.4 -246.7" /><path class="chalk-line" d="M120.9 -186.2L140.5 -216.4" /><path class="chalk-line" d="M157.2 -146.6L179.2 -167.1" />
+    </svg>
+
+    <!-- the stopwatch -->
+    <svg id="s11-sw" viewBox="-200 -229 400 420">
+      <g opacity=".5" transform="translate(8 10)" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round">
+        <circle r="160" /><rect x="-32" y="-222" width="64" height="40" rx="9" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(-38)" /><rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(38)" />
+      </g>
+      <g fill="#f6f0df" stroke="#f6f0df" stroke-width="16" stroke-linejoin="round">
+        <circle r="158" /><rect x="-32" y="-222" width="64" height="40" rx="9" /><rect x="-18" y="-190" width="36" height="34" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(-38)" /><rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(38)" />
+      </g>
+      <g stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- side buttons, stem, knurled crown -->
+        <rect x="-15" y="-196" width="30" height="40" rx="7" fill="#e5402a" transform="rotate(-38)" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" fill="#3f4352" transform="rotate(38)" />
+        <rect x="-18" y="-190" width="36" height="36" fill="#cfcabb" />
+        <rect x="-32" y="-222" width="64" height="40" rx="9" fill="#f7e29b" />
+        <path fill="none" stroke-width="4" d="M-16 -214v24M0 -214v24M16 -214v24" />
+        <!-- case -->
+        <circle r="158" fill="#9ed8cb" />
+        <path fill="none" stroke="#d9f2ec" stroke-width="9" d="M-135.3 -49.3A144 144 0 0 1 -49.3 -135.3" />
+        <path fill="none" stroke="#78bdae" stroke-width="9" d="M135.3 49.3A144 144 0 0 1 49.3 135.3" />
+        <circle r="130" fill="#fbf7ec" />
+      </g>
+      <!-- 2 of the 12 hours, in red -->
+      <path id="s11-arc" d="M0 -112A112 112 0 0 1 97 -56" fill="none" stroke="#e5402a" stroke-width="22" />
+      <circle r="112" fill="none" stroke="#1d1a17" stroke-width="12" stroke-dasharray="2.6 9.129" transform="rotate(-90.66)" />
+      <g fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round">
+        <path d="M0 -124V-100" /><path d="M0 -124V-100" transform="rotate(30)" /><path d="M0 -124V-100" transform="rotate(60)" /><path d="M0 -124V-100" transform="rotate(90)" />
+        <path d="M0 -124V-100" transform="rotate(120)" /><path d="M0 -124V-100" transform="rotate(150)" /><path d="M0 -124V-100" transform="rotate(180)" /><path d="M0 -124V-100" transform="rotate(210)" />
+        <path d="M0 -124V-100" transform="rotate(240)" /><path d="M0 -124V-100" transform="rotate(270)" /><path d="M0 -124V-100" transform="rotate(300)" /><path d="M0 -124V-100" transform="rotate(330)" />
+      </g>
+      <!-- seconds sub-dial -->
+      <circle cx="0" cy="-60" r="24" fill="#fff" stroke="#1d1a17" stroke-width="4" />
+      <path id="s11-hand" d="M0 -60V-80" fill="none" stroke="#e5402a" stroke-width="6" stroke-linecap="round" />
+      <circle cx="0" cy="-60" r="5" fill="#1d1a17" />
+      <!-- the reading -->
+      <rect x="-118" y="-10" width="236" height="64" rx="16" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <text x="0" y="41" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="54" fill="#fff">2:00:00</text>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: ضغطت 0.05 · لك 0.37 · إياها 0.63 · في 1.19 · كورس 1.43 · مدته 2.00 · ساعتين 2.47 · فقط 3.55
+      const cals = [
+        // [id, resting tilt (as s10 leaves it), move to the deck centre dx, dy, spread in the deck ox, oy, tilt in the deck]
+        ["#s11-c1", 2, 168, 114, -47, -13, -7],
+        ["#s11-c2", -2, 382, 114, -16, 5, -2],
+        ["#s11-c3", -1.5, 168, -132, 16, -5, 3],
+        ["#s11-c4", 1.5, 382, -132, 47, 10, 7],
+      ];
+      // the three presses: [start, how long the push takes, how spread the deck still is, deck width, arrow travel, ease]
+      const press = [
+        [0.03, 0.17, 1, 0.9, 24, "power3.in"],
+        [0.33, 0.07, 0.6, 0.78, 60, "power2.in"],
+        [0.59, 0.07, 0.3, 0.64, 90, "power2.in"],
+      ];
+      const BIG = 1.7; // the years grow as they are pressed into one deck, so the deck and its two arrows carry the board on their own
+      cals.forEach(function (c) {
+        // on the board at frame 0, where s10 ends
+        tl.fromTo(c[0], { rotation: c[1], x: 0, y: 0, scale: 1, opacity: 1 }, { rotation: c[1], x: 0, y: 0, scale: 1, opacity: 1, duration: 0.01 }, 0);
+        press.forEach(function (p) {
+          tl.to(c[0], { x: c[2] + c[4] * p[2], y: c[3] + c[5] * p[2], rotation: c[6] * p[2], scale: BIG, duration: p[1], ease: p[5] }, p[0]);
+        });
+      });
+      // the labels go as the press starts (squeezed type reads as fragments)
+      tl.to(".s11-ct", { opacity: 0, duration: 0.06 }, 0.04);
+      // the arrows fly in from outside the frame and hit on "ضغطت"; each press squeezes the deck narrower, then eases off a little
+      tl.fromTo(".s11-ar", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.03);
+      tl.fromTo("#s11-arL", { x: -410 }, { x: press[0][4], duration: press[0][1], ease: "power3.in" }, press[0][0]);
+      tl.fromTo("#s11-arR", { x: 410 }, { x: -press[0][4], duration: press[0][1], ease: "power3.in" }, press[0][0]);
+      tl.fromTo("#s11-pack", { scaleX: 1 }, { scaleX: press[0][3], duration: 0.05, ease: "power2.in" }, press[0][0] + press[0][1] - 0.05);
+      press.forEach(function (p, i) {
+        const hit = p[0] + p[1];
+        if (i > 0) {
+          tl.to("#s11-arL", { x: p[4], duration: p[1], ease: p[5] }, p[0]);
+          tl.to("#s11-arR", { x: -p[4], duration: p[1], ease: p[5] }, p[0]);
+          tl.to("#s11-pack", { scaleX: p[3], duration: p[1], ease: p[5] }, p[0]);
+        }
+        tl.to("#s11-arL", { x: p[4] - 8, duration: 0.12, ease: "power2.out" }, hit);
+        tl.to("#s11-arR", { x: -p[4] + 8, duration: 0.12, ease: "power2.out" }, hit);
+        tl.to("#s11-pack", { scaleX: p[3] + 0.04, duration: 0.12, ease: "power2.out" }, hit);
+      });
+      // "إياها": the last press squeezes chalk marks out of the deck's corners
+      tl.fromTo("#s11-sq path", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.66);
+      K.draw(tl, "#s11-sq path", 0.66, 0.18);
+      tl.to("#s11-sq", { opacity: 0, duration: 0.1, ease: "power2.in" }, 1.31);
+      // "كورس": the arrows let go and the pressed years become the course card
+      K.out(tl, "#s11-arL", 1.31, { x: -30, dur: 0.14 }).out(tl, "#s11-arR", 1.31, { x: 30, dur: 0.14 });
+      tl.to("#s11-pack", { scale: 0.3, opacity: 0, duration: 0.1, ease: "power2.in" }, 1.36);
+      K.pop(tl, "#s11-course", 1.39, { from: -5, rot: -1, dur: 0.38 });
+      // "مدته": the bar runs to the end
+      tl.fromTo("#s11-prog", { scaleX: 0.03, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.46, ease: "power1.inOut" }, 1.96);
+      tl.fromTo("#s11-knob", { x: 0 }, { x: 552, duration: 0.46, ease: "power1.inOut" }, 1.96);
+      // "ساعتين": the stopwatch stamps beside the card, reading 2:00:00
+      K.stamp(tl, "#s11-sw", 2.31, { rot: 3, fromScale: 2.2, shake: "#s11-sw", amp: 7 });
+      tl.fromTo("#s11-arc", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 2.47);
+      K.draw(tl, "#s11-arc", 2.47, 0.3, "power2.inOut");
+      tl.fromTo("#s11-hand", { rotation: 0, svgOrigin: "0 -60" }, { rotation: 360, duration: 0.5, ease: "power2.out" }, 2.45);
+      // the lessons tick off while "ساعتين" is held
+      ["#s11-tk1", "#s11-tk2", "#s11-tk3"].forEach(function (id, i) {
+        tl.fromTo(id, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.4)" }, 2.95 + i * 0.12);
+      });
+      // "فقط": a small chalk burst
+      tl.fromTo("#s11-burst path", { opacity: 0 }, { opacity: 1, duration: 0.02 }, 3.51);
+      K.draw(tl, "#s11-burst path", 3.51, 0.16);
+      // leave
+      const LEN = 3.906;
+      K.out(tl, "#s11-course", LEN - 0.22, { y: 50 }).out(tl, "#s11-sw", LEN - 0.22, { y: 50 });
+      tl.to("#s11-burst", { opacity: 0, duration: 0.16, ease: "power2.in" }, LEN - 0.22);
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,137 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* everything lives in the band above the caption plate (y 66-268) and reads right to left:
+       key (the secret) -> lock it opens -> arrow -> the AI chip -> its lid, lifted off to show the gears */
+    #s06-key { position: absolute; left: 838px; top: 104px; width: 196px; height: 122px; opacity: 0; }
+    #s06-lock { position: absolute; left: 664px; top: 98px; width: 140px; height: 168px; opacity: 0; }
+    #s06-link { position: absolute; left: 468px; top: 124px; width: 176px; height: 80px; }
+    #s06-link path { opacity: 0; stroke-width: 9; }
+    #s06-chip { position: absolute; left: 254px; top: 70px; width: 192px; height: 192px; opacity: 0; }
+    #s06-ticks { position: absolute; left: 196px; top: 96px; width: 56px; height: 140px; }
+    #s06-ticks path { opacity: 0; stroke-width: 8; }
+    #s06-lidsh { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "السر": a key (die-cut sticker), pointing at the lock -->
+    <svg id="s06-key" viewBox="0 0 240 150">
+      <defs>
+        <g id="s06-ks">
+          <circle cx="178" cy="68" r="48" />
+          <rect x="22" y="56" width="124" height="24" rx="8" />
+          <rect x="28" y="70" width="22" height="46" rx="5" />
+          <rect x="62" y="70" width="20" height="34" rx="5" />
+        </g>
+      </defs>
+      <use href="#s06-ks" fill="#000" stroke="#000" stroke-width="18" stroke-linejoin="round" opacity=".5" transform="translate(7 9)" />
+      <use href="#s06-ks" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <use href="#s06-ks" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s06-ks" fill="#f7e29b" />
+      <circle cx="190" cy="68" r="18" fill="#2b2c32" stroke="#1d1a17" stroke-width="5" />
+      <path d="M139 52a42 42 0 0 1 28 -25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85" />
+      <path d="M36 67h100" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" opacity=".3" />
+    </svg>
+
+    <!-- "بسيط": the lock it opens -->
+    <svg id="s06-lock" viewBox="-70 -84 140 168">
+      <rect x="-54" y="-12" width="108" height="86" rx="16" fill="#000" stroke="#000" stroke-width="14" opacity=".5" transform="translate(7 9)" />
+      <g id="s06-shackle">
+        <path d="M-29 30v-58a29 29 0 0 1 58 0v16" fill="none" stroke="#f6f0df" stroke-width="36" stroke-linecap="round" />
+        <path d="M-29 30v-58a29 29 0 0 1 58 0v16" fill="none" stroke="#1d1a17" stroke-width="24" stroke-linecap="round" />
+        <path d="M-29 30v-58a29 29 0 0 1 58 0v16" fill="none" stroke="#c9cdd6" stroke-width="13" stroke-linecap="round" />
+        <path d="M-33 -30a33 33 0 0 1 20 -28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" />
+      </g>
+      <rect x="-54" y="-12" width="108" height="86" rx="16" fill="#f6f0df" stroke="#f6f0df" stroke-width="16" />
+      <rect x="-54" y="-12" width="108" height="86" rx="16" fill="#d3c8f4" stroke="#1d1a17" stroke-width="5" />
+      <path d="M-54 44v14a16 16 0 0 0 16 16h76a16 16 0 0 0 16 -16v-14z" fill="rgba(29,26,23,.18)" />
+      <rect x="-54" y="-12" width="108" height="86" rx="16" fill="none" stroke="#1d1a17" stroke-width="5" />
+      <circle cx="0" cy="22" r="13" fill="#1d1a17" /><path d="M-6 26h12l6 27h-24z" fill="#1d1a17" />
+      <path d="M-40 4h24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8" />
+    </svg>
+
+    <!-- "يستعملون": chalk arrow from the opened secret to the tool -->
+    <svg id="s06-link" viewBox="0 0 176 80">
+      <path id="s06-l1" class="chalk-line" d="M170 40H14" /><path id="s06-l2" class="chalk-line" d="M36 14L8 40L36 66" />
+    </svg>
+
+    <!-- "ويفهمون": chalk ticks, something is under that lid -->
+    <svg id="s06-ticks" viewBox="0 0 56 140">
+      <path class="chalk-line" d="M48 30L14 12" /><path class="chalk-line" d="M44 70H6" /><path class="chalk-line" d="M48 110L14 128" />
+    </svg>
+
+    <!-- "هالأدوات": the film's AI chip. Its lid is a separate group: on "كيف تشتغل" it lifts off and two gears turn inside -->
+    <svg id="s06-chip" viewBox="-86 -86 172 172">
+      <rect x="-82" y="-82" width="164" height="164" rx="22" fill="#000" opacity=".5" transform="translate(7 9)" />
+      <rect x="-82" y="-82" width="164" height="164" rx="22" fill="#f6f0df" />
+      <g stroke="#1d1a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#c9cdd6">
+        <rect x="-78" y="-42" width="18" height="12" rx="3" /><rect x="-78" y="-18" width="18" height="12" rx="3" /><rect x="-78" y="6" width="18" height="12" rx="3" /><rect x="-78" y="30" width="18" height="12" rx="3" />
+        <rect x="60" y="-42" width="18" height="12" rx="3" /><rect x="60" y="-18" width="18" height="12" rx="3" /><rect x="60" y="6" width="18" height="12" rx="3" /><rect x="60" y="30" width="18" height="12" rx="3" />
+        <rect x="-42" y="-78" width="12" height="18" rx="3" /><rect x="-18" y="-78" width="12" height="18" rx="3" /><rect x="6" y="-78" width="12" height="18" rx="3" /><rect x="30" y="-78" width="12" height="18" rx="3" />
+        <rect x="-42" y="60" width="12" height="18" rx="3" /><rect x="-18" y="60" width="12" height="18" rx="3" /><rect x="6" y="60" width="12" height="18" rx="3" /><rect x="30" y="60" width="12" height="18" rx="3" />
+      </g>
+      <!-- the open tray with the works -->
+      <rect x="-64" y="-64" width="128" height="128" rx="16" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M-61 61V-47a14 14 0 0 1 14 -14H61" fill="none" stroke="rgba(29,26,23,.2)" stroke-width="7" stroke-linecap="round" />
+      <g id="s06-g1">
+        <path d="M24.8 16.9L31.1 25.1L25.1 31.1L16.9 24.8L10.2 28.2L10.4 38.6L2.0 39.9L-0.9 30.0L-8.4 28.8L-14.3 37.4L-21.9 33.5L-18.4 23.7L-23.7 18.4L-33.5 21.9L-37.4 14.3L-28.8 8.4L-30.0 0.9L-39.9 -2.0L-38.6 -10.4L-28.2 -10.2L-24.8 -16.9L-31.1 -25.1L-25.1 -31.1L-16.9 -24.8L-10.2 -28.2L-10.4 -38.6L-2.0 -39.9L0.9 -30.0L8.4 -28.8L14.3 -37.4L21.9 -33.5L18.4 -23.7L23.7 -18.4L33.5 -21.9L37.4 -14.3L28.8 -8.4L30.0 -0.9L39.9 2.0L38.6 10.4L28.2 10.2Z" fill="#f7e29b" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />
+        <circle r="17" fill="none" stroke="#1d1a17" stroke-width="3" opacity=".35" /><circle r="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4.5" />
+      </g>
+      <g id="s06-g2">
+        <path d="M-10.3 -14.8L-13.2 -24.7L-5.1 -27.5L-1.2 -18.0L5.2 -17.2L11.1 -25.7L18.3 -21.2L13.3 -12.1L16.7 -6.7L27.0 -7.3L28.0 1.1L17.8 2.8L15.7 8.9L22.6 16.6L16.6 22.6L8.9 15.7L2.8 17.8L1.1 28.0L-7.3 27.0L-6.7 16.7L-12.1 13.3L-21.2 18.3L-25.7 11.1L-17.2 5.2L-18.0 -1.2L-27.5 -5.1L-24.7 -13.2L-14.8 -10.3Z" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />
+        <circle r="6.5" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4.5" />
+      </g>
+      <!-- the lid: the chip as it looks closed -->
+      <g id="s06-lid" data-layout-ignore>
+        <rect id="s06-lidsh" x="-64" y="-64" width="128" height="128" rx="16" fill="#000" opacity=".45" transform="translate(7 9)" />
+        <rect x="-64" y="-64" width="128" height="128" rx="16" fill="#f6f0df" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <rect x="-64" y="-64" width="128" height="128" rx="16" fill="#23252c" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <rect x="-44" y="-44" width="88" height="88" rx="12" fill="#e5402a" stroke="#f6f0df" stroke-width="3.5" />
+        <text x="0" y="18" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="50" fill="#f6f0df">AI</text>
+        <circle cx="-53" cy="-53" r="4" fill="#f6f0df" />
+      </g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: والسر 0.04 · جداً 0.47 · بسيط 0.80 · إنهم 1.33 · يعرفون 1.71 · يستعملون 2.17 · هالأدوات 2.73 · ويفهمون 3.54 · كيف 4.03 · تشتغل 4.30
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      // "السر" is the scene's first word: the key is on screen by the second frame and has hit by 0.10
+      tl.fromTo("#s06-key", { opacity: 0 }, { opacity: 1, duration: 0.03, ease: "none" }, 0);
+      tl.fromTo("#s06-key", { scale: 1.6, rotation: -30 }, { scale: 1, rotation: -14, duration: 0.1, ease: "power2.in" }, 0);
+      K.shake(tl, "#s06-key", 0.1, 9);
+      // "بسيط": the lock; "إنهم يعرفون": the key goes for it, turns, and the lock springs open
+      K.pop(tl, "#s06-lock", 0.76, { rot: 3 });
+      tl.to("#s06-key", { x: -22, duration: 0.16, ease: "power2.out" }, 1.29);
+      tl.to("#s06-key", { rotation: 10, duration: 0.16, ease: "back.out(2.2)" }, 1.61);
+      tl.fromTo("#s06-shackle", { y: 0 }, { y: -30, duration: 0.18, ease: "back.out(3)" }, 1.67);
+      K.shake(tl, "#s06-lock", 1.67, 5);
+      // "يستعملون هالأدوات": arrow, then the tool itself
+      show("#s06-l1", 2.13); K.draw(tl, "#s06-l1", 2.13, 0.2, "none");
+      show("#s06-l2", 2.31); K.draw(tl, "#s06-l2", 2.31, 0.12, "none");
+      K.pop(tl, "#s06-chip", 2.69, { rot: 2 });
+      // "ويفهمون": the lid rattles
+      show("#s06-ticks path", 3.5); K.draw(tl, "#s06-ticks path", 3.5, 0.14);
+      tl.fromTo("#s06-lid", { rotation: 0, svgOrigin: "0 0" }, { keyframes: [{ rotation: -5 }, { rotation: 4 }, { rotation: -3 }, { rotation: 0 }], duration: 0.3, ease: "sine.inOut" }, 3.5);
+      tl.to("#s06-ticks", { opacity: 0, duration: 0.08 }, 3.93);
+      // "كيف تشتغل": the lid lifts off and lands beside the chip; the gears inside turn (10 and 7 teeth, meshed)
+      tl.fromTo("#s06-lidsh", { opacity: 0 }, { opacity: 0.45, duration: 0.04 }, 3.99);
+      tl.fromTo("#s06-lid", { x: 0, y: 0, rotation: 0 }, { keyframes: [{ x: -46, y: -30, rotation: -7, duration: 0.11, ease: "power2.out" }, { x: -170, y: 8, rotation: -13, duration: 0.17, ease: "power2.in" }], immediateRender: false }, 3.99);
+      K.shake(tl, "#s06-chip", 4.27, 5);
+      const LEN = 4.833;
+      tl.fromTo("#s06-g1", { rotation: 0, x: -18, y: -18, svgOrigin: "0 0" }, { rotation: 200, x: -18, y: -18, duration: LEN - 3.99, ease: "none" }, 3.99);
+      tl.fromTo("#s06-g2", { rotation: 0, x: 24.4, y: 24.4, svgOrigin: "0 0" }, { rotation: -200 * 10 / 7, x: 24.4, y: 24.4, duration: LEN - 3.99, ease: "none" }, 3.99);
+      // leave
+      // (inside the last 0.24 s, and done 0.08 s before the cut: the plate has left by then)
+      const OUT = { y: -40, dur: 0.15 };
+      K.out(tl, "#s06-key", LEN - 0.23, OUT).out(tl, "#s06-lock", LEN - 0.23, OUT).out(tl, "#s06-chip", LEN - 0.23, OUT);
+      tl.to("#s06-link", { opacity: 0, duration: 0.1 }, LEN - 0.23);
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

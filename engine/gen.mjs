@@ -55,7 +55,9 @@ const mapT = (tlx, src) => {
 const T = (src) => mapT(NEW, src); // the film
 const T1 = (src) => mapT(OLD, src); // the authored timeline
 const srcAt1 = (t) => { const s = [...OLD.segs].reverse().find((x) => t >= x.start - 0.0005); return s.in + (t - s.start) * OLD.rate; };
-const segs = NEW.segs, TOTAL = NEW.total;
+// endHold: the film's last frame stays up this long after the speech ends, so the closing card can be read (0 = none)
+const HOLD = cfg.endHold ?? 0;
+const segs = NEW.segs, TOTAL = r3(NEW.total + HOLD);
 
 // ── 2. Layout modes of the speaker footage, by source second. CARD = card above the board, TALL = big crop under the title plate
 const live = (what, list, src) => list.filter((x) => src(x) <= LAST || (gone.push(`${what} at ${src(x)}`), false));
@@ -68,8 +70,8 @@ const SCSRC = live("scene", cfg.scenes ?? [], (x) => x[1]).filter(([id, src], i,
   const end = i + 1 < all.length ? T(all[i + 1][1]) : TOTAL;
   return end - T(src) >= 0.3 || (gone.push(`scene ${id}`), false);
 });
-const SC = SCSRC.map(([id, src], i) => [id, T(src), i + 1 < SCSRC.length ? T(SCSRC[i + 1][1]) : TOTAL]);
-const SC1 = SCSRC.map(([id, src], i) => [id, T1(src), i + 1 < SCSRC.length ? T1(SCSRC[i + 1][1]) : OLD.total]); // authored
+const SC = SCSRC.map(([id, src], i) => [id, T(src) < 1 / FPS ? 0 : T(src), i + 1 < SCSRC.length ? T(SCSRC[i + 1][1]) : TOTAL]); // a scene on the first cut starts on frame 0 (cuts snap to frames, so its time can land a few ms in)
+const SC1 = SCSRC.map(([id, src], i) => [id, T1(src) < 1 / FPS ? 0 : T1(src), i + 1 < SCSRC.length ? T1(SCSRC[i + 1][1]) : r3(OLD.total + HOLD)]); // authored
 // RETIME: how each scene's authored timeline is driven in the film. [authoredFrom, authoredTo, newFrom, newTo] in scene seconds.
 const RETIME = {};
 if (cfg.authored) SC1.forEach(([id, a0, a1], i) => {
@@ -104,7 +106,10 @@ const CAPS = (cfg.caps ?? [])
 // a pop/click/impact only where a sticker visibly lands. [file, timeline second of the picture, volume]
 const SFX_LEN = { pop: 0.72, whoosh: 0.575, "click-soft": 0.366, impact: 2.116, ping: 1.32 };
 const SFX_LEAD = { pop: 0.02, whoosh: 0.2, "click-soft": 0.0, impact: 0.02, ping: 0.0 }; // seconds before the picture to start the file
-const at = (scene, local) => T(srcAt1(SC1.find(([id]) => id === scene)[1] + local)); // authored scene second -> film second
+const at = (scene, local) => { // authored scene second -> film second (a second inside the end hold has no source: it follows the speech one to one)
+  const t1 = SC1.find(([id]) => id === scene)[1] + local;
+  return t1 >= OLD.total ? r3(NEW.total + t1 - OLD.total) : T(srcAt1(t1));
+};
 const SFX = [
   ...MODES.slice(1).map(([, t]) => ["whoosh", t, 0.2]),
   ...(cfg.sfx ?? []).filter(([file, scene]) => {
@@ -113,10 +118,11 @@ const SFX = [
   }).map(([file, scene, local, v]) => [file, at(scene, local), v]),
 ];
 const lanes = []; // lowest Studio lane where the clip overlaps nothing
-const sfxHtml = SFX.map(([f, t, v]) => {
+const SFX_PLACED = SFX.map(([f, t, v]) => {
   const start = r3(Math.max(0, t - SFX_LEAD[f]));
-  return [f, start, r3(Math.min(SFX_LEN[f], TOTAL - start)), v];
-}).sort((p, q) => p[1] - q[1]).map(([f, start, dur, v], i) => {
+  return [f, start, r3(Math.min(SFX_LEN[f], TOTAL - start)), v, t];
+}).sort((p, q) => p[1] - q[1]);
+const sfxHtml = SFX_PLACED.map(([f, start, dur, v], i) => {
   let lane = lanes.findIndex((end) => end <= start);
   if (lane < 0) lane = lanes.length;
   lanes[lane] = start + dur;
@@ -126,14 +132,24 @@ const sfxHtml = SFX.map(([f, t, v]) => {
 // ── captions.html
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 let capHtml = "";
-const capIn = (g) => r3(Math.max(0.08, T(g.l[0][0][1]) - 0.04));
+let tout0 = 0; // when the previous caption group left
+const CAPS_PLACED = []; // each group as it plays, for the timeline view
+// the film opens with its first caption up: no bare first frame (the frame the feed shows before it plays)
+const capIn = (g) => (g === CAPS[0] && T(g.l[0][0][1]) < 0.2 ? 0 : r3(Math.max(0.08, T(g.l[0][0][1]) - 0.04)));
 CAPS.forEach((g, gi) => {
   const tin = capIn(g);
   const next = CAPS[gi + 1];
   let tout = r3(Math.min(TOTAL, g.end == null ? TOTAL : T(Math.min(g.end, LAST)), next ? capIn(next) - 0.02 : TOTAL));
   const move = MODES.slice(1).map(([, t]) => t).find((t) => t > tin + 0.3 && t <= tout + 0.3);
   if (move) tout = r3(Math.min(tout, move - 0.14)); // leaves with the scene's stickers, as the layout move begins
-  capHtml += `    <div id="cg${gi}" class="cg cg-${g.m}" data-in="${tin}" data-out="${tout}">\n`;
+  // two TALL pages back to back share one plate: the first keeps its plate up until the second is in, the second skips the plate's entrance
+  const prevG = CAPS[gi - 1];
+  const joins = (a, b) => a && b && a.m === "tall" && b.m === "tall" && !MODES.slice(1).some(([, t]) => t > capIn(a) + 0.3 && t <= capIn(b) + 0.3);
+  const hold = joins(g, next) && capIn(next) - tout < 0.4 ? ` data-hold="${capIn(next)}"` : "";
+  const join = joins(prevG, g) && capIn(g) - tout0 < 0.4 ? ` data-join="1"` : "";
+  tout0 = tout;
+  CAPS_PLACED.push({ m: g.m, in: tin, out: tout, lines: g.l.map((line) => line.map(([w, t, hl]) => [w, T(t), !!hl])) });
+  capHtml += `    <div id="cg${gi}" class="cg cg-${g.m}" data-in="${tin}" data-out="${tout}"${hold}${join}>\n`;
   if (g.m === "tall") capHtml += `      <div class="plate"></div>\n`;
   g.l.forEach((line, li) => {
     capHtml += `      <div class="ln ln${li + 1}" dir="rtl">`;
@@ -191,8 +207,9 @@ ${capHtml}  </div>
         const tin = parseFloat(g.dataset.in), tout = parseFloat(g.dataset.out);
         const plate = g.querySelector(".plate");
         tl.set(g, { opacity: 1 }, tin);
-        if (plate) tl.fromTo(plate, { scaleX: 0.86, scaleY: 0.6, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.28, ease: "back.out(1.6)" }, tin);
+        if (plate && !g.dataset.join) tl.fromTo(plate, { scaleX: 0.86, scaleY: 0.6, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.28, ease: "back.out(1.6)" }, tin);
         g.querySelectorAll(".w").forEach(function (w) {
+          if (tin === 0 && parseFloat(w.dataset.t) < 0.2) return void tl.set(w, { opacity: 1 }, 0); // the opening word is there on the first frame
           const t = Math.max(tin, parseFloat(w.dataset.t) - 0.03);
           tl.fromTo(w, { opacity: 0, y: 14, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2.2)" }, t);
         });
@@ -202,14 +219,17 @@ ${capHtml}  </div>
           const total = ws.reduce(function (n, w) { return n + w.textContent.length + 1; }, 0);
           let seen = 0;
           const box = h.querySelector(".hlb");
-          ws.forEach(function (w, i) { // the box reaches each word as it is spoken (RTL: it grows from the right)
+          ws.forEach(function (w, i) { // the box reaches each word as it is spoken (RTL: it grows from the right), just after the word starts to show, so it is never an empty red box
             seen += w.textContent.length + 1;
-            const at = Math.max(tin, parseFloat(w.dataset.t) - 0.05), frac = i === ws.length - 1 ? 1 : seen / total;
+            const at = Math.max(tin, parseFloat(w.dataset.t) - 0.01), frac = i === ws.length - 1 ? 1 : seen / total;
             if (i === 0) tl.fromTo(box, { scaleX: 0 }, { scaleX: frac, duration: 0.16, ease: "power3.out" }, at);
             else tl.to(box, { scaleX: frac, duration: 0.16, ease: "power3.out" }, at);
           });
         });
-        if (tout < ${TOTAL} - 0.05) { // the film's last caption holds to the final frame
+        if (g.dataset.hold) { // the next TALL page takes over the plate: only the words leave
+          tl.to(g.querySelectorAll(".ln"), { opacity: 0, duration: 0.08, ease: "power2.in" }, tout - 0.08);
+          tl.set(g, { opacity: 0, visibility: "hidden" }, parseFloat(g.dataset.hold));
+        } else if (tout < ${TOTAL} - 0.05) { // the film's last caption holds to the final frame
           tl.to(g, { opacity: 0, duration: 0.08, ease: "power2.in" }, tout - 0.08);
           tl.set(g, { opacity: 0, visibility: "hidden" }, tout);
         }
@@ -224,12 +244,17 @@ writeFileSync(join(dir, "compositions/captions.html"), captions);
 
 // ── index.html
 // Footage geometry, in source pixels (W x H: 1920x1080 landscape or 1080x1920 portrait). vwrap is scaled/translated; vclip crops.
-// TALL: the footage fills the frame from y 470 down, the face about 405 px below that line
-const TS = Math.ceil(Math.max(1080 / W, 1450 / H) * 20 - 1e-9) / 20, HALF = r3(540 / TS), TVIS = 1451 / TS;
-const TY = clamp(Math.round(FACE_Y - 405 / TS), 0, Math.max(0, Math.floor(H - TVIS)));
+// TALL: the footage fills the frame from y 470 down, the face about 405 px below that line.
+// A close selfie fills that crop with the head and pushes the mouth under the app's own buttons. For such footage
+// `tallZoom` (below 1) shows the speaker smaller and `tallTop` sets the source row at the top of the crop; the footage then
+// ends above the frame bottom, closed by the chalk frame line, and the board shows under it.
+const TS = (Math.ceil(Math.max(1080 / W, 1450 / H) * 20 - 1e-9) / 20) * (cfg.tallZoom ?? 1), HALF = r3(540 / TS), TVIS = 1451 / TS;
+if (2 * HALF > W) throw new Error(`tallZoom ${cfg.tallZoom} is too small: the footage is not wide enough to fill the frame`);
+const TY = cfg.tallTop ?? clamp(Math.round(FACE_Y - 405 / TS), 0, Math.max(0, Math.floor(H - TVIS)));
+const TROWS = Math.min(TVIS, H - TY); // source rows on screen
 const tallGeo = (fx0) => {
   const fx = clamp(fx0 ?? FACE_X, HALF, W - HALF);
-  return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, Math.round(TVIS) + 45, 0] };
+  return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, TROWS < TVIS ? Math.round(TROWS) : Math.round(TVIS) + 45, 0] };
 };
 // CARD: a source crop around the face in the card slot (1000 px wide, top-left at (40, CARD_TOP)).
 // cardZoom below 1 shows more of the footage in a narrower, centred card. Portrait footage has no width to spare, so it starts at 0.8.
@@ -256,7 +281,8 @@ const videos = segs
     (s, i) =>
       `          <video id="v${s.id}" class="clip cut" src="assets/talk.mp4" data-start="${s.start}" data-duration="${s.dur}" data-media-start="${s.in}" data-playback-rate="${RATE}" data-track-index="0" data-has-audio="true" data-volume="1"${GRADE} playsinline></video>`,
   )
-  .join("\n");
+  .join("\n") + (HOLD ? `
+          <video id="vhold" class="clip cut" src="assets/talk.mp4" data-start="${NEW.total}" data-duration="${HOLD}" data-media-start="${r3(segs.at(-1).out - 0.1 * HOLD - 1 / FPS)}" data-playback-rate="0.1" data-track-index="0" data-has-audio="false" data-volume="0"${GRADE} playsinline></video>` : ""); // the slowest the player goes: as good as a still
 
 const modeAt = (t) => [...MODES].reverse().find(([, mt]) => mt <= t + 0.2)[0];
 const hosts = SC.filter(([id]) => existsSync(join(dir, `compositions/${id}.html`))).map(
@@ -411,6 +437,8 @@ writeFileSync(join(dir, "cues.txt"), cues + "\n");
 const missing = SC.filter(([id]) => !existsSync(join(dir, `compositions/${id}.html`))).map(([id]) => id);
 if (gone.length) console.warn(`${slug}: dropped because the footage under them is cut: ${gone.join(", ")}`);
 console.log(`${slug}: ${TOTAL} s, ${segs.length} cuts, ${CAPS.length} caption groups, ${SC.length - missing.length}/${SC.length} scenes` + (missing.length ? ` (not written yet: ${missing.join(" ")})` : ""));
-return { total: TOTAL, segs, scenes: SC, modes: MODES, retime: RETIME };
+// parts (optional): the film's sections by source second, [["hook", 40.08], ["problem", 54.66], ...]. Only the timeline view reads them.
+const PARTS = live("part", cfg.parts ?? [], (x) => x[1]).map(([name, src], i, all) => [name, T(src), i + 1 < all.length ? T(all[i + 1][1]) : TOTAL]);
+return { total: TOTAL, speech: NEW.total, hold: HOLD, rate: RATE, layout: LAYOUT, segs, scenes: SC, modes: MODES, retime: RETIME, caps: CAPS_PLACED, sfx: SFX_PLACED, parts: PARTS, cuts: CUTS, missing, authored: !!cfg.authored };
 }
 

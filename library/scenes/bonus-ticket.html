@@ -1,0 +1,133 @@
+<!-- library scene: bonus-ticket
+     use: a free session with the speaker comes with the offer. A gold ticket takes its word and a red stamp, the speaker joins a video call, a clock hand sweeps how long.
+     group: offer
+     from: ads/fahad s16
+     len: 3.412
+     hero: 3.16
+     mode: card
+     holds: no
+     Takes: TEXT.call / ticket / stamp / amount / unit (one short word each), AT.start / call / ticket / stamp / clock / amount / unit, TURN (the part of the hour the hand sweeps).
+     Board: x 56-1020, y 986-1434. Ticket on the left, the call above the clock on the right. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* read right to left: the call (with whom) and the clock (how long) in the right column, the gift (one big gold ticket) on the left */
+    #sNN-call { left: 730px; top: 986px; width: 290px; height: 236px; --c: var(--lav); opacity: 0; }
+    #sNN-call .lbl { font-size: 50px; bottom: 4px; }
+    #sNN-me, #sNN-t-call, #sNN-sector { opacity: 0; }
+    /* the ticket is first on the board, still blank, so the board is filled before the first word */
+    #sNN-ticket { position: absolute; left: 56px; top: 1000px; width: 660px; height: 390px; opacity: 0; }
+    #sNN-ticket svg { position: absolute; left: 0; top: 0; }
+    #sNN-t-ticket { position: absolute; left: 6px; width: 444px; top: 44px; text-align: center; font-size: 118px; line-height: 1.2; white-space: nowrap; opacity: 0; }
+    /* the stamp: the one red thing on the board, stamped on the ticket under its word */
+    #sNN-t-stamp {
+      position: absolute; left: 114px; top: 1212px; width: 340px; height: 140px; border-radius: 26px; background: var(--red); color: #fff;
+      border: 6px solid var(--chalk); box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.55); text-align: center; font-size: 108px; line-height: 126px; white-space: nowrap; opacity: 0;
+    }
+    #sNN-clock { left: 730px; top: 1244px; width: 290px; height: 190px; --c: var(--sky); opacity: 0; }
+    #sNN-half { position: absolute; left: 2px; top: 30px; width: 142px; text-align: center; }
+    #sNN-half span { display: block; font-size: 56px; line-height: 1.1; white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- with whom: a video call, you first, then the speaker -->
+    <div id="sNN-call" class="stk">
+      <svg class="art" viewBox="-11 0 272 226">
+        <rect class="sh" x="8" y="12" width="234" height="140" rx="14" transform="translate(7 8)" />
+        <rect class="fl" x="8" y="12" width="234" height="140" rx="14" fill="#2b2c32" />
+        <rect x="128" y="20" width="106" height="100" rx="9" fill="#3a3c44" stroke="#1d1a17" stroke-width="4" />
+        <g id="sNN-me">
+          <rect x="128" y="20" width="106" height="100" rx="9" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" />
+          <path d="M141 120a40 32 0 0 1 80 0z" fill="#fff" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><path d="M172 92l9 10 9 -10" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" /><circle cx="181" cy="66" r="22" fill="#d99a6c" stroke="#1d1a17" stroke-width="4" /><path d="M158 62a23 23 0 0 1 46 0q-6 -10 -23 -10t-23 10z" fill="#2a211c" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" /><circle cx="172" cy="68" r="7.5" fill="#fff" fill-opacity=".35" stroke="#1d1a17" stroke-width="3" /><circle cx="190" cy="68" r="7.5" fill="#fff" fill-opacity=".35" stroke="#1d1a17" stroke-width="3" /><path d="M172 79q9 -6 18 0" fill="none" stroke="#2a211c" stroke-width="5" stroke-linecap="round" />
+          <rect x="128" y="20" width="106" height="100" rx="9" fill="none" stroke="#1d1a17" stroke-width="4" />
+        </g>
+        <rect x="16" y="20" width="106" height="100" rx="9" fill="#c3e0f2" stroke="#1d1a17" stroke-width="4" />
+        <path d="M29 120a40 32 0 0 1 80 0z" fill="#9ed8cb" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><circle cx="69" cy="66" r="22" fill="#f0c8a0" stroke="#1d1a17" stroke-width="4" /><path d="M46 64a23 23 0 0 1 46 0q-10 -12 -30 -8q-10 2 -16 8z" fill="#8a5a33" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" /><circle cx="61" cy="68" r="3" fill="#1d1a17" /><circle cx="77" cy="68" r="3" fill="#1d1a17" /><path d="M62 76q7 6 14 0" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linecap="round" />
+        <rect x="16" y="20" width="106" height="100" rx="9" fill="none" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="94" cy="136" r="9" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3" /><circle cx="122" cy="136" r="9" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3" />
+        <rect x="140" y="127" width="30" height="18" rx="9" fill="#8d919c" stroke="#1d1a17" stroke-width="3" />
+        <circle cx="224" cy="30" r="6" fill="#2fae66" stroke="#1d1a17" stroke-width="3" />
+      </svg>
+      <div id="sNN-t-call" class="lbl">معي</div>
+    </div>
+
+    <!-- the gift: the gold ticket, its stub on the right -->
+    <div id="sNN-ticket">
+      <svg width="660" height="390" viewBox="0 0 660 390">
+        <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="rgba(0,0,0,.5)" transform="translate(9 11)" />
+        <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" />
+        <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" />
+        <path d="M500 24A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 500 352Z" fill="#e09a1a" />
+        <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <path d="M500 34V342" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15" />
+        <rect x="32" y="28" width="444" height="320" rx="16" fill="none" stroke="#fff3c4" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" />
+        <!-- stub: star and barcode -->
+        <g transform="translate(570 92)"><g id="sNN-star"><path transform="scale(1.6) translate(-64 -51)" d="M64.0 28.0L70.3 43.3L86.8 44.6L74.3 55.3L78.1 71.4L64.0 62.8L49.9 71.4L53.7 55.3L41.2 44.6L57.7 43.3Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.2" stroke-linejoin="round" /></g></g>
+        <g fill="#1d1a17" transform="translate(570 208) scale(1.45) translate(-62.5 -165)"><rect x="34" y="146" width="5" height="38" /><rect x="43" y="146" width="3" height="38" /><rect x="50" y="146" width="7" height="38" /><rect x="61" y="146" width="3" height="38" /><rect x="68" y="146" width="5" height="38" /><rect x="77" y="146" width="3" height="38" /><rect x="84" y="146" width="7" height="38" /></g>
+      </svg>
+      <div id="sNN-t-ticket">استشارة</div>
+    </div>
+    <div id="sNN-t-stamp" data-layout-ignore>مجانية</div>
+
+    <!-- how long: the hand sweeps that part of the hour (the gold ring is drawn as far as the hand goes) -->
+    <div id="sNN-clock" class="stk">
+      <svg class="art" viewBox="0 0 282 182">
+        <g transform="translate(206 96) scale(0.94)">
+          <circle class="sh" r="68" transform="translate(7 8)" />
+          <path class="ln" d="M-40 -64l-14 -12M40 -64l14 -12" />
+          <circle class="fl" r="68" fill="#1d1a17" /><circle r="60" fill="#fbf7ec" />
+          <path id="sNN-sector" d="M0 -29A29 29 0 0 1 0 29A29 29 0 0 1 0 -29" fill="none" stroke="#f6b93b" stroke-width="58" />
+          <path d="M0.0 -46.0L0.0 -58.0M26.0 -45.0L29.0 -50.2M45.0 -26.0L50.2 -29.0M46.0 -0.0L58.0 -0.0M45.0 26.0L50.2 29.0M26.0 45.0L29.0 50.2M0.0 46.0L0.0 58.0M-26.0 45.0L-29.0 50.2M-45.0 26.0L-50.2 29.0M-46.0 0.0L-58.0 0.0M-45.0 -26.0L-50.2 -29.0M-26.0 -45.0L-29.0 -50.2" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+          <path d="M0 0L-22 -22" stroke="#1d1a17" stroke-width="8" stroke-linecap="round" />
+          <g id="sNN-min"><path d="M0 6V-48" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" /></g>
+          <circle r="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+        </g>
+      </svg>
+      <div id="sNN-half" dir="rtl"><span id="sNN-t-amount">نص</span><span id="sNN-t-unit">ساعة</span></div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { call: "معي", ticket: "استشارة", stamp: "مجانية", amount: "نص", unit: "ساعة" }; // the words on the stickers: only what the speaker says
+      const AT = { start: 0.05, call: 0.55, ticket: 0.85, stamp: 1.46, clock: 2.09, amount: 2.74, unit: 2.94 }; // seconds inside the scene (cues.txt): the line starts · "with me" · the gift is named · "free" · the length is announced · how much · of what
+      const LEN = 3.412; // the scene's length in cues.txt
+      const TURN = 0.5; // how far round the clock's hand sweeps: 0.5 = half an hour, 0.25 = a quarter, 1 = the whole hour
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      const grow = function (sel, t, dur) { tl.fromTo(sel, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: dur || 0.28, ease: "back.out(2.3)" }, t); };
+      // what you get is on the board before the first word: the gold ticket, still blank
+      K.pop(tl, "#sNN-ticket", 0, { rot: -1.5, from: -6, dur: 0.26 });
+      // the line starts: the call opens with you in it, the other tile still dark
+      K.pop(tl, "#sNN-call", AT.start + 0.08, { rot: 1.5, from: -8, dur: 0.34 });
+      // "with me": the speaker joins, and the label says who
+      tl.fromTo("#sNN-me", { opacity: 0, scale: 0.5, svgOrigin: "181 70" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.6)" }, AT.call - 0.05);
+      grow("#sNN-t-call", AT.call - 0.04, 0.26);
+      // the gift is named: its word lands on the ticket, and the ticket takes the hit
+      grow("#sNN-t-ticket", AT.ticket - 0.05, 0.3);
+      tl.fromTo("#sNN-ticket", { scale: 1 }, { keyframes: [{ scale: 1.045, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.6)" }], immediateRender: false }, AT.ticket - 0.01);
+      // "free": stamped on it, the hit lands on the word, the star on the stub spins
+      K.stamp(tl, "#sNN-t-stamp", AT.stamp - 0.16, { rot: -7, fromScale: 2.2, shake: "#sNN-ticket", amp: 9 });
+      tl.fromTo("#sNN-star", { rotation: 0, scale: 1, svgOrigin: "0 0" }, { keyframes: [{ rotation: 36, scale: 1.4, duration: 0.16 }, { rotation: 72, scale: 1, duration: 0.22 }], ease: "power1.inOut" }, AT.stamp + 0.28);
+      // the length is announced: the clock; how much: the hand sweeps that part of the hour and leaves it gold
+      K.pop(tl, "#sNN-clock", AT.clock - 0.04, { rot: -1.5, dur: 0.34 });
+      const sector = document.querySelector("#sNN-sector");
+      sector.setAttribute("pathLength", "1");
+      sector.style.strokeDasharray = "1";
+      tl.fromTo("#sNN-min", { rotation: 0, svgOrigin: "0 0" }, { rotation: 360 * TURN, duration: 0.34, ease: "power2.inOut" }, AT.amount - 0.04);
+      tl.fromTo(sector, { opacity: 0 }, { opacity: 1, duration: 0.01 }, AT.amount - 0.04);
+      tl.fromTo(sector, { strokeDashoffset: 1 }, { strokeDashoffset: 1 - Math.min(1, TURN), duration: 0.34, ease: "power2.inOut", autoRound: false }, AT.amount - 0.04);
+      grow("#sNN-t-amount", AT.amount - 0.04, 0.24);
+      grow("#sNN-t-unit", AT.unit - 0.04, 0.24);
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-ticket", LEN - 0.22, { y: 50, rot: -1.5 }).out(tl, "#sNN-t-stamp", LEN - 0.22, { y: 50, rot: -7 });
+      K.out(tl, "#sNN-call", LEN - 0.22, { y: -30, rot: 1.5 }).out(tl, "#sNN-clock", LEN - 0.22, { y: 50, rot: -1.5 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

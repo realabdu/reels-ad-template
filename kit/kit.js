@@ -78,6 +78,19 @@
       for (var i = 0; i <= n; i++) tl.set(target, { filter: "url(#kwob" + (i % 3) + ")" }, t0 + i / 8);
       return K;
     },
+    // appear at once (no fade): for things that are drawn on or stamped right after
+    show: function (tl, target, t) {
+      tl.fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.02, ease: "none" }, t);
+      return K;
+    },
+    // the words of a scene, set from one list at the top of its script: { tag: "..." } fills #<id>-t-tag
+    words: function (id, map) {
+      Object.keys(map).forEach(function (k) {
+        var el = document.getElementById(id + "-t-" + k);
+        if (el) el.innerHTML = map[k];
+      });
+      return K;
+    },
     // Scenes are authored against the first cut's timing (tools/cues.txt). When the speech is tightened or
     // sped up later, index.html provides window.RETIME[sceneId] = [[authoredFrom, authoredTo, newFrom, newTo], ...]
     // and the authored timeline is driven through those pieces, so every sticker still lands on its word.

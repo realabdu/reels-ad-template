@@ -1,0 +1,125 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* everything lives in the band above the caption plate (y 66-268), wordless, and reads right to left:
+       the megaphone announces -> the gold gift (the offer, the biggest of the three) -> the course, taken */
+    #s13-mega { position: absolute; left: 806px; top: 92px; width: 224px; height: 166px; opacity: 0; }
+    .s13-wave { opacity: 0; }
+    #s13-gift { position: absolute; left: 434px; top: 66px; width: 212px; height: 202px; opacity: 0; }
+    #s13-burst { position: absolute; left: 374px; top: 66px; width: 332px; height: 202px; }
+    #s13-burst path { opacity: 0; stroke-width: 9; }
+    #s13-course { position: absolute; left: 96px; top: 104px; width: 232px; height: 152px; opacity: 0; }
+    #s13-ok { position: absolute; left: 52px; top: 70px; width: 96px; height: 96px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "والحين": the megaphone (die-cut), its sound waves in chalk -->
+    <svg id="s13-mega" viewBox="0 0 250 186">
+      <defs>
+        <g id="s13-ms">
+          <rect x="118" y="106" width="20" height="46" rx="7" transform="rotate(-14 128 108)" />
+          <rect x="146" y="68" width="26" height="46" rx="9" />
+          <path d="M150 74V108L78 140V42Z" />
+          <ellipse cx="77" cy="91" rx="12" ry="51" />
+        </g>
+      </defs>
+      <g transform="translate(-10 -42) scale(1.4)">
+        <g id="s13-mg">
+          <g transform="rotate(10 96 94)" stroke-linejoin="round" stroke-linecap="round">
+            <use href="#s13-ms" fill="#000" stroke="#000" stroke-width="12" opacity=".5" transform="translate(6 7)" />
+            <use href="#s13-ms" fill="#f6f0df" stroke="#f6f0df" stroke-width="14" />
+            <rect x="118" y="106" width="20" height="46" rx="7" fill="#8a5a33" stroke="#1d1a17" stroke-width="4" transform="rotate(-14 128 108)" />
+            <rect x="146" y="68" width="26" height="46" rx="9" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+            <path d="M150 74V108L78 140V42Z" fill="#e5402a" stroke="#1d1a17" stroke-width="4" />
+            <path d="M142 80L92 58" fill="none" stroke="#fff" stroke-width="5" opacity=".7" />
+            <ellipse cx="77" cy="91" rx="12" ry="51" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+            <path id="s13-w1" class="s13-wave" d="M52 68q-11 23 0 46" fill="none" stroke="#f6f0df" stroke-width="6" />
+            <path id="s13-w2" class="s13-wave" d="M37 57q-17 34 0 68" fill="none" stroke="#f6f0df" stroke-width="6" />
+            <path id="s13-w3" class="s13-wave" d="M22 46q-23 45 0 90" fill="none" stroke="#f6f0df" stroke-width="6" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- "عرض": the offer, a gold gift box (no words: the plate says it) -->
+    <svg id="s13-burst" viewBox="0 0 332 202" data-layout-ignore>
+      <path class="chalk-line" d="M46 58L14 36" /><path class="chalk-line" d="M38 108H2" /><path class="chalk-line" d="M46 158L14 180" />
+      <path class="chalk-line" d="M286 58L318 36" /><path class="chalk-line" d="M294 108H330" /><path class="chalk-line" d="M286 158L318 180" />
+    </svg>
+    <svg id="s13-gift" viewBox="0 0 220 210">
+      <defs>
+        <g id="s13-gs">
+          <rect x="30" y="96" width="160" height="102" rx="10" /><rect x="16" y="66" width="188" height="42" rx="10" />
+          <path d="M110 68C84 14 28 24 42 58C48 74 88 72 110 68Z" /><path d="M110 68C136 14 192 24 178 58C172 74 132 72 110 68Z" />
+        </g>
+      </defs>
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <use href="#s13-gs" fill="#000" stroke="#000" stroke-width="14" opacity=".5" transform="translate(8 10)" />
+        <use href="#s13-gs" fill="#f6f0df" stroke="#f6f0df" stroke-width="18" />
+        <rect x="30" y="96" width="160" height="102" rx="10" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" />
+        <rect x="33" y="108" width="154" height="14" fill="#e09a1a" />
+        <path d="M46 136v44" fill="none" stroke="#ffe39a" stroke-width="7" />
+        <path d="M66 141l4 9.6l10.3 0.8l-7.9 6.7l2.4 10.1l-8.8 -5.4l-8.8 5.4l2.4 -10.1l-7.9 -6.7l10.3 -0.8z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" />
+        <path d="M156 141l4 9.6l10.3 0.8l-7.9 6.7l2.4 10.1l-8.8 -5.4l-8.8 5.4l2.4 -10.1l-7.9 -6.7l10.3 -0.8z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" />
+        <rect x="93" y="96" width="34" height="102" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <rect x="16" y="66" width="188" height="42" rx="10" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" />
+        <path d="M30 80h34" fill="none" stroke="#ffe39a" stroke-width="7" />
+        <rect x="89" y="66" width="42" height="42" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M110 68C84 14 28 24 42 58C48 74 88 72 110 68Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M110 68C136 14 192 24 178 58C172 74 132 72 110 68Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M96 60C82 44 66 40 56 48M124 60C138 44 154 40 164 48" fill="none" stroke="#1d1a17" stroke-width="4" />
+        <rect x="96" y="52" width="28" height="26" rx="9" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g>
+    </svg>
+
+    <!-- "إذا أخذت الدورة": the course (a video card, watched to the end), ticked -->
+    <svg id="s13-course" viewBox="0 0 262 172">
+      <g id="s13-card" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="8" y="8" width="246" height="156" rx="20" fill="#000" stroke="#000" stroke-width="12" opacity=".5" transform="translate(8 10)" />
+        <rect x="8" y="8" width="246" height="156" rx="20" fill="#f6f0df" stroke="#f6f0df" stroke-width="16" />
+        <rect x="8" y="8" width="246" height="156" rx="20" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" />
+        <rect x="22" y="22" width="218" height="106" rx="10" fill="#2b2c32" stroke="#1d1a17" stroke-width="5" />
+        <path d="M38 42h56M38 60h32" fill="none" stroke="#f6f0df" stroke-width="7" opacity=".85" />
+        <path d="M172 104q14 -16 28 0t28 0" fill="none" stroke="#f6f0df" stroke-width="5" opacity=".5" />
+        <circle cx="136" cy="80" r="33" fill="rgba(0,0,0,.45)" />
+        <circle cx="131" cy="75" r="33" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M121 58v34l29 -17z" fill="#fff" stroke="#1d1a17" stroke-width="4" />
+        <rect x="24" y="139" width="214" height="13" rx="6.5" fill="#1d1a17" opacity=".25" />
+        <rect id="s13-prog" x="24" y="139" width="214" height="13" rx="6.5" fill="#2fae66" stroke="#1d1a17" stroke-width="3" />
+      </g>
+    </svg>
+    <svg id="s13-ok" viewBox="-58 -58 116 116" data-layout-ignore><g><circle cx="5" cy="7" r="50" fill="rgba(0,0,0,.45)" /><circle r="50" fill="#2fae66" stroke="#f6f0df" stroke-width="6" /><circle r="53.5" fill="none" stroke="#1d1a17" stroke-width="4" /><path d="M-22.6 0l16.1 16.1 29 -33.9" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: والحين 0.09 · يا 0.33 · جماعة 0.41 · في 0.70 · عرض 1.02 · إذا 1.74 · أخذت 1.87 · الدورة 2.17
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t); };
+      // "والحين": the megaphone pops and calls out
+      K.pop(tl, "#s13-mega", 0.05, { from: 14, dur: 0.34 });
+      ["#s13-w1", "#s13-w2", "#s13-w3"].forEach(function (id, i) {
+        show(id, 0.24 + i * 0.08);
+        K.draw(tl, id, 0.24 + i * 0.08, 0.16);
+      });
+      // "في": it draws back ... "عرض": it shouts, and the gold gift lands with a chalk burst
+      tl.fromTo("#s13-mg", { rotation: 0, scale: 1, transformOrigin: "60% 50%" }, { rotation: 8, scale: 0.93, duration: 0.24, ease: "power2.out" }, 0.68);
+      tl.fromTo("#s13-mg", { rotation: 8, scale: 0.93 }, { keyframes: [{ rotation: -5, scale: 1.1, duration: 0.1, ease: "power2.out" }, { rotation: 0, scale: 1, duration: 0.22, ease: "power2.inOut" }], immediateRender: false }, 0.94);
+      K.pop(tl, "#s13-gift", 0.97, { rot: -3, from: 12, dur: 0.38, ease: "back.out(2.2)" });
+      show("#s13-burst path", 1.12);
+      K.draw(tl, "#s13-burst path", 1.12, 0.2);
+      // "أخذت": the course card, its bar running to the end; "الدورة": ticked
+      K.pop(tl, "#s13-course", 1.83, { rot: 2, from: -10, dur: 0.34 });
+      tl.fromTo("#s13-prog", { scaleX: 0.06, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.24, ease: "power1.inOut" }, 1.9);
+      K.stamp(tl, "#s13-ok", 2.01, { rot: -8, fromScale: 2.4, shake: "#s13-course", amp: 6 });
+      // leave (done before the cut: the plate has left by then)
+      const LEN = 2.867, OUT = { y: -40, dur: 0.15 };
+      K.out(tl, "#s13-mega", LEN - 0.23, OUT).out(tl, "#s13-gift", LEN - 0.23, OUT).out(tl, "#s13-course", LEN - 0.23, OUT).out(tl, "#s13-ok", LEN - 0.23, OUT);
+      tl.to("#s13-burst", { opacity: 0, duration: 0.1 }, LEN - 0.23);
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

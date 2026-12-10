@@ -1,0 +1,142 @@
+<!-- library scene: versus-receipts
+     use: two sides pay the same price. A receipt lands and its total stamps, a second lands into a dashed outline beside it with the same total, a chalk "=" draws between them.
+     group: story
+     from: ads/dumb-chatgpt s04
+     len: 3.628
+     hero: 3.3
+     mode: card
+     holds: no
+     Takes: TEXT.who1 / TEXT.total1 (the right receipt, read first), TEXT.who2 / TEXT.total2, AT.receipt1 / AT.total1 / AT.receipt2 / AT.total2 / AT.equal, MARKS.
+     Board: two receipts, x 68-438 and x 582-952, y 990-1480, the "=" between them. A name is one short word (about 160 px beside the marks), a total three characters. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* a till receipt: header with the two tools and the payer, printed lines, the total, a barcode, a torn edge */
+    .sNN-rc { position: absolute; top: 990px; width: 370px; height: 490px; opacity: 0; }
+    /* the first receipt stops at frame x 952 and its header and total end left of 940: the platform's buttons cover the board's right edge */
+    #sNN-r1 { left: 582px; }
+    #sNN-r2 { left: 68px; }
+    .sNN-paper { position: absolute; left: 0; top: 0; width: 370px; height: 490px; filter: url(#kwob1); }
+    .sNN-paper .sNN-it path { fill: none; stroke: #1d1a17; stroke-width: 6; stroke-linecap: round; opacity: 0; }
+    .sNN-paper .sNN-dash { fill: none; stroke: #1d1a17; stroke-width: 3.5; stroke-dasharray: 10 9; stroke-linecap: round; }
+    .sNN-who { position: absolute; right: 28px; top: 12px; font-size: 78px; line-height: 92px; white-space: nowrap; color: var(--ink); }
+    .sNN-amt {
+      position: absolute; left: 0; top: 218px; width: 370px; height: 180px; direction: ltr; text-align: center; white-space: nowrap;
+      font-size: 160px; line-height: 180px; letter-spacing: -3px; color: var(--ink); opacity: 0;
+    }
+    /* "no difference" */
+    #sNN-eq { position: absolute; left: 430px; top: 1166px; width: 160px; height: 150px; }
+    #sNN-eq path { fill: none; stroke-width: 26; stroke-linecap: round; opacity: 0; }
+    /* the place kept for the second receipt: a wordless dashed chalk outline, on the board from the first frame */
+    #sNN-ghost { position: absolute; left: 68px; top: 990px; width: 370px; height: 490px; }
+    #sNN-ghost use, #sNN-ghost path { fill: none; stroke: #f6f0df; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18 16; opacity: 0.6; }
+    #sNN-ghost path { stroke-width: 5; opacity: 0.35; }
+    #sNN-eq .sNN-eqs { stroke: rgba(0, 0, 0, 0.45); }
+    #sNN-eq .sNN-eql { stroke: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- shared drawings: the receipt paper and the two tool marks -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <linearGradient id="sNN-gg" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+      </linearGradient>
+      <path id="sNN-edge" d="M17 5H353a12 12 0 0 1 12 12V466l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16V17a12 12 0 0 1 12 -12z" />
+      <g id="sNN-marks">
+        <rect x="24" y="24" width="66" height="66" rx="17" fill="#74aa9c" stroke="#1d1a17" stroke-width="4" />
+        <path transform="translate(35 35) scale(1.8333)" fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+        <rect x="102" y="24" width="66" height="66" rx="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+        <path transform="translate(114 36) scale(1.75)" fill="url(#sNN-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      </g>
+      <g id="sNN-code" fill="#1d1a17">
+        <rect x="92" y="412" width="6" height="36" /><rect x="104" y="412" width="12" height="36" /><rect x="122" y="412" width="4" height="36" /><rect x="132" y="412" width="8" height="36" /><rect x="146" y="412" width="4" height="36" />
+        <rect x="156" y="412" width="14" height="36" /><rect x="176" y="412" width="6" height="36" /><rect x="188" y="412" width="4" height="36" /><rect x="198" y="412" width="10" height="36" /><rect x="214" y="412" width="4" height="36" />
+        <rect x="224" y="412" width="12" height="36" /><rect x="242" y="412" width="6" height="36" /><rect x="254" y="412" width="4" height="36" /><rect x="264" y="412" width="14" height="36" />
+      </g>
+    </defs></svg>
+
+    <!-- the second receipt's place, held by a dashed outline until the receipt lands in it -->
+    <svg id="sNN-ghost" viewBox="0 0 370 490" data-layout-ignore>
+      <use href="#sNN-edge" />
+      <path d="M5 112H365M40 310H330" />
+    </svg>
+
+    <!-- the first side: on the right, read first -->
+    <div id="sNN-r1" class="sNN-rc">
+      <svg class="sNN-paper" viewBox="0 0 370 490">
+        <use href="#sNN-edge" transform="translate(8 10)" fill="rgba(0,0,0,.5)" />
+        <use href="#sNN-edge" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <use href="#sNN-edge" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M5 112V17a12 12 0 0 1 12 -12H353a12 12 0 0 1 12 12V112z" fill="#f8cdb9" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <use class="sNN-mk" href="#sNN-marks" />
+        <g class="sNN-it"><path id="sNN-i1" d="M340 146H176" /><path id="sNN-i2" d="M96 146H30" /><path id="sNN-i3" d="M340 180H222" /><path id="sNN-i4" d="M96 180H30" /></g>
+        <path class="sNN-dash" d="M24 212H346" />
+        <use href="#sNN-code" />
+      </svg>
+      <div id="sNN-t-who1" class="sNN-who">أنت</div>
+      <div id="sNN-t-total1" class="sNN-amt num">$20</div>
+    </div>
+
+    <!-- the second side: same tools, same bill -->
+    <div id="sNN-r2" class="sNN-rc">
+      <svg class="sNN-paper" viewBox="0 0 370 490">
+        <use href="#sNN-edge" transform="translate(8 10)" fill="rgba(0,0,0,.5)" />
+        <use href="#sNN-edge" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <use href="#sNN-edge" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M5 112V17a12 12 0 0 1 12 -12H353a12 12 0 0 1 12 12V112z" fill="#bfe5c6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <use class="sNN-mk" href="#sNN-marks" />
+        <g class="sNN-it"><path id="sNN-i5" d="M340 146H176" /><path id="sNN-i6" d="M96 146H30" /><path id="sNN-i7" d="M340 180H222" /><path id="sNN-i8" d="M96 180H30" /></g>
+        <path class="sNN-dash" d="M24 212H346" />
+        <use href="#sNN-code" />
+      </svg>
+      <div id="sNN-t-who2" class="sNN-who">هم</div>
+      <div id="sNN-t-total2" class="sNN-amt num">$20</div>
+    </div>
+
+    <svg id="sNN-eq" viewBox="0 0 160 150" data-layout-ignore>
+      <path id="sNN-e1s" class="sNN-eqs" d="M34 48H126" /><path id="sNN-e1" class="sNN-eql" d="M34 40H126" />
+      <path id="sNN-e2s" class="sNN-eqs" d="M34 118H126" /><path id="sNN-e2" class="sNN-eql" d="M34 110H126" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { who1: "أنت", total1: "$20", who2: "هم", total2: "$20" }; // who pays and how much: the right receipt (read first), then the left. Only what the speaker says
+      const AT = { receipt1: 0.06, total1: 0.66, receipt2: 1.4, total2: 2.36, equal: 3.01 }; // seconds inside the scene (cues.txt): the first side is named · its number · the second side is named · its number · "no difference"
+      const LEN = 3.628; // the scene's length in cues.txt
+      const MARKS = true; // the ChatGPT and Gemini marks printed on both receipts (false: a plain header, room for a longer name)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      if (!MARKS) document.querySelectorAll(".sNN-mk").forEach(function (el) { el.style.display = "none"; });
+      // a receipt's lines print one after another: the first at `from`, the last at `to`, so the run is done when the total hits
+      const print = function (ids, from, to) {
+        const step = Math.max(0.04, (to - from) / (ids.length - 1));
+        ids.forEach(function (id, i) { K.show(tl, id, from + i * step); K.draw(tl, id, from + i * step, 0.14, "none"); });
+      };
+      // frame 0: the left half is not empty; a dashed outline waits where the second receipt will land
+      tl.fromTo("#sNN-ghost", { opacity: 1, rotation: -2 }, { opacity: 1, rotation: -2, duration: 0.01 }, 0);
+      // the first side is named: its receipt, its lines print
+      K.pop(tl, "#sNN-r1", Math.max(0, AT.receipt1 - 0.04), { rot: 2, from: -6, dur: 0.34 });
+      print(["#sNN-i1", "#sNN-i2", "#sNN-i3", "#sNN-i4"], AT.receipt1 + 0.14, AT.total1 - 0.25);
+      // its number: the total hits
+      K.stamp(tl, "#sNN-t-total1", AT.total1 - 0.14, { rot: -4, fromScale: 2.2, shake: "#sNN-r1", amp: 8 });
+      // the second side is named: its receipt lands in the outline, the same lines
+      K.pop(tl, "#sNN-r2", AT.receipt2 - 0.04, { rot: -2, from: 6, dur: 0.34 });
+      tl.to("#sNN-ghost", { opacity: 0, duration: 0.1 }, AT.receipt2 + 0.1);
+      print(["#sNN-i5", "#sNN-i6", "#sNN-i7", "#sNN-i8"], AT.receipt2 + 0.33, AT.total2 - 0.42);
+      // its number: the same total
+      K.stamp(tl, "#sNN-t-total2", AT.total2 - 0.14, { rot: -4, fromScale: 2.2, shake: "#sNN-r2", amp: 8 });
+      // "no difference": the two bars of "=" between them
+      K.show(tl, "#sNN-e1s, #sNN-e1", AT.equal - 0.04); K.draw(tl, "#sNN-e1s, #sNN-e1", AT.equal - 0.04, 0.13, "power2.out");
+      K.show(tl, "#sNN-e2s, #sNN-e2", AT.equal + 0.1); K.draw(tl, "#sNN-e2s, #sNN-e2", AT.equal + 0.1, 0.13, "power2.out");
+      // leave in the last 0.22 s: both receipts and the "="
+      K.out(tl, "#sNN-r1", LEN - 0.22, { y: 60, rot: 2 }).out(tl, "#sNN-r2", LEN - 0.22, { y: 60, rot: -2 }).out(tl, "#sNN-eq", LEN - 0.22);
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

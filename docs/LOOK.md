@@ -21,6 +21,7 @@ The engine owns the footage. It has two modes, set per stretch in `config.mjs` (
   Scene files are always AUTHORED on a board at **x 60-1020, y 986-1500**; the engine shifts every CARD scene as a block to fit the layout
   (`layout: "full"`: card y 200-850, headline y 876-974, board on screen y 1010-1524; `"safe"`: card y 150-645, headline y 673-770, board y 807-1321, all above Meta's bottom 35%).
   Keep every label and numeral above y 1427 in scene coordinates; only wordless art may reach 1500.
+  From y 1080 down, keep labels and numerals left of x 940 too: the platform's like / comment / share buttons sit over the right edge there. Wordless art may reach 1020.
 - **TALL**: a close-up fills the frame from y 470 down; a title plate at x 96-984, y 280-464 holds the captions.
   NEVER cover the face. Where it sits depends on the footage, so read a TALL frame of the ad first: with landscape footage it is roughly
   x 280-800, y 520-1080, which leaves room beside the head (x 16-250 or x 830-1064, y 500-1000) and over the shoulders (y 1080-1250);

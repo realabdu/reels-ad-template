@@ -1,0 +1,198 @@
+<!-- library scene: iceberg
+     use: "you use only 1% of it". An iceberg fills the board: a person lands on the tip, the number stamps beside it, then the hidden body rises under water.
+     group: numbers
+     from: ads/fahad s08
+     len: 3.778
+     hero: 3.5
+     mode: card
+     holds: no
+     Takes: TEXT.num (the small share: "1%"; a longer one such as "10%" is set smaller to clear the flag), AT.tools / AT.you / AT.line / AT.num / AT.rest, TOOLS (the two tool marks beside the tip: this ad's story, false for an ad about something else), WHO (the person token on the tip).
+     Board: one sticker over the whole CARD board, x 60-1020, y 986-1486. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* one sticker fills the board; inner art is 952 x 492, water line at y 212.
+       Frame 0: sky and the tip; the sea is wiped in (right to left) at once, so the board is full from the start.
+       The tools pop beside the tip, the person lands on it, the waterline draws on the verb. */
+    #sNN-berg { left: 60px; top: 986px; width: 960px; height: 500px; }
+    #sNN-berg svg.art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #sNN-tip { position: absolute; left: 236px; top: 46px; width: 232px; height: 184px; }
+    #sNN-win { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+    #sNN-sea { position: absolute; inset: 0; }
+    #sNN-body, #sNN-wave { opacity: 0; }
+    #sNN-flag { position: absolute; left: 330px; top: 0; width: 140px; height: 74px; transform-origin: 9% 100%; opacity: 0; }
+    #sNN-one { position: absolute; right: 96px; top: 6px; font-size: 204px; line-height: 1; color: var(--red); text-shadow: 6px 7px 0 var(--ink); direction: ltr; opacity: 0; }
+    /* the two tool marks pop in the sky beside the tip (TOOLS); the person token lands on the tip (WHO) */
+    #sNN-me { position: absolute; left: 194px; top: 18px; width: 136px; height: 136px; opacity: 0; }
+    .sNN-tool { position: absolute; width: 100px; height: 100px; opacity: 0; }
+    #sNN-t1 { left: 108px; top: 104px; } #sNN-t2 { left: 8px; top: 106px; }
+    .sNN-bub { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="sNN-berg" class="stk c-sky">
+      <!-- sky: a cloud, and the level where the water will be -->
+      <svg class="art" viewBox="0 0 952 492">
+        <g id="sNN-cloud">
+          <path class="sh" transform="translate(6 7)" d="M40 96a22 22 0 0 1 4 -43a34 34 0 0 1 64 -10a26 26 0 0 1 44 16a19 19 0 0 1 -4 37z" />
+          <path class="fl" fill="#fff" d="M40 96a22 22 0 0 1 4 -43a34 34 0 0 1 64 -10a26 26 0 0 1 44 16a19 19 0 0 1 -4 37z" />
+        </g>
+        <!-- a second cloud keeps the right of the sky alive until "1%" lands there and blows it away -->
+        <g transform="translate(596 34) scale(1.2)"><g id="sNN-cloud2" data-layout-ignore>
+          <path class="sh" transform="translate(6 7)" d="M40 96a22 22 0 0 1 4 -43a34 34 0 0 1 64 -10a26 26 0 0 1 44 16a19 19 0 0 1 -4 37z" />
+          <path class="fl" fill="#fff" d="M40 96a22 22 0 0 1 4 -43a34 34 0 0 1 64 -10a26 26 0 0 1 44 16a19 19 0 0 1 -4 37z" />
+        </g></g>
+        <path id="sNN-base" data-layout-ignore fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-dasharray="16 18" opacity=".32" d="M26 224H926" />
+      </svg>
+      <!-- the tip above water: what you use -->
+      <svg id="sNN-tip" viewBox="236 46 232 184">
+        <path class="sh" style="fill: rgba(29, 26, 23, 0.22)" transform="translate(8 6)" d="M250 226L280 160L312 128L342 64L372 102L396 92L426 150L452 226Z" />
+        <path fill="#ffffff" d="M250 226L280 160L312 128L342 64L372 102L396 92L426 150L452 226Z" />
+        <path fill="#cfe3f1" d="M342 64L372 102L396 92L426 150L452 226H386L364 150Z" />
+        <path fill="#e7f2fa" d="M280 160L312 128L324 172L302 226H250Z" />
+        <path fill="none" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M250 226L280 160L312 128L342 64L372 102L396 92L426 150L452 226Z" />
+        <path fill="none" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M342 64L364 150L386 226M312 128L324 172M330 96l-10 14M396 92l8 26" />
+      </svg>
+      <!-- the sea: a window that slides in from the right while its content stays put (a wipe) -->
+      <div id="sNN-win" data-layout-ignore>
+        <div id="sNN-sea">
+          <svg class="art" viewBox="0 0 952 492">
+            <path fill="#6aaed6" d="M0 212H952V472a20 20 0 0 1 -20 20H20a20 20 0 0 1 -20 -20Z" />
+            <path fill="#5a9fca" d="M0 352q59.5 -18 119 0t119 0t119 0t119 0t119 0t119 0t119 0t119 0V472a20 20 0 0 1 -20 20H20a20 20 0 0 1 -20 -20Z" />
+            <path fill="#4b8ebb" d="M0 436q59.5 -16 119 0t119 0t119 0t119 0t119 0t119 0t119 0t119 0V472a20 20 0 0 1 -20 20H20a20 20 0 0 1 -20 -20Z" />
+            <!-- foam ticks on the surface -->
+            <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M30 236q10 -8 20 0t20 0M150 250q10 -8 20 0t20 0M520 238q10 -8 20 0t20 0M664 252q10 -8 20 0t20 0M780 234q10 -8 20 0t20 0M880 256q10 -8 20 0t20 0" />
+            <!-- fish + bubbles -->
+            <g id="sNN-fish" transform="translate(806 300)">
+              <path class="fl" stroke-width="4" fill="#f8cdb9" d="M-34 0c12 -20 44 -20 58 0c-14 20 -46 20 -58 0z" />
+              <path class="fl" stroke-width="4" fill="#f8cdb9" d="M22 0l20 -14v28z" />
+              <circle cx="-18" cy="-3" r="4" fill="#1d1a17" />
+            </g>
+            <g transform="translate(846 446)">
+              <path class="fl" stroke-width="4" fill="#f7e29b" d="M28 0c-10 -16 -36 -16 -48 0c12 16 38 16 48 0z" />
+              <path class="fl" stroke-width="4" fill="#f7e29b" d="M-18 0l-16 -12v24z" />
+              <circle cx="14" cy="-2" r="3.5" fill="#1d1a17" />
+            </g>
+            <g fill="none" stroke="#fff" stroke-width="4">
+              <circle cx="48" cy="330" r="10" /><circle cx="70" cy="296" r="6" /><circle cx="38" cy="286" r="4" />
+              <circle cx="744" cy="446" r="8" /><circle cx="760" cy="420" r="5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <!-- the body under water, and the waterline (drawn right to left) -->
+      <svg class="art" viewBox="0 0 952 492">
+        <g id="sNN-body">
+          <path fill="#bfdff1" d="M240 212H462L548 246L640 292L688 356L648 420L566 462L436 478L300 468L196 432L124 372L102 304L158 246Z" />
+          <path fill="#9fcde8" d="M240 212L158 246L102 304L124 372L196 432L300 468L286 330Z" />
+          <path fill="#86bcdd" d="M462 212L548 246L640 292L688 356L648 420L566 462L436 478L500 330Z" />
+          <path fill="#d6ecf8" d="M240 212H462L500 330H286Z" />
+          <path fill="none" stroke="rgba(29,26,23,.38)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M240 212L286 330L300 468M462 212L500 330L436 478M286 330H500M158 246L286 330M640 292L500 330" />
+          <path fill="none" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M240 212L158 246L102 304L124 372L196 432L300 468L436 478L566 462L648 420L688 356L640 292L548 246L462 212" />
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="4">
+          <circle class="sNN-bub" cx="716" cy="300" r="9" /><circle class="sNN-bub" cx="738" cy="268" r="6" /><circle class="sNN-bub" cx="84" cy="258" r="8" /><circle class="sNN-bub" cx="106" cy="238" r="5" />
+        </g>
+        <path id="sNN-wave" class="ln" stroke-width="6" d="M950 212q-17 -12 -34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0t-34 0" />
+      </svg>
+      <!-- red flag on the peak -->
+      <svg id="sNN-flag" viewBox="0 0 140 74">
+        <path fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" d="M12 70V6" />
+        <path fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" d="M12 8H132L116 33L132 58H12Z" />
+        <path fill="none" stroke="#f58a78" stroke-width="5" stroke-linecap="round" d="M24 20H96" />
+      </svg>
+      <div id="sNN-one" class="num"><span id="sNN-t-num">1%</span></div>
+      <!-- you: an employee on a round token -->
+      <svg id="sNN-me" viewBox="-68 -68 136 136" data-layout-ignore>
+        <defs><clipPath id="sNN-clip"><circle r="57" /></clipPath></defs>
+        <circle cx="5" cy="6" r="60" fill="rgba(0,0,0,.45)" />
+        <circle r="60" fill="#d3c8f4" stroke="#f6f0df" stroke-width="6" />
+        <g clip-path="url(#sNN-clip)"><g transform="translate(0 6) scale(0.5) translate(-590 -150)" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#7fb2d6" stroke="#1d1a17" stroke-width="8" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+          <path fill="#f1c9a5" stroke="#1d1a17" stroke-width="8" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+          <path fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+          <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+            <circle cx="128" cy="122" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5.5" />
+            <path fill="#5a3a22" stroke="#1d1a17" stroke-width="5.5" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+            <circle cx="112" cy="130" r="6.5" fill="#1d1a17" /><circle cx="144" cy="130" r="6.5" fill="#1d1a17" />
+            <path fill="none" stroke="#1d1a17" stroke-width="5" d="M114 150q14 11 28 0" />
+          </g>
+        </g></g>
+        <circle r="60" fill="none" stroke="#1d1a17" stroke-width="2.5" opacity=".35" />
+      </svg>
+      <!-- the tools: real marks (ChatGPT, Gemini); TOOLS = false leaves them out -->
+      <svg id="sNN-t1" class="sNN-tool" viewBox="-42 -42 84 84" data-layout-ignore>
+        <rect x="-33" y="-32" width="72" height="72" rx="18" fill="rgba(0,0,0,.45)" />
+        <rect x="-36" y="-36" width="72" height="72" rx="18" fill="#74aa9c" stroke="#1d1a17" stroke-width="5" />
+        <g transform="translate(-26 -26) scale(2.1667)"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
+      </svg>
+      <svg id="sNN-t2" class="sNN-tool" viewBox="-42 -42 84 84" data-layout-ignore>
+        <defs><linearGradient id="sNN-gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" /></linearGradient></defs>
+        <rect x="-33" y="-32" width="72" height="72" rx="18" fill="rgba(0,0,0,.45)" />
+        <rect x="-36" y="-36" width="72" height="72" rx="18" fill="#fff" stroke="#1d1a17" stroke-width="5" />
+        <g transform="translate(-25 -25) scale(2.0833)"><path fill="url(#sNN-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" /></g>
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { num: "1%" }; // the number on the sticker: only what the speaker says
+      const AT = { tools: 0.33, you: 1.15, line: 1.39, num: 2.41, rest: 3.32 }; // seconds inside the scene (cues.txt): the tools are named · "you" · the verb, "use" · the number is said · what it is a share of
+      const LEN = 3.778; // the scene's length in cues.txt
+      const TOOLS = true; // the two tool marks beside the tip, ChatGPT and Gemini (false: an ad about something else)
+      const WHO = true; // the person token that lands on the tip (false: no person)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      // a number longer than two characters is set smaller, so it stays clear of the flag ("1%" is drawn at 204 px, "10%" at 168)
+      const one = document.querySelector("#sNN-one"), fit = Math.min(1, 375 / (175 + 140 * (one.textContent.length - 1)));
+      if (fit < 1) { one.style.fontSize = Math.round(204 * fit) + "px"; one.style.top = Math.round(6 + 102 * (1 - fit)) + "px"; }
+      // the sky and the tip are on the board at frame 0
+      tl.fromTo("#sNN-berg", { rotation: -0.6, opacity: 1 }, { rotation: -0.6, opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#sNN-cloud", { x: 50 }, { x: 0, duration: 1.1, ease: "power2.out" }, 0); // both clouds drift the same way, inside the sticker
+      tl.fromTo("#sNN-cloud2", { x: 56 }, { x: 0, duration: 1.3, ease: "power2.out" }, 0);
+      // the sea comes in under the sky at once (a wipe, right to left), so the board is full while the line starts
+      const SD = 0.42;
+      tl.fromTo("#sNN-win", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#sNN-win", { x: 952 }, { x: 0, duration: SD, ease: "power2.out" }, 0);
+      tl.fromTo("#sNN-sea", { x: -952 }, { x: 0, duration: SD, ease: "power2.out" }, 0);
+      tl.to("#sNN-base", { opacity: 0, duration: 0.1 }, 0.1);
+      tl.fromTo("#sNN-fish", { x: 886 }, { x: 806, duration: 0.7, ease: "power2.out" }, 0.25);
+      // the tools are named: the two marks pop in the sky, one after the other, both up before the person drops
+      const pace = (AT.you - AT.tools) / 0.82; // 1 at the pace this scene was drawn for
+      if (TOOLS) K.pop(tl, "#sNN-t1", AT.tools - 0.04, { from: 14, rot: 5, dur: 0.34, ease: "back.out(2.4)" }).pop(tl, "#sNN-t2", AT.tools - 0.04 + 0.15 * pace, { from: -14, rot: -6, dur: 0.34, ease: "back.out(2.4)" });
+      // "you": the person drops onto the tip and lands on the word (a short drop: it never crosses the caption above the board)
+      if (WHO) {
+        tl.fromTo("#sNN-me", { opacity: 0 }, { opacity: 1, duration: 0.03 }, AT.you - 0.17);
+        tl.fromTo("#sNN-me", { y: -44, rotation: -14, scale: 0.7 }, { y: 0, rotation: -5, scale: 1, duration: 0.17, ease: "power2.in" }, AT.you - 0.17);
+        K.shake(tl, "#sNN-tip", AT.you, 6);
+        K.shake(tl, "#sNN-me", AT.you, 6);
+      }
+      // the verb: the waterline draws right to left across the board
+      const W = AT.line - 0.06, WD = 0.44;
+      tl.fromTo("#sNN-wave", { opacity: 0 }, { opacity: 1, duration: 0.01 }, W);
+      K.draw(tl, "#sNN-wave", W, WD, "power2.out");
+      // ... and the tools you use hop
+      if (TOOLS) ["#sNN-t1", "#sNN-t2"].forEach(function (t, i) {
+        tl.fromTo(t, { y: 0 }, { keyframes: [{ y: -20, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.12, ease: "power2.in" }] }, AT.line - 0.04 + i * 0.08);
+      });
+      // the number: the flag on the peak, then the number lands on the word and blows the second cloud away
+      K.stamp(tl, "#sNN-flag", AT.num - 0.19, { rot: 0, fromScale: 2.4 });
+      tl.to("#sNN-cloud2", { x: 90, opacity: 0, duration: 0.12, ease: "power2.in" }, AT.num - 0.21);
+      K.stamp(tl, "#sNN-one", AT.num - 0.15, { rot: -3, fromScale: 2.2, shake: "#sNN-berg", amp: 9 });
+      // what it is a share of: the body under water rises and is up on the word, everything you do not use (no number: none is said)
+      tl.fromTo("#sNN-body", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, AT.rest - 0.34);
+      gsap.utils.toArray(".sNN-bub").forEach(function (c, i) {
+        tl.fromTo(c, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.5)" }, AT.rest - 0.06 + i * 0.05);
+      });
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-berg", LEN - 0.22, { y: 50 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

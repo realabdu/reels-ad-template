@@ -1,0 +1,239 @@
+<!-- library scene: cta-button
+     use: the closing call to action ("hurry for the offer, sign up"). A recap row of what you get, a red button a hand cursor presses, an arrow down at the platform's button, an hourglass running out.
+     group: offer
+     from: ads/fahad s18
+     len: 4.467
+     hero: 2.4
+     mode: card
+     holds: yes
+     Takes: TEXT.button (one short word, about six letters), TEXT.r1 - r4 (the names under the recap row, right to left, two short words each),
+            SHOW.r1 - r4 (false hides that recap item; the others keep their places), SHOW.hourglass,
+            AT.start / AT.recap / AT.button / AT.press / AT.arrow / AT.nudge, LEN (the whole length, the film's endHold included).
+     The last scene of a film: no exit. After the speech it has three small beats placed from LEN (a lighter press, two nudges of the
+     arrow) and is still for the last 0.27 s. The four recap drawings are the source ad's (stopwatch, gold seal, gold ticket, seat):
+     another ad draws its own things into the slots.
+     Board: x 54-1014, y 986-1462 (the hourglass and the point of the arrow reach below the button). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* The end card, two bands.
+       Top band, a row read right to left: what you get, each named in the speaker's own earlier words (here the 2-hour course: a stopwatch,
+       the guarantee: a gold seal, the consultation: a gold ticket) and the limit he has just said (a seat, "50 شخص").
+       Bottom band: the arrow, the button, and the hourglass on the right edge (wordless: it may sit under the platform's rail).
+       Every label ends left of x 940. */
+    #sNN-hg { position: absolute; left: 884px; top: 1236px; width: 130px; height: 217px; }
+    .sNN-rc { position: absolute; opacity: 0; }
+    #sNN-r1 { left: 753px; top: 988px; }
+    #sNN-r2 { left: 522px; top: 986px; }
+    #sNN-r3 { left: 254px; top: 998px; }
+    #sNN-r4 { left: 83px; top: 990px; }
+    .sNN-rl { top: 1146px; text-align: center; font-size: 42px; line-height: 1.12; opacity: 0; }
+    #sNN-t-r1 { left: 708px; width: 240px; } /* text x 720-937 */
+    #sNN-t-r2 { left: 494px; width: 220px; }
+    #sNN-t-r3 { left: 242px; width: 260px; }
+    #sNN-t-r4 { left: 55px; width: 180px; }
+    .sNN-rl .num { font-size: 38px; }
+    /* the call to action: the one red idea on the board, a button and, clear of it on its left, a thick arrow pointing down
+       at the platform's own button. Left to right inside the button: the chevron, the word, and a free end where the cursor presses */
+    #sNN-btn {
+      position: absolute; left: 256px; top: 1232px; width: 590px; height: 146px; opacity: 0;
+      border-radius: 46px; background: var(--red); border: 6px solid var(--ink);
+      box-shadow: inset 0 -14px 0 #b02c1a, inset 0 7px 0 #ff6a4d, 0 0 0 5px var(--chalk), 10px 14px 0 5px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: center; padding-left: 140px; padding-right: 96px;
+      font-size: 116px; line-height: 1; color: #fff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); white-space: nowrap;
+    }
+    #sNN-btn span { margin-top: -8px; }
+    #sNN-chev { position: absolute; left: 36px; top: 22px; }
+    #sNN-hand { position: absolute; left: 716px; top: 1316px; opacity: 0; } /* fingertip at (770, 1322): the button's free right end */
+    #sNN-click { position: absolute; left: 710px; top: 1236px; opacity: 0; }
+    #sNN-arrow { position: absolute; left: 54px; top: 1266px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- hourglass: die-cut, ink outline, the sand nearly all in the lower bulb, a thin stream still falling. On the board from the first frame -->
+    <svg id="sNN-hg" viewBox="0 0 150 250">
+      <defs>
+        <clipPath id="sNN-hg-clip"><path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" /></clipPath>
+        <g id="sNN-hg-shape">
+          <rect x="14" y="12" width="122" height="26" rx="9" /><rect x="14" y="212" width="122" height="26" rx="9" />
+          <rect x="21" y="30" width="11" height="190" /><rect x="118" y="30" width="11" height="190" />
+          <path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" />
+        </g>
+      </defs>
+      <use href="#sNN-hg-shape" fill="rgba(0,0,0,.5)" transform="translate(6 7)" />
+      <use href="#sNN-hg-shape" fill="#f6f0df" stroke="#f6f0df" stroke-width="11" stroke-linejoin="round" />
+      <rect x="21" y="30" width="11" height="190" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" /><rect x="118" y="30" width="11" height="190" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" />
+      <path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" fill="#e3f1f8" />
+      <g clip-path="url(#sNN-hg-clip)">
+        <rect id="sNN-hg-top" x="50" y="98" width="50" height="30" fill="#f6b93b" />
+        <path d="M30 216V184Q58 182 75 150Q92 182 120 184V216Z" fill="#f6b93b" stroke="#e09a1a" stroke-width="3" stroke-linejoin="round" />
+        <path d="M75 124V152" fill="none" stroke="#e09a1a" stroke-width="4" stroke-linecap="round" />
+        <path d="M52 198h14M84 204h18M66 190h8" fill="none" stroke="#e09a1a" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+      <path d="M47 50q3 22 15 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+      <rect x="14" y="12" width="122" height="26" rx="9" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" /><rect x="14" y="212" width="122" height="26" rx="9" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" />
+      <path d="M28 22h34M28 222h34" fill="none" stroke="#f0c9a0" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <!-- what you get (drawn bold for their size, each with its name under it): stopwatch, gold seal, gold ticket; then the seat -->
+    <svg id="sNN-r1" class="sNN-rc" width="150" height="158" viewBox="-200 -229 400 420">
+      <g opacity=".5" transform="translate(14 18)" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"><circle r="160" /><rect x="-32" y="-222" width="64" height="40" rx="9" /></g>
+      <g fill="#f6f0df" stroke="#f6f0df" stroke-width="36" stroke-linejoin="round">
+        <circle r="158" /><rect x="-32" y="-222" width="64" height="40" rx="9" /><rect x="-18" y="-190" width="36" height="34" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(-38)" /><rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(38)" />
+      </g>
+      <g stroke="#1d1a17" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-15" y="-196" width="30" height="40" rx="7" fill="#e5402a" transform="rotate(-38)" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" fill="#3f4352" transform="rotate(38)" />
+        <rect x="-18" y="-190" width="36" height="36" fill="#cfcabb" />
+        <rect x="-32" y="-222" width="64" height="40" rx="9" fill="#f7e29b" />
+        <circle r="158" fill="#9ed8cb" />
+        <circle r="124" fill="#fbf7ec" />
+      </g>
+      <path d="M0 -92A92 92 0 0 1 79.7 -46" fill="none" stroke="#e5402a" stroke-width="42" />
+      <g fill="none" stroke="#1d1a17" stroke-width="11" stroke-linecap="round">
+        <path d="M0 -112V-90" /><path d="M0 -112V-90" transform="rotate(60)" /><path d="M0 -112V-90" transform="rotate(90)" /><path d="M0 -112V-90" transform="rotate(180)" /><path d="M0 -112V-90" transform="rotate(270)" />
+        <path stroke-width="15" d="M0 0V-76M0 0L55 -32" />
+      </g>
+      <circle r="15" fill="#fbf7ec" stroke="#1d1a17" stroke-width="10" />
+    </svg>
+    <svg id="sNN-r2" class="sNN-rc" width="164" height="164" viewBox="-260 -230 520 520">
+      <g stroke-linejoin="round">
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="rgba(0,0,0,.5)" transform="translate(14 18)" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="34" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="12" />
+      </g>
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="rgba(0,0,0,.5)" transform="translate(14 18)" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="34" stroke-linejoin="round" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="12" stroke-linejoin="round" />
+      <circle r="160" fill="#e09a1a" stroke="#1d1a17" stroke-width="10" />
+      <circle r="112" fill="#fbf7ec" stroke="#1d1a17" stroke-width="10" />
+      <path d="M-52 2l36 38 68 -80" fill="none" stroke="#1d1a17" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-52 2l36 38 68 -80" fill="none" stroke="#2fae66" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <svg id="sNN-r3" class="sNN-rc" width="236" height="140" viewBox="0 0 660 390">
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="rgba(0,0,0,.5)" transform="translate(16 20)" />
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="34" stroke-linejoin="round" />
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" />
+      <path d="M500 24A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 500 352Z" fill="#e09a1a" />
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="none" stroke="#1d1a17" stroke-width="13" stroke-linejoin="round" />
+      <path d="M500 44V346" stroke="#1d1a17" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 30" />
+      <path transform="translate(570 188) scale(3.1) translate(-64 -51)" d="M64.0 28.0L70.3 43.3L86.800 44.6L74.3 55.3L78.1 71.4L64.0 62.8L49.9 71.4L53.7 55.3L41.2 44.6L57.7 43.3Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.6" stroke-linejoin="round" />
+      <!-- the consultation: two speech bubbles -->
+      <path d="M96 84h214a30 30 0 0 1 30 30v84a30 30 0 0 1 -30 30h-108l-58 52v-52h-48a30 30 0 0 1 -30 -30v-84a30 30 0 0 1 30 -30z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="13" stroke-linejoin="round" />
+      <circle cx="140" cy="156" r="17" fill="#1d1a17" /><circle cx="204" cy="156" r="17" fill="#1d1a17" /><circle cx="268" cy="156" r="17" fill="#1d1a17" />
+      <path d="M372 170h60a24 24 0 0 1 24 24v62a24 24 0 0 1 -24 24h-14v40l-44 -40h-2z" fill="#fff3c4" stroke="#1d1a17" stroke-width="13" stroke-linejoin="round" />
+    </svg>
+
+    <!-- the limit: one seat of a room (with legs so it reads on its own) -->
+    <svg id="sNN-r4" class="sNN-rc" width="123" height="150" viewBox="-36 -44 72 88">
+      <defs>
+        <g id="sNN-seat-shape">
+          <rect x="-19" y="16" width="8" height="20" rx="2.5" /><rect x="11" y="16" width="8" height="20" rx="2.5" />
+          <rect x="-18" y="-38" width="36" height="44" rx="9" /><rect x="-25" y="0" width="50" height="22" rx="8" />
+        </g>
+      </defs>
+      <g opacity=".5" transform="translate(3.1 4)"><use href="#sNN-seat-shape" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round" /></g>
+      <use href="#sNN-seat-shape" fill="#f6f0df" stroke="#f6f0df" stroke-width="8" stroke-linejoin="round" />
+      <g stroke="#1d1a17" stroke-width="2.6" stroke-linejoin="round">
+        <rect x="-19" y="16" width="8" height="20" rx="2.5" fill="#8a5a33" /><rect x="11" y="16" width="8" height="20" rx="2.5" fill="#8a5a33" />
+        <rect x="-18" y="-38" width="36" height="44" rx="9" fill="#f6b93b" />
+        <rect x="-25" y="0" width="50" height="22" rx="8" fill="#e09a1a" />
+      </g>
+      <path d="M-10 -29h11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85" />
+    </svg>
+
+    <div id="sNN-t-r1" class="chalk sNN-rl" dir="rtl">كورس ساعتين</div>
+    <div id="sNN-t-r2" class="chalk sNN-rl" dir="rtl">ضمان ذهبي</div>
+    <div id="sNN-t-r3" class="chalk sNN-rl" dir="rtl">استشارة مجانية</div>
+    <div id="sNN-t-r4" class="chalk sNN-rl" dir="rtl"><span class="num">50</span> شخص</div>
+
+    <!-- thick red arrow, left of the button with a clear gap, pointing DOWN toward the platform's own button at the bottom of the screen -->
+    <svg id="sNN-arrow" width="168" height="196" viewBox="0 0 174 204" data-layout-ignore>
+      <g opacity=".5" transform="translate(10 12)"><path d="M56 8H118V104H156L87 186L18 104H56Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" /></g>
+      <path d="M56 8H118V104H156L87 186L18 104H56Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <path d="M56 8H118V104H156L87 186L18 104H56Z" fill="#e5402a" stroke="#1d1a17" stroke-width="7" stroke-linejoin="round" />
+      <path d="M72 46V108" fill="none" stroke="#f58a78" stroke-width="8" stroke-linecap="round" />
+    </svg>
+
+    <!-- the button -->
+    <div id="sNN-btn" dir="rtl">
+      <span id="sNN-t-button">سجّلوا</span>
+      <svg id="sNN-chev" width="90" height="90" viewBox="-37 -37 74 74"><circle r="31" fill="#fff" stroke="#1d1a17" stroke-width="5" /><path d="M10 -14L-8 0L10 14" fill="none" stroke="#e5402a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+    <svg id="sNN-click" width="120" height="120" viewBox="-60 -60 120 120" data-layout-ignore><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round" /></svg>
+    <!-- hand cursor: fingertip at (54, 6) of its viewBox -->
+    <svg id="sNN-hand" width="150" height="190" viewBox="0 0 150 190" data-layout-ignore>
+      <defs>
+        <g id="sNN-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+        </g>
+      </defs>
+      <use href="#sNN-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+      <use href="#sNN-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#sNN-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { button: "سجّلوا", r1: "كورس ساعتين", r2: "ضمان ذهبي", r3: "استشارة مجانية", r4: '<span class="num">50</span> شخص' }; // the word on the button (one short word) and the names under the recap row, right to left: only what the speaker says
+      const SHOW = { r1: true, r2: true, r3: true, r4: true, hourglass: true }; // false: that recap item (drawing and name) is left out, the others keep their places; or no hourglass
+      const AT = { start: 0.06, recap: 0.35, button: 0.90, press: 1.18, arrow: 1.51, nudge: 1.92 }; // seconds inside the scene (cues.txt): the line starts · the offer is named (the third recap item lands) · "sign up" · the cursor presses · the arrow drops in · it points again
+      const LEN = 4.467; // the scene's whole length in cues.txt, the film's endHold included: the last scene, it stays to the final frame
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      // Final scene of the film: no exit. The speech ends about 1.6 s before LEN (the film's endHold) and the film then holds on
+      // this end card. Three small beats fill the hold (nothing that is read moves), and for the last 0.27 s everything is still.
+      const squash = function (t, deep) {
+        const sy = deep ? 0.84 : 0.93, sx = deep ? 1.04 : 1.015, dy = deep ? 10 : 5;
+        tl.fromTo("#sNN-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, t - 0.04);
+        tl.fromTo("#sNN-btn", { scaleX: 1, scaleY: 1, y: 0 }, { keyframes: [{ scaleX: sx, scaleY: sy, y: dy, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, y: 0, duration: 0.3, ease: "back.out(3)" }], immediateRender: false }, t - 0.02);
+        tl.fromTo("#sNN-click", { scale: 0.4, opacity: 0, transformOrigin: "50% 58%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.12 }, { scale: 1.35, opacity: 0, duration: 0.18 }], ease: "power1.out", immediateRender: false }, t);
+      };
+      const nudge = function (t) {
+        tl.fromTo("#sNN-arrow", { y: 0 }, { keyframes: [{ y: 20, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.22, ease: "back.out(2.6)" }], immediateRender: false }, t);
+      };
+      // "hurry": the hourglass is on the board from the scene's FIRST frame (so the board is never bare) and settles with a small swing;
+      // its last sand runs down for the whole scene and is out as the end card goes still
+      if (SHOW.hourglass) {
+        tl.fromTo("#sNN-hg", { scale: 0.8, rotation: -9 }, { scale: 1, rotation: 3, duration: 0.3, ease: "back.out(2.4)" }, 0);
+        tl.fromTo("#sNN-hg-top", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 0.1, duration: LEN - 0.267 - (AT.start + 0.14), ease: "none" }, AT.start + 0.14);
+      } else gsap.set("#sNN-hg", { display: "none" });
+      // "for the offer": what you get, one by one, right to left, each with its name (here the course, the guarantee, the consultation),
+      // then the limit (50 seats) a longer step after them.
+      // The row starts straight after the line does, so the board fills right after the cut, and the third lands on the offer's word
+      const r0 = AT.start + 0.06, step = Math.max(0.06, (AT.recap - 0.03 - r0) / 2);
+      [["r1", 0, 5, -12], ["r2", 1, -4, 10], ["r3", 2, -4, 8], ["r4", 3.2, 4, -10]].forEach(function (r) {
+        const art = "#sNN-" + r[0], name = "#sNN-t-" + r[0], t = r0 + r[1] * step;
+        if (!SHOW[r[0]]) { gsap.set(art + ", " + name, { display: "none" }); return; }
+        K.pop(tl, art, t, { rot: r[2], from: r[3], dur: 0.3, ease: "back.out(2.2)" }).pop(tl, name, t + 0.03, { from: 0, dur: 0.26 });
+      });
+      // "sign up": the button
+      K.pop(tl, "#sNN-btn", AT.button - 0.04, { rot: -1.5, from: -8, dur: 0.36 });
+      // "with us": the cursor comes up from below and presses the button's free right end (the word and the chevron stay clear)
+      K.slide(tl, "#sNN-hand", AT.press - 0.2, { x: 50, y: 210, dur: 0.2, ease: "power3.out" });
+      squash(AT.press, true);
+      // the sign-off: the arrow drops in beside the button, pointing at the bottom of the screen; on its last word it points once more
+      K.slide(tl, "#sNN-arrow", AT.arrow - 0.04, { y: -46, dur: 0.32, ease: "back.out(2.2)" });
+      nudge(AT.nudge - 0.04);
+      // the hold after the speech, placed from the end: a second, lighter press on the button (the word barely moves), then the arrow
+      // points down twice; everything is still for the last 0.27 s. With a short hold, a beat that would fall inside the speech is left out
+      const free = AT.nudge + 0.36;
+      if (LEN - 1.467 >= free) squash(LEN - 1.467, false);
+      if (LEN - 1.167 >= free) nudge(LEN - 1.167);
+      if (LEN - 0.587 >= free) nudge(LEN - 0.587);
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

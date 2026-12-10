@@ -1,0 +1,113 @@
+<!-- library scene: hero-number
+     use: a number the speaker says. It counts up while bars grow and an arrow shoots up, then lands red on the word.
+     group: numbers
+     from: ads/fahad s04 (also ads/dumb-chatgpt s03, ads/ai-course s05)
+     len: 2.6
+     hero: 1.45
+     Takes: TEXT.tag (what the number measures), TEXT.sign, N.from / N.to, AT.start / AT.tag / AT.land, WHO.
+     Board: the whole CARD board, x 60-1020, y 952-1440. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #sNN-chart { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #sNN-chart .sNN-bar rect:nth-child(1) { fill: rgba(0, 0, 0, 0.5); }
+    #sNN-chart .sNN-bar rect:nth-child(2) { stroke: #f6f0df; stroke-width: 4; }
+    #sNN-chart .sNN-bar path { fill: none; stroke: rgba(29, 26, 23, 0.16); stroke-width: 4; stroke-linecap: round; }
+    #sNN-ar-o, #sNN-ar-i, #sNN-ar-h, #sNN-burst path { opacity: 0; }
+    #sNN-num { left: 66px; top: 952px; font-size: 262px; line-height: 1; letter-spacing: -4px; color: #f6f0df; -webkit-text-stroke: 6px #f6f0df; paint-order: stroke fill; text-shadow: 9px 11px 0 rgba(0, 0, 0, 0.55); transform-origin: 30% 60%; opacity: 0; }
+    #sNN-tag { left: 62px; top: 1212px; width: 312px; height: 92px; opacity: 0; }
+    #sNN-tag .lbl { font-size: 56px; bottom: 6px; left: 0; right: 34px; }
+    #sNN-tag i { position: absolute; right: 20px; top: 32px; width: 22px; height: 22px; border-radius: 50%; background: #2b2c32; border: 4px solid #1d1a17; }
+    /* the person the number belongs to, at the foot of the bars */
+    #sNN-who { left: 62px; top: 1326px; width: 164px; height: 164px; border-radius: 50%; overflow: hidden; opacity: 0; }
+    #sNN-who svg { position: absolute; left: 15px; top: 4px; width: 126px; height: 158px; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg id="sNN-chart" viewBox="0 0 1080 1920">
+      <g id="sNN-bars">
+        <path class="chalk-line" d="M240 1434h784" />
+        <g id="sNN-b1" class="sNN-bar"><rect x="258" y="1396" width="134" height="44" rx="10" /><rect x="250" y="1386" width="134" height="44" rx="10" fill="#bfe5c6" /></g>
+        <g id="sNN-b2" class="sNN-bar"><rect x="416" y="1360" width="134" height="80" rx="10" /><rect x="408" y="1350" width="134" height="80" rx="10" fill="#c3e0f2" /><path d="M424 1390h102" /></g>
+        <g id="sNN-b3" class="sNN-bar"><rect x="574" y="1316" width="134" height="124" rx="10" /><rect x="566" y="1306" width="134" height="124" rx="10" fill="#d3c8f4" /><path d="M582 1342h102M582 1376h102M582 1410h102" /></g>
+        <g id="sNN-b4" class="sNN-bar"><rect x="732" y="1240" width="134" height="200" rx="10" /><rect x="724" y="1230" width="134" height="200" rx="10" fill="#f7e29b" /><path d="M740 1264h102M740 1298h102M740 1332h102M740 1366h102M740 1400h102" /></g>
+        <g id="sNN-b5" class="sNN-bar"><rect x="890" y="1106" width="134" height="334" rx="10" /><rect x="882" y="1096" width="134" height="334" rx="10" fill="#e5402a" /><path d="M898 1130h102M898 1164h102M898 1198h102M898 1232h102M898 1266h102M898 1300h102M898 1334h102M898 1368h102M898 1402h102" /></g>
+      </g>
+      <!-- the arrow that shoots up-right -->
+      <path id="sNN-ar-o" data-layout-ignore d="M420 1300C640 1300 870 1240 958 1040" fill="none" stroke="#f6f0df" stroke-width="34" stroke-linecap="round" />
+      <path id="sNN-ar-i" data-layout-ignore d="M420 1300C640 1300 870 1240 958 1040" fill="none" stroke="#e5402a" stroke-width="22" stroke-linecap="round" />
+      <g transform="translate(960 1036) rotate(-66)"><path id="sNN-ar-h" data-layout-ignore d="M-16 -40L50 0L-16 40z" fill="#e5402a" stroke="#f6f0df" stroke-width="6" stroke-linejoin="round" /></g>
+      <!-- chalk burst on the landing -->
+      <g id="sNN-burst" class="chalk-line" data-layout-ignore>
+        <path d="M750 1040l38 -22" /><path d="M758 1084h46" /><path d="M750 1128l38 20" />
+      </g>
+    </svg>
+    <div id="sNN-tag" class="stk c-paper"><i></i><div class="lbl" id="sNN-t-tag">إنتاجيته</div></div>
+    <div id="sNN-num" class="chalk num" dir="ltr"><span id="sNN-t-sign">×</span><span id="sNN-n">1</span></div>
+    <!-- the person the number belongs to (the shared person drawing), at the foot of the bars -->
+    <div id="sNN-who" class="stk c-butter">
+      <svg class="sNN-fahad" viewBox="0 0 160 200">
+        <g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="sNN-fahad-drop" d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" stroke="none" />
+          <path class="sNN-fahad-shirt" d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="#2f9e8f" />
+          <path class="sNN-fahad-neck" d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+          <path class="sNN-fahad-collar" d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="3.5" />
+          <circle class="sNN-fahad-head" cx="80" cy="64" r="44" fill="#e2ad85" />
+          <path class="sNN-fahad-hair" d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#2a1d17" />
+          <g class="sNN-fahad-face">
+            <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+            <path d="M53 58q10 -7 20 -3M87 55q10 -4 20 3" fill="none" stroke-width="4" />
+            <path d="M63 84h34c-2 11 -9 17 -17 17s-15 -6 -17 -17z" fill="#fbf7ec" stroke-width="4" />
+          </g>
+          <g class="sNN-fahad-badge" transform="translate(113 165)">
+            <circle r="19" fill="#fbf7ec" stroke-width="3.5" />
+            <path d="M-5 -14v5M5 -14v5M-5 9v5M5 9v5M-14 -5h5M-14 5h5M9 -5h5M9 5h5" fill="none" stroke-width="3" />
+            <rect x="-9.5" y="-9.5" width="19" height="19" rx="3.5" fill="#23252c" stroke-width="2.5" />
+            <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#f6f0df" stroke="none" />
+          </g>
+        </g>
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { tag: "إنتاجيته", sign: "×" }; // the words on the stickers: only what the speaker says
+      const N = { from: 1, to: 100 }; // the number counts from -> to and lands on `to`
+      const AT = { start: 0.06, tag: 0.55, land: 1.18 }; // seconds inside the scene (cues.txt): the line starts · the thing is named · the number is said
+      const LEN = 2.6; // the scene's length in cues.txt
+      const WHO = true; // the person token at the foot of the bars (false: no person)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      // the person and the starting number are there from the first frame; the bars grow so that the tallest is up when the number lands
+      if (WHO) K.pop(tl, "#sNN-who", 0, { dur: 0.26, from: -8, rot: -3 });
+      K.pop(tl, "#sNN-num", 0.02, { dur: 0.28, from: -4 });
+      const b0 = AT.start + 0.02, step = Math.max(0.06, (AT.land - 0.34 - b0) / 4);
+      for (let i = 1; i <= 5; i++) tl.fromTo("#sNN-b" + i, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.34, ease: "back.out(1.6)" }, b0 + (i - 1) * step);
+      K.pop(tl, "#sNN-tag", AT.tag - 0.04, { rot: -3, from: 8 });
+      // the count accelerates from the start of the line and lands on the spoken number
+      const n = document.querySelector("#sNN-n"), p = { v: N.from };
+      n.textContent = String(N.from);
+      tl.fromTo(p, { v: N.from }, { v: N.to, duration: AT.land - AT.start - 0.06, ease: "power2.in", onUpdate: function () { n.textContent = String(Math.round(p.v)); } }, AT.start + 0.06);
+      K.show(tl, "#sNN-ar-o, #sNN-ar-i", AT.land - 0.38);
+      K.draw(tl, "#sNN-ar-o, #sNN-ar-i", AT.land - 0.38, 0.34, "power2.in");
+      tl.fromTo("#sNN-ar-h", { scale: 0, opacity: 0, transformOrigin: "20% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.4)" }, AT.land - 0.08);
+      // the landing: only the number turns red (a red sign would read as a "wrong" mark), a punch, a shake of the bars, a chalk burst
+      tl.fromTo("#sNN-n", { color: "#f6f0df" }, { color: "#e5402a", duration: 0.06, ease: "none" }, AT.land);
+      tl.fromTo("#sNN-num", { scale: 1.16 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)", immediateRender: false }, AT.land);
+      K.shake(tl, "#sNN-bars", AT.land, 10);
+      K.show(tl, "#sNN-burst path", AT.land);
+      K.draw(tl, "#sNN-burst path", AT.land, 0.2, "power2.out");
+      tl.to("#sNN-burst path", { opacity: 0, duration: 0.2 }, AT.land + 0.32);
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-chart", LEN - 0.22, { scale: 1, y: 60 }).out(tl, "#sNN-tag", LEN - 0.22, { y: 60 }).out(tl, "#sNN-who", LEN - 0.22, { y: 60 });
+      K.out(tl, "#sNN-num", LEN - 0.22);
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

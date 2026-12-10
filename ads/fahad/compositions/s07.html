@@ -1,0 +1,180 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* you (the employee of s01, at the desk with the nameplate "أنت"), large on the right of the board: the opening drawing.
+       Right rail: he is wordless art up to x 1020 (his nameplate ends near x 905); everything that is read sits left of him. */
+    #s07-me { left: 640px; top: 988px; width: 380px; height: 478px; overflow: hidden; opacity: 0; }
+    #s07-f2 { opacity: 0; }
+    .s07-art .s07-th { stroke-width: 3.5; }
+    .s07-art .s07-hf { stroke-width: 3.6; }
+    .s07-art .s07-ft { stroke-width: 3; }
+    /* what you say: two speech bubbles, one tool in each, no sentence. Wrapper (pops) > paper bubble + its tail */
+    .s07-b { position: absolute; top: 986px; width: 278px; height: 242px; opacity: 0; }
+    #s07-b1 { left: 350px; transform-origin: 100% 90%; }
+    #s07-b2 { left: 60px; transform-origin: 100% 90%; }
+    .s07-bub { left: 0; top: 0; width: 278px; height: 242px; border-radius: 40px 40px 10px 40px; }
+    .s07-tail { position: absolute; bottom: 8px; right: -32px; width: 38px; height: 54px; }
+    .s07-dots { position: absolute; left: 34px; top: 78px; width: 210px; height: 84px; }
+    .s07-brand { position: absolute; left: 0; top: 0; width: 278px; height: 242px; opacity: 0; }
+    .s07-tile { position: absolute; left: 64px; top: 14px; width: 150px; height: 150px; border-radius: 34px; border: 5px solid var(--ink); box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.4); }
+    .s07-tile svg { position: absolute; left: 15px; top: 15px; width: 110px; height: 110px; }
+    .s07-name { position: absolute; left: 0; right: 0; top: 170px; text-align: center; direction: ltr; font-family: "Rubik", sans-serif; font-weight: 800; font-size: 48px; line-height: 60px; }
+    /* "وما أشوف": the chart, a red line dead flat on its floor; the dashes are the climb he was told about */
+    #s07-res { left: 60px; top: 1256px; width: 278px; height: 206px; opacity: 0; }
+    #s07-flat { opacity: 0; fill: none; stroke: var(--red); stroke-width: 12; stroke-linecap: round; }
+    #s07-dot { opacity: 0; }
+    #s07-said path { opacity: 0; fill: none; stroke: rgba(29, 26, 23, 0.42); stroke-width: 8; stroke-linecap: round; }
+    /* "تقوله": the chalk question mark */
+    #s07-q { left: 380px; top: 1262px; width: 220px; height: 200px; text-align: center; font-size: 275px; line-height: 200px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- you, at your desk -->
+    <div id="s07-me" class="stk c-paper">
+      <svg class="art s07-art" viewBox="432 18 316 398">
+        <!-- the office chair -->
+        <rect class="sh" x="478" y="22" width="224" height="262" rx="42" transform="translate(9 8)" />
+        <rect class="fl" x="450" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="690" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="478" y="22" width="224" height="262" rx="42" fill="#5b6472" />
+        <rect x="500" y="44" width="180" height="120" rx="28" fill="#6f7888" />
+        <g id="s07-emp">
+        <path class="sh" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" transform="translate(9 0)" />
+        <path class="fl" fill="#7fb2d6" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+        <path class="fl" fill="#f1c9a5" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+        <path class="fl s07-th" fill="#fbf7ec" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+        <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+          <circle class="fl s07-hf" cx="128" cy="122" r="44" fill="#f1c9a5" />
+          <path class="fl s07-hf" fill="#5a3a22" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+          <!-- talking -->
+          <g id="s07-f1">
+            <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" />
+            <circle cx="113" cy="129" r="4.5" fill="#1d1a17" /><circle cx="143" cy="129" r="4.5" fill="#1d1a17" />
+            <path class="ln s07-ft" d="M100 111q9 -5 18 -2M156 111q-9 -5 -18 -2" />
+            <path class="fl s07-ft" fill="#7a2f22" d="M116 147h24q-2 12 -12 12t-12 -12z" />
+          </g>
+          <!-- "وما أشوف": not impressed -->
+          <g id="s07-f2">
+            <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" />
+            <path d="M102 128a10 10 0 0 1 20 0zM134 128a10 10 0 0 1 20 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="2.4" stroke-linejoin="round" />
+            <circle cx="110" cy="132" r="4" fill="#1d1a17" /><circle cx="142" cy="132" r="4" fill="#1d1a17" />
+            <path class="ln s07-ft" d="M100 114h20M136 108l20 3" />
+            <path class="ln s07-ft" d="M116 153q12 -5 24 3" />
+          </g>
+        </g>
+        </g>
+        <!-- the desk (it runs off both sides of the sticker) and the nameplate "أنت" -->
+        <rect class="fl" x="268" y="284" width="520" height="128" fill="#b9793f" />
+        <rect class="fl" x="250" y="262" width="556" height="28" rx="9" fill="#d49a5b" />
+        <rect class="sh" x="488" y="304" width="204" height="94" rx="12" transform="translate(6 6)" />
+        <rect class="fl" x="488" y="304" width="204" height="94" rx="12" fill="#fbf7ec" />
+        <text x="590" y="379" text-anchor="middle" font-family="Lalezar" font-size="80" fill="#1d1a17">أنت</text>
+        <path class="ln" d="M410 412h360" />
+      </svg>
+    </div>
+
+    <!-- bubble 1 (beside you): ChatGPT -->
+    <div id="s07-b1" class="s07-b">
+      <div class="stk c-butter s07-bub"></div>
+      <svg class="s07-tail" viewBox="0 0 38 54" data-layout-ignore>
+        <path fill="rgba(0,0,0,.5)" d="M10 12L38 54L10 46z" />
+        <path fill="#f7e29b" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M2 0L30 42L2 36" />
+      </svg>
+      <svg id="s07-dots1" class="s07-dots" viewBox="0 0 210 84">
+        <circle id="s07-d1" cx="33" cy="46" r="21" fill="#1d1a17" /><circle id="s07-d2" cx="105" cy="46" r="21" fill="#1d1a17" /><circle id="s07-d3" cx="177" cy="46" r="21" fill="#1d1a17" />
+      </svg>
+      <div id="s07-cg" class="s07-brand">
+        <div class="s07-tile" style="background: #74aa9c"><svg viewBox="0 0 24 24"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg></div>
+        <div class="s07-name">ChatGPT</div>
+      </div>
+    </div>
+
+    <!-- bubble 2 (left, chained to the first): Gemini -->
+    <div id="s07-b2" class="s07-b">
+      <div class="stk c-butter s07-bub"></div>
+      <svg class="s07-tail" viewBox="0 0 38 54" data-layout-ignore>
+        <path fill="rgba(0,0,0,.5)" d="M10 12L38 54L10 46z" />
+        <path fill="#f7e29b" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M2 0L30 42L2 36" />
+      </svg>
+      <svg id="s07-dots2" class="s07-dots" viewBox="0 0 210 84">
+        <circle id="s07-e1" cx="33" cy="46" r="21" fill="#1d1a17" /><circle id="s07-e2" cx="105" cy="46" r="21" fill="#1d1a17" /><circle id="s07-e3" cx="177" cy="46" r="21" fill="#1d1a17" />
+      </svg>
+      <div id="s07-gm" class="s07-brand">
+        <div class="s07-tile" style="background: #fff"><svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="s07-gg" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#s07-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" /></svg></div>
+        <div class="s07-name">Gemini</div>
+      </div>
+    </div>
+
+    <!-- the chart: no words, no number -->
+    <div id="s07-res" class="stk c-sky">
+      <svg class="art" viewBox="22 12 290 200">
+        <g stroke="rgba(29,26,23,.2)" stroke-width="3" stroke-dasharray="9 11" fill="none">
+          <path d="M46 146H292" /><path d="M46 106H292" /><path d="M46 66H292" />
+        </g>
+        <path class="ln" d="M42 26V190H300" />
+        <path class="ln" d="M32 38L42 24L52 38" /><path class="ln" d="M288 180L302 190L288 200" />
+        <path class="ln" stroke-width="4" d="M32 146h10M32 106h10M32 66h10M104 190v10M166 190v10M228 190v10" />
+        <g id="s07-said" data-layout-ignore>
+          <path d="M70 150L98 136" /><path d="M118 126L146 112" /><path d="M166 102L194 88" /><path d="M214 78L242 64" /><path d="M262 54L290 40" />
+        </g>
+        <path id="s07-flat" d="M56 174H270" />
+        <circle id="s07-dot" class="fl" cx="270" cy="174" r="14" fill="#e5402a" />
+      </svg>
+    </div>
+    <div id="s07-q" class="chalk" data-layout-allow-overlap>؟</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: وأدري 0.17 · إنك 0.32 · بتقول 0.48 · أنا 0.81 · أستعمل 1.05 · ChatGPT 1.50 · أنا 2.09 · أستعمل 2.29 · Gemini 2.72
+      //       وما 3.40 · أشوف 3.54 · الكلام 3.78 · اللي 4.06 · أنت 4.17 · قاعد 4.24 · تقوله 4.43
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      const bounce = function (ids, t, lift, dur, gap) {
+        ids.forEach(function (d, i) { tl.fromTo(d, { y: 0 }, { keyframes: [{ y: -lift }, { y: 0 }], duration: dur, ease: "sine.inOut" }, t + i * gap); });
+      };
+      // this scene follows a TALL close-up: the footage is over the top of the board on the first frame only, so you are in from 0.045 s
+      // (the first clear frame) and the board is never bare. "وأدري إنك": you, large, on the right
+      show("#s07-me", 0.045);
+      tl.fromTo("#s07-me", { scale: 0.7, rotation: -5 }, { scale: 1, rotation: 0, duration: 0.22, ease: "back.out(1.7)" }, 0.045);
+      // "بتقول": your first bubble, typing
+      K.pop(tl, "#s07-b1", 0.3, { from: 6, rot: 1.5, dur: 0.3, ease: "back.out(1.3)" });
+      bounce(["#s07-d1", "#s07-d2", "#s07-d3"], 0.5, 22, 0.24, 0.06);
+      bounce(["#s07-d1", "#s07-d2", "#s07-d3"], 0.84, 22, 0.24, 0.06);
+      bounce(["#s07-d1", "#s07-d2", "#s07-d3"], 1.12, 22, 0.24, 0.06);
+      // "ChatGPT": its mark, large
+      tl.to("#s07-dots1", { opacity: 0, duration: 0.05 }, 1.44);
+      K.pop(tl, "#s07-cg", 1.46, { from: -8, dur: 0.36, ease: "back.out(2.2)" });
+      // "أنا أستعمل" again: the second bubble, typing; "Gemini": its mark
+      K.pop(tl, "#s07-b2", 2.03, { from: -6, rot: -1.5, dur: 0.3, ease: "back.out(1.3)" });
+      bounce(["#s07-e1", "#s07-e2", "#s07-e3"], 2.2, 22, 0.24, 0.06);
+      bounce(["#s07-e1", "#s07-e2", "#s07-e3"], 2.44, 22, 0.24, 0.06);
+      tl.to("#s07-dots2", { opacity: 0, duration: 0.05 }, 2.66);
+      K.pop(tl, "#s07-gm", 2.68, { from: 8, dur: 0.36, ease: "back.out(2.2)" });
+      // "وما أشوف": the chart slides in and its red line runs dead flat; your face drops
+      K.slide(tl, "#s07-res", 3.3, { x: -120, y: 0, rot: -1.5, from: -5, dur: 0.32 });
+      show("#s07-flat", 3.46); K.draw(tl, "#s07-flat", 3.46, 0.32, "none");
+      tl.to("#s07-f1", { opacity: 0, duration: 0.02 }, 3.52); show("#s07-f2", 3.52);
+      K.shake(tl, "#s07-emp", 3.54, 5);
+      tl.fromTo("#s07-dot", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.5)" }, 3.76);
+      // "اللي أنت قاعد": the climb he was told about, dash by dash
+      gsap.utils.toArray("#s07-said path").forEach(function (d, i) { show(d, 4.04 + i * 0.07); });
+      // "تقوله": the question mark lands
+      K.stamp(tl, "#s07-q", 4.27, { rot: 8, fromScale: 2, shake: "#s07-me", amp: 7 });
+      // leave
+      const LEN = 5;
+      K.out(tl, "#s07-b1", LEN - 0.22, { y: -30, rot: 1.5 }).out(tl, "#s07-b2", LEN - 0.22, { y: -30, rot: -1.5 }).out(tl, "#s07-me", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s07-res", LEN - 0.22, { y: 50, rot: -1.5 }).out(tl, "#s07-q", LEN - 0.22, { y: 50, rot: 8 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

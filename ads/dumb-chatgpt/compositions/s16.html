@@ -1,0 +1,234 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the seat unit of s15 (sheet of 50 seats, red chalk frame, padlock, the red "50" stamped over it) is on the board at frame 0 exactly as
+       s15 leaves it. It moves as ONE unit (the "50" never stands alone), steps down out of the way of the recap row and leaves before the button lands. */
+    #s16-seats { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 558px 1222px; }
+    #s16-grid { left: 116px; top: 1004px; width: 884px; height: 436px; --c: var(--paper); }
+    #s16-frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s16-lock { position: absolute; left: 60px; top: 1171px; width: 84px; height: 102px; }
+    #s16-numw { position: absolute; left: 362px; top: 1117px; width: 392px; height: 210px; }
+    #s16-red, #s16-ink, #s16-sh { position: absolute; left: 0; top: 0; width: 392px; height: 210px; text-align: center; font-size: 246px; line-height: 210px; white-space: nowrap; paint-order: stroke fill; }
+    #s16-red { color: var(--red); -webkit-text-stroke: 14px var(--chalk); }
+    #s16-ink { color: var(--ink); -webkit-text-stroke: 27px var(--ink); } /* the die-cut number's ink edge: it lands on paper, so chalk alone would not part it from the sheet */
+    #s16-sh { left: 10px; top: 12px; color: #000; -webkit-text-stroke: 27px #000; opacity: 0.5; } /* the hard drop shadow, as its own layer under the outline */
+    /* recap row, right to left, in his own words from earlier in the film: the course and its length (s09), the guarantee (s12), the free session (s14).
+       Every label ends left of x 940 (the platform's buttons); only the stopwatch, which is wordless, sits under them */
+    .s16-of { top: 988px; height: 230px; opacity: 0; }
+    .s16-of .lbl { font-size: 52px; line-height: 1.1; }
+    #s16-o1 { left: 680px; width: 340px; --c: var(--sky); }
+    #s16-o1-t { position: absolute; left: 6px; top: 50px; width: 170px; text-align: center; font-size: 54px; line-height: 1.12; white-space: nowrap; }
+    #s16-o1-t span { display: block; }
+    #s16-o2 { left: 394px; width: 270px; --c: var(--paper); }
+    #s16-o3 { left: 60px; width: 318px; --c: var(--lav); }
+    #s16-sw-sec { opacity: 0; }
+    /* the call to action, the one red idea of this board: a red button as wide as the board, and the way down to the platform's own button */
+    #s16-btn { position: absolute; left: 66px; top: 1236px; width: 940px; height: 130px; opacity: 0; }
+    /* the face takes the press; the word and the chain sit over it in their own layer and hold still while they are read */
+    #s16-btn-face {
+      position: absolute; left: 0; top: 0; width: 940px; height: 130px;
+      border-radius: 42px; background: var(--red); border: 6px solid var(--ink);
+      box-shadow: inset 0 -13px 0 #b02c1a, inset 0 6px 0 #ff6a4d, 0 0 0 5px var(--chalk), 10px 13px 0 5px rgba(0, 0, 0, 0.5);
+    }
+    #s16-btn-lbl {
+      position: absolute; left: 0; top: 0; width: 940px; height: 130px;
+      display: flex; align-items: center; justify-content: center; gap: 26px;
+      font-size: 100px; line-height: 1; color: #fff; text-shadow: 0 5px 0 rgba(0, 0, 0, 0.3); white-space: nowrap;
+    }
+    #s16-btn-lbl span { margin-top: -6px; }
+    /* under the button, one third in from each end: the arrow (its shaft comes out from beneath the button) and the cursor that taps it */
+    #s16-arrow { position: absolute; left: 215px; top: 1331px; opacity: 0; }
+    #s16-marks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s16-marks path { opacity: 0; stroke-width: 8; }
+    #s16-hand { position: absolute; left: 746px; top: 1310px; opacity: 0; }
+    #s16-click { position: absolute; left: 740px; top: 1240px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the seat unit carried over from s15 (same markup, same boxes) -->
+    <div id="s16-seats" data-layout-ignore>
+      <div id="s16-grid" class="stk">
+        <svg class="art" viewBox="0 0 876 428">
+          <defs>
+            <g id="s16-se"><rect x="-23" y="-45" width="46" height="51" rx="12" fill="#e9e3d2" stroke="#1d1a17" stroke-width="5" /><rect x="-31" y="0" width="62" height="28" rx="11" fill="#e9e3d2" stroke="#1d1a17" stroke-width="5" /></g>
+          </defs>
+          <use href="#s16-se" x="816" y="58" /><use href="#s16-se" x="732" y="58" /><use href="#s16-se" x="648" y="58" /><use href="#s16-se" x="564" y="58" /><use href="#s16-se" x="480" y="58" /><use href="#s16-se" x="396" y="58" /><use href="#s16-se" x="312" y="58" /><use href="#s16-se" x="228" y="58" /><use href="#s16-se" x="144" y="58" /><use href="#s16-se" x="60" y="58" />
+          <use href="#s16-se" x="816" y="140" /><use href="#s16-se" x="732" y="140" /><use href="#s16-se" x="648" y="140" /><use href="#s16-se" x="564" y="140" /><use href="#s16-se" x="480" y="140" /><use href="#s16-se" x="396" y="140" /><use href="#s16-se" x="312" y="140" /><use href="#s16-se" x="228" y="140" /><use href="#s16-se" x="144" y="140" /><use href="#s16-se" x="60" y="140" />
+          <use href="#s16-se" x="816" y="222" /><use href="#s16-se" x="732" y="222" /><use href="#s16-se" x="648" y="222" /><use href="#s16-se" x="564" y="222" /><use href="#s16-se" x="480" y="222" /><use href="#s16-se" x="396" y="222" /><use href="#s16-se" x="312" y="222" /><use href="#s16-se" x="228" y="222" /><use href="#s16-se" x="144" y="222" /><use href="#s16-se" x="60" y="222" />
+          <use href="#s16-se" x="816" y="304" /><use href="#s16-se" x="732" y="304" /><use href="#s16-se" x="648" y="304" /><use href="#s16-se" x="564" y="304" /><use href="#s16-se" x="480" y="304" /><use href="#s16-se" x="396" y="304" /><use href="#s16-se" x="312" y="304" /><use href="#s16-se" x="228" y="304" /><use href="#s16-se" x="144" y="304" /><use href="#s16-se" x="60" y="304" />
+          <use href="#s16-se" x="816" y="386" /><use href="#s16-se" x="732" y="386" /><use href="#s16-se" x="648" y="386" /><use href="#s16-se" x="564" y="386" /><use href="#s16-se" x="480" y="386" /><use href="#s16-se" x="396" y="386" /><use href="#s16-se" x="312" y="386" /><use href="#s16-se" x="228" y="386" /><use href="#s16-se" x="144" y="386" /><use href="#s16-se" x="60" y="386" />
+        </svg>
+      </div>
+      <svg id="s16-frame" viewBox="0 0 1080 1920">
+        <path d="M1014 1222V1020A30 30 0 0 0 984 990H132A30 30 0 0 0 102 1020V1222" fill="none" stroke="#e5402a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1014 1222V1424A30 30 0 0 1 984 1454H132A30 30 0 0 1 102 1424V1222" fill="none" stroke="#e5402a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <svg id="s16-lock" viewBox="0 0 96 116">
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <rect x="14" y="50" width="68" height="56" rx="13" fill="#000" stroke="#000" stroke-width="10" opacity=".5" transform="translate(5 6)" />
+          <path d="M29 54V36a19 19 0 0 1 38 0V54" fill="none" stroke="#f6f0df" stroke-width="24" />
+          <rect x="14" y="50" width="68" height="56" rx="13" fill="#f6f0df" stroke="#f6f0df" stroke-width="14" />
+          <path d="M29 54V36a19 19 0 0 1 38 0V54" fill="none" stroke="#1d1a17" stroke-width="16" />
+          <path d="M29 54V36a19 19 0 0 1 38 0V54" fill="none" stroke="#c9ced6" stroke-width="7" />
+          <rect x="14" y="50" width="68" height="56" rx="13" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+          <path d="M25 63h16" fill="none" stroke="#f58a78" stroke-width="5" />
+          <circle cx="48" cy="74" r="8" fill="#1d1a17" /><path d="M48 76v14" fill="none" stroke="#1d1a17" stroke-width="7" />
+        </g>
+      </svg>
+      <div id="s16-numw"><div id="s16-sh" class="num" aria-hidden="true">50</div><div id="s16-ink" class="num" aria-hidden="true">50</div><div id="s16-red" class="num">50</div></div>
+    </div>
+
+    <!-- "كورس ساعتين": the name of what is sold, beside the stopwatch of s09 (its hand sweeping 2 of the 12 hours). The words sit on the left
+         of the sticker, clear of the platform's buttons; the stopwatch is wordless and may sit under them -->
+    <div id="s16-o1" class="stk s16-of">
+      <svg class="art" viewBox="0 0 332 222">
+        <g transform="translate(258 124) scale(1.1)">
+          <g class="sh" transform="translate(6 7)"><circle r="58" /><rect x="-16" y="-86" width="32" height="20" rx="6" /></g>
+          <rect class="fl" x="-8" y="-77" width="16" height="20" rx="4" fill="#3f4352" transform="rotate(-38)" />
+          <rect class="fl" x="-8" y="-77" width="16" height="20" rx="4" fill="#3f4352" transform="rotate(38)" />
+          <rect class="fl" x="-8" y="-72" width="16" height="18" fill="#cfcabb" />
+          <rect class="fl" x="-16" y="-86" width="32" height="20" rx="6" fill="#f7e29b" />
+          <circle class="fl" r="58" fill="#9ed8cb" />
+          <path d="M-47.9 -17.5A51 51 0 0 1 -17.5 -47.9" fill="none" stroke="#d9f2ec" stroke-width="5" stroke-linecap="round" />
+          <circle r="44" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+          <path id="s16-sw-sec" d="M0 -20A20 20 0 0 1 17.32 -10" fill="none" stroke="#4fb3a0" stroke-width="40" />
+          <g fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round">
+            <path d="M0 -40V-32" /><path d="M0 -40V-35" transform="rotate(30)" /><path d="M0 -40V-35" transform="rotate(60)" /><path d="M0 -40V-32" transform="rotate(90)" />
+            <path d="M0 -40V-35" transform="rotate(120)" /><path d="M0 -40V-35" transform="rotate(150)" /><path d="M0 -40V-32" transform="rotate(180)" /><path d="M0 -40V-35" transform="rotate(210)" />
+            <path d="M0 -40V-35" transform="rotate(240)" /><path d="M0 -40V-32" transform="rotate(270)" /><path d="M0 -40V-35" transform="rotate(300)" /><path d="M0 -40V-35" transform="rotate(330)" />
+          </g>
+          <g id="s16-sw-hand"><path d="M0 6V-30" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" /></g>
+          <circle r="6" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+        </g>
+      </svg>
+      <div id="s16-o1-t" dir="rtl"><span>كورس</span><span>ساعتين</span></div>
+    </div>
+
+    <!-- "ضمان ذهبي": the gold seal of s12, small (scalloped rosette, ring, shield with a tick, ribbons) -->
+    <div id="s16-o2" class="stk s16-of">
+      <svg class="art" viewBox="0 0 270 230">
+        <g transform="translate(135 82) scale(0.34)" stroke-linejoin="round" stroke-linecap="round">
+          <path class="sh" transform="translate(18 21)" d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1L118 226L74 204L34 228L24 190A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -24 190L-34 228L-74 204L-118 226L-125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" />
+          <path d="M-100 120L-118 226L-74 204L-34 228L-24 120Z" fill="#e09a1a" stroke="#1d1a17" stroke-width="14" />
+          <path d="M24 120L34 228L74 204L118 226L100 120Z" fill="#e09a1a" stroke="#1d1a17" stroke-width="14" />
+          <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="14" />
+          <circle r="170" fill="#e09a1a" stroke="#1d1a17" stroke-width="11" />
+          <circle r="139" fill="none" stroke="#fbf7ec" stroke-width="17" stroke-dasharray="0.1 48.42" />
+          <circle r="108" fill="#fbf7ec" stroke="#1d1a17" stroke-width="12" />
+          <g transform="scale(1.7)">
+            <path d="M0 -46L38 -32V0C38 26 20 42 0 50C-20 42 -38 26 -38 0V-32Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="8" />
+            <path d="M-18 0L-5 13L19 -15" fill="none" stroke="#1d1a17" stroke-width="11" />
+          </g>
+        </g>
+      </svg>
+      <div class="lbl" dir="rtl">ضمان ذهبي</div>
+    </div>
+
+    <!-- "جلسة مجانية": the gold ticket of s14, small (stub with star and barcode) -->
+    <div id="s16-o3" class="stk s16-of">
+      <svg class="art" viewBox="0 0 318 230">
+        <g transform="translate(27 8) scale(0.4)" stroke-linejoin="round" stroke-linecap="round">
+          <path class="sh" transform="translate(16 19)" d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" />
+          <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" />
+          <path d="M500 24A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 500 352Z" fill="#e09a1a" />
+          <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="none" stroke="#1d1a17" stroke-width="13" />
+          <path d="M500 40V340" fill="none" stroke="#1d1a17" stroke-width="12" stroke-dasharray="0.1 27" />
+          <rect x="40" y="38" width="430" height="300" rx="16" fill="none" stroke="#fff3c4" stroke-width="10" stroke-dasharray="0.1 24" />
+          <path transform="translate(255 196) scale(4.6) translate(-64 -51)" d="M64.0 28.0L70.3 43.3L86.8 44.6L74.3 55.3L78.1 71.4L64.0 62.8L49.9 71.4L53.7 55.3L41.2 44.6L57.7 43.3Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="2.6" />
+          <path transform="translate(570 108) scale(1.9) translate(-64 -51)" d="M64.0 28.0L70.3 43.3L86.8 44.6L74.3 55.3L78.1 71.4L64.0 62.8L49.9 71.4L53.7 55.3L41.2 44.6L57.7 43.3Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+          <g fill="#1d1a17" transform="translate(570 250) scale(1.7) translate(-62.5 -165)"><rect x="34" y="146" width="6" height="38" /><rect x="45" y="146" width="4" height="38" /><rect x="54" y="146" width="8" height="38" /><rect x="67" y="146" width="4" height="38" /><rect x="76" y="146" width="6" height="38" /><rect x="86" y="146" width="5" height="38" /></g>
+        </g>
+      </svg>
+      <div class="lbl" dir="rtl">جلسة مجانية</div>
+    </div>
+
+    <!-- "وحياكم": thick red arrow, from under the button down to where the platform's own button is -->
+    <svg id="s16-arrow" width="150" height="164" viewBox="0 0 174 190" data-layout-ignore>
+      <g opacity=".5" transform="translate(10 12)"><path d="M60 16V96H22L86 174L150 96H112V16Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" /></g>
+      <path d="M60 16V96H22L86 174L150 96H112V16Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <path d="M60 16V96H22L86 174L150 96H112V16Z" fill="#e5402a" stroke="#1d1a17" stroke-width="7" stroke-linejoin="round" />
+      <path d="M75 30V98" fill="none" stroke="#f58a78" stroke-width="8" stroke-linecap="round" />
+    </svg>
+    <!-- "الله": chalk marks either side of the arrow -->
+    <svg id="s16-marks" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="chalk-line" d="M196 1418L170 1392" /><path class="chalk-line" d="M184 1464H150" /><path class="chalk-line" d="M384 1418L410 1392" /><path class="chalk-line" d="M396 1464H430" />
+    </svg>
+    <!-- "الرابط": the red button, a chain link and his word -->
+    <div id="s16-btn">
+     <div id="s16-btn-face" data-layout-ignore></div>
+     <div id="s16-btn-lbl" dir="rtl">
+      <svg width="88" height="88" viewBox="-37 -37 74 74"><g transform="rotate(-45)" fill="none" stroke-linecap="round">
+        <rect x="-30" y="-12" width="36" height="24" rx="12" stroke="#1d1a17" stroke-width="15" /><rect x="-6" y="-12" width="36" height="24" rx="12" stroke="#1d1a17" stroke-width="15" />
+        <rect x="-30" y="-12" width="36" height="24" rx="12" stroke="#fff" stroke-width="8" /><rect x="-6" y="-12" width="36" height="24" rx="12" stroke="#fff" stroke-width="8" />
+        <path d="M-6 0a12 12 0 0 1 12 -12" stroke="#1d1a17" stroke-width="15" /><path d="M-6 0a12 12 0 0 1 12 -12" stroke="#fff" stroke-width="8" />
+      </g></svg>
+      <span>الرابط</span>
+     </div>
+    </div>
+    <svg id="s16-click" data-layout-ignore width="120" height="120" viewBox="-60 -60 120 120"><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round" /></svg>
+    <!-- hand cursor: fingertip at (54, 6) of this svg; it taps the button one third in from its right end, clear of the word, the chain and the platform's buttons, and stays on it -->
+    <svg id="s16-hand" data-layout-ignore width="150" height="190" viewBox="0 0 150 190">
+      <defs>
+        <g id="s16-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+        </g>
+      </defs>
+      <use href="#s16-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s16-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s16-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: لحقوا 0.04 · على 0.29 · العرض 0.41 · شيّك 0.96 · الرابط 1.18 · وحياكم 1.78 · الله 2.17   (speech ends at about 2.73)
+      // final scene of the film (4.333 s): no exit. All is landed by 2.3 s; the silent hold has a second tap (3.0) and two jabs of the arrow
+      // (3.3, 3.9); nothing moves after 4.0 s and nothing that is read moves at all once it has landed.
+      const hold = function (sel, rot) { tl.fromTo(sel, { rotation: rot }, { rotation: rot, duration: 0.01 }, 0); };
+      // frame 0 = the last frame of s15: sheet, red frame, padlock and "50" in the same boxes and tilts
+      hold("#s16-grid", 0.4); hold("#s16-lock", -4); hold("#s16-numw", -3);
+      // "لحقوا": the whole seat unit steps down, small, and leaves the top row to the recap
+      tl.fromTo("#s16-seats", { x: 0, y: 0, scale: 1, opacity: 1 }, { x: -18, y: 146, scale: 0.42, opacity: 1, duration: 0.24, ease: "power2.inOut" }, 0.03);
+      // "على العرض": what he offered, right to left as he said it; the ticket of the offer lands on "العرض"
+      K.pop(tl, "#s16-o1", 0.19, { rot: 1.2, from: -8, dur: 0.34 });
+      K.pop(tl, "#s16-o2", 0.28, { rot: -1.5, from: 8, dur: 0.34 });
+      K.pop(tl, "#s16-o3", 0.37, { rot: 1, from: -6, dur: 0.36 });
+      // the stopwatch hand runs its two hours
+      tl.fromTo("#s16-sw-hand", { rotation: 0, svgOrigin: "0 0" }, { rotation: 60, duration: 0.3, ease: "power2.inOut" }, 0.5);
+      tl.fromTo("#s16-sw-sec", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.5);
+      K.draw(tl, "#s16-sw-sec", 0.5, 0.3, "power2.inOut");
+      // "شيّك": the seat unit goes, as one, and makes room for ...
+      tl.to("#s16-seats", { y: 210, scale: 0.28, opacity: 0, duration: 0.18, ease: "power2.in" }, 0.9);
+      // ... "الرابط": the red button lands
+      K.pop(tl, "#s16-btn", 1.14, { rot: -0.6, from: -5, dur: 0.34 });
+      // the cursor comes up and taps it
+      const tap = function (t) {
+        tl.fromTo("#s16-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, t);
+        tl.fromTo("#s16-btn-face", { scaleX: 1, scaleY: 1, y: 0 }, { keyframes: [{ scaleX: 1.03, scaleY: 0.86, y: 9, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, y: 0, duration: 0.28, ease: "back.out(3)" }], immediateRender: false }, t + 0.02);
+        tl.fromTo("#s16-click", { scale: 0.4, opacity: 0, transformOrigin: "50% 58%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.12 }, { scale: 1.35, opacity: 0, duration: 0.18 }], ease: "power1.out", immediateRender: false }, t + 0.04);
+      };
+      K.slide(tl, "#s16-hand", 1.3, { x: 60, y: 190, dur: 0.22, ease: "power3.out" });
+      tap(1.5);
+      // "وحياكم": the arrow drops out from under the button, pointing down; "الله": chalk marks beside it
+      K.slide(tl, "#s16-arrow", 1.74, { y: -90, dur: 0.32, ease: "back.out(2.2)" });
+      tl.fromTo("#s16-marks path", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.13);
+      K.draw(tl, "#s16-marks path", 2.13, 0.18);
+      // the silent hold after the speech: one more tap, then the arrow jabs down twice (each jab hits 0.24 s after it starts). Then the board is still.
+      const jab = function (t) {
+        tl.to("#s16-arrow", { keyframes: [{ y: -20, duration: 0.14, ease: "power2.out" }, { y: 4, duration: 0.1, ease: "power2.in" }, { y: 0, duration: 0.1, ease: "power1.out" }] }, t);
+      };
+      tap(2.98);
+      jab(3.06);
+      jab(3.66);
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,125 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* a till receipt: header with the two tools and the payer, printed lines, the total, a barcode, a torn edge */
+    .s04-rc { position: absolute; top: 990px; width: 370px; height: 490px; opacity: 0; }
+    /* your receipt stops at frame x 952 and its header and total end left of 940: the platform's buttons cover the board's right edge */
+    #s04-r1 { left: 582px; }
+    #s04-r2 { left: 68px; }
+    .s04-paper { position: absolute; left: 0; top: 0; width: 370px; height: 490px; filter: url(#kwob1); }
+    .s04-paper .s04-it path { fill: none; stroke: #1d1a17; stroke-width: 6; stroke-linecap: round; opacity: 0; }
+    .s04-paper .s04-dash { fill: none; stroke: #1d1a17; stroke-width: 3.5; stroke-dasharray: 10 9; stroke-linecap: round; }
+    .s04-who { position: absolute; right: 28px; top: 12px; font-size: 78px; line-height: 92px; white-space: nowrap; color: var(--ink); }
+    .s04-amt {
+      position: absolute; left: 0; top: 218px; width: 370px; height: 180px; direction: ltr; text-align: center; white-space: nowrap;
+      font-size: 160px; line-height: 180px; letter-spacing: -3px; color: var(--ink); opacity: 0;
+    }
+    /* "no difference" */
+    #s04-eq { position: absolute; left: 430px; top: 1166px; width: 160px; height: 150px; }
+    #s04-eq path { fill: none; stroke-width: 26; stroke-linecap: round; opacity: 0; }
+    /* the place kept for their receipt: a wordless dashed chalk outline, on the board from the first frame */
+    #s04-ghost { position: absolute; left: 68px; top: 990px; width: 370px; height: 490px; }
+    #s04-ghost use, #s04-ghost path { fill: none; stroke: #f6f0df; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18 16; opacity: 0.6; }
+    #s04-ghost path { stroke-width: 5; opacity: 0.35; }
+    #s04-eq .s04-eqs { stroke: rgba(0, 0, 0, 0.45); }
+    #s04-eq .s04-eql { stroke: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- shared drawings: the receipt paper and the two tool marks -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <linearGradient id="s04-gg" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+      </linearGradient>
+      <path id="s04-edge" d="M17 5H353a12 12 0 0 1 12 12V466l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16V17a12 12 0 0 1 12 -12z" />
+      <g id="s04-marks">
+        <rect x="24" y="24" width="66" height="66" rx="17" fill="#74aa9c" stroke="#1d1a17" stroke-width="4" />
+        <path transform="translate(35 35) scale(1.8333)" fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+        <rect x="102" y="24" width="66" height="66" rx="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+        <path transform="translate(114 36) scale(1.75)" fill="url(#s04-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      </g>
+      <g id="s04-code" fill="#1d1a17">
+        <rect x="92" y="412" width="6" height="36" /><rect x="104" y="412" width="12" height="36" /><rect x="122" y="412" width="4" height="36" /><rect x="132" y="412" width="8" height="36" /><rect x="146" y="412" width="4" height="36" />
+        <rect x="156" y="412" width="14" height="36" /><rect x="176" y="412" width="6" height="36" /><rect x="188" y="412" width="4" height="36" /><rect x="198" y="412" width="10" height="36" /><rect x="214" y="412" width="4" height="36" />
+        <rect x="224" y="412" width="12" height="36" /><rect x="242" y="412" width="6" height="36" /><rect x="254" y="412" width="4" height="36" /><rect x="264" y="412" width="14" height="36" />
+      </g>
+    </defs></svg>
+
+    <!-- their receipt's place, held by a dashed outline until the receipt lands in it -->
+    <svg id="s04-ghost" viewBox="0 0 370 490" data-layout-ignore>
+      <use href="#s04-edge" />
+      <path d="M5 112H365M40 310H330" />
+    </svg>
+
+    <!-- you: on the right, read first -->
+    <div id="s04-r1" class="s04-rc">
+      <svg class="s04-paper" viewBox="0 0 370 490">
+        <use href="#s04-edge" transform="translate(8 10)" fill="rgba(0,0,0,.5)" />
+        <use href="#s04-edge" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <use href="#s04-edge" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M5 112V17a12 12 0 0 1 12 -12H353a12 12 0 0 1 12 12V112z" fill="#f8cdb9" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <use href="#s04-marks" />
+        <g class="s04-it"><path id="s04-i1" d="M340 146H176" /><path id="s04-i2" d="M96 146H30" /><path id="s04-i3" d="M340 180H222" /><path id="s04-i4" d="M96 180H30" /></g>
+        <path class="s04-dash" d="M24 212H346" />
+        <use href="#s04-code" />
+      </svg>
+      <div class="s04-who">أنت</div>
+      <div id="s04-a1" class="s04-amt num">$20</div>
+    </div>
+
+    <!-- them: same tools, same bill -->
+    <div id="s04-r2" class="s04-rc">
+      <svg class="s04-paper" viewBox="0 0 370 490">
+        <use href="#s04-edge" transform="translate(8 10)" fill="rgba(0,0,0,.5)" />
+        <use href="#s04-edge" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <use href="#s04-edge" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M5 112V17a12 12 0 0 1 12 -12H353a12 12 0 0 1 12 12V112z" fill="#bfe5c6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <use href="#s04-marks" />
+        <g class="s04-it"><path id="s04-i5" d="M340 146H176" /><path id="s04-i6" d="M96 146H30" /><path id="s04-i7" d="M340 180H222" /><path id="s04-i8" d="M96 180H30" /></g>
+        <path class="s04-dash" d="M24 212H346" />
+        <use href="#s04-code" />
+      </svg>
+      <div class="s04-who">هم</div>
+      <div id="s04-a2" class="s04-amt num">$20</div>
+    </div>
+
+    <svg id="s04-eq" viewBox="0 0 160 150" data-layout-ignore>
+      <path id="s04-e1s" class="s04-eqs" d="M34 48H126" /><path id="s04-e1" class="s04-eql" d="M34 40H126" />
+      <path id="s04-e2s" class="s04-eqs" d="M34 118H126" /><path id="s04-e2" class="s04-eql" d="M34 110H126" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: أنت 0.06 · تدفع 0.18 · 20 0.66 · دولار 0.92 · وهم 1.40 · برضو 1.71 · يدفعون 1.97 · 20 2.36 · دولار 2.56 · ما 3.01 · في 3.16 · فرق 3.25
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      const print = function (ids, t) {
+        ids.forEach(function (id, i) { show(id, t + i * 0.07); K.draw(tl, id, t + i * 0.07, 0.14, "none"); });
+      };
+      // frame 0: the left half is not empty; a dashed outline waits where their receipt will land
+      tl.fromTo("#s04-ghost", { opacity: 1, rotation: -2 }, { opacity: 1, rotation: -2, duration: 0.01 }, 0);
+      // "أنت تدفع": your receipt, its lines print
+      K.pop(tl, "#s04-r1", 0.02, { rot: 2, from: -6, dur: 0.34 });
+      print(["#s04-i1", "#s04-i2", "#s04-i3", "#s04-i4"], 0.2);
+      // "20": the total hits
+      K.stamp(tl, "#s04-a1", 0.52, { rot: -4, fromScale: 2.2, shake: "#s04-r1", amp: 8 });
+      // "وهم برضو يدفعون": their receipt, the same lines
+      K.pop(tl, "#s04-r2", 1.36, { rot: -2, from: 6, dur: 0.34 });
+      tl.to("#s04-ghost", { opacity: 0, duration: 0.1 }, 1.5); // the receipt has landed in its outline
+      print(["#s04-i5", "#s04-i6", "#s04-i7", "#s04-i8"], 1.73);
+      // "20": the same total
+      K.stamp(tl, "#s04-a2", 2.22, { rot: -4, fromScale: 2.2, shake: "#s04-r2", amp: 8 });
+      // "ما في فرق": the two bars of "=" between them
+      show("#s04-e1s, #s04-e1", 2.97); K.draw(tl, "#s04-e1s, #s04-e1", 2.97, 0.13, "power2.out");
+      show("#s04-e2s, #s04-e2", 3.11); K.draw(tl, "#s04-e2s, #s04-e2", 3.11, 0.13, "power2.out");
+      // leave: your receipt and the "=" go; their receipt holds still to the last frame (s05 opens on it, same place, size and tilt)
+      const LEN = 3.628;
+      K.out(tl, "#s04-r1", LEN - 0.22, { y: 60, rot: 2 }).out(tl, "#s04-eq", LEN - 0.22);
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

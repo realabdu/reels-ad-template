@@ -1,0 +1,76 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* everything lives in the band above the caption plate (x 30-1050, y 66-268), wordless, read right to left:
+       the AI chip takes a red X (not the threat) -> an empty dashed bust with a question mark (then who?) */
+    #s02-chip { position: absolute; left: 500px; top: 66px; width: 200px; height: 200px; opacity: 0; }
+    #s02-x { position: absolute; left: 632px; top: 62px; width: 112px; height: 112px; opacity: 0; }
+    #s02-ticks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s02-ticks path { opacity: 0; stroke-width: 8; }
+    /* "ولكن": who, then? an empty dashed bust */
+    #s02-slot { position: absolute; left: 296px; top: 68px; width: 160px; height: 200px; opacity: 0; }
+    #s02-q { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the AI chip with a face (the chip of s01), die-cut -->
+    <svg id="s02-chip" class="art" viewBox="-112 -112 224 224">
+      <g opacity=".5" transform="translate(8 10)" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="19" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+        <rect x="-82" y="-82" width="164" height="164" rx="30" stroke-width="18" />
+      </g>
+      <g fill="#f6f0df" stroke="#f6f0df" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="19" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+        <rect x="-82" y="-82" width="164" height="164" rx="30" stroke-width="18" />
+      </g>
+      <path class="ln" style="stroke-width: 7" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+      <rect class="fl" x="-82" y="-82" width="164" height="164" rx="30" fill="#d3c8f4" style="stroke-width: 6" />
+      <text data-layout-allow-safe-zone x="0" y="-22" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="46" fill="#1d1a17">AI</text>
+      <circle cx="-31" cy="16" r="13" fill="#1d1a17" /><circle cx="31" cy="16" r="13" fill="#1d1a17" />
+      <path class="ln" style="stroke-width: 6" d="M-27 44q27 21 54 0" />
+    </svg>
+    <!-- "ما راح يستبدلك": the red X on the chip -->
+    <svg id="s02-x" viewBox="-50 -50 100 100" data-layout-ignore>
+      <circle cx="4" cy="5" r="42" fill="rgba(0,0,0,.45)" />
+      <circle r="42" fill="#fbf7ec" stroke="#e5402a" stroke-width="7" />
+      <path d="M-17 -17L17 17M17 -17L-17 17" fill="none" stroke="#e5402a" stroke-width="12" stroke-linecap="round" />
+    </svg>
+    <svg id="s02-ticks" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="chalk-line" d="M752 82L778 64" /><path class="chalk-line" d="M760 116L794 116" /><path class="chalk-line" d="M752 150L778 168" />
+    </svg>
+
+    <!-- "ولكن": the empty place (someone else will) -->
+    <svg id="s02-slot" viewBox="0 0 160 200">
+      <g fill="rgba(43,44,50,.55)" stroke="#f6f0df" stroke-width="7" stroke-dasharray="14 13" stroke-linecap="round">
+        <path d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" />
+        <circle cx="80" cy="64" r="44" />
+      </g>
+      <g id="s02-q"><text data-layout-allow-safe-zone x="80" y="94" text-anchor="middle" font-family="Lalezar" font-size="84" fill="#f6f0df">؟</text></g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: هو 0.03 · إنه 0.18 · ترى 0.41 · ما 0.67 · راح 0.78 · يستبدلك 0.98 · ولكن 1.56
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      // the AI chip is in the band from the first frame
+      K.pop(tl, "#s02-chip", 0.02, { from: 8, dur: 0.26 });
+      // "ما راح": the red X hits it; "يستبدلك": the hit rings
+      K.stamp(tl, "#s02-x", 0.51, { rot: 6, fromScale: 2.6, shake: "#s02-chip", amp: 8 });
+      show("#s02-ticks path", 0.94); K.draw(tl, "#s02-ticks path", 0.94, 0.16);
+      // "ولكن": then who? the chip steps back and an empty place opens beside it, with its question mark
+      tl.to("#s02-chip, #s02-x", { opacity: 0.45, duration: 0.16, ease: "power1.out" }, 1.5);
+      tl.to("#s02-ticks path", { opacity: 0, duration: 0.1 }, 1.5);
+      K.pop(tl, "#s02-slot", 1.51, { from: -8, dur: 0.3 });
+      tl.fromTo("#s02-q", { scale: 0, rotation: -30, opacity: 0, svgOrigin: "80 66" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.26, ease: "back.out(2.6)" }, 1.64);
+      // leave
+      const LEN = 2.137;
+      K.out(tl, "#s02-chip", LEN - 0.22, { y: -40, dur: 0.15 }).out(tl, "#s02-x", LEN - 0.22, { y: -40, dur: 0.15 }).out(tl, "#s02-slot", LEN - 0.22, { y: -40, dur: 0.15 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

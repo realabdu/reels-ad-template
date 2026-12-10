@@ -1,0 +1,193 @@
+<!-- library scene: replaced-at-desk
+     use: the fear of being replaced, then good news. The AI chip shoves the worker out of his chair along a red arrow; an envelope opens and a good-news card stamps on.
+     group: story
+     from: ads/fahad s01
+     len: 3.136
+     hero: 2.9
+     mode: card
+     holds: no
+     Takes: TEXT.name (the nameplate on the desk), TEXT.news (the card, two short lines), AT.afraid / AT.ai / AT.shove / AT.envelope / AT.open / AT.news / AT.tick, NEWS.
+     Board: x 60-1020, y 992-1436. A hook: the office, the worker and the chip are on the board from the first frame (the film's cover). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the office: your desk, your chair, you; the AI chip takes the chair */
+    #sNN-office { left: 60px; top: 992px; width: 960px; height: 444px; }
+    #sNN-emp-g, .sNN-sw, .sNN-ao, .sNN-ai, .sNN-hd, #sNN-env, #sNN-env-o { opacity: 0; }
+    /* the path the chip is about to take (dotted, on the board from frame 0; the red arrow runs over it) */
+    .sNN-dp { fill: none; stroke: #1d1a17; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+    #sNN-dp1 { stroke-dasharray: 1 21; }
+    .sNN-ao, .sNN-ai, .sNN-hd path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .sNN-ao, .sNN-hd .sNN-o { stroke: #1d1a17; stroke-width: 24; }
+    .sNN-ai, .sNN-hd .sNN-i { stroke: #e5402a; stroke-width: 13; }
+    .sNN-art .sNN-th { stroke-width: 3.5; }
+    .sNN-art .sNN-hf { stroke-width: 3.6; } /* inside the scaled head: 3.6 x 1.46 = the usual 5 px line */
+    .sNN-art .sNN-ft { stroke-width: 3; }
+    /* the good news, stamped over the corner */
+    #sNN-news { left: 736px; top: 996px; width: 220px; height: 232px; opacity: 0; }
+    #sNN-news-bar { position: absolute; left: 16px; right: 16px; top: 14px; height: 30px; border-radius: 8px; background: #1d1a17; }
+    #sNN-news-bar i { position: absolute; top: 12px; height: 6px; border-radius: 3px; background: #f6f0df; }
+    #sNN-t-news { position: absolute; left: 0; right: 0; top: 48px; text-align: center; font-size: 80px; line-height: 84px; white-space: nowrap; }
+    #sNN-tick { left: 944px; top: 1130px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="sNN-office" class="stk c-paper">
+      <svg class="art sNN-art" viewBox="0 0 960 444">
+        <path class="ln" d="M20 412h920" />
+        <!-- the office chair -->
+        <rect class="sh" x="478" y="22" width="224" height="262" rx="42" transform="translate(9 8)" />
+        <rect class="fl" x="450" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="690" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="478" y="22" width="224" height="262" rx="42" fill="#5b6472" />
+        <rect x="500" y="44" width="180" height="120" rx="28" fill="#6f7888" />
+        <!-- the AI chip with a face: beside the desk from frame 0, heading for the chair; then it shoots into it (it sits behind the desk) -->
+        <g id="sNN-chip-mv"><g transform="translate(836 236)"><g id="sNN-chip-in"><g id="sNN-chip">
+          <path class="ln" style="stroke-width: 7" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+          <rect class="sh" x="-82" y="-82" width="164" height="164" rx="30" transform="translate(9 10)" />
+          <rect class="fl" x="-82" y="-82" width="164" height="164" rx="30" fill="#d3c8f4" style="stroke-width: 6" />
+          <text x="0" y="-22" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="46" fill="#1d1a17">AI</text>
+          <circle cx="-31" cy="16" r="13" fill="#1d1a17" /><circle cx="31" cy="16" r="13" fill="#1d1a17" />
+          <path class="ln" style="stroke-width: 6" d="M-27 44q27 21 54 0" />
+        </g></g></g></g>
+        <!-- the desk: drawers, and the nameplate "أنت" -->
+        <rect class="fl" x="268" y="284" width="444" height="128" fill="#b9793f" />
+        <rect class="fl" x="286" y="308" width="180" height="38" rx="6" fill="#d49a5b" />
+        <rect class="fl" x="286" y="358" width="180" height="38" rx="6" fill="#d49a5b" />
+        <path class="ln" d="M354 327h44M354 377h44" />
+        <rect class="fl" x="250" y="262" width="480" height="28" rx="9" fill="#d49a5b" />
+        <rect class="sh" x="488" y="304" width="204" height="94" rx="12" transform="translate(6 6)" />
+        <rect class="fl" x="488" y="304" width="204" height="94" rx="12" fill="#fbf7ec" />
+        <text id="sNN-t-name" x="590" y="379" text-anchor="middle" font-family="Lalezar" font-size="80" fill="#1d1a17">أنت</text>
+        <!-- the monitor -->
+        <rect class="fl" x="351" y="222" width="30" height="34" fill="#8a94a6" />
+        <rect class="fl" x="312" y="250" width="108" height="14" rx="6" fill="#8a94a6" />
+        <rect class="sh" x="264" y="78" width="204" height="148" rx="13" transform="translate(8 9)" />
+        <rect class="fl" x="264" y="78" width="204" height="148" rx="13" fill="#23252c" />
+        <rect x="278" y="92" width="176" height="114" rx="5" fill="#c3e0f2" />
+        <path class="ln" d="M292 116h72M292 138h48" />
+        <g stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="380" y="152" width="17" height="38" fill="#fbf7ec" /><rect x="404" y="132" width="17" height="58" fill="#fbf7ec" /><rect x="428" y="114" width="17" height="76" fill="#2fae66" />
+        </g>
+        <path class="ln sNN-th" d="M292 190h156" />
+        <!-- the employee: worried, in colour; and the same bust gone grey once he is pushed off -->
+        <g id="sNN-emp">
+          <g id="sNN-emp-c">
+            <path class="sh" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" transform="translate(9 0)" />
+            <path class="fl" fill="#7fb2d6" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+            <path class="fl" fill="#f1c9a5" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+            <path class="fl sNN-th" fill="#fbf7ec" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+            <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+              <circle class="fl sNN-hf" cx="128" cy="122" r="44" fill="#f1c9a5" />
+              <path class="fl sNN-hf" fill="#5a3a22" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+              <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" />
+              <circle cx="113" cy="130" r="4.5" fill="#1d1a17" /><circle cx="143" cy="130" r="4.5" fill="#1d1a17" />
+              <path class="ln sNN-ft" d="M98 113l19 -8M158 113l-19 -8" />
+              <path class="ln sNN-ft" d="M114 152q7 -7 14 0t14 0" />
+            </g>
+            <g transform="translate(672 58)"><path id="sNN-sw1" class="sNN-sw" d="M0 -18c11 13 14 20 14 26a14 14 0 0 1 -28 0c0 -6 3 -13 14 -26z" fill="#8fd0f0" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></g>
+            <g transform="translate(508 84)"><path id="sNN-sw2" class="sNN-sw" d="M0 -14c8 10 11 15 11 20a11 11 0 0 1 -22 0c0 -5 3 -10 11 -20z" fill="#8fd0f0" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></g>
+          </g>
+          <g id="sNN-emp-g">
+            <path class="fl" fill="#a3a5ab" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+            <path class="fl" fill="#cfcac1" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+            <path class="fl sNN-th" fill="#e4e2dc" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+            <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+              <circle class="fl sNN-hf" cx="128" cy="122" r="44" fill="#cfcac1" />
+              <path class="fl sNN-hf" fill="#5c5d63" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+              <path class="ln sNN-ft" d="M103 127q9 7 18 0M135 127q9 7 18 0" />
+              <path class="ln sNN-ft" d="M98 113l19 -8M158 113l-19 -8" />
+              <path class="ln sNN-ft" d="M114 155q14 -11 28 0" />
+            </g>
+          </g>
+        </g>
+        <!-- "عندي لك": an envelope for you slides in beside the desk, then opens (the news card comes out of it) -->
+        <g id="sNN-env">
+          <rect class="sh" x="752" y="292" width="188" height="116" rx="12" transform="translate(8 8)" />
+          <g id="sNN-env-o">
+            <path class="fl" fill="#e3c66a" d="M756 296L846 226L936 296Z" />
+            <g id="sNN-env-l">
+              <rect class="fl" x="774" y="246" width="144" height="110" rx="8" fill="#bfe5c6" />
+              <path class="ln" d="M796 270h74M796 290h100" />
+            </g>
+          </g>
+          <rect class="fl" x="752" y="292" width="188" height="116" rx="12" fill="#f7e29b" />
+          <path class="ln sNN-th" d="M756 404L818 352M936 404L874 352" />
+          <path id="sNN-env-v" class="ln" d="M756 298L846 364L936 298" />
+          <g id="sNN-env-c">
+            <path class="fl" fill="#f1d67f" d="M756 296L846 366L936 296Z" />
+            <circle class="fl sNN-th" cx="846" cy="350" r="13" fill="#fbf7ec" />
+          </g>
+        </g>
+        <!-- the dotted path from the chip to the chair -->
+        <g id="sNN-dp"><path id="sNN-dp1" class="sNN-dp" d="M838 116C836 56 780 26 716 50" /><path class="sNN-dp" d="M751 59L716 50L736.500 20.500" /></g>
+        <!-- the red swap arrows: the chip in, the employee out -->
+        <path id="sNN-a1o" class="sNN-ao" d="M838 116C836 56 780 26 716 50" />
+        <path id="sNN-a2o" class="sNN-ao" d="M466 58C400 6 220 10 124 166" />
+        <path id="sNN-a1i" class="sNN-ai" d="M838 116C836 56 780 26 716 50" />
+        <path id="sNN-a2i" class="sNN-ai" d="M466 58C400 6 220 10 124 166" />
+        <g id="sNN-h1" class="sNN-hd"><path class="sNN-o" d="M751 59L716 50L736.500 20.500" /><path class="sNN-i" d="M751 59L716 50L736.500 20.500" /></g>
+        <g id="sNN-h2" class="sNN-hd"><path class="sNN-o" d="M159 151L124 166L122 128" /><path class="sNN-i" d="M159 151L124 166L122 128" /></g>
+      </svg>
+    </div>
+    <div id="sNN-news" class="stk c-mint">
+      <div id="sNN-news-bar"><i style="left: 14px; width: 60px"></i><i style="left: 86px; width: 34px"></i><i style="right: 14px; width: 22px"></i></div>
+      <div id="sNN-t-news">خبر<br />كويس</div>
+    </div>
+    <div id="sNN-tick" class="tb"></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { name: "أنت", news: "خبر<br />كويس" }; // the nameplate on the desk (who is replaced) · the card that stamps on the corner: two short lines, only what the speaker says
+      // seconds inside the scene (cues.txt): the fear is said · the newcomer is named · "will replace you" · the turn ("but I") · "have for you" · the news is named · its last word
+      const AT = { afraid: 0.32, ai: 0.76, shove: 1.32, envelope: 1.82, open: 2.23, news: 2.54, tick: 2.8 };
+      const LEN = 3.136; // the scene's length in cues.txt
+      const NEWS = true; // the envelope, the good-news card and its tick (false: the line stops at the fear, the scene ends on the worker pushed off)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      tl.fromTo("#sNN-office", { rotation: 0 }, { rotation: 0, duration: 0.01 }, 0); // the office is on screen at frame 0
+      // ... and so is the AI chip, coming in from the edge toward your chair along its dotted path
+      tl.fromTo("#sNN-chip-in", { x: 24, rotation: 9, transformOrigin: "50% 50%" }, { x: 0, rotation: -5, duration: 0.3, ease: "back.out(1.8)" }, 0);
+      // the fear: he shivers and sweats
+      K.shake(tl, "#sNN-emp-c", AT.afraid - 0.05, 7);
+      tl.fromTo("#sNN-sw1", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.5)" }, AT.afraid - 0.05);
+      tl.fromTo("#sNN-sw2", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.5)" }, AT.afraid + 0.07);
+      // the chip swells on its name
+      tl.fromTo("#sNN-chip", { scale: 1, transformOrigin: "50% 50%" }, { keyframes: [{ scale: 1.2, duration: 0.08, ease: "power2.out" }, { scale: 1, duration: 0.24, ease: "back.out(2.6)" }] }, AT.ai - 0.08);
+      // "will replace you": the arrow draws, the chip shoots into the chair and knocks him out of it on the word
+      K.show(tl, "#sNN-a1o, #sNN-a1i", AT.shove - 0.32); K.draw(tl, "#sNN-a1o, #sNN-a1i", AT.shove - 0.32, 0.14, "power2.in"); K.show(tl, "#sNN-h1", AT.shove - 0.19);
+      tl.to("#sNN-dp", { opacity: 0, duration: 0.02 }, AT.shove - 0.19);
+      tl.fromTo("#sNN-chip-mv", { x: 0, y: 0 }, { x: -246, y: -46, duration: 0.18, ease: "power3.in" }, AT.shove - 0.2);
+      K.shake(tl, "#sNN-chip", AT.shove - 0.02, 7);
+      // (the shove stays low: the sticker's paper filter would crop him if he flew above its top edge)
+      tl.fromTo("#sNN-emp", { x: 0, rotation: 0, transformOrigin: "50% 100%" }, { x: -458, rotation: -10, duration: 0.4, ease: "power1.out" }, AT.shove - 0.03);
+      tl.fromTo("#sNN-emp", { y: 0 }, { keyframes: [{ y: -24, duration: 0.14, ease: "power2.out" }, { y: 136, duration: 0.26, ease: "power2.in" }] }, AT.shove - 0.03);
+      K.show(tl, "#sNN-a2o, #sNN-a2i", AT.shove - 0.02); K.draw(tl, "#sNN-a2o, #sNN-a2i", AT.shove - 0.02, 0.24, "power1.inOut"); K.show(tl, "#sNN-h2", AT.shove + 0.21);
+      // ... and he goes grey
+      tl.fromTo("#sNN-emp-g", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, AT.shove + 0.1);
+      tl.to("#sNN-emp-c", { opacity: 0, duration: 0.02 }, AT.shove + 0.2);
+      K.shake(tl, "#sNN-emp-g", AT.shove + 0.37, 5);
+      if (NEWS) {
+        // the turn: an envelope slides in beside the desk; "have for you": it hops, its flap opens and the letter comes up
+        tl.fromTo("#sNN-env", { x: 170, rotation: 10, opacity: 0, transformOrigin: "50% 100%" }, { x: 0, rotation: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, AT.envelope - 0.06);
+        tl.fromTo("#sNN-env", { y: 0 }, { keyframes: [{ y: -20, duration: 0.08, ease: "power2.out" }, { y: 0, duration: 0.12, ease: "power2.in" }] }, AT.open - 0.08);
+        tl.to("#sNN-env-c", { opacity: 0, duration: 0.02 }, AT.open - 0.02); K.show(tl, "#sNN-env-o", AT.open - 0.02);
+        tl.fromTo("#sNN-env-l", { y: 50 }, { y: 0, duration: 0.16, ease: "back.out(2)" }, AT.open - 0.02);
+        // the news card stamps over the corner (and over the first arrow) and lands on its word, then its green tick on the card's edge
+        K.stamp(tl, "#sNN-news", AT.news - 0.17, { rot: 4, fromScale: 2.4, shake: "#sNN-office", amp: 8 });
+        tl.to("#sNN-a1o, #sNN-a1i, #sNN-h1", { opacity: 0, duration: 0.02 }, AT.news - 0.01);
+        K.pop(tl, "#sNN-tick", AT.tick - 0.06, { from: -30, dur: 0.3 });
+      }
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-office", LEN - 0.22, { y: 60 });
+      if (NEWS) K.out(tl, "#sNN-news", LEN - 0.22, { y: 60 }).out(tl, "#sNN-tick", LEN - 0.22, { y: 60 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

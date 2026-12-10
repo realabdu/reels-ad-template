@@ -1,0 +1,166 @@
+<!-- library scene: wrong-answer
+     use: a hook, "the tool got dumb on you". A chat window gives a wrong answer to an easy question, the assistant goes dizzy, a red X and a red word stamp it; the tools named stand beside it.
+     group: story
+     from: ads/dumb-chatgpt s01
+     len: 2.709
+     hero: 2.42
+     mode: card
+     holds: no
+     Takes: TEXT.ask / TEXT.answer / TEXT.stamp, AT.answer / AT.first / AT.second / AT.dizzy / AT.stamp, TOOLS (2, 1 or 0 logo tiles).
+            The window, the question, the avatars, the typing dots and the first tile are on the board from the first frame (the film's cover).
+            Room: the question about 9 characters, the answer 3, the stamp one word of 3-4 letters. Other tools: swap the svg inside #sNN-cg / #sNN-gm.
+     Board: x 64-1020, y 1000-1428 (tiles x 64-276, window x 300-1020; everything to be read ends at x 938). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the chat window: the viewer asks an easy question, the assistant gets it wrong */
+    /* the window sits on the right; everything to be read in it ends at frame x 938 (the platform's buttons cover x 940-1020 from y 1080 down):
+       only the viewer's wordless avatar and the window's paper reach the right edge */
+    #sNN-win { left: 300px; top: 1000px; width: 720px; height: 428px; overflow: hidden; }
+    #sNN-bar { position: absolute; left: 0; top: 0; right: 0; height: 62px; background: #191a1f; }
+    #sNN-bar i { position: absolute; top: 19px; width: 24px; height: 24px; border-radius: 50%; }
+    #sNN-ask {
+      position: absolute; right: 118px; top: 88px; width: 384px; height: 124px; border-radius: 34px 34px 8px 34px; background: #bfe5c6;
+      border: 5px solid var(--ink); box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.35); transform-origin: 100% 90%; opacity: 0;
+      direction: ltr; text-align: center; font-size: 80px; line-height: 112px; white-space: nowrap;
+    }
+    #sNN-me { position: absolute; right: 16px; top: 124px; width: 92px; height: 92px; opacity: 0; }
+    #sNN-bot { position: absolute; left: 14px; top: 262px; width: 124px; height: 124px; transform-origin: 50% 90%; opacity: 0; }
+    #sNN-dz { opacity: 0; }
+    #sNN-ans {
+      position: absolute; left: 146px; top: 246px; width: 290px; height: 150px; border-radius: 34px 34px 34px 8px; background: #fbf7ec;
+      border: 5px solid var(--ink); box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.35); transform-origin: 0% 90%; opacity: 0;
+    }
+    #sNN-dots { position: absolute; left: 37px; top: 34px; width: 206px; height: 76px; }
+    #sNN-five { position: absolute; left: 0; right: 0; top: 0; direction: ltr; text-align: center; font-size: 122px; line-height: 140px; white-space: nowrap; opacity: 0; }
+    /* the two tools, as their real marks */
+    .sNN-logo { width: 212px; height: 200px; border-radius: 34px; border: 4px solid var(--chalk); box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.5); opacity: 0; }
+    .sNN-logo svg { position: absolute; left: 41px; top: 35px; width: 130px; height: 130px; }
+    #sNN-cg { position: absolute; left: 64px; top: 1000px; background: #74aa9c; }
+    #sNN-gm { position: absolute; left: 64px; top: 1228px; background: #fbf7ec; }
+    /* ink confusion marks beside the answer (a swirl, a zigzag, a wave); the stamp lands over them */
+    #sNN-huh { position: absolute; left: 448px; top: 270px; width: 150px; height: 116px; opacity: 0; }
+    #sNN-huh path { fill: none; stroke: #1d1a17; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    /* the verdict, stamped beside the wrong answer; the red X sits on the bubble's top-left corner so the "5" stays readable */
+    #sNN-dumb {
+      position: absolute; left: 702px; top: 1258px; width: 236px; height: 150px; border-radius: 24px; background: var(--red); color: #fff;
+      border: 6px solid var(--chalk); box-shadow: 9px 11px 0 rgba(0, 0, 0, 0.55); text-align: center; font-size: 116px; line-height: 132px; opacity: 0;
+    }
+    #sNN-x { position: absolute; left: -112px; top: -106px; width: 160px; height: 118px; }
+    #sNN-x path { fill: none; stroke: var(--red); stroke-width: 15; stroke-linecap: round; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="sNN-win" class="stk c-sky">
+      <div id="sNN-bar"><i style="left: 24px; background: #e5402a"></i><i style="left: 60px; background: #f6b93b"></i><i style="left: 96px; background: #2fae66"></i></div>
+      <div id="sNN-ask" class="num"><span id="sNN-t-ask">2 + 2 = ?</span></div>
+      <!-- the viewer who asks: a wordless avatar at the window's right edge -->
+      <svg id="sNN-me" viewBox="0 0 104 104">
+        <defs><clipPath id="sNN-mc"><circle cx="52" cy="52" r="47" /></clipPath></defs>
+        <circle cx="56" cy="58" r="49" fill="rgba(0,0,0,.35)" />
+        <circle cx="52" cy="52" r="49" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" />
+        <g clip-path="url(#sNN-mc)" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+          <path d="M12 112c0 -30 18 -42 40 -42s40 12 40 42z" fill="#3a9e8c" />
+          <path d="M44 60h16v12a8 8 0 0 1 -16 0z" fill="#c98d5e" />
+          <circle cx="52" cy="44" r="21" fill="#c98d5e" />
+          <path d="M30 46c-6 -18 8 -30 22 -30s28 12 22 30c-4 -12 -10 -16 -22 -16s-18 4 -22 16z" fill="#1d1a17" />
+        </g>
+        <circle cx="44" cy="46" r="3.5" fill="#1d1a17" /><circle cx="60" cy="46" r="3.5" fill="#1d1a17" />
+        <path d="M46 56h12" fill="none" stroke="#1d1a17" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <!-- the assistant: a chip with a face -->
+      <svg id="sNN-bot" viewBox="0 0 124 124">
+        <g fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round">
+          <path d="M40 20V8M62 20V8M84 20V8M40 116v-12M62 116v-12M84 116v-12M8 42h12M8 62h12M8 82h12M104 42h12M104 62h12M104 82h12" />
+        </g>
+        <rect x="24" y="24" width="84" height="84" rx="16" fill="rgba(29,26,23,.22)" />
+        <rect x="18" y="18" width="84" height="84" rx="16" fill="#d3c8f4" stroke="#1d1a17" stroke-width="5" />
+        <g id="sNN-ok">
+          <circle cx="44" cy="52" r="8" fill="#1d1a17" /><circle cx="76" cy="52" r="8" fill="#1d1a17" />
+          <path d="M44 78q16 -10 32 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- dizzy: swirl eyes, a wavy mouth -->
+        <g id="sNN-dz" fill="none" stroke="#1d1a17" stroke-width="4.5" stroke-linecap="round">
+          <path d="M44 52a3 3 0 0 0 -6 0a6 6 0 0 0 12 0a9 9 0 0 0 -18 0a12 12 0 0 0 23 3" />
+          <path d="M76 52a3 3 0 0 0 -6 0a6 6 0 0 0 12 0a9 9 0 0 0 -18 0a12 12 0 0 0 23 3" />
+          <path d="M40 82q5 -9 10 0t10 0t10 0t10 0" stroke-width="5" />
+        </g>
+      </svg>
+      <div id="sNN-ans">
+        <svg id="sNN-dots" viewBox="0 0 206 76">
+          <circle id="sNN-d1" cx="31" cy="46" r="21" fill="#1d1a17" />
+          <circle id="sNN-d2" cx="103" cy="46" r="21" fill="#1d1a17" />
+          <circle id="sNN-d3" cx="175" cy="46" r="21" fill="#1d1a17" />
+        </svg>
+        <div id="sNN-five" class="num"><span id="sNN-t-answer">= 5</span></div>
+        <svg id="sNN-x" viewBox="0 0 136 100"><path id="sNN-x1" d="M12 10L124 90" /><path id="sNN-x2" d="M124 10L12 90" /></svg>
+      </div>
+      <svg id="sNN-huh" viewBox="0 0 150 116" data-layout-ignore>
+        <path d="M52 62a7 7 0 0 0 -14 0a14 14 0 0 0 28 0a21 21 0 0 0 -42 0a28 28 0 0 0 55 6" />
+        <path d="M98 34l12 -18l12 18l12 -18" />
+        <path d="M96 92q8 -14 16 0t16 0t16 0" />
+      </svg>
+    </div>
+    <div id="sNN-cg" class="sNN-logo">
+      <svg viewBox="0 0 24 24"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg>
+    </div>
+    <div id="sNN-gm" class="sNN-logo">
+      <svg viewBox="0 0 24 24">
+        <defs>
+          <linearGradient id="sNN-gg" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#sNN-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      </svg>
+    </div>
+    <div id="sNN-dumb"><span id="sNN-t-stamp">غبي</span></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { ask: "2 + 2 = ?", answer: "= 5", stamp: "غبي" }; // the easy question, the wrong answer, the verdict stamped on it (the word the speaker says)
+      const AT = { answer: 0.42, first: 0.48, second: 1.24, dizzy: 1.63, stamp: 2.02 }; // seconds inside the scene (cues.txt): the wrong answer pops (no word: keep it in the first half second) · the first tool is named · the second tool · "got / became" · the verdict word
+      const LEN = 2.709; // the scene's length in cues.txt
+      const TOOLS = 2; // logo tiles beside the window: 2, 1 (only the first tool is named) or 0
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      tl.fromTo("#sNN-win", { rotation: -1 }, { rotation: -1, duration: 0.01 }, 0); // the window is on screen at frame 0
+      // ...and so is the whole joke's set-up: the question, who asks it, the first tool's mark, and the assistant already typing its answer
+      const still = function (sel, rot) { tl.fromTo(sel, { opacity: 1, scale: 1, rotation: rot }, { opacity: 1, scale: 1, rotation: rot, duration: 0.01 }, 0); };
+      still("#sNN-ask", 0); still("#sNN-me", 0); still("#sNN-bot", 0); still("#sNN-ans", 0);
+      if (TOOLS >= 1) still("#sNN-cg", 3);
+      // the assistant "thinks": quick bounces of the typing dots from the first frame until the answer (two at the default pace, more when the answer comes later)
+      const think = Math.max(0.15, AT.answer - 0.12), hops = [];
+      for (let i = Math.max(1, Math.round(think / 0.15)); i > 0; i--) hops.push({ y: -20 }, { y: 0 });
+      ["#sNN-d1", "#sNN-d2", "#sNN-d3"].forEach(function (d, i) {
+        tl.fromTo(d, { y: 0 }, { keyframes: hops, duration: think, ease: "sine.inOut" }, 0.02 + i * 0.04);
+      });
+      // ...and answers wrong inside the first half second: the joke reads with the sound off
+      tl.to("#sNN-dots", { opacity: 0, duration: 0.04 }, AT.answer - 0.03);
+      K.pop(tl, "#sNN-five", AT.answer, { dur: 0.26, from: 0 });
+      // the first tool: its mark nods once on the word
+      if (TOOLS >= 1) tl.to("#sNN-cg", { keyframes: [{ scale: 1.12, rotation: -2, duration: 0.1, ease: "power2.out" }, { scale: 1, rotation: 3, duration: 0.2, ease: "back.out(2.2)" }] }, AT.first + 0.22);
+      // the second tool pops under it
+      if (TOOLS >= 2) K.pop(tl, "#sNN-gm", AT.second - 0.04, { rot: -3 });
+      // the assistant goes dizzy (swirl eyes, a wobble) and confusion marks pop beside its answer
+      tl.fromTo("#sNN-ok", { opacity: 1 }, { opacity: 0, duration: 0.02 }, AT.dizzy - 0.04);
+      K.show(tl, "#sNN-dz", AT.dizzy - 0.04);
+      tl.to("#sNN-bot", { keyframes: [{ rotation: -14, duration: 0.07 }, { rotation: 11, duration: 0.1 }, { rotation: -6, duration: 0.1 }, { rotation: 0, duration: 0.1 }], ease: "sine.inOut" }, AT.dizzy - 0.04);
+      K.pop(tl, "#sNN-huh", AT.dizzy - 0.04, { dur: 0.28, from: -25 });
+      // the verdict: crossed out and stamped (the stamp covers the confusion marks)
+      K.show(tl, "#sNN-x1", AT.stamp - 0.06); K.draw(tl, "#sNN-x1", AT.stamp - 0.06, 0.1, "none");
+      K.show(tl, "#sNN-x2", AT.stamp + 0.02); K.draw(tl, "#sNN-x2", AT.stamp + 0.02, 0.1, "none");
+      K.stamp(tl, "#sNN-dumb", AT.stamp, { rot: -7, shake: "#sNN-win", amp: 10, fromScale: 2.4 });
+      tl.to("#sNN-huh", { opacity: 0, duration: 0.06 }, AT.stamp + 0.08);
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-win", LEN - 0.22, { y: 60 }).out(tl, "#sNN-dumb", LEN - 0.22, { y: 60 }).out(tl, "#sNN-cg", LEN - 0.21, { x: -60 }).out(tl, "#sNN-gm", LEN - 0.21, { x: -60 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

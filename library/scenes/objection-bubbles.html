@@ -1,0 +1,197 @@
+<!-- library scene: objection-bubbles
+     use: an objection put in the viewer's mouth ("you'll say: I use X, I use Y, and I see nothing"). Two bubbles type and turn into brand marks, a chart stays flat, his face drops, a chalk question mark lands.
+     group: story
+     from: ads/fahad s07
+     len: 5
+     hero: 4.7
+     mode: card
+     holds: no
+     Takes: TEXT.name (the nameplate on the desk: one short word), TEXT.mark, AT.says / AT.one / AT.again / AT.two / AT.flat / AT.told / AT.ask, TWO.
+     The two brand marks (ChatGPT, Gemini) and the names under them are drawings: for other tools, change the two tiles in the markup.
+     Board: the whole CARD board, x 60-1020, y 986-1466. The person is wordless art on the right rail; everything that is read sits left of x 905. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* you (the viewer, at the desk with the nameplate "أنت"), large on the right of the board: the opening drawing.
+       Right rail: he is wordless art up to x 1020 (his nameplate ends near x 905); everything that is read sits left of him. */
+    #sNN-me { left: 640px; top: 988px; width: 380px; height: 478px; overflow: hidden; opacity: 0; }
+    #sNN-f2 { opacity: 0; }
+    .sNN-art .sNN-th { stroke-width: 3.5; }
+    .sNN-art .sNN-hf { stroke-width: 3.6; }
+    .sNN-art .sNN-ft { stroke-width: 3; }
+    /* what you say: two speech bubbles, one tool in each, no sentence. Wrapper (pops) > paper bubble + its tail */
+    .sNN-b { position: absolute; top: 986px; width: 278px; height: 242px; opacity: 0; }
+    #sNN-b1 { left: 350px; transform-origin: 100% 90%; }
+    #sNN-b2 { left: 60px; transform-origin: 100% 90%; }
+    .sNN-bub { left: 0; top: 0; width: 278px; height: 242px; border-radius: 40px 40px 10px 40px; }
+    .sNN-tail { position: absolute; bottom: 8px; right: -32px; width: 38px; height: 54px; }
+    .sNN-dots { position: absolute; left: 34px; top: 78px; width: 210px; height: 84px; }
+    .sNN-brand { position: absolute; left: 0; top: 0; width: 278px; height: 242px; opacity: 0; }
+    .sNN-tile { position: absolute; left: 64px; top: 14px; width: 150px; height: 150px; border-radius: 34px; border: 5px solid var(--ink); box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.4); }
+    .sNN-tile svg { position: absolute; left: 15px; top: 15px; width: 110px; height: 110px; }
+    .sNN-name { position: absolute; left: 0; right: 0; top: 170px; text-align: center; direction: ltr; font-family: "Rubik", sans-serif; font-weight: 800; font-size: 48px; line-height: 60px; }
+    /* "وما أشوف": the chart, a red line dead flat on its floor; the dashes are the climb he was told about */
+    #sNN-res { left: 60px; top: 1256px; width: 278px; height: 206px; opacity: 0; }
+    #sNN-flat { opacity: 0; fill: none; stroke: var(--red); stroke-width: 12; stroke-linecap: round; }
+    #sNN-dot { opacity: 0; }
+    #sNN-said path { opacity: 0; fill: none; stroke: rgba(29, 26, 23, 0.42); stroke-width: 8; stroke-linecap: round; }
+    /* "تقوله": the chalk question mark */
+    #sNN-q { left: 380px; top: 1262px; width: 220px; height: 200px; text-align: center; font-size: 275px; line-height: 200px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- you, at your desk -->
+    <div id="sNN-me" class="stk c-paper">
+      <svg class="art sNN-art" viewBox="432 18 316 398">
+        <!-- the office chair -->
+        <rect class="sh" x="478" y="22" width="224" height="262" rx="42" transform="translate(9 8)" />
+        <rect class="fl" x="450" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="690" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="478" y="22" width="224" height="262" rx="42" fill="#5b6472" />
+        <rect x="500" y="44" width="180" height="120" rx="28" fill="#6f7888" />
+        <g id="sNN-emp">
+        <path class="sh" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" transform="translate(9 0)" />
+        <path class="fl" fill="#7fb2d6" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+        <path class="fl" fill="#f1c9a5" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+        <path class="fl sNN-th" fill="#fbf7ec" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+        <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+          <circle class="fl sNN-hf" cx="128" cy="122" r="44" fill="#f1c9a5" />
+          <path class="fl sNN-hf" fill="#5a3a22" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+          <!-- talking -->
+          <g id="sNN-f1">
+            <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" />
+            <circle cx="113" cy="129" r="4.5" fill="#1d1a17" /><circle cx="143" cy="129" r="4.5" fill="#1d1a17" />
+            <path class="ln sNN-ft" d="M100 111q9 -5 18 -2M156 111q-9 -5 -18 -2" />
+            <path class="fl sNN-ft" fill="#7a2f22" d="M116 147h24q-2 12 -12 12t-12 -12z" />
+          </g>
+          <!-- "وما أشوف": not impressed -->
+          <g id="sNN-f2">
+            <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" />
+            <path d="M102 128a10 10 0 0 1 20 0zM134 128a10 10 0 0 1 20 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="2.4" stroke-linejoin="round" />
+            <circle cx="110" cy="132" r="4" fill="#1d1a17" /><circle cx="142" cy="132" r="4" fill="#1d1a17" />
+            <path class="ln sNN-ft" d="M100 114h20M136 108l20 3" />
+            <path class="ln sNN-ft" d="M116 153q12 -5 24 3" />
+          </g>
+        </g>
+        </g>
+        <!-- the desk (it runs off both sides of the sticker) and the nameplate "أنت" -->
+        <rect class="fl" x="268" y="284" width="520" height="128" fill="#b9793f" />
+        <rect class="fl" x="250" y="262" width="556" height="28" rx="9" fill="#d49a5b" />
+        <rect class="sh" x="488" y="304" width="204" height="94" rx="12" transform="translate(6 6)" />
+        <rect class="fl" x="488" y="304" width="204" height="94" rx="12" fill="#fbf7ec" />
+        <text x="590" y="379" text-anchor="middle" font-family="Lalezar" font-size="80" fill="#1d1a17" id="sNN-t-name">أنت</text>
+        <path class="ln" d="M410 412h360" />
+      </svg>
+    </div>
+
+    <!-- bubble 1 (beside you): ChatGPT -->
+    <div id="sNN-b1" class="sNN-b">
+      <div class="stk c-butter sNN-bub"></div>
+      <svg class="sNN-tail" viewBox="0 0 38 54" data-layout-ignore>
+        <path fill="rgba(0,0,0,.5)" d="M10 12L38 54L10 46z" />
+        <path fill="#f7e29b" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M2 0L30 42L2 36" />
+      </svg>
+      <svg id="sNN-dots1" class="sNN-dots" viewBox="0 0 210 84">
+        <circle id="sNN-d1" cx="33" cy="46" r="21" fill="#1d1a17" /><circle id="sNN-d2" cx="105" cy="46" r="21" fill="#1d1a17" /><circle id="sNN-d3" cx="177" cy="46" r="21" fill="#1d1a17" />
+      </svg>
+      <div id="sNN-cg" class="sNN-brand">
+        <div class="sNN-tile" style="background: #74aa9c"><svg viewBox="0 0 24 24"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg></div>
+        <div class="sNN-name">ChatGPT</div>
+      </div>
+    </div>
+
+    <!-- bubble 2 (left, chained to the first): Gemini -->
+    <div id="sNN-b2" class="sNN-b">
+      <div class="stk c-butter sNN-bub"></div>
+      <svg class="sNN-tail" viewBox="0 0 38 54" data-layout-ignore>
+        <path fill="rgba(0,0,0,.5)" d="M10 12L38 54L10 46z" />
+        <path fill="#f7e29b" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M2 0L30 42L2 36" />
+      </svg>
+      <svg id="sNN-dots2" class="sNN-dots" viewBox="0 0 210 84">
+        <circle id="sNN-e1" cx="33" cy="46" r="21" fill="#1d1a17" /><circle id="sNN-e2" cx="105" cy="46" r="21" fill="#1d1a17" /><circle id="sNN-e3" cx="177" cy="46" r="21" fill="#1d1a17" />
+      </svg>
+      <div id="sNN-gm" class="sNN-brand">
+        <div class="sNN-tile" style="background: #fff"><svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="sNN-gg" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#sNN-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" /></svg></div>
+        <div class="sNN-name">Gemini</div>
+      </div>
+    </div>
+
+    <!-- the chart: no words, no number -->
+    <div id="sNN-res" class="stk c-sky">
+      <svg class="art" viewBox="22 12 290 200">
+        <g stroke="rgba(29,26,23,.2)" stroke-width="3" stroke-dasharray="9 11" fill="none">
+          <path d="M46 146H292" /><path d="M46 106H292" /><path d="M46 66H292" />
+        </g>
+        <path class="ln" d="M42 26V190H300" />
+        <path class="ln" d="M32 38L42 24L52 38" /><path class="ln" d="M288 180L302 190L288 200" />
+        <path class="ln" stroke-width="4" d="M32 146h10M32 106h10M32 66h10M104 190v10M166 190v10M228 190v10" />
+        <g id="sNN-said" data-layout-ignore>
+          <path d="M70 150L98 136" /><path d="M118 126L146 112" /><path d="M166 102L194 88" /><path d="M214 78L242 64" /><path d="M262 54L290 40" />
+        </g>
+        <path id="sNN-flat" d="M56 174H270" />
+        <circle id="sNN-dot" class="fl" cx="270" cy="174" r="14" fill="#e5402a" />
+      </svg>
+    </div>
+    <div id="sNN-q" class="chalk" data-layout-allow-overlap><span id="sNN-t-mark">؟</span></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { name: "أنت", mark: "؟" }; // the nameplate on the desk (one short word) and the chalk mark that lands at the end
+      // seconds inside the scene (cues.txt): "you'll say" (the first bubble is typing) · the first tool is named · "I use" again (the second bubble) ·
+      // the second tool is named · "and I don't see" (the flat chart) · "what you're telling me" (the promised climb, in dashes) · the last word (the mark lands)
+      const AT = { says: 0.48, one: 1.5, again: 2.09, two: 2.72, flat: 3.4, told: 4.06, ask: 4.43 };
+      const LEN = 5; // the scene's length in cues.txt
+      const TWO = true; // the second bubble (false: one objection only; AT.again and AT.two are then unused)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      const bounce = function (ids, t, lift, dur, gap) {
+        ids.forEach(function (d, i) { tl.fromTo(d, { y: 0 }, { keyframes: [{ y: -lift }, { y: 0 }], duration: dur, ease: "sine.inOut" }, t + i * gap); });
+      };
+      // the dots type from `from` to `to`: one bounce of the three at each share of the wait
+      const typing = function (ids, from, to, shares) { shares.forEach(function (f) { bounce(ids, from + (to - from) * f, 22, 0.24, 0.06); }); };
+      // you, large, on the right: in from the third frame (when the scene before is a tall close-up, its footage is over the board on the first one)
+      K.show(tl, "#sNN-me", 0.045);
+      tl.fromTo("#sNN-me", { scale: 0.7, rotation: -5 }, { scale: 1, rotation: 0, duration: 0.22, ease: "back.out(1.7)" }, 0.045);
+      // "you'll say": your first bubble, typing until the tool is named
+      K.pop(tl, "#sNN-b1", AT.says - 0.18, { from: 6, rot: 1.5, dur: 0.3, ease: "back.out(1.3)" });
+      typing(["#sNN-d1", "#sNN-d2", "#sNN-d3"], AT.says + 0.02, AT.one - 0.38, [0, 0.34 / 0.62, 1]);
+      // the first tool: its mark, large
+      tl.to("#sNN-dots1", { opacity: 0, duration: 0.05 }, AT.one - 0.06);
+      K.pop(tl, "#sNN-cg", AT.one - 0.04, { from: -8, dur: 0.36, ease: "back.out(2.2)" });
+      // "I use" again: the second bubble, typing; the second tool: its mark
+      if (TWO) {
+        K.pop(tl, "#sNN-b2", AT.again - 0.06, { from: -6, rot: -1.5, dur: 0.3, ease: "back.out(1.3)" });
+        typing(["#sNN-e1", "#sNN-e2", "#sNN-e3"], AT.again + 0.11, AT.two - 0.28, [0, 1]);
+        tl.to("#sNN-dots2", { opacity: 0, duration: 0.05 }, AT.two - 0.06);
+        K.pop(tl, "#sNN-gm", AT.two - 0.04, { from: 8, dur: 0.36, ease: "back.out(2.2)" });
+      }
+      // "and I don't see": the chart slides in and its red line runs dead flat; your face drops
+      K.slide(tl, "#sNN-res", AT.flat - 0.1, { x: -120, y: 0, rot: -1.5, from: -5, dur: 0.32 });
+      K.show(tl, "#sNN-flat", AT.flat + 0.06); K.draw(tl, "#sNN-flat", AT.flat + 0.06, 0.32, "none");
+      tl.to("#sNN-f1", { opacity: 0, duration: 0.02 }, AT.flat + 0.12); K.show(tl, "#sNN-f2", AT.flat + 0.12);
+      K.shake(tl, "#sNN-emp", AT.flat + 0.14, 5);
+      tl.fromTo("#sNN-dot", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.5)" }, AT.flat + 0.36);
+      // "what you're telling me": the climb he was told about, dash by dash, the last one up just as the mark starts to fall
+      const d0 = AT.told - 0.02, step = Math.max(0.02, (AT.ask - 0.11 - d0) / 4);
+      gsap.utils.toArray("#sNN-said path").forEach(function (d, i) { K.show(tl, d, d0 + i * step); });
+      // the last word: the question mark lands
+      K.stamp(tl, "#sNN-q", AT.ask - 0.16, { rot: 8, fromScale: 2, shake: "#sNN-me", amp: 7 });
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-b1", LEN - 0.22, { y: -30, rot: 1.5 }).out(tl, "#sNN-b2", LEN - 0.22, { y: -30, rot: -1.5 }).out(tl, "#sNN-me", LEN - 0.22, { y: 50 });
+      K.out(tl, "#sNN-res", LEN - 0.22, { y: 50, rot: -1.5 }).out(tl, "#sNN-q", LEN - 0.22, { y: 50, rot: 8 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

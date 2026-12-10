@@ -5,6 +5,7 @@ ads/*/assets/
 ads/*/work/
 ads/*/renders/
 ads/*/snapshots/
+ads/*/snap/
 ads/*/index.html
 ads/*/cues.txt
 ads/*/compositions/captions.html
@@ -13,3 +14,10 @@ ads/*/.media/
 ads/*/.thumbnails/
 ads/*/.transcode-cache/
 ads/*/.waveform-cache/
+# the scene library: its reel and try-outs are rebuilt by `node ad.mjs lib`
+library/reel/
+library/.try/
+library/reel.mp4
+
+# the editor's view of an ad, rebuilt by `node ad.mjs timeline <slug>`
+ads/*/timeline.html
