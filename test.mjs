@@ -1,6 +1,6 @@
 // Engine self-check: node test.mjs
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gen } from "./engine/gen.mjs";
@@ -44,6 +44,23 @@ assert.deepEqual(t.scenes, [["s01", 0, 2], ["s03", 2, 4]]);
 const caps = readFileSync(join(tmp, "compositions/captions.html"), "utf8");
 assert.ok(!caps.includes("flub") && caps.includes("early"));
 assert.ok(!readFileSync(join(tmp, "index.html"), "utf8").includes("pop.mp3"));
+
+// 3b. the four footage modes: a headline is placed by the mode of its stretch, a SPLIT scene is lifted to the top half, an ANIM scene is not
+const tmp2 = mkdtempSync(join(tmpdir(), "ad-"));
+writeFileSync(join(tmp2, "config.mjs"), `export default {
+  cuts: [[0, 8, 1]],
+  modes: [["card", 0], ["split", 2, 900], ["anim", 4], ["tall", 6]],
+  scenes: [["s01", 0], ["s02", 2], ["s03", 4], ["s04", 6]],
+  caps: [{ m: "card", l: [[["a", 0.5]]] }, { m: "card", l: [[["b", 2.5]]] }, { m: "card", l: [[["c", 4.5]]] }, { m: "tall", l: [[["d", 6.5]], [["e", 7]]] }],
+};`);
+mkdirSync(join(tmp2, "compositions"));
+for (const id of ["s01", "s02", "s03", "s04"]) writeFileSync(join(tmp2, "compositions", id + ".html"), "<template></template>");
+const m = await gen(tmp2), html2 = readFileSync(join(tmp2, "index.html"), "utf8");
+assert.deepEqual(m.caps.map((c) => c.pos), ["card", "split", "anim", "tall"]);
+assert.ok(/id="s02" class="clip lift-split"/.test(html2) && /id="s03" class="clip"/.test(html2) && /id="s01" class="clip lift"/.test(html2));
+const tmp3 = mkdtempSync(join(tmpdir(), "ad-"));
+writeFileSync(join(tmp3, "config.mjs"), `export default { cuts: [[0, 2, 1]], modes: [["wide", 0]] };`);
+await assert.rejects(() => gen(tmp3), /mode must be one of/);
 
 // 4. the scene library: every scene has its header, uses the sNN token and nothing else, and has the block an ad edits
 const lib = scenes();

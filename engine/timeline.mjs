@@ -91,7 +91,7 @@ export function scopes(dir, g) {
   const landings = all.filter((t, i) => i === 0 || t - all[i - 1] > 0.15);
   let gap = [0, 0];
   [...landings, speech].reduce((prev, t) => { if (t - prev > gap[1] - gap[0]) gap = [prev, t]; return t; }, 0);
-  const cardLines = g.caps.filter((c) => c.m === "card").flatMap((c) => c.lines.map((l) => ({ w: width(l.map((x) => x[0])), text: l.map((x) => x[0]).join(" ") })));
+  const cardLines = g.caps.filter((c) => c.m !== "tall").flatMap((c) => c.lines.map((l) => ({ w: width(l.map((x) => x[0])), text: l.map((x) => x[0]).join(" ") })));
   const widest = cardLines.reduce((a, b) => (b.w > a.w ? b : a), { w: 0, text: "" });
   const longCap = g.caps.reduce((a, c) => (c.out - c.in > a.out - a.in ? c : a), { in: 0, out: 0, lines: [] });
   const quiet = sc.filter((s) => s.written && !hits.some((t) => t >= s.start - 0.05 && t < s.end));
@@ -158,7 +158,7 @@ export function page(dir, g, { embed = false } = {}) {
 ${parts}${ntrack}
 ${track("Graphics", s.sc.map((x) => block(x.start, x.end, !x.written ? "g miss" : x.from ? "g lib" : x.gave ? "g gave" : "g", `<b>${x.id}</b> ${esc(x.from ?? x.gave ?? (x.written ? "drawn for this ad" : "not written"))}`, `${x.id} · ${x.len} s · ${x.from ? "taken from the library: " + x.from : x.gave ? "drawn for this ad, now in the library as " + x.gave : x.written ? "drawn for this ad" : "not written"}`) + x.beats.map((t) => mark(t, "beat", "", `beat at ${r2(t - x.start)} s of ${x.id}`)).join("")).join(""))}
 ${track("Captions", g.caps.map((c) => block(c.in, c.out, "c " + c.m, `<bdi>${esc(c.lines.map((l) => l.map((w) => w[0]).join(" ")).join(" · "))}</bdi>`)).join(""))}
-${track("Layout", g.modes.map(([m, t], i) => block(t, g.modes[i + 1]?.[1] ?? g.total, "lay " + m, m === "tall" ? "close-up" : "card")).join(""), "thin")}
+${track("Layout", g.modes.map(([m, t], i) => block(t, g.modes[i + 1]?.[1] ?? g.total, "lay " + m, { tall: "close-up", split: "split", anim: "animation" }[m] ?? "card")).join(""), "thin")}
 ${track("Footage", g.segs.map((c) => block(c.start, c.start + c.dur, "v" + (c.major ? " major" : ""), `${c.in}`, `${c.id} · source ${c.in}-${c.out} s${c.major ? " · new sentence" : ""}`)).join("") + (g.hold ? block(g.speech, g.total, "v hold", "hold", "the last frame held") : ""))}
 ${track("Sound", g.sfx.map(([f, , , v, t], i) => mark(t, "sfx " + f, f === "click-soft" ? "click" : f, `${f} at ${clock(t)} (${r2(t)} s), volume ${v}`, i % 2)).join(""), "snd")}
 </div>`);
@@ -191,7 +191,7 @@ ${track("Sound", g.sfx.map(([f, , , v, t], i) => mark(t, "sfx " + f, f === "clic
   .thin .b { line-height: 17px; font-size: 10.5px; } .b.cl { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; } .b.cr { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
   .b.g { border-color: var(--info); } .b.g.lib { border-color: var(--success); } .b.g.gave { border-color: var(--success); border-style: dashed; } .b.g.miss { border-color: var(--destructive); border-style: dashed; }
   .b.c { direction: rtl; text-align: right; } .b.c.tall { border-color: var(--warning); }
-  .b.lay.tall { border-color: var(--warning); } .b.part { border-color: var(--foreground); font-weight: 600; }
+  .b.lay.tall { border-color: var(--warning); } .b.lay.split, .b.lay.anim { border-color: var(--info); } .b.part { border-color: var(--foreground); font-weight: 600; }
   .b.v { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted-foreground); padding: 0 2px; } .b.v.major { border-left: 3px solid var(--foreground); } .b.v.hold { border-style: dashed; }
   .m { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--muted-foreground); } .m span { position: absolute; left: 3px; font-size: 9.5px; color: var(--muted-foreground); white-space: nowrap; }
   .m.l0 span { top: 0; } .m.l1 span { bottom: 0; }

@@ -4,7 +4,7 @@
 //   node ad.mjs build <slug>                     config.mjs -> index.html, compositions/captions.html, cues.txt
 //   node ad.mjs hf <slug> <args...>              any hyperframes command inside the ad (check, snapshot, preview, ...)
 //   node ad.mjs render <slug> [draft|looks|delivery]   build + render to renders/<slug>-vN.mp4, then measure it
-//   node ad.mjs footage <slug> [prep | still <second> [backdrop]]   the finishing pass of docs/FOOTAGE.md (grade in Resolve, skin, backdrop)
+//   node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout]   the finishing pass of docs/FOOTAGE.md (grade in Resolve, skin, backdrop)
 //   node ad.mjs lib [name]                       the scene library (library/scenes): list it, build the reel of all scenes or of one
 //   node ad.mjs lib [name] snap <seconds,...> | check | render    look at it: frames, the layout check, library/reel.mp4 + library/catalogue.jpg
 //   node ad.mjs scene <slug> <id> <name>         copy a library scene into an ad as compositions/<id>.html, ready for its words and times
@@ -163,7 +163,8 @@ ${cutLines.join("\n")}
   ],
 
   // Footage layout by source second: ["card", t] = speaker card above the board,
-  // ["tall", t, faceX] = close-up under the title plate (captions of that stretch need m: "tall" and two lines)
+  // ["tall", t, faceX] = close-up under the title plate (captions of that stretch need m: "tall" and two lines),
+  // ["split", t, faceX] = graphics on the top half, the speaker on the bottom half with no frame, ["anim", t] = full-screen graphics, no speaker
   modes: [["card", ${d.cuts[0]?.[0] ?? 0}]],
 
   // Graphic scenes (compositions/<id>.html), by the source second each starts on. One idea per scene, 2-5 s each.
@@ -208,6 +209,15 @@ async function footage(slug, [step, ...rest]) {
     const [w, h, n] = frames(out);
     return console.log(`ads/${slug}/work/hlg.mov  ·  ${w}x${h}, ${n} frames, ${(statSync(out).size / 2 ** 30).toFixed(1)} GB, transfer ${st.color_transfer ?? "unknown"}\nNext: grade it in Resolve and render to ${f.graded ?? `~/Videos/reels-ads/${slug}-graded.mov`} (docs/FOOTAGE.md, step 1)`);
   }
+  if (step === "cutout") { // the speaker cut out of his background on the SPLIT stretches -> assets/cut-fg.mp4, cut-hole.mp4 (cutout: true in config.mjs)
+    const talk = join(dir, "assets/talk.mp4"), end = c.cuts.at(-1)[1];
+    if (!existsSync(talk)) die(`no ${talk}`);
+    const only = (c.modes ?? []).flatMap(([m, t], i, all) => (m === "split" ? [[t, all[i + 1]?.[1] ?? end]] : []))
+      .flatMap(([a, b]) => c.cuts.filter(([x, y]) => y > a - 0.5 && x < b + 0.5).map(([x, y]) => `${r3(Math.max(x, a - 0.5))}-${r3(Math.min(y, b + 0.5))}`));
+    if (!only.length) die("config.mjs has no split stretch in modes: nothing to cut out");
+    run("uv", ["run", "-q", "--python", "3.12", join(ROOT, "engine/cutout.py"), talk, join(dir, "assets"), "--only", only.join(","), "--threads", String(f.threads ?? 8)], { show: true });
+    return console.log(`Set cutout: true in config.mjs and build. Run this again after the cut, the modes or the footage change.`);
+  }
   const graded = home(f.graded ?? `~/Videos/reels-ads/${slug}-graded.mov`);
   if (!existsSync(graded)) die(`no graded clip at ${graded}: grade and render it first (docs/FOOTAGE.md, step 1), or set footage.graded in config.mjs`);
   const room = (name) => (name ? ["--backdrop", /[\/.]/.test(name) ? home(name) : join(ROOT, "backdrops", `${name}.jpg`)] : []);
@@ -219,7 +229,7 @@ async function footage(slug, [step, ...rest]) {
     run("uv", [...tool, "--still", rest[0], "--out", out, ...room(name), ...look], { show: true });
     return console.log(`ads/${slug}/work/${out.split("/").pop()} (before | after, face crop) and its -full.jpg (the whole frame, to check edges)`);
   }
-  if (step !== undefined) die("usage: node ad.mjs footage <slug> [prep | still <second> [backdrop]]");
+  if (step !== undefined) die("usage: node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout]");
   if (!c.cuts?.length) die("config.mjs has no cuts: fix the cut first, only the seconds it uses are processed");
   const talk = join(dir, "assets/talk.mp4"), out = join(work, "talk-new.mp4"), audio = home(f.audio ?? c.source);
   if (!existsSync(audio)) die(`no such file: ${audio} (the voice: footage.audio, or source, in config.mjs)`);
@@ -351,5 +361,5 @@ if (cmd === "new") {
     console.log(`${t.out.replace(ROOT + "/", "")}  ·  from library/scenes/${name}.html\n${t.cue ? `${t.cue.head}\n    ${t.cue.words}\nSet LEN = ${t.cue.len} and the AT times from these cues, and the words in TEXT.` : `${id} is not in cues.txt yet: add ["${id}", <source second>] to scenes in config.mjs, build, then set LEN and AT from cues.txt.`}`);
   } catch (e) { die(e.message); }
 } else if (cmd !== undefined || import.meta.url === `file://${process.argv[1]}`) {
-  die("usage:\n  node ad.mjs new <slug> <video> [--lang ar]\n  node ad.mjs build <slug>\n  node ad.mjs hf <slug> <hyperframes args...>\n  node ad.mjs render <slug> [draft|looks|delivery]\n  node ad.mjs footage <slug> [prep | still <second> [backdrop]]\n  node ad.mjs lib [name] [snap <seconds,...> | check | render]\n  node ad.mjs scene <slug> <id> <name>\n  node ad.mjs timeline [slug]\n  node ad.mjs lock <slug>");
+  die("usage:\n  node ad.mjs new <slug> <video> [--lang ar]\n  node ad.mjs build <slug>\n  node ad.mjs hf <slug> <hyperframes args...>\n  node ad.mjs render <slug> [draft|looks|delivery]\n  node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout]\n  node ad.mjs lib [name] [snap <seconds,...> | check | render]\n  node ad.mjs scene <slug> <id> <name>\n  node ad.mjs timeline [slug]\n  node ad.mjs lock <slug>");
 }

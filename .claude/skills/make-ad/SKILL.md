@@ -84,6 +84,10 @@ Every time in `config.mjs` is a source second of `assets/talk.mp4`. After each e
    head does not fit the card lower `cardZoom` (1 for landscape, 0.8 by default for portrait, 0.6 for a close selfie): it shows more footage in a narrower card.
 5. **Layout.** `modes` switches between CARD and TALL by source second. Use TALL for lines aimed straight at the viewer (the turn after the hook,
    bad news, the guarantee, "that is why"): roughly every third or fourth sentence, at least 2.5 s long, changing only on a major cut.
+   Two more modes: `["split", t, faceX]` puts the graphics on the top half and the speaker, with no frame, on the bottom half (its scenes are
+   ordinary CARD scenes, shown higher), and `["anim", t]` gives the whole frame to the graphics with no speaker (its scenes are authored on the
+   frame, x 60-1020, y 270-1040). Their captions stay `m: "card"`; the engine centres the headline.
+   With `cutout: true` the speaker's head stands above the SPLIT panel (run `node ad.mjs footage <slug> cutout` once the cut and modes are settled). See `docs/LOOK.md`.
    Captions inside a TALL stretch are `m: "tall"` groups with two lines (line 1 short, line 2 the rest), see the example.
    With landscape footage give each TALL entry the face x of that stretch (the speaker drifts: check a frame from it) and add a `pans` entry for a
    drift inside one stretch; portrait footage has no room to pan, so leave them out.

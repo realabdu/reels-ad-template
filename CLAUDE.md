@@ -9,7 +9,7 @@ node ad.mjs new <slug> <video>      # footage -> ads/<slug>/ with a captions-onl
 node ad.mjs build <slug>            # config.mjs -> index.html, captions, cues.txt
 node ad.mjs hf <slug> <args...>     # any hyperframes command inside the ad: check --safe-zone reels, snapshot --review, preview --background
 node ad.mjs render <slug> [draft]   # build + render to ads/<slug>/renders/<slug>-vN.mp4
-node ad.mjs footage <slug> [prep | still <second>]   # grade, clean skin, new room: the finishing pass of docs/FOOTAGE.md
+node ad.mjs footage <slug> [prep | still <second> | cutout]   # grade, clean skin, new room: the finishing pass of docs/FOOTAGE.md; cutout: the speaker cut out for the split mode
 node ad.mjs lib [name] [snap <s,...> | check | render]   # the scene library: list it, look at one scene, render the reel and the catalogue
 node ad.mjs scene <slug> <id> <name>   # copy a library scene into an ad, ready for its words and beat times
 node ad.mjs timeline [slug]         # the editor's view: tracks, pacing numbers, open notes, lock -> ads/<slug>/timeline.html (no slug: every ad's numbers)
@@ -27,6 +27,7 @@ node test.mjs                       # engine self-check
 - `ads/<slug>/config.mjs`: everything about one ad (cuts, layout, parts, captions, scenes, sounds). `ads/<slug>/compositions/sNN.html`: its hand-written scenes.
 - `docs/FOOTAGE.md`: grading in DaVinci Resolve (through its MCP), skin clean-up and background replacement (`engine/retouch.py`), a line borrowed
   from another take, settings for close selfies. `backdrops/`: the rooms that go behind the speaker, and `BRIEF.md` for generating new ones.
+- Footage modes (`modes` in `config.mjs`): `card`, `tall`, `split` (graphics on top, speaker below with no frame; `cutout: true` lets his head stand above the panel), `anim` (full-screen graphics, no speaker).
 - `docs/LOOK.md`: the look and its rules. `docs/STICKERS.md`: drawings to reuse. `ads/ai-course/`: the worked example.
 - Generated, never edited by hand and not in git: `index.html`, `compositions/captions.html`, `cues.txt`, `timeline.html`, `assets/`, `work/`, `renders/`.
 - Footage is not in git. `config.mjs` records where it came from (`source`); `node ad.mjs new <slug> <video>` restores `assets/talk.mp4`.

@@ -15,7 +15,7 @@ The speaker's voice is the clock: every graphic lands on the word that says it.
 
 ## Layout
 
-The engine owns the footage. It has two modes, set per stretch in `config.mjs` (`modes`):
+The engine owns the footage. It has four modes, set per stretch in `config.mjs` (`modes`):
 
 - **CARD**: a framed speaker card on top, the caption headline under it, and a **board** for the scene's graphics.
   Scene files are always AUTHORED on a board at **x 60-1020, y 986-1500**; the engine shifts every CARD scene as a block to fit the layout
@@ -30,6 +30,17 @@ The engine owns the footage. It has two modes, set per stretch in `config.mjs` (
   Nothing readable below y 1250 (the Reels overlay covers it), nothing within 30 px of a frame edge.
   A TALL scene's `#root` needs `z-index: 3` so its stickers sit above the footage.
 
+- **SPLIT**: graphics on the top half, the speaker on the bottom half: full width from y 920 to the frame bottom, top corners rounded, no frame.
+  A SPLIT scene is authored exactly like a CARD scene (the same board, x 60-1020, y 986-1500); the engine shows that board at y 270-784,
+  so a CARD or library scene plays in SPLIT unchanged. The headline is centred under the board (y 796-894). Captions stay `m: "card"`.
+  `cutout: true` cuts the speaker out of his background above the panel: the panel starts 170 px lower (y 1090) and his head and raised hands
+  stand over the board (a number instead of `true` sets how many px). It needs `node ad.mjs footage <slug> cutout` first, and again after the cut,
+  the modes or the footage change. Keep his head under the headline: check a SPLIT frame, and lower `splitZoom` or raise `splitTop` if it reaches y 894.
+  `splitZoom` (above 1 = the speaker bigger) and `splitTop` (the source row at the top of the panel) adjust the crop.
+- **ANIM**: the graphics own the whole frame and the speaker is gone (he fades out and comes back with the next mode); his voice carries on.
+  An ANIM scene is authored on the frame itself, not on the board: x 60-1020, y 270-1040. The headline is centred under it (y 1076-1174);
+  nothing readable below y 1250. Captions stay `m: "card"`. Keep an ANIM stretch short (one idea, 2 to 5 s): the face is what holds the viewer.
+
 ## Motion
 
 - Enter: playful spring, `K.pop` (`back.out(1.9)`, 0.42 s) or `K.slide`; stamps hit with `K.stamp` (0.16 s `power3.in` + shake). Draw strokes with `K.draw`. Numbers count with `K.count`.
@@ -41,6 +52,7 @@ The engine owns the footage. It has two modes, set per stretch in `config.mjs` (
 ## Captions
 
 - CARD: one headline line, right-aligned under the card, words appear as spoken. Key words sit in a red box that grows word by word.
+- SPLIT and ANIM: the same one-line headline, centred (under the board in SPLIT, under the graphics in ANIM). The engine places it; the group stays `m: "card"`.
 - TALL: a plate page with two lines (line 1 short and big, line 2 the rest).
 - Highlight the one to three words the graphic lands on, not a whole sentence (a punch line of up to three words may be boxed whole). Over a red button (the call to action) leave the caption plain so the button is the only red.
 

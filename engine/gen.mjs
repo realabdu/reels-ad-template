@@ -59,9 +59,24 @@ const srcAt1 = (t) => { const s = [...OLD.segs].reverse().find((x) => t >= x.sta
 const HOLD = cfg.endHold ?? 0;
 const segs = NEW.segs, TOTAL = r3(NEW.total + HOLD);
 
-// ── 2. Layout modes of the speaker footage, by source second. CARD = card above the board, TALL = big crop under the title plate
+// ── 2. Layout modes of the speaker footage, by source second. CARD = card above the board, TALL = big crop under the title plate,
+// SPLIT = graphics on the top half, the speaker on the bottom half with no frame (rounded top), ANIM = the graphics own the whole frame, no speaker
+const MODE_NAMES = ["card", "tall", "split", "anim"];
+// SPLIT: the scene's board (authored at y 986-1500, like CARD) is shown at y 270-784, the headline under it, the speaker from y 920 to the frame bottom.
+// ANIM: scenes are authored on the frame itself (x 60-1020, y 270-1040), the headline sits under them.
+const SPLIT = { board: 270, cap: 796, top: 920, h: 1000, r: 120 }, ANIM_CAP = 1076;
+// cutout: the speaker is cut out of his background above the SPLIT panel, so the panel starts this many px lower and his head stands over the board.
+// Needs assets/cut-fg.mp4 and assets/cut-hole.mp4 (node ad.mjs footage <slug> cutout); without them the panel keeps its full height.
+const CUT_OK = ["cut-fg.mp4", "cut-hole.mp4"].every((n) => existsSync(join(dir, "assets", n)));
+if (cfg.cutout && !CUT_OK) console.warn(`${basename(dir)}: cutout is set but assets/cut-fg.mp4 and cut-hole.mp4 are missing. Make them: node ad.mjs footage ${basename(dir)} cutout`);
+const POP = cfg.cutout && CUT_OK ? (cfg.cutout === true ? 170 : cfg.cutout) : 0;
 const live = (what, list, src) => list.filter((x) => src(x) <= LAST || (gone.push(`${what} at ${src(x)}`), false));
-const MODES = live("layout change", cfg.modes ?? [["card", CUTS[0][0]]], (x) => x[1]).map(([m, src, fx]) => [m, T(src), fx]);
+const MODES = live("layout change", cfg.modes ?? [["card", CUTS[0][0]]], (x) => x[1]).map(([m, src, fx]) => {
+  if (!MODE_NAMES.includes(m)) throw new Error(`mode must be one of ${MODE_NAMES.join(", ")}, got ${m}`);
+  return [m, T(src), fx];
+});
+const D = 0.5; // seconds a layout move takes
+const modeAt = (t) => [...MODES].reverse().find(([, mt]) => mt <= t + 0.2)?.[0] ?? MODES[0][0];
 // slow follow inside a TALL stretch when the speaker drifts: [timeline start, seconds, face x]
 const PANS = live("pan", cfg.pans ?? [], (x) => x[0]).map(([src, d, fx]) => [T(src), r3(d / RATE), fx]);
 
@@ -148,8 +163,9 @@ CAPS.forEach((g, gi) => {
   const hold = joins(g, next) && capIn(next) - tout < 0.4 ? ` data-hold="${capIn(next)}"` : "";
   const join = joins(prevG, g) && capIn(g) - tout0 < 0.4 ? ` data-join="1"` : "";
   tout0 = tout;
-  CAPS_PLACED.push({ m: g.m, in: tin, out: tout, lines: g.l.map((line) => line.map(([w, t, hl]) => [w, T(t), !!hl])) });
-  capHtml += `    <div id="cg${gi}" class="cg cg-${g.m}" data-in="${tin}" data-out="${tout}"${hold}${join}>\n`;
+  const pos = g.m === "tall" ? "tall" : { split: "split", anim: "anim" }[modeAt(tin)] ?? "card"; // a headline sits where the footage of its stretch leaves room
+  CAPS_PLACED.push({ m: g.m, pos, in: tin, out: tout, lines: g.l.map((line) => line.map(([w, t, hl]) => [w, T(t), !!hl])) });
+  capHtml += `    <div id="cg${gi}" class="cg cg-${pos}" data-in="${tin}" data-out="${tout}"${hold}${join}>\n`;
   if (g.m === "tall") capHtml += `      <div class="plate"></div>\n`;
   g.l.forEach((line, li) => {
     capHtml += `      <div class="ln ln${li + 1}" dir="rtl">`;
@@ -190,6 +206,10 @@ const captions = `<template>
     /* CARD: headline under the speaker card, right aligned */
     .cg-card { top: ${852 - LIFT}px; z-index: 1; }
     .cg-card .ln { text-align: right; padding: 0 66px 0 66px; font-size: 76px; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+    /* SPLIT: headline between the board and the speaker. ANIM: headline under the full-frame graphics. Both centred. */
+    .cg-split { top: ${SPLIT.cap}px; z-index: 1; }
+    .cg-anim { top: ${ANIM_CAP}px; z-index: 1; }
+    .cg-split .ln, .cg-anim .ln { text-align: center; padding: 0 50px; font-size: 76px; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
     /* TALL: title plate above the speaker */
     .cg-tall { top: 280px; height: 184px; z-index: 1; }
     .cg-tall .plate { position: absolute; left: 96px; top: 0; width: 888px; height: 184px; background: #191a1f; border: 3px solid #f6f0df; border-radius: 22px; box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45); }
@@ -254,7 +274,7 @@ const TY = cfg.tallTop ?? clamp(Math.round(FACE_Y - 405 / TS), 0, Math.max(0, Ma
 const TROWS = Math.min(TVIS, H - TY); // source rows on screen
 const tallGeo = (fx0) => {
   const fx = clamp(fx0 ?? FACE_X, HALF, W - HALF);
-  return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, TROWS < TVIS ? Math.round(TROWS) : Math.round(TVIS) + 45, 0] };
+  return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, a: 1, f: 1, pop: [TY, W - (fx + HALF), H - TY, fx - HALF], clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, 0, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, TROWS < TVIS ? Math.round(TROWS) : Math.round(TVIS) + 45, 0] };
 };
 // CARD: a source crop around the face in the card slot (1000 px wide, top-left at (40, CARD_TOP)).
 // cardZoom below 1 shows more of the footage in a narrower, centred card. Portrait footage has no width to spare, so it starts at 0.8.
@@ -263,15 +283,31 @@ const CS = (1000 / Math.min(W, 1600)) * CZ, CW = Math.min(W, Math.round(1000 / C
 const CL = 40 + (1000 - CW * CS) / 2; // the card's left edge on screen
 const CX = clamp(Math.round(FACE_X - CW / 2), 0, W - CW), CY = clamp(Math.round(FACE_Y - CH * 0.4), 0, H - CH);
 const GEO = {
-  card: { s: CS, x: CL - CX * CS, y: CARD_TOP - CY * CS, clip: [CY, W - CX - CW, H - CY - CH, CX, CR], rect: [CX, CY, CW, CH, CR] },
+  card: { s: CS, x: CL - CX * CS, y: CARD_TOP - CY * CS, a: 1, f: 1, pop: [CY, W - CX - CW, H - CY, CX], clip: [CY, W - CX - CW, H - CY - CH, CX, CR, CR], rect: [CX, CY, CW, CH, CR] },
 };
+// SPLIT: the footage fills the frame's width from y ${SPLIT.top} down, top corners rounded, no frame and no shadow (f: 0).
+// splitZoom above 1 shows the speaker bigger; splitTop sets the source row at the top of the panel (default: the face 42% down it).
+const SS = Math.max(1080 / W, SPLIT.h / H) * (cfg.splitZoom ?? 1), SHALF = r3(540 / SS), SVIS = SPLIT.h / SS;
+const SY = cfg.splitTop ?? clamp(Math.round(FACE_Y - SVIS * 0.42), 0, Math.max(0, Math.floor(H - SVIS)));
+const splitGeo = (fx0) => {
+  const fx = clamp(fx0 ?? FACE_X, SHALF, W - SHALF), top = Math.round(SY + POP / SS), rows = Math.round(SVIS - POP / SS);
+  // pop: the part of the footage above the panel where only the cut-out speaker shows (everything over the panel's top edge)
+  return { s: r3(SS), x: r3(-(fx - SHALF) * SS), y: r3(SPLIT.top - SY * SS), a: 1, f: 0, pop: [0, r3(W - (fx + SHALF)), H - top, r3(fx - SHALF)], clip: [top, r3(W - (fx + SHALF)), Math.max(0, H - top - rows), r3(fx - SHALF), Math.round(SPLIT.r / SS), 0], rect: [r3(fx - SHALF), top, r3(2 * SHALF), rows, 0] };
+};
+const geoOf = (m, fx) => (m === "tall" ? tallGeo(fx) : m === "split" ? splitGeo(fx) : GEO.card);
+// ANIM has no footage: the speaker drops a little and fades where he stood, and comes back the same way into the next layout
+const DROP = 90, away = (g) => ({ ...g, y: r3(g.y + DROP), a: 0 });
+const FIRST = MODES[0][0] === "anim" ? away(GEO.card) : geoOf(MODES[0][0], MODES[0][2]);
 // each layout state on the timeline: [time, duration, geometry]
-const D = 0.5;
+let shown = FIRST; // the geometry before each move; [time, duration, geometry, geometry to jump to first (coming back from ANIM)]
 const STATES = [
-  ...MODES.slice(1).map(([m, t, fx]) => [r3(t - D / 2), D, m === "tall" ? tallGeo(fx) : GEO.card]),
-  ...PANS.map(([t, d, fx]) => [r3(t), d, tallGeo(fx)]),
+  ...MODES.slice(1).map(([m, t, fx]) => {
+    const g = m === "anim" ? away(shown) : geoOf(m, fx), from = m !== "anim" && !shown.a ? away(g) : null;
+    shown = g;
+    return [r3(t - D / 2), D, g, from];
+  }),
+  ...PANS.map(([t, d, fx]) => [r3(t), d, tallGeo(fx), null]),
 ].sort((p, q) => p[0] - q[0]);
-const clipStr = (c) => `inset(${c[0]}px ${c[1]}px ${c[2]}px ${c[3]}px round ${c[4]}px)`;
 
 // footage correction (media-treatment payload), per ad
 const GRADE = cfg.grade ? ` data-color-grading='${JSON.stringify({ adjust: cfg.grade })}'` : "";
@@ -284,10 +320,21 @@ const videos = segs
   .join("\n") + (HOLD ? `
           <video id="vhold" class="clip cut" src="assets/talk.mp4" data-start="${NEW.total}" data-duration="${HOLD}" data-media-start="${r3(segs.at(-1).out - 0.1 * HOLD - 1 / FPS)}" data-playback-rate="0.1" data-track-index="0" data-has-audio="false" data-volume="0"${GRADE} playsinline></video>` : ""); // the slowest the player goes: as good as a still
 
-const modeAt = (t) => [...MODES].reverse().find(([, mt]) => mt <= t + 0.2)[0];
+// the cut-out speaker over the board, on the cuts that play in a SPLIT stretch: the same frames as the footage under it, twice
+const splitAt = (a, b) => POP && MODES.some(([m, t], i) => m === "split" && a < (MODES[i + 1]?.[1] ?? TOTAL) + D && b > t - D);
+const popVideos = (name, file, track) => segs.filter((s) => splitAt(s.start, s.start + s.dur)).map((s) =>
+  `          <video id="${name}${s.id}" class="clip cut" src="assets/${file}" data-start="${s.start}" data-duration="${s.dur}" data-media-start="${s.in}" data-playback-rate="${RATE}" data-track-index="${track}" data-has-audio="false" data-volume="0" muted playsinline></video>`).join("\n");
+const popHtml = POP ? `
+      <!-- The speaker cut out above the SPLIT panel: the board is darkened where he stands (multiply), then he is added on top -->
+      <div id="vhole" class="vpop" data-layout-allow-overflow><div class="vz">
+${popVideos("h", "cut-hole.mp4", 30)}
+      </div></div>
+      <div id="vfg" class="vpop" data-layout-allow-overflow><div class="vz">
+${popVideos("p", "cut-fg.mp4", 31)}
+      </div></div>` : "";
 const hosts = SC.filter(([id]) => existsSync(join(dir, `compositions/${id}.html`))).map(
   ([id, a, b]) =>
-    `      <div id="${id}" class="clip${modeAt(a) === "card" ? " lift" : ""}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${r3(a)}" data-duration="${r3(b - a)}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>`,
+    `      <div id="${id}" class="clip${{ card: " lift", split: " lift-split" }[modeAt(a)] ?? ""}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${r3(a)}" data-duration="${r3(b - a)}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>`,
 ).join("\n");
 
 const cutJs = segs.filter((s) => s.major).map((s) => s.start).join(", ");
@@ -311,13 +358,16 @@ const index = `<!doctype html>
       #vwrap { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: 0 0; z-index: 2; }
       #vshadow { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; background: rgba(0, 0, 0, 0.5); }
       #vclip { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
-      #vzoom { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: ${FACE_X}px ${FACE_Y}px; }
+      #vzoom, .vz { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: ${FACE_X}px ${FACE_Y}px; }
+      .vpop { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: 0 0; z-index: 2; }
+      #vhole { mix-blend-mode: multiply; } #vfg { mix-blend-mode: plus-lighter; }
       .cut { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; object-fit: cover; }
       #vframe { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; overflow: visible; }
       #vframe g { filter: url(#vrough); } /* hand-drawn wobble on the card frame */
       #vframe rect { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
       #root > [data-track-kind="graphics"] { z-index: 3; }
       #root > .lift { translate: 0 ${-LIFT}px; } /* CARD scenes move as a block with the card */
+      #root > .lift-split { translate: 0 ${SPLIT.board - 986}px; } /* SPLIT: the same board, on the top half */
       #doodles .hi { display: ${LAYOUT === "full" ? "none" : "inline"}; } /* the full layout keeps only the lowest doodles */
       #root > [data-track-kind="captions"], #captions { z-index: 4; }
     </style>
@@ -358,7 +408,7 @@ const index = `<!doctype html>
       <div id="vwrap" data-layout-allow-overflow>
         <div id="vshadow"></div>
         <div id="vclip">
-          <div id="vzoom">
+          <div id="vzoom" class="vz">
 ${videos}
           </div>
         </div>
@@ -374,7 +424,7 @@ ${videos}
             <rect id="vf2" stroke="#f6f0df" stroke-width="2" stroke-opacity="0.75" />
           </g>
         </svg>
-      </div>
+      </div>${popHtml}
 
       <!-- Graphic scenes -->
 ${hosts}
@@ -387,29 +437,38 @@ ${sfxHtml}
     </div>
     <script>
       (function () {
-        const CARD = ${JSON.stringify(GEO.card)};
+        const CARD = ${JSON.stringify(FIRST)};
         const STATES = ${JSON.stringify(STATES)};
         const CUTS = [${cutJs}];
-        const clip = (c) => "inset(" + c[0] + "px " + c[1] + "px " + c[2] + "px " + c[3] + "px round " + c[4] + "px)";
+        const clip = (c) => "inset(" + c[0] + "px " + c[1] + "px " + c[2] + "px " + c[3] + "px round " + c[4] + "px " + c[4] + "px " + c[5] + "px " + c[5] + "px)"; // top corners, bottom corners
         const frame = (r, pad) => ({ attr: { x: r[0] - pad, y: r[1] - pad, width: r[2] + pad * 2, height: r[3] + pad * 2, rx: r[4] + pad, ry: r[4] + pad } });
         const tl = gsap.timeline({ paused: true });
-        tl.set("#vwrap", { x: CARD.x, y: CARD.y, scale: CARD.s }, 0);
-        tl.set("#vclip", { clipPath: clip(CARD.clip) }, 0);
-        tl.set("#vshadow", { clipPath: clip(CARD.clip), x: 18, y: 22 }, 0);
-        tl.set("#vf1", frame(CARD.rect, 6), 0);
-        tl.set("#vf2", frame(CARD.rect, 20), 0);
+        const pop = (c) => "inset(" + c[0] + "px " + c[1] + "px " + c[2] + "px " + c[3] + "px)";
+        const put = function (g, t) { // jump to a geometry
+          tl.set(".vpop", { x: g.x, y: g.y, scale: g.s, opacity: g.a, clipPath: pop(g.pop) }, t);
+          tl.set("#vwrap", { x: g.x, y: g.y, scale: g.s, opacity: g.a }, t);
+          tl.set("#vclip", { clipPath: clip(g.clip) }, t);
+          tl.set("#vshadow", { clipPath: clip(g.clip), x: 18, y: 22, opacity: g.f }, t);
+          tl.set("#vframe", { opacity: g.f }, t);
+          tl.set("#vf1", frame(g.rect, 6), t);
+          tl.set("#vf2", frame(g.rect, 20), t);
+        };
+        put(CARD, 0);
         // layout changes: one move, centred on the cut (and slow follows inside a TALL stretch)
         STATES.forEach(function (st) {
           const t = st[0], d = st[1], g = st[2], e = d > 0.6 ? "power2.inOut" : "power3.inOut";
-          tl.to("#vwrap", { x: g.x, y: g.y, scale: g.s, duration: d, ease: e }, t);
+          if (st[3]) put(st[3], t);
+          tl.to("#vwrap", { x: g.x, y: g.y, scale: g.s, opacity: g.a, duration: d, ease: e }, t);
+          tl.to(".vpop", { x: g.x, y: g.y, scale: g.s, opacity: g.a, clipPath: pop(g.pop), duration: d, ease: e }, t);
           tl.to("#vclip", { clipPath: clip(g.clip), duration: d, ease: e }, t);
-          tl.to("#vshadow", { clipPath: clip(g.clip), duration: d, ease: e }, t);
+          tl.to("#vshadow", { clipPath: clip(g.clip), opacity: g.f, duration: d, ease: e }, t);
+          tl.to("#vframe", { opacity: g.f, duration: d, ease: e }, t);
           tl.to("#vf1", Object.assign(frame(g.rect, 6), { duration: d, ease: e }), t);
           tl.to("#vf2", Object.assign(frame(g.rect, 20), { duration: d, ease: e }), t);
         });
         // jump cuts: alternate a small punch-in so each cut reads as meant
         CUTS.forEach(function (t, i) {
-          tl.set("#vzoom", { scale: i % 2 ? 1.09 : 1 }, t);
+          tl.set(".vz", { scale: i % 2 ? 1.09 : 1 }, t);
         });
         window.__timelines["main"] = tl;
       })();
