@@ -1,0 +1,166 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* right: the speaker's ID badge hanging from a lanyard at the top of the board. It stands there, still blank, from the start
+       (no entrance: the footage is still shrinking into its card), so the board is never bare */
+    #s10-badge { position: absolute; left: 506px; top: 986px; width: 514px; height: 450px; transform-origin: 50% 0%; opacity: 0; }
+    #s10-card { left: 0; top: 90px; width: 514px; height: 350px; }
+    #s10-band { position: absolute; left: 0; top: 0; right: 0; height: 50px; background: #d3c8f4; border-bottom: 5px solid var(--ink); border-radius: 20px 20px 0 0; }
+    #s10-slot { position: absolute; left: 201px; top: 13px; width: 104px; height: 22px; border-radius: 11px; background: #2b2c32; border: 4px solid var(--ink); }
+    #s10-lan { position: absolute; left: 0; top: 0; width: 514px; height: 130px; }
+    #s10-photo {
+      position: absolute; right: 20px; top: 68px; width: 186px; height: 214px; border: 5px solid var(--ink); border-radius: 18px;
+      background: #c3e0f2; overflow: hidden; box-shadow: 5px 6px 0 rgba(29, 26, 23, 0.28);
+    }
+    #s10-photo svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #s10-name { position: absolute; left: 14px; top: 54px; width: 276px; text-align: center; font-size: 92px; line-height: 1.12; white-space: nowrap; color: var(--ink); opacity: 0; }
+    #s10-job {
+      position: absolute; left: 20px; top: 166px; width: 264px; height: 80px; border-radius: 18px; background: var(--ink); color: var(--chalk);
+      text-align: center; font-size: 56px; line-height: 84px; white-space: nowrap; box-shadow: 5px 6px 0 rgba(29, 26, 23, 0.28); opacity: 0;
+    }
+    #s10-job .num { font-size: 48px; font-weight: 800; }
+    #s10-chip { position: absolute; left: 22px; top: 258px; width: 76px; height: 76px; opacity: 0; }
+    #s10-code { position: absolute; left: 118px; top: 264px; width: 164px; height: 62px; }
+    #s10-sign { position: absolute; right: 26px; top: 294px; width: 170px; height: 38px; }
+    /* left: the four years, 2 x 2, read right to left (سنة 1 top right). s11 picks them up exactly here. */
+    .s10-cal { width: 196px; height: 220px; opacity: 0; }
+    .s10-tick { opacity: 0; }
+    #s10-c1 { left: 274px; top: 1012px; color: #bfe5c6; }
+    #s10-c2 { left: 60px; top: 1012px; color: #f8cdb9; }
+    #s10-c3 { left: 274px; top: 1258px; color: #d3c8f4; }
+    #s10-c4 { left: 60px; top: 1258px; color: #f7e29b; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <!-- one calendar year: binder rings, tall slate header (the label is the point; red is kept for the caption), 8 month cells (cell tint = currentColor) -->
+        <symbol id="s10-cal" viewBox="0 0 200 224" overflow="visible">
+          <path fill="#3f4352" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" d="M-2 106V18a20 20 0 0 1 20 -20h164a20 20 0 0 1 20 20V106Z" />
+          <path fill="none" stroke="#757b8e" stroke-width="5" stroke-linecap="round" d="M14 20a8 8 0 0 1 8 -8h20" />
+          <circle cx="54" cy="16" r="9" fill="#1d1a17" /><circle cx="146" cy="16" r="9" fill="#1d1a17" />
+          <rect x="46" y="-20" width="16" height="38" rx="8" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+          <rect x="138" y="-20" width="16" height="38" rx="8" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+          <g fill="currentColor" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+            <rect x="18" y="120" width="35" height="38" rx="7" /><rect x="61" y="120" width="35" height="38" rx="7" /><rect x="104" y="120" width="35" height="38" rx="7" /><rect x="147" y="120" width="35" height="38" rx="7" />
+            <rect x="18" y="168" width="35" height="38" rx="7" /><rect x="61" y="168" width="35" height="38" rx="7" /><rect x="104" y="168" width="35" height="38" rx="7" /><rect x="147" y="168" width="35" height="38" rx="7" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- the ID badge -->
+    <div id="s10-badge">
+      <div id="s10-card" class="stk c-paper">
+        <div id="s10-band"><div id="s10-slot"></div></div>
+        <!-- photo: dark curly hair, round glasses, moustache and short beard, white shirt -->
+        <div id="s10-photo">
+          <svg class="art" viewBox="-56 -58 112 130" data-layout-allow-overflow>
+            <path class="fl" fill="#fbf7ec" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+            <path class="fl" fill="#d6a074" d="M-13 20h26v16l-13 13l-13 -13z" />
+            <path class="ln" stroke-width="4" d="M-26 35l26 15l26 -15M0 50v42" />
+            <circle cx="0" cy="62" r="2.6" fill="#1d1a17" /><circle cx="0" cy="76" r="2.6" fill="#1d1a17" />
+            <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+            <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+            <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+            <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+            <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+            <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+            <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+            <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+            <path class="ln" stroke-width="4" d="M-2 -5h4" />
+            <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+            <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div id="s10-name">عبدالله</div>
+        <div id="s10-job" dir="rtl">مهندس <span class="num">AI</span></div>
+        <!-- a small chip mark -->
+        <svg id="s10-chip" viewBox="-40 -40 80 80">
+          <path d="M-12 -34v10M0 -34v10M12 -34v10M-12 24v10M0 24v10M12 24v10M-34 -12h10M-34 0h10M-34 12h10M24 -12h10M24 0h10M24 12h10" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+          <rect x="-21" y="-21" width="48" height="48" rx="9" fill="rgba(29,26,23,.25)" />
+          <rect x="-24" y="-24" width="48" height="48" rx="9" fill="#23252c" stroke="#1d1a17" stroke-width="5" />
+          <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#f6f0df" />
+          <circle cx="-16" cy="-16" r="2.5" fill="#f6f0df" />
+        </svg>
+        <!-- wordless card furniture: a barcode and a signature line -->
+        <svg id="s10-code" viewBox="0 0 164 62">
+          <path d="M6 6v50M18 6v50M36 6v50M60 6v50M72 6v50M96 6v50M118 6v50M130 6v50M152 6v50" fill="none" stroke="#1d1a17" stroke-width="7" />
+          <path d="M27 6v50M46 6v50M84 6v50M107 6v50M141 6v50" fill="none" stroke="#1d1a17" stroke-width="3" />
+        </svg>
+        <svg id="s10-sign" viewBox="0 0 170 38">
+          <path d="M8 26c14 -22 22 -22 24 -6s10 12 18 -2s14 -8 16 2s12 6 20 -4s16 -2 22 2h50" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+        </svg>
+      </div>
+      <!-- lanyard: two straps down from the top of the board, a metal clip through the card's slot -->
+      <svg id="s10-lan" viewBox="0 0 514 130" data-layout-ignore>
+        <path d="M370 -2H334L246 74L268 94Z" fill="#b3a4e6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M144 -2H180L268 74L246 94Z" fill="#d3c8f4" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M170 8L250 78" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" />
+        <rect x="243" y="74" width="36" height="34" rx="7" fill="rgba(29,26,23,.3)" />
+        <rect x="239" y="70" width="36" height="34" rx="7" fill="#c9cdd6" stroke="#1d1a17" stroke-width="5" />
+        <path d="M257 104v12" fill="none" stroke="#1d1a17" stroke-width="12" stroke-linecap="round" />
+        <path d="M257 104v12" fill="none" stroke="#c9cdd6" stroke-width="5" stroke-linecap="round" />
+        <path d="M248 80h18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" />
+      </svg>
+    </div>
+
+    <!-- the four years -->
+    <div id="s10-c1" class="stk c-paper s10-cal" data-layout-allow-occlusion>
+      <svg class="art" viewBox="0 0 200 224"><use href="#s10-cal" /><path class="s10-tick" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M156 140l6 6l11 -13M113 140l6 6l11 -13M70 140l6 6l11 -13M27 140l6 6l11 -13M156 188l6 6l11 -13M113 188l6 6l11 -13M70 188l6 6l11 -13M27 188l6 6l11 -13" /><text data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">1</tspan></text></svg>
+    </div>
+    <div id="s10-c2" class="stk c-paper s10-cal" data-layout-allow-occlusion>
+      <svg class="art" viewBox="0 0 200 224"><use href="#s10-cal" /><path class="s10-tick" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M156 140l6 6l11 -13M113 140l6 6l11 -13M70 140l6 6l11 -13M27 140l6 6l11 -13M156 188l6 6l11 -13M113 188l6 6l11 -13M70 188l6 6l11 -13M27 188l6 6l11 -13" /><text data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">2</tspan></text></svg>
+    </div>
+    <div id="s10-c3" class="stk c-paper s10-cal" data-layout-allow-occlusion>
+      <svg class="art" viewBox="0 0 200 224"><use href="#s10-cal" /><path class="s10-tick" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M156 140l6 6l11 -13M113 140l6 6l11 -13M70 140l6 6l11 -13M27 140l6 6l11 -13M156 188l6 6l11 -13M113 188l6 6l11 -13M70 188l6 6l11 -13M27 188l6 6l11 -13" /><text data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">3</tspan></text></svg>
+    </div>
+    <div id="s10-c4" class="stk c-paper s10-cal" data-layout-allow-occlusion>
+      <svg class="art" viewBox="0 0 200 224"><use href="#s10-cal" /><path class="s10-tick" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M156 140l6 6l11 -13M113 140l6 6l11 -13M70 140l6 6l11 -13M27 140l6 6l11 -13M156 188l6 6l11 -13M113 188l6 6l11 -13M70 188l6 6l11 -13M27 188l6 6l11 -13" /><text data-layout-ignore x="100" y="88" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="76" fill="#fff">سنة <tspan font-family="Rubik" font-weight="800" font-size="62">4</tspan></text></svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: أنا 0.18 · عبدالله 0.30 · مهندس 0.68 · AI 1.19 · خبرتي 1.75 · 4 2.27 · سنين 2.55
+      // the blank badge hangs in the middle of the board from the first frame (big while he says who he is; CX = how far left of
+      // its resting place that is). Nothing moves before 0.12 s; then it settles on its lanyard
+      const CX = -223;
+      // (switched on at 0.04 s, not 0: on the film's single frame before that the shrinking footage still reaches down to y 1116,
+      // and the badge would sit on the speaker's shirt)
+      tl.fromTo("#s10-badge", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, 0.035);
+      tl.fromTo("#s10-badge", { x: CX, scale: 1.1, rotation: -3.5 }, { x: CX, scale: 1.1, rotation: 1.2, duration: 0.3, ease: "back.out(2.4)" }, 0.12);
+      // "أنا": his photo comes up into its frame; "عبدالله": the name lands
+      tl.fromTo("#s10-photo svg", { y: 224 }, { y: 0, duration: 0.22, ease: "power3.out" }, 0.13);
+      K.pop(tl, "#s10-name", 0.26, { from: -5, rot: 0, dur: 0.3 });
+      // "مهندس": the job line lands
+      K.pop(tl, "#s10-job", 0.64, { from: 4, rot: 0, dur: 0.3 });
+      // "AI": the chip mark
+      K.stamp(tl, "#s10-chip", 1.03, { rot: 0, fromScale: 2.4 });
+      // the badge steps to the right to make room ...
+      tl.to("#s10-badge", { x: 0, scale: 1, duration: 0.24, ease: "power2.inOut" }, 1.42);
+      // ... "خبرتي 4": for the four years, one by one, right to left. The first lands on "خبرتي", the fourth ON "4";
+      // all four are down when he says "سنين" (2.55)
+      K.pop(tl, "#s10-c1", 1.71, { rot: 2, from: 14, dur: 0.3 });
+      K.pop(tl, "#s10-c2", 1.88, { rot: -2, from: -14, dur: 0.3 });
+      K.pop(tl, "#s10-c3", 2.05, { rot: -1.5, from: 14, dur: 0.3 });
+      K.pop(tl, "#s10-c4", 2.23, { rot: 1.5, from: -14, dur: 0.3 });
+      // "سنين": the months of each year tick off, year by year, right to left (each year hops as its ticks start).
+      // They end ticked and still: that is how s11 picks them up
+      ["#s10-c1", "#s10-c2", "#s10-c3", "#s10-c4"].forEach(function (id, i) {
+        const t = 2.51 + i * 0.09;
+        tl.fromTo(id + " .s10-tick", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, t);
+        K.draw(tl, id + " .s10-tick", t, 0.26, "none");
+        tl.fromTo(id, { scale: 1 }, { keyframes: [{ scale: 1.09 }, { scale: 1 }], duration: 0.2, ease: "power1.inOut", immediateRender: false }, t);
+      });
+      // leave: only the badge goes. The four years stay to the last frame; s11 opens on them in the same place and presses them.
+      const LEN = 3.322;
+      K.out(tl, "#s10-badge", LEN - 0.22, { y: -30 });
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

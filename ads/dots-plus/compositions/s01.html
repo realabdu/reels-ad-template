@@ -1,0 +1,128 @@
+<!-- s01 hook (SPLIT): "هذا أحلى خبر لمستخدمين ChatGPT اللي اشتراكهم Plus". The film's cover: a newspaper front page with the headline
+     "أحلى خبر" (the Dot in its photo box) and a ChatGPT membership card are on the board from the first frame. The headline takes a red
+     swash, three users pop between them, the card jumps on its name, the users are ticked, a red "Plus" stamps onto the card.
+     Board: x 64-1010, y 992-1330 (his cut-out head stands over the board's lower centre). Reads right to left. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the newspaper */
+    #s01-news { left: 598px; top: 994px; width: 410px; height: 334px; rotate: 2deg; }
+    #s01-head { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font-size: 108px; line-height: 118px; color: #1d1a17; white-space: nowrap; }
+    #s01-sw { opacity: 0; }
+    /* the membership card */
+    #s01-card { left: 64px; top: 1040px; width: 330px; height: 214px; rotate: -3deg; --c: #74aa9c; }
+    #s01-card .lbl { font-family: "Rubik", sans-serif; font-weight: 800; font-size: 46px; color: #fff; left: 24px; right: 0; bottom: auto; top: 136px; text-align: left; direction: ltr; }
+    #s01-plus { position: absolute; left: 222px; top: 1000px; height: 84px; padding: 0 22px; border-radius: 18px; background: #e5402a; border: 5px solid #1d1a17;
+      box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.5); font: 900 60px/74px "Rubik", sans-serif; color: #fff; direction: ltr; opacity: 0; }
+    #s01-burst { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s01-burst path { opacity: 0; }
+    /* the users */
+    .s01-u { position: absolute; top: 1090px; width: 112px; height: 112px; opacity: 0; }
+    .s01-uc { left: 0; top: 0; width: 112px; height: 112px; border-radius: 50%; overflow: hidden; }
+    .s01-uc svg { position: absolute; left: 9px; top: 4px; width: 88px; height: 110px; }
+    .s01-u .tb { left: 38px; top: 86px; scale: 0.5; transform-origin: 0 0; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s01-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+      <!-- the Dot's body: seven lobes round a centre -->
+      <g id="s01-dotc"><circle cx="100" cy="98" r="52" /><circle cx="62" cy="70" r="34" /><circle cx="100" cy="52" r="36" /><circle cx="140" cy="70" r="34" /><circle cx="152" cy="108" r="32" /><circle cx="122" cy="138" r="34" /><circle cx="78" cy="138" r="34" /><circle cx="48" cy="108" r="32" /></g>
+      <!-- a person token (the shared person drawing): shirt, skin and hair are set on the <use> through CSS variables -->
+      <g id="s01-per" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="var(--shirt)" />
+        <path d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="var(--skin)" />
+        <path d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="3.5" />
+        <circle cx="80" cy="64" r="44" fill="var(--skin)" />
+        <path d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="var(--hair)" />
+        <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+        <path d="M63 84h34c-2 11 -9 17 -17 17s-15 -6 -17 -17z" fill="#fbf7ec" stroke-width="4" />
+      </g>
+    </defs></svg>
+
+    <!-- the newspaper front page: masthead rules, the headline, a photo of the Dot, columns of text -->
+    <div id="s01-news" class="stk c-paper">
+      <svg class="art" viewBox="0 0 410 334">
+        <path class="ln" stroke-width="4" d="M22 22h366M22 32h366" />
+        <path class="ln" stroke-width="4" d="M22 164h366" />
+        <!-- the photo -->
+        <rect class="sh" x="238" y="188" width="150" height="124" rx="10" />
+        <rect class="fl" x="232" y="182" width="150" height="124" rx="10" fill="#c3e0f2" />
+        <g transform="translate(253 190) scale(.54)">
+          <use href="#s01-dotc" fill="rgba(29,26,23,.25)" transform="translate(7 9)" />
+          <use href="#s01-dotc" fill="#1d1a17" stroke="#1d1a17" stroke-width="12" />
+          <use href="#s01-dotc" fill="#fbf9ff" />
+          <path d="M58 62c6 -14 18 -22 32 -24" fill="none" stroke="#d9d3ee" stroke-width="7" stroke-linecap="round" />
+          <ellipse cx="86" cy="98" rx="8" ry="13" fill="#1d1a17" /><ellipse cx="118" cy="98" rx="8" ry="13" fill="#1d1a17" />
+        </g>
+        <!-- the columns -->
+        <rect x="24" y="184" width="186" height="20" rx="6" fill="#1d1a17" />
+        <path class="ln" stroke-width="4" opacity=".4" d="M24 222h186M24 242h186M24 262h150M24 282h186M24 302h120" />
+        <!-- the red swash under the headline -->
+        <path id="s01-sw" d="M48 150c60 -12 150 -14 318 -6" fill="none" stroke="#e5402a" stroke-width="10" stroke-linecap="round" />
+      </svg>
+      <div id="s01-head">أحلى خبر</div>
+    </div>
+
+    <!-- the three users -->
+    <div id="s01-u1" class="s01-u" style="left: 482px">
+      <div class="stk c-butter s01-uc"><svg viewBox="0 0 160 200" data-layout-allow-overflow style="--shirt: #2f9e8f; --skin: #e2ad85; --hair: #2a1d17"><use href="#s01-per" /></svg></div>
+      <div class="tb" data-layout-ignore></div>
+    </div>
+    <div id="s01-u2" class="s01-u" style="left: 428px">
+      <div class="stk c-lav s01-uc"><svg viewBox="0 0 160 200" data-layout-allow-overflow style="--shirt: #4a7fd0; --skin: #c98f62; --hair: #5b3a22"><use href="#s01-per" /></svg></div>
+      <div class="tb" data-layout-ignore></div>
+    </div>
+    <div id="s01-u3" class="s01-u" style="left: 374px">
+      <div class="stk c-peach s01-uc"><svg viewBox="0 0 160 200" data-layout-allow-overflow style="--shirt: #7d6bd6; --skin: #f0c4a0; --hair: #1d1a17"><use href="#s01-per" /></svg></div>
+      <div class="tb" data-layout-ignore></div>
+    </div>
+
+    <!-- the ChatGPT membership card: the mark, a chip, the member's lines -->
+    <div id="s01-card" class="stk">
+      <svg class="art" viewBox="0 0 330 214">
+        <g transform="translate(22 20) scale(4)"><use href="#s01-m-cg" fill="rgba(29,26,23,.28)" transform="translate(1 1.2)" /><use href="#s01-m-cg" fill="#fff" /></g>
+        <path d="M140 46h160M140 72h104" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85" />
+        <rect x="252" y="146" width="54" height="40" rx="8" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" />
+        <path d="M252 166h54M279 146v40" fill="none" stroke="#1d1a17" stroke-width="3" />
+      </svg>
+      <div class="lbl">ChatGPT</div>
+    </div>
+    <div id="s01-plus">Plus</div>
+    <svg id="s01-burst" viewBox="0 0 1080 1920" class="chalk-line" data-layout-ignore>
+      <path d="M214 1010l-34 -18" /><path d="M280 990l-6 -36" /><path d="M372 992l22 -30" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: هذا 0.07 · أحلى 0.33 · خبر 0.67 · لمستخدمين 0.93 · ChatGPT 1.61 · اللي 2.44 · اشتراكهم 2.67 · Plus 3.28
+      const AT = { best: 0.33, users: 0.93, gpt: 1.61, subs: 2.6, plus: 3.28 };
+      const LEN = 4.1;
+      const tl = gsap.timeline({ paused: true });
+      const jump = function (sel, t, s) {
+        tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s || 1.08, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.24, ease: "back.out(2.2)" }] }, t);
+      };
+      // the cover: the newspaper and the card are there from the first frame. The headline jumps and takes its red swash on "أحلى".
+      jump("#s01-news", AT.best - 0.05, 1.07);
+      K.show(tl, "#s01-sw", AT.best); K.draw(tl, "#s01-sw", AT.best, 0.34);
+      // the users, right to left
+      ["#s01-u1", "#s01-u2", "#s01-u3"].forEach(function (u, i) { K.pop(tl, u, AT.users - 0.04 + i * 0.1, { dur: 0.32, from: -8 }); });
+      // the card jumps on its name
+      jump("#s01-card", AT.gpt - 0.03, 1.1);
+      // "whose subscription": each user is ticked
+      ["#s01-u1", "#s01-u2", "#s01-u3"].forEach(function (u, i) { K.pop(tl, u + " .tb", AT.subs + i * 0.11, { dur: 0.24, from: -20 }); });
+      // "Plus" stamps onto the card
+      K.stamp(tl, "#s01-plus", AT.plus - 0.16, { rot: 7, shake: "#s01-card", amp: 8 });
+      tl.fromTo("#s01-burst path", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, AT.plus);
+      tl.to("#s01-burst path", { opacity: 0, duration: 0.2 }, AT.plus + 0.34);
+      // leave in the last 0.22 s
+      K.out(tl, "#s01-news", LEN - 0.22, { y: 50 }).out(tl, "#s01-card", LEN - 0.22, { y: 50 }).out(tl, "#s01-plus", LEN - 0.22, { y: 50 });
+      K.out(tl, ".s01-u", LEN - 0.22, { y: 50 });
+      window.__timelines["s01"] = K.retime("s01", tl);
+    })();
+  </script>
+</template>

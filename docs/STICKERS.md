@@ -1,5 +1,8 @@
 # Drawings you can reuse
 
+Whole scenes that are ready to use (drawings with their choreography) are in `library/scenes/`: see `docs/LIBRARY.md` and start there.
+This page is for single drawings to put into a new scene.
+
 The example ad is the sticker library. Each drawing below is plain inline SVG/HTML inside the named file in
 `ads/ai-course/compositions/`. Copy the markup and its CSS into your scene, rename the ids to your scene's prefix,
 restyle the paper colour and label. Redraw only what is not here. Copy drawings, not timelines: write every timeline

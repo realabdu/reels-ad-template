@@ -1,0 +1,118 @@
+<!-- s12 "بحيث ما يبان أن الـAI سوى هذا الكلام": the choreography of the sister reel's s02. The page still wears the red AI badge; the badge
+     is crossed, one stroke on "ما", one on "يبان", and drops off on "الـAI"; the pen signs the page on "سوى"; its author, the speaker,
+     lands beside it on "هذا" with a green tick on "الكلام". Board: x 214-980, y 1000-1380. Reads right to left: who wrote it, the page. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s12-trk { position: absolute; left: 772px; top: 992px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s12-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s12-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s12-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s12-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s12-tn .d { background: #2fae66; opacity: 0; }
+    .s12-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s12-n1 { left: 174px; } #s12-n2 { left: 95px; } #s12-n3 { left: 16px; }
+    #s12-page { left: 290px; top: 1000px; width: 380px; height: 380px; opacity: 0; }
+    #s12-sig { opacity: 0; }
+    #s12-bad { position: absolute; left: 214px; top: 1012px; width: 160px; height: 98px; opacity: 0; }
+    #s12-ai { position: absolute; width: 160px; height: 98px; opacity: 0; border-radius: 20px; background: var(--red); border: 5px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); font-family: "Rubik", sans-serif; font-weight: 900; font-size: 70px; line-height: 86px; text-align: center; color: #fff; letter-spacing: 2px; }
+    #s12-ai { left: 0; top: 0; opacity: 1; }
+    #s12-x { position: absolute; left: 0; top: 0; width: 160px; height: 98px; }
+    #s12-x path { fill: none; stroke-linecap: round; opacity: 0; }
+    #s12-pen { left: 334px; top: 1137px; }
+    #s12-me { left: 730px; top: 1078px; width: 250px; height: 278px; overflow: hidden; opacity: 0; }
+    #s12-tick { left: 694px; top: 1050px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s12-trk" data-layout-ignore><div id="s12-n1" class="s12-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s12-n2" class="s12-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s12-n3" class="s12-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <!-- the page: a heading, lines of text, a line to sign on -->
+    <div id="s12-page" class="stk c-paper">
+      <svg class="art" viewBox="0 0 400 400">
+        <path class="ln" stroke-width="10" d="M190 62h160" />
+        <path class="ln" stroke-width="6" opacity=".45" d="M50 104h300M96 136h254M50 168h300M150 200h200M50 240h300M110 272h240" />
+        <path class="ln" stroke-width="3" stroke-dasharray="3 9" opacity=".6" d="M50 350h220" />
+        <path id="s12-sig" class="ln" stroke-width="6" d="M60 334c14 -30 26 -30 28 -8s12 14 20 -6s14 -10 18 6s14 8 22 -8s18 -2 26 6s22 6 40 -4h36" />
+      </svg>
+    </div>
+    <div id="s12-bad">
+      <div id="s12-ai" data-layout-ignore>AI</div>
+      <svg id="s12-x" viewBox="0 0 170 104" data-layout-ignore>
+        <path id="s12-x1a" stroke="#1d1a17" stroke-width="20" d="M14 10L156 94" /><path id="s12-x1b" stroke="#f6f0df" stroke-width="9" d="M14 10L156 94" />
+        <path id="s12-x2a" stroke="#1d1a17" stroke-width="20" d="M156 10L14 94" /><path id="s12-x2b" stroke="#f6f0df" stroke-width="9" d="M156 10L14 94" />
+      </svg>
+    </div>
+    <!-- the author: the speaker -->
+    <div id="s12-me" class="stk c-sky">
+      <svg class="art" viewBox="-56 -58 112 130">
+        <path class="fl" fill="#4b4858" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+        <path class="fl" fill="#d6a074" d="M-13 20h26v14q-13 12 -26 0z" />
+        <path class="ln" stroke-width="4" d="M-25 37q25 20 50 0" />
+        <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+        <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+        <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+        <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+        <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+        <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+        <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <path class="ln" stroke-width="4" d="M-2 -5h4" />
+        <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+        <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div id="s12-tick" class="tb"></div>
+    <svg id="s12-pen" viewBox="0 0 200 200" style="position: absolute; width: 190px; height: 190px; opacity: 0" data-layout-ignore>
+      <g transform="translate(14 186) rotate(-45)" stroke-linejoin="round">
+        <path d="M6 0H220" stroke="rgba(0,0,0,.45)" stroke-width="50" stroke-linecap="round" fill="none" transform="translate(12 2)" />
+        <path d="M8 0H218" stroke="#f6f0df" stroke-width="48" stroke-linecap="round" fill="none" />
+        <g stroke="#1d1a17" stroke-width="5">
+          <rect x="52" y="-17" width="136" height="34" rx="5" fill="#3f4352" />
+          <rect x="186" y="-17" width="34" height="34" rx="12" fill="#e5402a" />
+          <rect x="38" y="-18" width="16" height="36" rx="4" fill="#e5402a" />
+          <path d="M0 0L38 -15V15Z" fill="#fbf7ec" />
+          <path d="M6 0h22" fill="none" stroke-width="3" stroke-linecap="round" />
+          <path d="M120 -26h70" fill="none" stroke="#c9cdd6" stroke-width="7" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: بحيث 0.03 · ما 0.57 · يبان 0.72 · أن 1.19 · الـAI 1.39 · سوى 1.81 · هذا 2.22 · الكلام 2.41
+      const AT = { no: 0.57, show: 0.72, drop: 1.39, sign: 1.81, me: 2.22, tick: 2.41 };
+      const LEN = 2.994;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s12-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s12-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s12-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s12-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "d"); st(2, "d"); st(3, "a");
+      // the page and its badge are there right after the cut
+      K.pop(tl, "#s12-page", 0.02, { from: -6, dur: 0.3 });
+      K.stamp(tl, "#s12-bad", 0.08, { rot: -8, fromScale: 2.4, shake: "#s12-page", amp: 6 });
+      // "ما يبان": crossed, one stroke on each word
+      K.show(tl, "#s12-x1a, #s12-x1b", AT.no - 0.02).draw(tl, "#s12-x1a, #s12-x1b", AT.no - 0.02, 0.13, "power2.in");
+      K.show(tl, "#s12-x2a, #s12-x2b", AT.show - 0.02).draw(tl, "#s12-x2a, #s12-x2b", AT.show - 0.02, 0.13, "power2.in");
+      K.shake(tl, "#s12-page", AT.show + 0.12, 5);
+      // "الـAI": the badge drops off the page
+      tl.to("#s12-bad", { y: 230, x: -60, rotation: -70, opacity: 0, duration: 0.4, ease: "power2.in" }, AT.drop);
+      // "سوى": the pen comes down and signs, it reads as written by a person
+      K.slide(tl, "#s12-pen", AT.sign - 0.2, { x: 162, y: -143, dur: 0.2, ease: "power3.out" });
+      K.show(tl, "#s12-sig", AT.sign).draw(tl, "#s12-sig", AT.sign, 0.4, "none");
+      tl.to("#s12-pen", { keyframes: [{ x: 27, y: -23, duration: 0.06 }, { x: 49, y: 0, duration: 0.06 }, { x: 74, y: -13, duration: 0.06 }, { x: 99, y: 0, duration: 0.06 }, { x: 143, y: -6, duration: 0.08 }, { x: 217, y: -8, duration: 0.08 }], ease: "none" }, AT.sign);
+      tl.to("#s12-pen", { x: 238, y: -44, rotation: 8, duration: 0.16, ease: "power2.out" }, AT.sign + 0.41);
+      // who wrote it
+      K.pop(tl, "#s12-me", AT.me - 0.04, { rot: 3, from: -8, dur: 0.32 });
+      K.stamp(tl, "#s12-tick", AT.tick - 0.16, { rot: -6, shake: "#s12-me", amp: 5 });
+      K.out(tl, "#s12-page", LEN - 0.22, { y: 50 }).out(tl, "#s12-pen", LEN - 0.22, { y: 50, x: 238 }).out(tl, "#s12-me", LEN - 0.22, { y: 50, rot: 3 }).out(tl, "#s12-tick", LEN - 0.22, { y: 50 });
+      window.__timelines["s12"] = K.retime("s12", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,63 @@
+<!-- s02 "هذي ثلاث أشياء راح أسويها من أول يوم": three numbered tiles, each a thing still to do (an empty tick box), pop right to left on
+     "ثلاث أشياء" and nod on "أسويها"; a tear-off calendar page lands on "من", its "1" stamps on "أول" and its header "يوم" on its word.
+     Board: x 84-1012, y 1000-1296. Reads right to left: 1, 2, 3, then the day. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-t { top: 1000px; width: 186px; height: 256px; opacity: 0; }
+    .s02-n { position: absolute; left: 0; right: 0; top: 2px; text-align: center; font-size: 156px; line-height: 180px; color: var(--ink); }
+    #s02-cal { left: 84px; top: 1004px; width: 272px; height: 292px; opacity: 0; }
+    #s02-day { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 60px; line-height: 70px; color: #fff; opacity: 0; }
+    #s02-one { position: absolute; left: 0; right: 0; top: 84px; text-align: center; font-size: 176px; line-height: 190px; color: var(--ink); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s02-t1" class="stk c-butter s02-t" style="left: 826px">
+      <div class="s02-n num" data-layout-ignore>1</div>
+      <svg class="art" viewBox="0 0 186 256"><rect x="122" y="196" width="40" height="40" rx="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path class="ln" opacity=".5" d="M26 206h78M48 226h56" /></svg>
+    </div>
+    <div id="s02-t2" class="stk c-mint s02-t" style="left: 622px">
+      <div class="s02-n num" data-layout-ignore>2</div>
+      <svg class="art" viewBox="0 0 186 256"><rect x="122" y="196" width="40" height="40" rx="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path class="ln" opacity=".5" d="M26 206h78M48 226h56" /></svg>
+    </div>
+    <div id="s02-t3" class="stk c-lav s02-t" style="left: 418px">
+      <div class="s02-n num" data-layout-ignore>3</div>
+      <svg class="art" viewBox="0 0 186 256"><rect x="122" y="196" width="40" height="40" rx="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path class="ln" opacity=".5" d="M26 206h78M48 226h56" /></svg>
+    </div>
+    <!-- day one: a tear-off calendar page (binder rings, red header, the tear line) -->
+    <div id="s02-cal" class="stk c-paper">
+      <svg class="art" viewBox="0 0 272 292">
+        <path d="M2 22a20 20 0 0 1 20 -20h220a20 20 0 0 1 20 20v70h-260z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <g fill="#c9cdd6" stroke="#1d1a17" stroke-width="5"><rect x="62" y="-18" width="20" height="44" rx="10" /><rect x="190" y="-18" width="20" height="44" rx="10" /></g>
+        <path class="ln" stroke-width="4" stroke-dasharray="3 10" opacity=".6" d="M22 268h228" />
+      </svg>
+      <div id="s02-day" data-layout-ignore>يوم</div>
+      <div id="s02-one" class="num">1</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: هذي 0.05 · ثلاث 0.13 · أشياء 0.40 · راح 0.77 · أسويها 0.99 · من 1.42 · أول 1.70 · يوم 2.11
+      const AT = { three: 0.13, things: 0.40, doIt: 0.99, from: 1.42, first: 1.70, day: 2.11 };
+      const LEN = 2.534;
+      const bump = function (sel, t, s) { tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }], immediateRender: false }, t); };
+      // "ثلاث أشياء": 1, 2, 3, the last one on "أشياء"
+      const step = (AT.things - AT.three) / 2;
+      K.pop(tl, "#s02-t1", AT.three - 0.03, { from: -8, rot: -2, dur: 0.3 }).pop(tl, "#s02-t2", AT.three - 0.03 + step, { from: 8, rot: 1.5, dur: 0.3 }).pop(tl, "#s02-t3", AT.three - 0.03 + 2 * step, { from: -8, rot: -1.5, dur: 0.3 });
+      // "راح أسويها": each one nods, right to left
+      [1, 2, 3].forEach(function (n, i) { bump("#s02-t" + n, AT.doIt - 0.02 + i * 0.1, 1.08); });
+      // "من أول يوم": the calendar page, its 1, its word
+      K.pop(tl, "#s02-cal", AT.from - 0.04, { from: 7, rot: 2, dur: 0.32 });
+      K.stamp(tl, "#s02-one", AT.first - 0.16, { rot: 0, fromScale: 2.2, shake: "#s02-cal", amp: 6 });
+      K.pop(tl, "#s02-day", AT.day - 0.04, { from: 0, dur: 0.24 });
+      // leave
+      K.out(tl, ".s02-t", LEN - 0.22, { y: 50 }).out(tl, "#s02-cal", LEN - 0.22, { y: 50, rot: 2 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

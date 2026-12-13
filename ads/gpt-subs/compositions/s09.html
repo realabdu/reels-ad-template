@@ -1,0 +1,130 @@
+<!-- s09 who Pro is for (SPLIT): "باختصار كذا Pro، إذا أنت شخص تشتغل 24 ساعة بالـ AI". The tracker on the right rail, the red pointer lands
+     on Pro. A desk with a laptop and a day-and-night clock (the clock of ads/dots-plus s05): on "إذا" a dashed outline of someone at the
+     desk, on "شخص" the person fills it; from "تشتغل" the clock's hand goes round a whole day while the hero number counts to 24 and lands
+     red on its word, "ساعة" under it; on "AI" the AI chip stamps onto the laptop. Board: x 70-1018, y 986-1322. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s09-desk { left: 70px; top: 996px; width: 480px; height: 326px; opacity: 0; }
+    #s09-ghost, #s09-person { opacity: 0; }
+    #s09-ai { position: absolute; left: 166px; top: 1176px; width: 108px; height: 108px; opacity: 0; }
+    #s09-num { left: 560px; top: 1004px; font-size: 188px; line-height: 1; letter-spacing: -4px; color: #f6f0df; -webkit-text-stroke: 6px #f6f0df; paint-order: stroke fill; text-shadow: 9px 11px 0 rgba(0, 0, 0, 0.55); transform-origin: 50% 60%; opacity: 0; }
+    #s09-hour { left: 600px; top: 1194px; font-size: 104px; line-height: 124px; opacity: 0; }
+    /* the tracker */
+    .s09-tr { position: absolute; left: 874px; width: 144px; height: 102px; opacity: 0; }
+    #s09-tr-go { top: 994px; } #s09-tr-plus { top: 1100px; } #s09-tr-pro { top: 1206px; }
+    #s09-tr-go svg { opacity: 0.6; }
+    #s09-tr-ok { left: 986px; top: 1084px; width: 46px; height: 46px; border-width: 4px; opacity: 0; }
+    #s09-tr-ok::after { left: 13px; top: 5px; width: 11px; height: 21px; border-width: 0 6px 6px 0; }
+    #s09-tr-x { left: 974px; top: 980px; width: 52px; height: 52px; border-width: 4px; opacity: 0; }
+    #s09-tr-x::before, #s09-tr-x::after { width: 30px; height: 6px; margin: -3px 0 0 -15px; }
+    #s09-ptr { position: absolute; left: 812px; top: 1226px; width: 62px; height: 58px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the desk: a laptop, the day-and-night clock; the person comes on "شخص" -->
+    <div id="s09-desk" class="stk c-sky">
+      <svg class="art" viewBox="0 0 480 326">
+        <!-- the outline of someone at the desk -->
+        <g id="s09-ghost" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 13" opacity=".7">
+          <circle cx="150" cy="136" r="44" /><path d="M84 268c0 -50 28 -74 66 -74s66 24 66 74" />
+        </g>
+        <!-- the person -->
+        <g transform="translate(70 72)"><g id="s09-person">
+          <g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="#2f9e8f" />
+            <path d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+            <path d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="3.5" />
+            <circle cx="80" cy="64" r="44" fill="#e2ad85" />
+            <path d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#2a1d17" />
+            <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+            <path d="M66 86q14 10 28 0" fill="none" stroke-width="4" />
+          </g>
+        </g></g>
+        <!-- the laptop in front, its lid toward us -->
+        <path class="sh" d="M92 204h116l14 66h-144z" transform="translate(7 7)" />
+        <path class="fl" d="M92 204h116l14 66h-144z" fill="#f8cdb9" />
+        <circle cx="150" cy="238" r="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+        <path class="fl" d="M56 270h188v12a8 8 0 0 1 -8 8h-172a8 8 0 0 1 -8 -8z" fill="#6f7888" />
+        <path class="ln" d="M22 296h270" />
+        <!-- the clock: night on the left, day on the right -->
+        <circle class="sh" cx="376" cy="158" r="98" />
+        <circle cx="368" cy="150" r="98" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M368 66a84 84 0 0 0 0 168z" fill="#3f4a7a" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <path d="M368 66a84 84 0 0 1 0 168z" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <path d="M328 128a22 22 0 1 0 22 30a17 17 0 0 1 -22 -30z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <path d="M316 190l4 8l8 4l-8 4l-4 8l-4 -8l-8 -4l8 -4z" fill="#fbf7ec" />
+        <circle cx="412" cy="148" r="17" fill="#f6b93b" stroke="#1d1a17" stroke-width="4" />
+        <path class="ln" stroke-width="4" d="M412 118v-8M412 186v-8M442 148h6M433 127l6 -6M433 169l6 6" />
+        <path class="ln" stroke-width="5" d="M368 58v14M368 228v14M276 150h14M446 150h14" />
+        <g id="s09-hand"><path d="M368 150V80" fill="none" stroke="#1d1a17" stroke-width="13" stroke-linecap="round" /><path d="M368 150V80" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" /></g>
+        <circle cx="368" cy="150" r="11" fill="#1d1a17" />
+      </svg>
+    </div>
+    <!-- the AI chip that stamps onto the laptop -->
+    <svg id="s09-ai" viewBox="0 0 108 108" data-layout-ignore>
+      <path d="M34 16v-10M54 16v-10M74 16v-10M34 92v10M54 92v10M74 92v10M16 34h-10M16 54h-10M16 74h-10M92 34h10M92 54h10M92 74h10" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" />
+      <rect x="20" y="22" width="76" height="76" rx="16" fill="rgba(0,0,0,.5)" />
+      <rect x="16" y="16" width="76" height="76" rx="16" fill="#d3c8f4" stroke="#1d1a17" stroke-width="5" />
+      <text x="54" y="69" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#1d1a17">AI</text>
+    </svg>
+
+    <div id="s09-num" class="chalk num" dir="ltr"><span id="s09-n">0</span></div>
+    <div id="s09-hour" class="chalk">ساعة</div>
+
+    <div id="s09-tr-go" class="s09-tr"></div>
+    <div id="s09-tr-plus" class="s09-tr"></div>
+    <div id="s09-tr-pro" class="s09-tr"></div>
+    <div id="s09-tr-ok" class="tb" data-layout-ignore></div>
+    <div id="s09-tr-x" class="xb" data-layout-ignore></div>
+    <svg id="s09-ptr" viewBox="0 0 62 58" data-layout-ignore><path d="M6 20h26v-14l26 23l-26 23v-14h-26z" fill="rgba(0,0,0,.45)" transform="translate(4 5)" /><path d="M6 20h26v-14l26 23l-26 23v-14h-26z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /></svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: باختصار 0.06 · كذا 0.57 · Pro 0.91 · إذا 1.39 · أنت 1.77 · شخص 2.03 · تشتغل 2.42 · 24 2.83 · ساعة 3.22 · بالـ AI 3.74
+      const AT = { pro: 0.91, iff: 1.39, person: 2.03, work: 2.42, land: 2.83, hour: 3.22, ai: 3.74 };
+      const LEN = 4.366;
+      const mini = function (id, name, color, w, h, fs) {
+        const r = 11, n = 14, m = h / 2, x1 = w - 3, y1 = h - 5;
+        const d = "M" + (3 + r) + " 5H" + (x1 - r) + "A" + r + " " + r + " 0 0 1 " + x1 + " " + (5 + r) + "V" + (m - n) + "A" + n + " " + n + " 0 0 0 " + x1 + " " + (m + n) + "V" + (y1 - r) + "A" + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+          "H" + (3 + r) + "A" + r + " " + r + " 0 0 1 3 " + (y1 - r) + "V" + (m + n) + "A" + n + " " + n + " 0 0 0 3 " + (m - n) + "V" + (5 + r) + "A" + r + " " + r + " 0 0 1 " + (3 + r) + " 5Z";
+        document.getElementById(id).innerHTML = '<svg width="' + (w + 8) + '" height="' + (h + 10) + '" viewBox="0 0 ' + (w + 8) + " " + (h + 10) + '">' +
+          '<path d="' + d + '" fill="rgba(0,0,0,.5)" transform="translate(6 8)" /><path d="' + d + '" fill="' + color + '" stroke="#f6f0df" stroke-width="9" stroke-linejoin="round" />' +
+          '<path d="' + d + '" fill="' + color + '" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />' +
+          '<text x="' + w / 2 + '" y="' + (m + fs * 0.36) + '" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="' + fs + '" fill="#1d1a17">' + name + "</text></svg>";
+      };
+      mini("s09-tr-go", "Go", "#c3e0f2", 136, 92, 42);
+      mini("s09-tr-plus", "Plus", "#bfe5c6", 136, 92, 38);
+      mini("s09-tr-pro", "Pro", "#d3c8f4", 136, 92, 42);
+      const tl = gsap.timeline({ paused: true });
+      // the tracker as the film left it, and the empty desk
+      K.pop(tl, "#s09-tr-go", 0, { dur: 0.24, from: 6 }).pop(tl, "#s09-tr-plus", 0.05, { dur: 0.24, from: 6 }).pop(tl, "#s09-tr-pro", 0.1, { dur: 0.24, from: 6 });
+      K.pop(tl, "#s09-tr-x", 0.14, { dur: 0.2, from: 0 }).pop(tl, "#s09-tr-ok", 0.18, { dur: 0.2, from: 0 });
+      K.pop(tl, "#s09-desk", 0.04, { from: -4, rot: -1.5, dur: 0.32 });
+      // "Pro": the pointer lands on its ticket, which stays big
+      tl.fromTo("#s09-ptr", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "back.out(2.2)" }, AT.pro - 0.08);
+      tl.fromTo("#s09-tr-pro", { scale: 1 }, { keyframes: [{ scale: 1.2, duration: 0.1, ease: "power2.out" }, { scale: 1.1, duration: 0.2, ease: "power2.inOut" }], immediateRender: false }, AT.pro);
+      // "if you are": the outline of someone at the desk; "a person": he fills it
+      tl.fromTo("#s09-ghost", { opacity: 0 }, { opacity: 0.7, duration: 0.14, ease: "none" }, AT.iff - 0.02);
+      tl.fromTo("#s09-person", { scale: 0.3, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, AT.person - 0.06);
+      tl.to("#s09-ghost", { opacity: 0, duration: 0.08, ease: "none" }, AT.person);
+      // "works 24 hours": the hand goes round a whole day while the number counts to 24
+      tl.fromTo("#s09-hand", { rotation: 0, svgOrigin: "368 150" }, { rotation: 360, duration: AT.hour + 0.3 - AT.work, ease: "power1.inOut" }, AT.work - 0.04);
+      K.pop(tl, "#s09-num", AT.work - 0.06, { dur: 0.24, from: -4 });
+      K.count(tl, "#s09-n", 0, 24, AT.work, AT.land - AT.work, function (v) { return String(Math.round(v)); });
+      tl.fromTo("#s09-n", { color: "#f6f0df" }, { color: "#e5402a", duration: 0.06, ease: "none" }, AT.land);
+      tl.fromTo("#s09-num", { scale: 1.16 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)", immediateRender: false }, AT.land);
+      K.slide(tl, "#s09-hour", AT.hour - 0.05, { x: 0, y: 50, dur: 0.34 });
+      // "with AI": the chip stamps onto the laptop
+      K.stamp(tl, "#s09-ai", AT.ai - 0.16, { rot: -6, fromScale: 2.4, shake: "#s09-desk", amp: 6 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s09-desk", LEN - 0.22, { y: 50, rot: -1.5 }).out(tl, "#s09-ai", LEN - 0.22, { y: 50, rot: -6 }).out(tl, "#s09-num", LEN - 0.22).out(tl, "#s09-hour", LEN - 0.22, { y: 40 });
+      K.out(tl, ".s09-tr", LEN - 0.22, { x: 40 }).out(tl, "#s09-tr-ok", LEN - 0.22, { x: 40 }).out(tl, "#s09-tr-x", LEN - 0.22, { x: 40 }).out(tl, "#s09-ptr", LEN - 0.22, { x: 40 });
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

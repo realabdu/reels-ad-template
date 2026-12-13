@@ -1,0 +1,77 @@
+<!-- s03 the plans (ANIM, real B-roll): "إذا رحت صفحة الاشتراكات بتحصل 3 اشتراكات مدفوعة، اللي هي Go, Plus و Pro". The real ChatGPT pricing
+     page (logged out, SAR) in a paper window: first its top with the title, then pushed in to the three paid plans. Red badges 1 2 3 land
+     on the three cards, red underlines draw under their prices on "مدفوعة", and as he names them the three plan tickets of the film pop
+     over their own cards. Stage: x 60-1020, y 286-1030. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s03-win { left: 60px; top: 384px; width: 960px; height: 646px; opacity: 0; }
+    #s03-shot { width: 2850px; }
+    .s03-n { position: absolute; top: 450px; width: 62px; height: 62px; border-radius: 50%; background: var(--red); border: 5px solid var(--chalk); box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.5);
+      color: #fff; font: 900 38px/52px "Rubik", sans-serif; text-align: center; opacity: 0; }
+    #s03-n1 { left: 300px; } #s03-n2 { left: 616px; } #s03-n3 { left: 931px; }
+    #s03-marks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s03-marks path { opacity: 0; }
+    .s03-tk { position: absolute; top: 286px; width: 204px; height: 98px; opacity: 0; }
+    #s03-go { left: 123px; } #s03-plus { left: 438px; } #s03-pro { left: 754px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s03-win" class="scr">
+      <div class="scr-bar"><i></i><i></i><i></i><b data-layout-ignore>chatgpt.com/pricing</b></div>
+      <div class="scr-view"><img id="s03-shot" class="scr-media" src="broll/pricing-plans-en-sar.png" data-w="2850" data-vw="952" data-layout-allow-overflow /></div>
+    </div>
+    <div id="s03-n1" class="s03-n" data-layout-ignore>1</div>
+    <div id="s03-n2" class="s03-n" data-layout-ignore>2</div>
+    <div id="s03-n3" class="s03-n" data-layout-ignore>3</div>
+    <!-- red chalk under the three prices (frame coordinates, drawn over the window) -->
+    <svg id="s03-marks" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="ring" d="M92 646c40 -7 96 -6 146 -2" /><path class="ring" d="M407 646c44 -7 100 -6 148 -2" /><path class="ring" d="M722 646c52 -8 120 -7 174 -2" />
+    </svg>
+    <div id="s03-go" class="s03-tk" data-layout-ignore></div>
+    <div id="s03-plus" class="s03-tk" data-layout-ignore></div>
+    <div id="s03-pro" class="s03-tk" data-layout-ignore></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: إذا 0.06 · رحت 0.17 · صفحة 0.29 · الاشتراكات 0.55 · بتحصل 1.10 · 3 1.56 · اشتراكات 1.84 · مدفوعة 2.42 · اللي 3.06 · هي 3.18 · Go 3.31 · Plus 3.56 · و 4.12 · Pro 4.42
+      const AT = { page: 0.02, find: 0.78, three: 1.56, paid: 2.42, go: 3.31, plus: 3.56, pro: 4.42 };
+      const LEN = 4.864;
+      // a small plan ticket (the film's tracker tickets), w x h
+      const mini = function (id, name, color, w, h, fs) {
+        const r = 11, n = 14, m = h / 2, x1 = w - 3, y1 = h - 5;
+        const d = "M" + (3 + r) + " 5H" + (x1 - r) + "A" + r + " " + r + " 0 0 1 " + x1 + " " + (5 + r) + "V" + (m - n) + "A" + n + " " + n + " 0 0 0 " + x1 + " " + (m + n) + "V" + (y1 - r) + "A" + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+          "H" + (3 + r) + "A" + r + " " + r + " 0 0 1 3 " + (y1 - r) + "V" + (m + n) + "A" + n + " " + n + " 0 0 0 3 " + (m - n) + "V" + (5 + r) + "A" + r + " " + r + " 0 0 1 " + (3 + r) + " 5Z";
+        document.getElementById(id).innerHTML = '<svg width="' + (w + 8) + '" height="' + (h + 10) + '" viewBox="0 0 ' + (w + 8) + " " + (h + 10) + '">' +
+          '<path d="' + d + '" fill="rgba(0,0,0,.5)" transform="translate(6 8)" /><path d="' + d + '" fill="' + color + '" stroke="#f6f0df" stroke-width="9" stroke-linejoin="round" />' +
+          '<path d="' + d + '" fill="' + color + '" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />' +
+          '<text x="' + w / 2 + '" y="' + (m + fs * 0.36) + '" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="' + fs + '" fill="#1d1a17">' + name + "</text></svg>";
+      };
+      mini("s03-go", "Go", "#c3e0f2", 196, 88, 50);
+      mini("s03-plus", "Plus", "#bfe5c6", 196, 88, 50);
+      mini("s03-pro", "Pro", "#d3c8f4", 196, 88, 50);
+      const tl = gsap.timeline({ paused: true });
+      // the page: its top (logo, "Pricing", the row of plans), then in to the three paid plans. Still before "3".
+      const WIDE = [0, 0, 2850], PAID = [740, 1010, 2090];
+      K.pop(tl, "#s03-win", AT.page, { from: -3, dur: 0.34 });
+      K.frame(tl, "#s03-shot", 0, WIDE);
+      K.push(tl, "#s03-shot", AT.find, 0.62, WIDE, PAID, "power2.inOut");
+      // "3 paid plans": a number on each card, then red chalk under each price
+      K.pop(tl, "#s03-n1", AT.three - 0.04, { dur: 0.26, from: -20 });
+      K.pop(tl, "#s03-n2", AT.three + 0.1, { dur: 0.26, from: -20 });
+      K.pop(tl, "#s03-n3", AT.three + 0.24, { dur: 0.26, from: -20 });
+      gsap.utils.toArray("#s03-marks path").forEach(function (p, i) { K.show(tl, p, AT.paid - 0.04 + i * 0.1); K.draw(tl, p, AT.paid - 0.04 + i * 0.1, 0.24); });
+      // their names: the film's three tickets land over their own cards
+      K.pop(tl, "#s03-go", AT.go - 0.04, { rot: -3, dur: 0.3 });
+      K.pop(tl, "#s03-plus", AT.plus - 0.04, { rot: 2, dur: 0.3 });
+      K.pop(tl, "#s03-pro", AT.pro - 0.04, { rot: -2, dur: 0.3 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s03-win", LEN - 0.22, { y: 50 }).out(tl, ".s03-n", LEN - 0.22, { y: 50 }).out(tl, "#s03-marks", LEN - 0.22, { y: 50 }).out(tl, ".s03-tk", LEN - 0.22, { y: 50 });
+      window.__timelines["s03"] = K.retime("s03", tl);
+    })();
+  </script>
+</template>

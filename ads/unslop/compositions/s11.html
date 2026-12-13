@@ -1,0 +1,139 @@
+<!-- s11 ANIM "مرة واحدة في كتابة إيميل، وقارنوا بينها وبين مخرجات Claude الحقيقية أو ChatGPT": the same short work email twice, filling the
+     frame. Right (said first): written with Unslop, short and plain, green tick. Left: as Claude or ChatGPT writes it by default, its
+     habits marked red one by one (the stock opening, the long dash, the list of three, the stock closing), red X.
+     The email text is illustration, not a claim. Frame: x 70-1010, y 272-1020. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s11-pg { top: 330px; width: 462px; height: 690px; opacity: 0; }
+    #s11-r { left: 548px; } #s11-l { left: 70px; }
+    .s11-pg > svg.art { height: 690px; }
+    .s11-ln { position: absolute; right: 30px; left: 20px; text-align: right; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s11-r .s11-ln { font-size: 44px; line-height: 60px; opacity: 0; }
+    #s11-l .s11-ln { font-size: 37px; line-height: 54px; }
+    .s11-dash { display: inline-block; width: 64px; height: 7px; border-radius: 4px; background: #1d1a17; vertical-align: middle; margin-right: 12px; }
+    .s11-hl { position: absolute; left: 16px; width: 430px; border-radius: 12px; background: rgba(229, 64, 42, 0.2); border: 4px solid var(--red); opacity: 0; }
+    #s11-slot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s11-slot rect { opacity: 0; }
+    .s11-chip {
+      position: absolute; top: 274px; height: 74px; border-radius: 22px; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--chalk), 7px 9px 0 4px rgba(0, 0, 0, 0.5); opacity: 0;
+      font-family: "Rubik", sans-serif; font-weight: 800; font-size: 35px; line-height: 66px; direction: ltr; white-space: nowrap; padding-left: 68px; color: var(--ink);
+    }
+    .s11-chip svg { position: absolute; left: 14px; top: 11px; width: 44px; height: 44px; }
+    #s11-cu { left: 742px; width: 232px; background: var(--butter); font-weight: 900; font-size: 40px; padding-left: 64px; }
+    #s11-cu svg { left: 14px; top: 6px; width: 42px; height: 54px; }
+    #s11-ccl { left: 326px; width: 196px; background: var(--paper); }
+    #s11-ccg { left: 78px; width: 238px; background: #74aa9c; }
+    #s11-vs { position: absolute; left: 488px; top: 640px; width: 104px; height: 104px; opacity: 0; }
+    .s11-v { width: 112px; height: 112px; opacity: 0; }
+    #s11-ok { left: 566px; top: 886px; border-width: 6px; }
+    #s11-ok::after { left: 34px; top: 18px; width: 30px; height: 52px; border-width: 0 12px 12px 0; }
+    #s11-no { left: 88px; top: 886px; border-width: 7px; }
+    #s11-no::before, #s11-no::after { width: 68px; height: 12px; margin: -6px 0 0 -34px; border-radius: 6px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s11-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+      <path id="s11-m-cl" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+      <!-- the head of an email: who it is from, to whom, the subject line; and its send row at the foot -->
+      <g id="s11-mail">
+        <circle cx="408" cy="62" r="24" fill="#c9cdd6" stroke="#1d1a17" stroke-width="4" />
+        <path d="M396 76c2 -10 22 -10 24 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /><circle cx="408" cy="56" r="7" fill="none" stroke="#1d1a17" stroke-width="4" />
+        <rect x="230" y="44" width="140" height="14" rx="7" fill="#b3ac9b" /><rect x="270" y="68" width="100" height="12" rx="6" fill="#d8d2c3" />
+        <path d="M30 112h402" fill="none" stroke="#1d1a17" stroke-width="3" opacity=".3" />
+        <path d="M30 596h402" fill="none" stroke="#1d1a17" stroke-width="3" opacity=".3" />
+        <rect x="34" y="616" width="124" height="52" rx="16" fill="#1d1a17" />
+        <path d="M118 630l-22 12l22 12M96 642h-0M74 642h44" fill="none" stroke="#fbf7ec" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <g fill="none" stroke="#1d1a17" stroke-width="4" opacity=".45" stroke-linecap="round"><path d="M190 628v26a10 10 0 0 0 20 0v-30a6 6 0 0 0 -12 0v28" /><rect x="236" y="628" width="34" height="28" rx="5" /></g>
+      </g>
+    </defs></svg>
+    <svg id="s11-slot" viewBox="0 0 1080 1920" data-layout-ignore><rect x="72" y="332" width="458" height="686" rx="24" fill="none" stroke="#f6f0df" stroke-width="6" stroke-dasharray="20 16" stroke-linecap="round" /></svg>
+
+    <!-- right: the email written with Unslop -->
+    <div id="s11-r" class="stk c-paper s11-pg">
+      <svg class="art" viewBox="0 0 462 690"><use href="#s11-mail" /></svg>
+      <div class="s11-ln" style="top: 138px">مرحبا خالد،</div>
+      <div class="s11-ln" style="top: 218px">أرسلت لك العرض.</div>
+      <div class="s11-ln" style="top: 282px">راجعه قبل الخميس.</div>
+      <div class="s11-ln" style="top: 376px">عبدالله</div>
+    </div>
+    <!-- left: the same email as the assistant writes it by default -->
+    <div id="s11-l" class="stk c-paper s11-pg">
+      <svg class="art" viewBox="0 0 462 690">
+        <use href="#s11-mail" />
+        <g fill="#1d1a17"><circle cx="420" cy="366" r="7" /><circle cx="420" cy="402" r="7" /><circle cx="420" cy="438" r="7" /></g>
+        <path class="ln" stroke-width="6" opacity=".5" d="M400 366h-230M400 402h-180M400 438h-250M432 556h-150" />
+      </svg>
+      <div id="s11-h1" class="s11-hl" style="top: 180px; height: 116px" data-layout-ignore></div>
+      <div id="s11-h2" class="s11-hl" style="top: 340px; height: 124px" data-layout-ignore></div>
+      <div id="s11-h3" class="s11-hl" style="top: 474px; height: 62px" data-layout-ignore></div>
+      <div class="s11-ln" style="top: 124px">عزيزي خالد،</div>
+      <div class="s11-ln" style="top: 184px">أتمنى أن تصلك رسالتي</div>
+      <div class="s11-ln" style="top: 238px">وأنت بأفضل حال<span class="s11-dash"></span></div>
+      <div class="s11-ln" style="top: 478px">لا تتردد في التواصل معي!</div>
+    </div>
+
+    <div id="s11-cu" class="s11-chip"><svg viewBox="0 0 268 344">
+
+        <path transform="translate(8 10)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f6f0df" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f7e29b" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#e9cf6f" d="M56 270H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8Z" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <g fill="#3f4352" stroke="#1d1a17" stroke-width="3"><rect x="72" y="286" width="16" height="30" rx="3" /><rect x="99" y="286" width="16" height="30" rx="3" /><rect x="126" y="286" width="16" height="30" rx="3" /><rect x="153" y="286" width="16" height="30" rx="3" /><rect x="180" y="286" width="16" height="30" rx="3" /></g>
+        <rect x="46" y="50" width="188" height="122" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="44" width="188" height="122" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+        <path d="M96 150c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(76 148) rotate(-45)" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+          <rect x="36" y="-12" width="70" height="24" rx="4" fill="#3f4352" />
+          <rect x="104" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+        </g>
+        <path d="M30 100V70l34 -34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+    </svg>Unslop</div>
+    <div id="s11-ccl" class="s11-chip"><svg viewBox="0 0 24 24"><use href="#s11-m-cl" fill="#d97757" /></svg>Claude</div>
+    <div id="s11-ccg" class="s11-chip"><svg viewBox="0 0 24 24"><use href="#s11-m-cg" fill="#fff" /></svg>ChatGPT</div>
+    <!-- compare: two arrows in a chalk ring between the pages -->
+    <svg id="s11-vs" viewBox="0 0 104 104" data-layout-ignore>
+      <circle cx="56" cy="58" r="46" fill="rgba(0,0,0,.5)" /><circle cx="52" cy="52" r="46" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><circle cx="52" cy="52" r="50" fill="none" stroke="#f6f0df" stroke-width="4" />
+      <path d="M26 40h48M60 26l16 14l-16 14M78 66H30M44 52L28 66l16 14" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <div id="s11-ok" class="tb s11-v"></div>
+    <div id="s11-no" class="xb s11-v"></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: مرة 0.03 · واحدة 0.18 · في 0.50 · كتابة 0.59 · إيميل 0.91 · وقارنوا 1.26 · بينها 2.00 · وبين 2.39 · مخرجات 2.55 · Claude 2.98 · الحقيقية 3.26 · أو 4.01 · ChatGPT 4.03
+      const AT = { start: 0.03, write: 0.18, email: 0.91, compare: 1.26, it: 2.0, theirs: 2.5, claude: 2.98, marks: 3.26, chatgpt: 4.03, verdict: 4.26 };
+      const LEN = 4.774;
+      const tl = gsap.timeline({ paused: true });
+      // one email, written with the skill: the page, then its lines as it is written, then whose it is
+      K.pop(tl, "#s11-r", AT.start, { from: 3, dur: 0.32 });
+      const lines = gsap.utils.toArray("#s11-r .s11-ln"), step = (AT.email - 0.12 - AT.write) / (lines.length - 1);
+      lines.forEach(function (el, i) { tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, AT.write + i * step); });
+      K.stamp(tl, "#s11-cu", AT.email - 0.16, { rot: 3, fromScale: 2.2, shake: "#s11-r", amp: 6 });
+      // "وقارنوا": a place opens beside it, and the compare mark
+      K.show(tl, "#s11-slot rect", AT.compare - 0.02).draw(tl, "#s11-slot rect", AT.compare - 0.02, 0.5, "power1.inOut");
+      K.pop(tl, "#s11-vs", AT.compare + 0.06, { from: -40, dur: 0.36 });
+      K.stamp(tl, "#s11-ok", AT.it - 0.16, { rot: -6, shake: "#s11-r", amp: 6 });
+      // the assistant's own version drops into the place; its habits are marked one by one; then the verdict
+      K.pop(tl, "#s11-l", AT.theirs - 0.06, { from: -3, dur: 0.32 });
+      tl.to("#s11-slot rect", { opacity: 0, duration: 0.1 }, AT.theirs + 0.1);
+      K.stamp(tl, "#s11-ccl", AT.claude - 0.16, { rot: -3, fromScale: 2.2, shake: "#s11-l", amp: 6 });
+      ["#s11-h1", "#s11-h2", "#s11-h3"].forEach(function (h, i) {
+        tl.fromTo(h, { opacity: 0, scaleX: 0, transformOrigin: "100% 50%" }, { opacity: 1, scaleX: 1, duration: 0.16, ease: "power2.out" }, AT.marks - 0.02 + i * 0.25);
+      });
+      K.stamp(tl, "#s11-ccg", AT.chatgpt - 0.16, { rot: 2, fromScale: 2.2 });
+      K.stamp(tl, "#s11-no", AT.verdict - 0.16, { rot: 8, shake: "#s11-l", amp: 7 });
+      // leave
+      K.out(tl, "#s11-r", LEN - 0.22, { y: 50 }).out(tl, "#s11-l", LEN - 0.22, { y: 50 }).out(tl, ".s11-chip", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s11-vs", LEN - 0.22, { y: 50 }).out(tl, ".s11-v", LEN - 0.22, { y: 50 });
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

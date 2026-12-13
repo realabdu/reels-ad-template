@@ -1,0 +1,138 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the same office as s01: your desk (nameplate "أنت"), the chair now empty, you standing beside it.
+       Fahad drops into the chair; a thick red arrow knocks you out of the frame side. */
+    #s02b-office { left: 60px; top: 992px; width: 960px; height: 444px; opacity: 0; }
+    #s02b-fh, .s02b-sw, .s02b-ao, .s02b-ai, #s02b-ah, #s02b-tk path { opacity: 0; }
+    .s02b-ao, .s02b-ai { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .s02b-ao { stroke: #1d1a17; stroke-width: 40; }
+    .s02b-ai { stroke: #e5402a; stroke-width: 24; }
+    .s02b-art .s02b-th { stroke-width: 3.5; }
+    .s02b-art .s02b-hf { stroke-width: 3.6; } /* inside the scaled head: 3.6 x 1.46 = the usual 5 px line */
+    .s02b-art .s02b-ft { stroke-width: 3; }
+    /* his name tag */
+    /* (right rail: the name ends left of x 940; only the wordless ticks sit beyond it) */
+    #s02b-tag { left: 772px; top: 1062px; padding: 8px 25px 0; font-size: 88px; line-height: 108px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s02b" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s02b-office" class="stk c-paper">
+      <svg class="art s02b-art" viewBox="0 0 960 444">
+        <path class="ln" d="M20 412h920" />
+        <!-- the office chair -->
+        <rect class="sh" x="478" y="22" width="224" height="262" rx="42" transform="translate(9 8)" />
+        <rect class="fl" x="450" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="690" y="206" width="40" height="30" rx="12" fill="#3f4a5a" />
+        <rect class="fl" x="478" y="22" width="224" height="262" rx="42" fill="#5b6472" />
+        <rect x="500" y="44" width="180" height="120" rx="28" fill="#6f7888" />
+        <!-- Fahad (the shared drawing of s03), dropping into the chair: he sits behind the desk -->
+        <clipPath id="s02b-clip"><rect x="0" y="0" width="960" height="444" /></clipPath>
+        <g clip-path="url(#s02b-clip)"><g id="s02b-fh"><g transform="translate(486 22) scale(1.3)">
+          <g stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path class="s02b-fahad-drop" d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" stroke="none" />
+            <path class="s02b-fahad-shirt" d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="#2f9e8f" />
+            <path class="s02b-fahad-neck" d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+            <path class="s02b-fahad-collar" d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="2.8" />
+            <circle class="s02b-fahad-head" cx="80" cy="64" r="44" fill="#e2ad85" />
+            <path class="s02b-fahad-hair" d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#2a1d17" />
+            <g class="s02b-fahad-face">
+              <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+              <path d="M53 58q10 -7 20 -3M87 55q10 -4 20 3" fill="none" stroke-width="3.2" />
+              <path d="M63 84h34c-2 11 -9 17 -17 17s-15 -6 -17 -17z" fill="#fbf7ec" stroke-width="3.2" />
+            </g>
+            <g class="s02b-fahad-badge" transform="translate(113 165)">
+              <circle r="19" fill="#fbf7ec" stroke-width="2.8" />
+              <path d="M-5 -14v5M5 -14v5M-5 9v5M5 9v5M-14 -5h5M-14 5h5M9 -5h5M9 5h5" fill="none" stroke-width="2.4" />
+              <rect x="-9.5" y="-9.5" width="19" height="19" rx="3.5" fill="#23252c" stroke-width="2" />
+              <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#f6f0df" stroke="none" />
+            </g>
+          </g>
+        </g></g></g>
+        <!-- the desk: drawers, and the nameplate "أنت" -->
+        <rect class="fl" x="268" y="284" width="444" height="128" fill="#b9793f" />
+        <rect class="fl" x="286" y="308" width="180" height="38" rx="6" fill="#d49a5b" />
+        <rect class="fl" x="286" y="358" width="180" height="38" rx="6" fill="#d49a5b" />
+        <path class="ln" d="M354 327h44M354 377h44" />
+        <rect class="fl" x="250" y="262" width="480" height="28" rx="9" fill="#d49a5b" />
+        <rect class="sh" x="488" y="304" width="204" height="94" rx="12" transform="translate(6 6)" />
+        <rect class="fl" x="488" y="304" width="204" height="94" rx="12" fill="#fbf7ec" />
+        <text x="590" y="379" text-anchor="middle" font-family="Lalezar" font-size="80" fill="#1d1a17">أنت</text>
+        <!-- the monitor -->
+        <rect class="fl" x="351" y="222" width="30" height="34" fill="#8a94a6" />
+        <rect class="fl" x="312" y="250" width="108" height="14" rx="6" fill="#8a94a6" />
+        <rect class="sh" x="264" y="78" width="204" height="148" rx="13" transform="translate(8 9)" />
+        <rect class="fl" x="264" y="78" width="204" height="148" rx="13" fill="#23252c" />
+        <rect x="278" y="92" width="176" height="114" rx="5" fill="#c3e0f2" />
+        <path class="ln" d="M292 116h72M292 138h48" />
+        <g stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="380" y="152" width="17" height="38" fill="#fbf7ec" /><rect x="404" y="132" width="17" height="58" fill="#fbf7ec" /><rect x="428" y="114" width="17" height="76" fill="#2fae66" />
+        </g>
+        <path class="ln s02b-th" d="M292 190h156" />
+        <!-- you (the employee of s01), standing beside your desk -->
+        <g transform="translate(-460 150)"><g id="s02b-emp">
+            <path class="sh" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" transform="translate(9 0)" />
+            <path class="fl" fill="#7fb2d6" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+            <path class="fl" fill="#f1c9a5" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+            <path class="fl s02b-th" fill="#fbf7ec" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+            <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+              <circle class="fl s02b-hf" cx="128" cy="122" r="44" fill="#f1c9a5" />
+              <path class="fl s02b-hf" fill="#5a3a22" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+              <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.4" />
+              <circle cx="113" cy="130" r="4.5" fill="#1d1a17" /><circle cx="143" cy="130" r="4.5" fill="#1d1a17" />
+              <path class="ln s02b-ft" d="M98 113l19 -8M158 113l-19 -8" />
+              <path class="ln s02b-ft" d="M114 152q7 -7 14 0t14 0" />
+            </g>
+            <g transform="translate(672 58)"><path id="s02b-sw1" class="s02b-sw" d="M0 -18c11 13 14 20 14 26a14 14 0 0 1 -28 0c0 -6 3 -13 14 -26z" fill="#8fd0f0" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></g>
+            <g transform="translate(508 84)"><path id="s02b-sw2" class="s02b-sw" d="M0 -14c8 10 11 15 11 20a11 11 0 0 1 -22 0c0 -5 3 -10 11 -20z" fill="#8fd0f0" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></g>
+        </g></g>
+        <!-- ink ticks beside his name tag -->
+        <g id="s02b-tk"><path class="ln" d="M896 82l30 -24" /><path class="ln" d="M904 124h38" /><path class="ln" d="M896 166l30 24" /></g>
+        <!-- the thick red arrow: from Fahad, over the monitor, onto you -->
+        <path class="s02b-ao" d="M500 74C434 2 340 0 236 96" />
+        <path class="s02b-ai" d="M500 74C434 2 340 0 236 96" />
+        <g id="s02b-ah" stroke-linejoin="round">
+          <path d="M183 145L274 129L206 55Z" fill="#1d1a17" stroke="#1d1a17" stroke-width="22" />
+          <path d="M183 145L274 129L206 55Z" fill="#e5402a" stroke="#e5402a" stroke-width="6" />
+        </g>
+      </svg>
+    </div>
+    <div id="s02b-tag" class="chip c-butter">فهد</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: ترى 0.19 · فهد 0.28 · راح 0.76 · يستبدلك 1.09
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      // the office, the empty chair and you are pre-placed, but this scene follows a TALL close-up whose footage is still over the top
+      // of the board on the first frames: they appear on the frame at 0.067 s
+      tl.fromTo("#s02b-office", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.05);
+      // "فهد": he drops into the chair from behind the sticker's top edge (clipped there, so he never crosses the caption) and his name tag pops
+      // (this scene follows a TALL close-up: nothing enters before 0.12 s, while the footage is still shrinking into its card)
+      show("#s02b-fh", 0.12);
+      tl.fromTo("#s02b-fh", { y: -330 }, { y: 0, duration: 0.16, ease: "power2.in" }, 0.12);
+      tl.fromTo("#s02b-fh", { scaleY: 1, svgOrigin: "590 277" }, { keyframes: [{ scaleY: 0.88, duration: 0.05, ease: "power1.out" }, { scaleY: 1, duration: 0.14, ease: "back.out(3)" }] }, 0.28);
+      K.shake(tl, "#s02b-office", 0.28, 8);
+      K.pop(tl, "#s02b-tag", 0.27, { from: -12, rot: 4, dur: 0.34, ease: "back.out(2.4)" });
+      show("#s02b-tk path", 0.36); K.draw(tl, "#s02b-tk path", 0.36, 0.12, "power2.out");
+      // you jump, and sweat on "راح"
+      tl.fromTo("#s02b-emp", { y: 0 }, { keyframes: [{ y: -22, duration: 0.09, ease: "power2.out" }, { y: 0, duration: 0.11, ease: "power2.in" }] }, 0.32);
+      tl.fromTo("#s02b-sw1", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.5)" }, 0.62);
+      tl.fromTo("#s02b-sw2", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.5)" }, 0.74);
+      // "يستبدلك": the arrow runs from Fahad and knocks you out of the frame side
+      show(".s02b-ao, .s02b-ai", 0.9); K.draw(tl, ".s02b-ao, .s02b-ai", 0.9, 0.16, "power2.in");
+      tl.fromTo("#s02b-ah", { scale: 0, opacity: 0, svgOrigin: "238 98" }, { scale: 1, opacity: 1, duration: 0.07, ease: "power2.out" }, 1.03);
+      tl.fromTo("#s02b-emp", { x: 0, rotation: 0, transformOrigin: "50% 100%" }, { x: -350, rotation: -20, duration: 0.27, ease: "power2.out", immediateRender: false }, 1.09);
+      K.shake(tl, "#s02b-office", 1.1, 9);
+      tl.to("#s02b-emp", { opacity: 0, duration: 0.02 }, 1.37); // out of the frame: stay out while the office leaves
+      // leave
+      const LEN = 1.628;
+      K.out(tl, "#s02b-office", LEN - 0.22, { y: 60 }).out(tl, "#s02b-tag", LEN - 0.22, { y: 60, rot: 4 });
+      window.__timelines["s02b"] = K.retime("s02b", tl);
+    })();
+  </script>
+</template>

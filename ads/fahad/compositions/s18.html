@@ -1,0 +1,213 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* The end card, two bands.
+       Top band, a row read right to left: what you get, each named in his own earlier words (the 2-hour course: stopwatch of s11,
+       the guarantee: seal of s14, the consultation: ticket of s16) and the limit he has just said (the seat of s17, "50 شخص").
+       Bottom band: the arrow, the button, and the hourglass on the right edge (wordless: it may sit under the platform's rail).
+       Every label ends left of x 940. */
+    #s18-hg { position: absolute; left: 884px; top: 1236px; width: 130px; height: 217px; }
+    .s18-rc { position: absolute; opacity: 0; }
+    #s18-r1 { left: 753px; top: 988px; }
+    #s18-r2 { left: 522px; top: 986px; }
+    #s18-r3 { left: 254px; top: 998px; }
+    #s18-r4 { left: 83px; top: 990px; }
+    .s18-rl { top: 1146px; text-align: center; font-size: 42px; line-height: 1.12; opacity: 0; }
+    #s18-l1 { left: 708px; width: 240px; } /* text x 720-937 */
+    #s18-l2 { left: 494px; width: 220px; }
+    #s18-l3 { left: 242px; width: 260px; }
+    #s18-l4 { left: 55px; width: 180px; }
+    #s18-l4 .num { font-size: 38px; }
+    /* the call to action: the one red idea on the board, a button and, clear of it on its left, a thick arrow pointing down
+       at the platform's own button. Left to right inside the button: the chevron, the word, and a free end where the cursor presses */
+    #s18-btn {
+      position: absolute; left: 256px; top: 1232px; width: 590px; height: 146px; opacity: 0;
+      border-radius: 46px; background: var(--red); border: 6px solid var(--ink);
+      box-shadow: inset 0 -14px 0 #b02c1a, inset 0 7px 0 #ff6a4d, 0 0 0 5px var(--chalk), 10px 14px 0 5px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: center; padding-left: 140px; padding-right: 96px;
+      font-size: 116px; line-height: 1; color: #fff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); white-space: nowrap;
+    }
+    #s18-btn span { margin-top: -8px; }
+    #s18-chev { position: absolute; left: 36px; top: 22px; }
+    #s18-hand { position: absolute; left: 716px; top: 1316px; opacity: 0; } /* fingertip at (770, 1322): the button's free right end */
+    #s18-click { position: absolute; left: 710px; top: 1236px; opacity: 0; }
+    #s18-arrow { position: absolute; left: 54px; top: 1266px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- hourglass: die-cut, ink outline, the sand nearly all in the lower bulb, a thin stream still falling. On the board from the first frame -->
+    <svg id="s18-hg" viewBox="0 0 150 250">
+      <defs>
+        <clipPath id="s18-hg-clip"><path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" /></clipPath>
+        <g id="s18-hg-shape">
+          <rect x="14" y="12" width="122" height="26" rx="9" /><rect x="14" y="212" width="122" height="26" rx="9" />
+          <rect x="21" y="30" width="11" height="190" /><rect x="118" y="30" width="11" height="190" />
+          <path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" />
+        </g>
+      </defs>
+      <use href="#s18-hg-shape" fill="rgba(0,0,0,.5)" transform="translate(6 7)" />
+      <use href="#s18-hg-shape" fill="#f6f0df" stroke="#f6f0df" stroke-width="11" stroke-linejoin="round" />
+      <rect x="21" y="30" width="11" height="190" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" /><rect x="118" y="30" width="11" height="190" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" />
+      <path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" fill="#e3f1f8" />
+      <g clip-path="url(#s18-hg-clip)">
+        <rect id="s18-hg-top" x="50" y="98" width="50" height="30" fill="#f6b93b" />
+        <path d="M30 216V184Q58 182 75 150Q92 182 120 184V216Z" fill="#f6b93b" stroke="#e09a1a" stroke-width="3" stroke-linejoin="round" />
+        <path d="M75 124V152" fill="none" stroke="#e09a1a" stroke-width="4" stroke-linecap="round" />
+        <path d="M52 198h14M84 204h18M66 190h8" fill="none" stroke="#e09a1a" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <path d="M34 36H116C116 82 82 104 82 125C82 146 116 168 116 214H34C34 168 68 146 68 125C68 104 34 82 34 36Z" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+      <path d="M47 50q3 22 15 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+      <rect x="14" y="12" width="122" height="26" rx="9" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" /><rect x="14" y="212" width="122" height="26" rx="9" fill="#c98f5a" stroke="#1d1a17" stroke-width="4" />
+      <path d="M28 22h34M28 222h34" fill="none" stroke="#f0c9a0" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <!-- what you get (drawn bold for their size, each with its name under it): stopwatch, gold seal, gold ticket; then the seat -->
+    <svg id="s18-r1" class="s18-rc" width="150" height="158" viewBox="-200 -229 400 420">
+      <g opacity=".5" transform="translate(14 18)" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"><circle r="160" /><rect x="-32" y="-222" width="64" height="40" rx="9" /></g>
+      <g fill="#f6f0df" stroke="#f6f0df" stroke-width="36" stroke-linejoin="round">
+        <circle r="158" /><rect x="-32" y="-222" width="64" height="40" rx="9" /><rect x="-18" y="-190" width="36" height="34" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(-38)" /><rect x="-15" y="-196" width="30" height="40" rx="7" transform="rotate(38)" />
+      </g>
+      <g stroke="#1d1a17" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-15" y="-196" width="30" height="40" rx="7" fill="#e5402a" transform="rotate(-38)" />
+        <rect x="-15" y="-196" width="30" height="40" rx="7" fill="#3f4352" transform="rotate(38)" />
+        <rect x="-18" y="-190" width="36" height="36" fill="#cfcabb" />
+        <rect x="-32" y="-222" width="64" height="40" rx="9" fill="#f7e29b" />
+        <circle r="158" fill="#9ed8cb" />
+        <circle r="124" fill="#fbf7ec" />
+      </g>
+      <path d="M0 -92A92 92 0 0 1 79.7 -46" fill="none" stroke="#e5402a" stroke-width="42" />
+      <g fill="none" stroke="#1d1a17" stroke-width="11" stroke-linecap="round">
+        <path d="M0 -112V-90" /><path d="M0 -112V-90" transform="rotate(60)" /><path d="M0 -112V-90" transform="rotate(90)" /><path d="M0 -112V-90" transform="rotate(180)" /><path d="M0 -112V-90" transform="rotate(270)" />
+        <path stroke-width="15" d="M0 0V-76M0 0L55 -32" />
+      </g>
+      <circle r="15" fill="#fbf7ec" stroke="#1d1a17" stroke-width="10" />
+    </svg>
+    <svg id="s18-r2" class="s18-rc" width="164" height="164" viewBox="-260 -230 520 520">
+      <g stroke-linejoin="round">
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="rgba(0,0,0,.5)" transform="translate(14 18)" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="34" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="12" />
+      </g>
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="rgba(0,0,0,.5)" transform="translate(14 18)" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="34" stroke-linejoin="round" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="12" stroke-linejoin="round" />
+      <circle r="160" fill="#e09a1a" stroke="#1d1a17" stroke-width="10" />
+      <circle r="112" fill="#fbf7ec" stroke="#1d1a17" stroke-width="10" />
+      <path d="M-52 2l36 38 68 -80" fill="none" stroke="#1d1a17" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-52 2l36 38 68 -80" fill="none" stroke="#2fae66" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <svg id="s18-r3" class="s18-rc" width="236" height="140" viewBox="0 0 660 390">
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="rgba(0,0,0,.5)" transform="translate(16 20)" />
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="34" stroke-linejoin="round" />
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="#f6b93b" />
+      <path d="M500 24A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 500 352Z" fill="#e09a1a" />
+      <path d="M30 8H484A16 16 0 0 0 516 8H620A20 20 0 0 1 640 28V162A26 26 0 0 0 640 214V348A20 20 0 0 1 620 368H516A16 16 0 0 0 484 368H30A20 20 0 0 1 10 348V214A26 26 0 0 0 10 162V28A20 20 0 0 1 30 8Z" fill="none" stroke="#1d1a17" stroke-width="13" stroke-linejoin="round" />
+      <path d="M500 44V346" stroke="#1d1a17" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 30" />
+      <path transform="translate(570 188) scale(3.1) translate(-64 -51)" d="M64.0 28.0L70.3 43.3L86.800 44.6L74.3 55.3L78.1 71.4L64.0 62.8L49.9 71.4L53.7 55.3L41.2 44.6L57.7 43.3Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.6" stroke-linejoin="round" />
+      <!-- the consultation: two speech bubbles -->
+      <path d="M96 84h214a30 30 0 0 1 30 30v84a30 30 0 0 1 -30 30h-108l-58 52v-52h-48a30 30 0 0 1 -30 -30v-84a30 30 0 0 1 30 -30z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="13" stroke-linejoin="round" />
+      <circle cx="140" cy="156" r="17" fill="#1d1a17" /><circle cx="204" cy="156" r="17" fill="#1d1a17" /><circle cx="268" cy="156" r="17" fill="#1d1a17" />
+      <path d="M372 170h60a24 24 0 0 1 24 24v62a24 24 0 0 1 -24 24h-14v40l-44 -40h-2z" fill="#fff3c4" stroke="#1d1a17" stroke-width="13" stroke-linejoin="round" />
+    </svg>
+
+    <!-- one seat of the room of s17 (same drawing, with legs so it reads on its own) -->
+    <svg id="s18-r4" class="s18-rc" width="123" height="150" viewBox="-36 -44 72 88">
+      <defs>
+        <g id="s18-seat-shape">
+          <rect x="-19" y="16" width="8" height="20" rx="2.5" /><rect x="11" y="16" width="8" height="20" rx="2.5" />
+          <rect x="-18" y="-38" width="36" height="44" rx="9" /><rect x="-25" y="0" width="50" height="22" rx="8" />
+        </g>
+      </defs>
+      <g opacity=".5" transform="translate(3.1 4)"><use href="#s18-seat-shape" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round" /></g>
+      <use href="#s18-seat-shape" fill="#f6f0df" stroke="#f6f0df" stroke-width="8" stroke-linejoin="round" />
+      <g stroke="#1d1a17" stroke-width="2.6" stroke-linejoin="round">
+        <rect x="-19" y="16" width="8" height="20" rx="2.5" fill="#8a5a33" /><rect x="11" y="16" width="8" height="20" rx="2.5" fill="#8a5a33" />
+        <rect x="-18" y="-38" width="36" height="44" rx="9" fill="#f6b93b" />
+        <rect x="-25" y="0" width="50" height="22" rx="8" fill="#e09a1a" />
+      </g>
+      <path d="M-10 -29h11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85" />
+    </svg>
+
+    <div id="s18-l1" class="chalk s18-rl" dir="rtl">كورس ساعتين</div>
+    <div id="s18-l2" class="chalk s18-rl" dir="rtl">ضمان ذهبي</div>
+    <div id="s18-l3" class="chalk s18-rl" dir="rtl">استشارة مجانية</div>
+    <div id="s18-l4" class="chalk s18-rl" dir="rtl"><span class="num">50</span> شخص</div>
+
+    <!-- thick red arrow, left of the button with a clear gap, pointing DOWN toward the platform's own button at the bottom of the screen -->
+    <svg id="s18-arrow" width="168" height="196" viewBox="0 0 174 204" data-layout-ignore>
+      <g opacity=".5" transform="translate(10 12)"><path d="M56 8H118V104H156L87 186L18 104H56Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" /></g>
+      <path d="M56 8H118V104H156L87 186L18 104H56Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="20" stroke-linejoin="round" />
+      <path d="M56 8H118V104H156L87 186L18 104H56Z" fill="#e5402a" stroke="#1d1a17" stroke-width="7" stroke-linejoin="round" />
+      <path d="M72 46V108" fill="none" stroke="#f58a78" stroke-width="8" stroke-linecap="round" />
+    </svg>
+
+    <!-- the button -->
+    <div id="s18-btn" dir="rtl">
+      <span>سجّلوا</span>
+      <svg id="s18-chev" width="90" height="90" viewBox="-37 -37 74 74"><circle r="31" fill="#fff" stroke="#1d1a17" stroke-width="5" /><path d="M10 -14L-8 0L10 14" fill="none" stroke="#e5402a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+    <svg id="s18-click" width="120" height="120" viewBox="-60 -60 120 120" data-layout-ignore><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round" /></svg>
+    <!-- hand cursor: fingertip at (54, 6) of its viewBox -->
+    <svg id="s18-hand" width="150" height="190" viewBox="0 0 150 190" data-layout-ignore>
+      <defs>
+        <g id="s18-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+        </g>
+      </defs>
+      <use href="#s18-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s18-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s18-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: لحقوا 0.06 · على 0.28 · العرض 0.35 · وسجلوا 0.90 · معنا 1.18 · حياكم 1.51 · الله 1.92
+      // Final scene of the film: no exit. The scene is 4.467 s long; the speech ends at about 2.87 s and the film then holds on
+      // this end card. Three small beats fill the hold (nothing that is read moves), and from 4.2 s on everything is still.
+      const squash = function (t, deep) {
+        const sy = deep ? 0.84 : 0.93, sx = deep ? 1.04 : 1.015, dy = deep ? 10 : 5;
+        tl.fromTo("#s18-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, t - 0.04);
+        tl.fromTo("#s18-btn", { scaleX: 1, scaleY: 1, y: 0 }, { keyframes: [{ scaleX: sx, scaleY: sy, y: dy, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, y: 0, duration: 0.3, ease: "back.out(3)" }], immediateRender: false }, t - 0.02);
+        tl.fromTo("#s18-click", { scale: 0.4, opacity: 0, transformOrigin: "50% 58%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.12 }, { scale: 1.35, opacity: 0, duration: 0.18 }], ease: "power1.out", immediateRender: false }, t);
+      };
+      const nudge = function (t) {
+        tl.fromTo("#s18-arrow", { y: 0 }, { keyframes: [{ y: 20, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.22, ease: "back.out(2.6)" }], immediateRender: false }, t);
+      };
+      // "لحقوا": the hourglass is on the board from the scene's FIRST frame (s17 has just cleared itself, so the board is never bare)
+      // and settles with a small swing; its last sand runs down for the whole scene and is out as the end card goes still
+      tl.fromTo("#s18-hg", { scale: 0.8, rotation: -9 }, { scale: 1, rotation: 3, duration: 0.3, ease: "back.out(2.4)" }, 0);
+      tl.fromTo("#s18-hg-top", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 0.1, duration: 4.0, ease: "none" }, 0.2);
+      // "على العرض": what you get, one by one, right to left, each with its name: the course, the guarantee, the consultation;
+      // then the limit: 50 seats
+      // (the row starts early, at 0.12 s, so the board fills straight after the cut; the third lands on "العرض")
+      K.pop(tl, "#s18-r1", 0.12, { rot: 5, from: -12, dur: 0.3, ease: "back.out(2.2)" }).pop(tl, "#s18-l1", 0.15, { from: 0, dur: 0.26 });
+      K.pop(tl, "#s18-r2", 0.22, { rot: -4, from: 10, dur: 0.3, ease: "back.out(2.2)" }).pop(tl, "#s18-l2", 0.25, { from: 0, dur: 0.26 });
+      K.pop(tl, "#s18-r3", 0.32, { rot: -4, from: 8, dur: 0.3, ease: "back.out(2.2)" }).pop(tl, "#s18-l3", 0.35, { from: 0, dur: 0.26 });
+      K.pop(tl, "#s18-r4", 0.44, { rot: 4, from: -10, dur: 0.3, ease: "back.out(2.2)" }).pop(tl, "#s18-l4", 0.47, { from: 0, dur: 0.26 });
+      // "وسجلوا": the button
+      K.pop(tl, "#s18-btn", 0.86, { rot: -1.5, from: -8, dur: 0.36 });
+      // "معنا": the cursor comes up from below and presses the button's free right end (the word and the chevron stay clear)
+      K.slide(tl, "#s18-hand", 0.98, { x: 50, y: 210, dur: 0.2, ease: "power3.out" });
+      squash(1.18, true);
+      // "حياكم": the arrow drops in beside the button, pointing at the bottom of the screen; "الله": it points once more
+      K.slide(tl, "#s18-arrow", 1.47, { y: -46, dur: 0.32, ease: "back.out(2.2)" });
+      nudge(1.88);
+      // the hold after the speech (from about 2.87 s): a second, lighter press on the button at 3.0 s (the word barely moves),
+      // the arrow points down at 3.3 s and again at 3.88 s; everything is still from 4.2 s to the end (4.467 s)
+      squash(3.0, false);
+      nudge(3.3);
+      nudge(3.88);
+      window.__timelines["s18"] = K.retime("s18", tl);
+    })();
+  </script>
+</template>

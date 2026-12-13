@@ -1,0 +1,148 @@
+<!-- s10 (SPLIT): "إذا في منتج في بالي مو موجود في أمازون، هو يدور لي في نون وباقي المتاجر الإلكترونية". A row read right to left: a
+     thought bubble with the product (headphones), the Amazon shop with an empty window (red X), the noon shop with the product in its
+     window (green tick), two more shop fronts. Under the row the Dot, a magnifying glass in front of it, hops from shop to shop.
+     Board: x 64-1010, y 992-1330 (his cut-out head stands over the board's lower centre). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the thought */
+    #s10-think { left: 812px; top: 992px; width: 196px; height: 186px; border-radius: 84px; opacity: 0; }
+    .s10-tail { border-radius: 50%; opacity: 0; }
+    #s10-t1 { left: 836px; top: 1192px; width: 46px; height: 46px; }
+    #s10-t2 { left: 800px; top: 1244px; width: 30px; height: 30px; box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.5); }
+    /* the shops */
+    .s10-shop { top: 992px; width: 192px; height: 190px; opacity: 0; }
+    #s10-amz { left: 604px; } #s10-noon { left: 396px; }
+    .s10-shop .lbl { font-size: 48px; bottom: 0; }
+    .s10-shop .xb, .s10-shop .tb { left: -22px; top: -24px; opacity: 0; }
+    .s10-more { top: 1004px; width: 150px; height: 178px; opacity: 0; }
+    #s10-m1 { left: 230px; } #s10-m2 { left: 64px; }
+    /* the Dot with its magnifying glass */
+    #s10-dot { position: absolute; left: 628px; top: 1196px; width: 150px; height: 134px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <g id="s10-dotc"><circle cx="100" cy="98" r="52" /><circle cx="62" cy="70" r="34" /><circle cx="100" cy="52" r="36" /><circle cx="140" cy="70" r="34" /><circle cx="152" cy="108" r="32" /><circle cx="122" cy="138" r="34" /><circle cx="78" cy="138" r="34" /><circle cx="48" cy="108" r="32" /></g>
+      <!-- the product: a pair of headphones in a 100 x 100 box -->
+      <g id="s10-hp">
+        <path d="M18 62C18 2 82 2 82 62" fill="none" stroke="#1d1a17" stroke-width="16" stroke-linecap="round" />
+        <path d="M18 62C18 2 82 2 82 62" fill="none" stroke="#2f9e8f" stroke-width="7" stroke-linecap="round" />
+        <rect x="6" y="52" width="26" height="42" rx="11" fill="#2f9e8f" stroke="#1d1a17" stroke-width="5" />
+        <rect x="68" y="52" width="26" height="42" rx="11" fill="#2f9e8f" stroke="#1d1a17" stroke-width="5" />
+        <path d="M14 62v20M76 62v20" fill="none" stroke="#bfe5c6" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </defs></svg>
+
+    <!-- "a product in my mind": the thought bubble and its tail -->
+    <div id="s10-t2" class="stk c-paper s10-tail"></div>
+    <div id="s10-t1" class="stk c-paper s10-tail"></div>
+    <div id="s10-think" class="stk c-paper">
+      <svg class="art" viewBox="0 0 188 178"><g transform="translate(40 34) scale(1.08)"><g id="s10-prod"><use href="#s10-hp" /></g></g></svg>
+    </div>
+
+    <!-- Amazon: its window is empty -->
+    <div id="s10-amz" class="stk c-paper s10-shop">
+      <svg class="art" viewBox="0 0 184 182">
+        <path d="M0 20a20 20 0 0 1 20 -20h144a20 20 0 0 1 20 20v30H0z" fill="#232f3e" />
+        <path d="M60 20q32 20 62 2" fill="none" stroke="#ff9900" stroke-width="7" stroke-linecap="round" />
+        <path d="M110 14l14 7l-9 12" fill="none" stroke="#ff9900" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="ln" d="M0 50h184" />
+        <rect class="fl" x="30" y="62" width="124" height="62" rx="8" fill="#e8e0cd" />
+        <path class="ln" stroke-width="4" opacity=".4" d="M30 84l24 -22M30 104l44 -42M72 112h40" stroke-dasharray="2 10" />
+        <path class="ln" stroke-width="3" opacity=".5" d="M154 62l-26 22M154 78l-16 -16M154 94l-30 -32M134 62q4 18 20 22" />
+      </svg>
+      <div class="lbl">أمازون</div>
+      <div class="xb" data-layout-ignore></div>
+    </div>
+    <!-- noon: the product is in its window -->
+    <div id="s10-noon" class="stk c-paper s10-shop">
+      <svg class="art" viewBox="0 0 184 182">
+        <path d="M0 20a20 20 0 0 1 20 -20h144a20 20 0 0 1 20 20v30H0z" fill="#feee00" />
+        <path class="ln" stroke-width="6" d="M60 26h64" />
+        <path class="ln" d="M0 50h184" />
+        <rect class="fl" x="30" y="62" width="124" height="62" rx="8" fill="#c3e0f2" />
+        <g transform="translate(64 64) scale(.56)"><use href="#s10-hp" /></g>
+      </svg>
+      <div class="lbl">نون</div>
+      <div class="tb" data-layout-ignore></div>
+    </div>
+    <!-- the rest of the online shops: two shop fronts -->
+    <div id="s10-m1" class="stk c-lav s10-more">
+      <svg class="art" viewBox="0 0 142 170">
+        <rect class="fl" x="20" y="62" width="102" height="96" rx="6" fill="#fbf7ec" />
+        <path class="fl" d="M12 30h118l8 30a15 15 0 0 1 -29 0a15 15 0 0 1 -30 0a15 15 0 0 1 -30 0a15 15 0 0 1 -30 0a15 15 0 0 1 -15 0z" fill="#9ed8cb" />
+        <path class="ln" stroke-width="4" d="M42 32l-4 28M71 32v28M100 32l4 28" />
+        <rect class="fl" x="76" y="96" width="34" height="62" rx="4" fill="#f8cdb9" /><circle cx="84" cy="128" r="3.5" fill="#1d1a17" />
+        <rect class="fl" x="30" y="90" width="36" height="34" rx="4" fill="#c3e0f2" />
+      </svg>
+    </div>
+    <div id="s10-m2" class="stk c-butter s10-more">
+      <svg class="art" viewBox="0 0 142 170">
+        <rect class="fl" x="20" y="62" width="102" height="96" rx="6" fill="#fbf7ec" />
+        <path class="fl" d="M12 30h118l8 30a15 15 0 0 1 -29 0a15 15 0 0 1 -30 0a15 15 0 0 1 -30 0a15 15 0 0 1 -30 0a15 15 0 0 1 -15 0z" fill="#f8cdb9" />
+        <path class="ln" stroke-width="4" d="M42 32l-4 28M71 32v28M100 32l4 28" />
+        <rect class="fl" x="32" y="96" width="34" height="62" rx="4" fill="#bfe5c6" /><circle cx="58" cy="128" r="3.5" fill="#1d1a17" />
+        <rect class="fl" x="76" y="90" width="36" height="34" rx="4" fill="#c3e0f2" />
+      </svg>
+    </div>
+
+    <!-- the Dot, a magnifying glass in front of it (it looks left, the way it walks) -->
+    <svg id="s10-dot" viewBox="0 0 150 134" data-layout-ignore>
+      <g transform="translate(26 6) scale(.62)">
+        <use href="#s10-dotc" fill="rgba(0,0,0,.5)" transform="translate(12 14)" />
+        <use href="#s10-dotc" fill="#1d1a17" stroke="#1d1a17" stroke-width="14" />
+        <use href="#s10-dotc" fill="#fbf9ff" />
+        <path d="M58 62c6 -14 18 -22 32 -24" fill="none" stroke="#d9d3ee" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="74" cy="98" rx="8" ry="13" fill="#1d1a17" /><ellipse cx="106" cy="98" rx="8" ry="13" fill="#1d1a17" />
+      </g>
+      <path d="M52 104l22 22" fill="none" stroke="#1d1a17" stroke-width="16" stroke-linecap="round" />
+      <path d="M52 104l22 22" fill="none" stroke="#c98f5a" stroke-width="7" stroke-linecap="round" />
+      <circle cx="34" cy="86" r="27" fill="rgba(195,224,242,.75)" stroke="#1d1a17" stroke-width="7" />
+      <path d="M20 80q4 -12 16 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: إذا 0.03 · في 0.50 · منتج 0.61 · في 0.91 · بالي 1.04 · مو 1.55 · موجود 1.65 · في 1.84 · أمازون 1.93 · هو 2.25 · يدور 2.53 · لي 2.83 · في 3.02 · نون 3.23 · وباقي 3.58 · المتاجر 3.88 · الإلكترونية 4.31 · يا 4.82
+      const AT = { start: 0.03, product: 0.61, mind: 1.04, not: 1.55, amazon: 1.93, he: 2.25, search: 2.53, noon: 3.23, rest: 3.58, shops: 3.88, online: 4.31 };
+      const LEN = 4.999;
+      const tl = gsap.timeline({ paused: true });
+      const jump = function (sel, t, s) {
+        tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.24, ease: "back.out(2.2)" }], transformOrigin: "50% 50%", immediateRender: false }, t);
+      };
+      // a hop of the Dot to x (px from where it stands first): an arc, a soft landing
+      const hop = function (t, x0, x1, dur) {
+        tl.fromTo("#s10-dot", { x: x0 }, { x: x1, duration: dur, ease: "power1.inOut", immediateRender: false }, t);
+        tl.fromTo("#s10-dot", { y: 0 }, { keyframes: [{ y: -34, duration: dur * 0.5, ease: "power2.out" }, { y: 0, duration: dur * 0.5, ease: "power2.in" }], immediateRender: false }, t);
+      };
+      // "if there is a product in my mind": the thought bubble from the first frame, the product pops into it on "منتج" and jumps on "بالي"
+      K.pop(tl, "#s10-t2", 0, { dur: 0.22, from: 0 }).pop(tl, "#s10-t1", 0.08, { dur: 0.24, from: 0 });
+      K.pop(tl, "#s10-think", 0.16, { from: 8, rot: 2, dur: 0.32 });
+      tl.fromTo("#s10-prod", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, AT.product - 0.06);
+      jump("#s10-prod", AT.mind - 0.03, 1.22);
+      // "not on Amazon": the shop with the empty window, then the red X on its name
+      K.pop(tl, "#s10-amz", AT.not - 0.05, { from: -8, rot: -2, dur: 0.34 });
+      K.stamp(tl, "#s10-amz .xb", AT.amazon - 0.14, { shake: "#s10-amz", amp: 7 });
+      // "it searches for me": the Dot comes up under Amazon and hops left
+      K.pop(tl, "#s10-dot", AT.he - 0.05, { from: 12, dur: 0.3 });
+      hop(AT.search, 0, -208, 0.46);
+      // "on noon": the shop pops over the Dot, the product in its window, and is ticked
+      K.pop(tl, "#s10-noon", AT.noon - 0.2, { from: 8, rot: 2, dur: 0.32 });
+      K.stamp(tl, "#s10-noon .tb", AT.noon + 0.02, { shake: "#s10-noon", amp: 6 });
+      // "and the rest of the online shops": two more shop fronts, the Dot hops on under them
+      K.pop(tl, "#s10-m1", AT.rest - 0.05, { from: -8, rot: -2, dur: 0.32 }).pop(tl, "#s10-m2", AT.shops - 0.05, { from: 8, rot: 2, dur: 0.32 });
+      hop(AT.rest + 0.06, -208, -388, 0.4);
+      hop(AT.online - 0.06, -388, -540, 0.4);
+      // leave in the last 0.22 s
+      K.out(tl, "#s10-think", LEN - 0.22, { y: 50, rot: 2 }).out(tl, ".s10-tail", LEN - 0.22, { y: 50 }).out(tl, "#s10-amz", LEN - 0.22, { y: 50, rot: -2 });
+      K.out(tl, "#s10-noon", LEN - 0.22, { y: 50, rot: 2 }).out(tl, ".s10-more", LEN - 0.22, { y: 50 });
+      tl.to("#s10-dot", { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, LEN - 0.22);
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

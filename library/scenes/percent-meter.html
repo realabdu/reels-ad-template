@@ -1,0 +1,112 @@
+<!-- library scene: percent-meter
+     use: "you use only 1% of it". A 100-cell meter fills, one cell lights red and a "1%" flag stamps on it, then a chalk bracket names the rest.
+     group: numbers
+     from: ads/dumb-chatgpt s07
+     len: 3.2
+     hero: 2.9
+     mode: card
+     holds: no
+     Takes: TEXT.flag (the number on the flag: 2 characters fit, "10%" spills over the notch), TEXT.label (what the meter measures), AT.start / AT.flag / AT.rest / AT.label, REST.
+     Board: x 60-950 (clear of the platform's buttons), y 1004-1486. Always one red cell of 100: the drawing says 1%. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the power meter: one sticker across the board, 20 x 5 = 100 cells (inner art 882 x 294, cell 34 x 46, pitch 42 x 54).
+       It stops at x 950 and its lit cell and flag stay left of x 930: the platform's like/comment buttons cover the board's right edge */
+    #sNN-meter { left: 60px; top: 1184px; width: 890px; height: 302px; opacity: 0; }
+    .sNN-k, #sNN-hot { opacity: 0; }
+    /* the one cell you use: Arabic reads right to left, so it is the FIRST cell, top right, with a red flag planted in it
+       (pole foot = svg 263,204 = frame 904,1227; the pole is 196 px so the stamp's 1.22x start still stays under y 986) */
+    #sNN-flag { position: absolute; left: 641px; top: 1023px; width: 276px; height: 212px; transform-origin: 263px 204px; opacity: 0; }
+    /* the rest, unused: a wordless chalk bracket over the grey columns, and what the meter measures, in his word, on its point */
+    #sNN-brace { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #sNN-brace path { opacity: 0; stroke-width: 7; }
+    #sNN-t-label { left: 281px; top: 1004px; width: 400px; text-align: center; font-size: 108px; line-height: 1.1; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="sNN-meter" class="stk c-teal">
+      <svg class="art" viewBox="0 0 882 294">
+        <defs>
+          <!-- one column of five dim cells -->
+          <g id="sNN-col" fill="#d9d3c3" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+            <rect x="0" y="16" width="34" height="46" rx="8" /><rect x="0" y="70" width="34" height="46" rx="8" /><rect x="0" y="124" width="34" height="46" rx="8" /><rect x="0" y="178" width="34" height="46" rx="8" /><rect x="0" y="232" width="34" height="46" rx="8" />
+          </g>
+        </defs>
+        <g transform="translate(25 0)"><use id="sNN-k0" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(67 0)"><use id="sNN-k1" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(109 0)"><use id="sNN-k2" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(151 0)"><use id="sNN-k3" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(193 0)"><use id="sNN-k4" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(235 0)"><use id="sNN-k5" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(277 0)"><use id="sNN-k6" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(319 0)"><use id="sNN-k7" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(361 0)"><use id="sNN-k8" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(403 0)"><use id="sNN-k9" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(445 0)"><use id="sNN-k10" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(487 0)"><use id="sNN-k11" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(529 0)"><use id="sNN-k12" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(571 0)"><use id="sNN-k13" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(613 0)"><use id="sNN-k14" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(655 0)"><use id="sNN-k15" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(697 0)"><use id="sNN-k16" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(739 0)"><use id="sNN-k17" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(781 0)"><use id="sNN-k18" class="sNN-k" href="#sNN-col" /></g>
+        <g transform="translate(823 0)"><use id="sNN-k19" class="sNN-k" href="#sNN-col" /></g>
+        <!-- the single cell in use (column 19, row 0: top right) -->
+        <rect id="sNN-hot" x="823" y="16" width="34" height="46" rx="8" fill="#e5402a" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <svg id="sNN-brace" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="chalk-line" d="M878 1176q0 -22 -22 -22H503q-20 0 -22 -24q-2 24 -22 24H106q-22 0 -22 22" />
+    </svg>
+    <div id="sNN-t-label" class="chalk">قدراتها</div>
+
+    <svg id="sNN-flag" viewBox="0 0 276 212">
+      <g opacity=".45" transform="translate(7 8)"><path d="M263 10H32L56 62L32 114H263Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round" /></g>
+      <path d="M263 204V8" fill="none" stroke="#1d1a17" stroke-width="9" stroke-linecap="round" />
+      <path d="M263 10H32L56 62L32 114H263Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M248 26H126" fill="none" stroke="#f58a78" stroke-width="6" stroke-linecap="round" />
+      <text x="156" y="98" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="92" fill="#fff" id="sNN-t-flag">1%</text>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { flag: "1%", label: "قدراتها" }; // the number on the flag (2 characters fit) · what the meter measures, in the speaker's word
+      const AT = { start: 0.17, flag: 1.72, rest: 2.33, label: 2.59 }; // seconds inside the scene (cues.txt): the line starts · the number is said · "of" · the thing is named
+      const LEN = 3.2; // the scene's length in cues.txt
+      const REST = true; // the chalk bracket and its label over the unused cells (false: only the meter and the flag)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      // 890 px wide: back.out(1.0) keeps the overshoot inside the board
+      K.pop(tl, "#sNN-meter", 0.03, { rot: -0.5, from: -3, dur: 0.34, ease: "back.out(1.0)" });
+      // all that power: the cells come up column by column from the start of the line, and the eye ends on the top-right corner,
+      // where the reading starts; the last column is up a quarter of a second before the flag
+      const c0 = AT.start - 0.01, step = Math.max(0.02, (AT.flag - 0.515 - c0) / 19);
+      for (let c = 0; c < 20; c++) {
+        tl.fromTo("#sNN-k" + c, { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" }, { scaleY: 1, opacity: 1, duration: 0.24, ease: "back.out(1.6)" }, c0 + c * step);
+      }
+      // the number: one cell lights red and the flag stamps on it (the hit lands on the word)
+      tl.fromTo("#sNN-hot", { scale: 0.2, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(3)" }, AT.flag - 0.12);
+      K.stamp(tl, "#sNN-flag", AT.flag - 0.14, { rot: 0, fromScale: 1.22, shake: "#sNN-meter", amp: 8 });
+      if (REST) {
+        // "of": the rest of the meter, bracketed in chalk from the flag leftwards
+        K.show(tl, "#sNN-brace path", AT.rest - 0.03);
+        K.draw(tl, "#sNN-brace path", AT.rest - 0.03, 0.24, "power2.inOut");
+        // its name lands on the bracket's point
+        K.pop(tl, "#sNN-t-label", AT.label - 0.04, { from: -5, rot: 0, dur: 0.3 });
+      }
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-meter", LEN - 0.22, { y: 50 }).out(tl, "#sNN-flag", LEN - 0.22, { y: 50 }).out(tl, "#sNN-t-label", LEN - 0.22, { y: 40 });
+      tl.to("#sNN-brace", { opacity: 0, duration: 0.16 }, LEN - 0.22);
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

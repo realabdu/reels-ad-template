@@ -1,0 +1,104 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* everything lives in the band above the caption plate (y 70-270): the close-up below it is all face */
+    #s02-warn { position: absolute; left: 838px; top: 62px; width: 216px; height: 202px; opacity: 0; }
+    #s02-ticks { position: absolute; left: 838px; top: 62px; width: 216px; height: 202px; }
+    #s02-ticks path { opacity: 0; stroke-width: 9; }
+    #s02-people { left: 470px; top: 84px; width: 340px; height: 180px; overflow: hidden; opacity: 0; }
+    #s02-link { position: absolute; left: 400px; top: 134px; width: 74px; height: 80px; }
+    #s02-link path { opacity: 0; stroke-width: 9; }
+    .s02-logo { position: absolute; top: 96px; width: 158px; height: 158px; border-radius: 30px; border: 4px solid var(--chalk); box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.5); opacity: 0; }
+    .s02-logo svg { position: absolute; left: 30px; top: 27px; width: 96px; height: 96px; }
+    #s02-cg { left: 230px; background: #74aa9c; }
+    #s02-gm { left: 56px; background: #fbf7ec; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "خبر سيّئ": warning triangle (die-cut sticker) -->
+    <svg id="s02-warn" viewBox="0 0 284 266">
+      <g opacity=".5" transform="translate(8 10)"><path d="M142 36L254 228H30Z" fill="#000" stroke="#000" stroke-width="38" stroke-linejoin="round" /></g>
+      <path d="M142 36L254 228H30Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="38" stroke-linejoin="round" />
+      <path d="M142 36L254 228H30Z" fill="#1d1a17" stroke="#1d1a17" stroke-width="28" stroke-linejoin="round" />
+      <path d="M142 36L254 228H30Z" fill="#e5402a" stroke="#e5402a" stroke-width="18" stroke-linejoin="round" />
+      <path d="M142 84L214 208H70Z" fill="#ffd84a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M100 196L142 124" fill="none" stroke="#fff1b0" stroke-width="7" stroke-linecap="round" />
+      <path d="M130 114h24l-5 54h-14z" fill="#1d1a17" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      <circle cx="142" cy="190" r="11" fill="#1d1a17" />
+    </svg>
+    <svg id="s02-ticks" viewBox="0 0 284 266">
+      <path class="chalk-line" d="M66 70L36 44" /><path class="chalk-line" d="M44 118L4 110" /><path class="chalk-line" d="M44 170L8 188" />
+    </svg>
+    <!-- "ناس غيرك": three other people -->
+    <div id="s02-people" class="stk c-lav">
+      <svg class="art" viewBox="0 0 332 172">
+        <g transform="translate(72 6) scale(0.92)">
+          <path class="sh" d="M-46 186c0 -46 20 -64 52 -64s52 18 52 64z" />
+          <path class="fl" fill="#f8cdb9" d="M-52 180c0 -46 20 -64 52 -64s52 18 52 64z" />
+          <path class="ln" d="M-12 120l12 14l12 -14" />
+          <circle class="fl" cx="0" cy="78" r="32" fill="#e9a66d" />
+          <path class="fl" fill="#1d1a17" d="M-33 76c-4 -28 14 -42 34 -42s38 12 32 40c-7 -14 -17 -20 -31 -20s-27 7 -35 22z" />
+          <path class="ln" d="M-11 92q11 9 22 0" stroke-width="4" />
+          <circle cx="-11" cy="80" r="3.5" fill="#1d1a17" /><circle cx="11" cy="80" r="3.5" fill="#1d1a17" />
+        </g>
+        <g transform="translate(260 6) scale(0.92)">
+          <path class="sh" d="M-46 186c0 -46 20 -64 52 -64s52 18 52 64z" />
+          <path class="fl" fill="#bfe5c6" d="M-52 180c0 -46 20 -64 52 -64s52 18 52 64z" />
+          <path class="ln" d="M-12 120l12 14l12 -14" />
+          <circle class="fl" cx="0" cy="78" r="32" fill="#f0b27a" />
+          <path class="fl" fill="#5b3a26" d="M-33 76c-4 -28 14 -42 34 -42s38 12 32 40c-7 -14 -17 -20 -31 -20s-27 7 -35 22z" />
+          <path class="ln" d="M-11 92q11 9 22 0" stroke-width="4" />
+          <circle cx="-11" cy="80" r="3.5" fill="#1d1a17" /><circle cx="11" cy="80" r="3.5" fill="#1d1a17" />
+        </g>
+        <g transform="translate(166 -6) scale(1.0)">
+          <path class="sh" d="M-46 186c0 -46 20 -64 52 -64s52 18 52 64z" />
+          <path class="fl" fill="#f7e29b" d="M-52 180c0 -46 20 -64 52 -64s52 18 52 64z" />
+          <path class="ln" d="M-12 120l12 14l12 -14" />
+          <circle class="fl" cx="0" cy="78" r="32" fill="#d99a62" />
+          <path class="fl" fill="#1d1a17" d="M-33 76c-4 -28 14 -42 34 -42s38 12 32 40c-7 -14 -17 -20 -31 -20s-27 7 -35 22z" />
+          <path class="ln" d="M-11 92q11 9 22 0" stroke-width="4" />
+          <circle cx="-11" cy="80" r="3.5" fill="#1d1a17" /><circle cx="11" cy="80" r="3.5" fill="#1d1a17" />
+        </g>
+      </svg>
+    </div>
+    <!-- "يستعملون": chalk arrow from the people to the tools -->
+    <svg id="s02-link" viewBox="0 0 74 80">
+      <path id="s02-l1" class="chalk-line" d="M68 40H14" /><path id="s02-l2" class="chalk-line" d="M34 16L8 40L34 64" />
+    </svg>
+    <!-- "نفس الأدوات": the same two marks as the hook -->
+    <div id="s02-cg" class="s02-logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg></div>
+    <div id="s02-gm" class="s02-logo">
+      <svg viewBox="0 0 24 24">
+        <defs>
+          <linearGradient id="s02-gg" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#s02-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: فعندي 0.04 · لك 0.37 · خبر 0.52 · سيّئ 0.76 · وهو 1.33 · إنه 1.50 · في 1.80 · ناس 1.97 · غيرك 2.41 · يستعملون 2.84 · نفس 3.41 · الأدوات 3.67
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      K.stamp(tl, "#s02-warn", 0.36, { rot: 5, fromScale: 2, shake: "#s02-warn", amp: 9 }); // 0.16 s fall: it hits on "خبر"
+      show("#s02-ticks path", 0.72); K.draw(tl, "#s02-ticks path", 0.72, 0.16);
+      K.pop(tl, "#s02-people", 1.92, { rot: -2 });
+      show("#s02-l1", 2.8); K.draw(tl, "#s02-l1", 2.8, 0.18, "none");
+      show("#s02-l2", 2.96); K.draw(tl, "#s02-l2", 2.96, 0.12, "none");
+      K.pop(tl, "#s02-cg", 3.36, { rot: 3 });
+      K.pop(tl, "#s02-gm", 3.62, { rot: -3 });
+      // leave
+      const LEN = 4.491;
+      K.out(tl, "#s02-warn", LEN - 0.22, { y: -40 }).out(tl, "#s02-people", LEN - 0.22, { y: -40 }).out(tl, "#s02-cg", LEN - 0.21, { y: -40 }).out(tl, "#s02-gm", LEN - 0.21, { y: -40 });
+      tl.to("#s02-ticks, #s02-link", { opacity: 0, duration: 0.12 }, LEN - 0.22);
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

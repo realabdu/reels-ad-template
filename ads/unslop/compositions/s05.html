@@ -1,0 +1,147 @@
+<!-- s05 "أنا شخصياً أستعمل هذه المهارة في جميع إيميلاتي، في جميع كتاباتي": the speaker, the skill cartridge beside him, and its cable
+     (the one from the hook) plugging into his emails, then his writing; each takes a green tick.
+     Board: x 62-1018, y 996-1330. Reads right to left: him, the skill, emails, writing. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: above the footage */
+    /* the scene is drawn on the board (y 986-1500) and shown small in the free band above the caption, off his face */
+    #s05-lift { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 986px; transform: translateY(-906px) scale(0.62); }
+    #s05-me { left: 768px; top: 996px; width: 250px; height: 280px; overflow: hidden; opacity: 0; }
+    #s05-cart { position: absolute; left: 548px; top: 1016px; width: 190px; height: 244px; opacity: 0; }
+    #s05-cart svg { position: absolute; left: 0; top: 0; width: 190px; height: 244px; filter: url(#kwob1); }
+    #s05-word { position: absolute; left: 13px; top: 126px; width: 164px; text-align: center; font-size: 43px; line-height: 50px; color: #1d1a17; white-space: nowrap; }
+    .s05-use { top: 1016px; width: 220px; height: 244px; opacity: 0; }
+    #s05-mail { left: 300px; } #s05-docs { left: 62px; }
+    .s05-use .lbl { font-size: 46px; bottom: 8px; }
+    #s05-wire { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s05-co, .s05-ci, .s05-plug, .s05-sp path { opacity: 0; }
+    .s05-co { fill: none; stroke: #1d1a17; stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; }
+    .s05-ci { fill: none; stroke: #e5402a; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .s05-sp path { fill: none; stroke: #f6f0df; stroke-width: 7; stroke-linecap: round; }
+    .s05-tk { opacity: 0; top: 994px; }
+    #s05-tk1 { left: 468px; } #s05-tk2 { left: 230px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+   <div class="k-scene">
+   <div id="s05-lift" data-layout-allow-overflow>
+    <!-- his emails: a pile of envelopes -->
+    <div id="s05-mail" class="stk c-peach s05-use">
+      <svg class="art" viewBox="0 0 220 244">
+        <g transform="rotate(-9 110 100)"><rect class="fl" x="34" y="44" width="152" height="104" rx="10" fill="#f1e6cf" /><path class="ln" d="M34 52l76 52l76 -52" /></g>
+        <rect class="sh" x="30" y="58" width="160" height="110" rx="10" transform="translate(7 8)" />
+        <rect class="fl" x="30" y="58" width="160" height="110" rx="10" fill="#fbf7ec" />
+        <path class="ln" d="M30 66l80 58l80 -58M30 160l56 -50M190 160l-56 -50" />
+      </svg>
+      <div class="lbl">إيميلاتي</div>
+    </div>
+    <!-- his writing: pages and a pencil -->
+    <div id="s05-docs" class="stk c-mint s05-use">
+      <svg class="art" viewBox="0 0 220 244">
+        <g transform="rotate(8 110 100)"><rect class="fl" x="58" y="24" width="112" height="144" rx="8" fill="#f1e6cf" /></g>
+        <rect class="sh" x="48" y="26" width="112" height="144" rx="8" transform="translate(7 8)" />
+        <path class="fl" fill="#fbf7ec" d="M56 26h74l30 30v106a8 8 0 0 1 -8 8h-96a8 8 0 0 1 -8 -8v-128a8 8 0 0 1 8 -8z" />
+        <path class="ln" d="M130 26v30h30" />
+        <path class="ln" stroke-width="5" opacity=".5" d="M66 84h76M84 106h58M66 128h76M96 150h46" />
+        <g transform="translate(176 172) rotate(-58)" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+          <rect x="22" y="-9" width="74" height="18" rx="3" fill="#f6b93b" /><rect x="94" y="-9" width="14" height="18" rx="5" fill="#e5402a" /><path d="M0 0L22 -9V9Z" fill="#fbf7ec" />
+        </g>
+      </svg>
+      <div class="lbl">كتاباتي</div>
+    </div>
+    <!-- the cable: out of the cartridge, along the bottom, a plug up into each -->
+    <svg id="s05-wire" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s05-co0" class="s05-co" d="M643 1250V1296Q643 1324 615 1324L200 1324Q172 1324 172 1296L172 1284" />
+      <path id="s05-co1" class="s05-co" d="M438 1324Q410 1324 410 1296L410 1284" />
+      <path id="s05-ci0" class="s05-ci" d="M643 1250V1296Q643 1324 615 1324L200 1324Q172 1324 172 1296L172 1284" />
+      <path id="s05-ci1" class="s05-ci" d="M438 1324Q410 1324 410 1296L410 1284" />
+      <g id="s05-p1" class="s05-plug"><rect x="386" y="1254" width="48" height="38" rx="10" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path d="M400 1273h20" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></g>
+      <g id="s05-p2" class="s05-plug"><rect x="148" y="1254" width="48" height="38" rx="10" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path d="M162 1273h20" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></g>
+      <g id="s05-sp1" class="s05-sp"><path d="M450 1282l20 8" /><path d="M448 1304l16 14" /><path d="M370 1282l-20 8" /><path d="M372 1304l-16 14" /></g>
+      <g id="s05-sp2" class="s05-sp"><path d="M212 1282l20 8" /><path d="M210 1304l16 14" /><path d="M132 1282l-20 8" /><path d="M134 1304l-16 14" /></g>
+    </svg>
+    <!-- the skill cartridge of the hook -->
+    <div id="s05-cart">
+      <svg viewBox="0 0 268 344">
+        <path transform="translate(8 10)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f6f0df" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f7e29b" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#e9cf6f" d="M56 270H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8Z" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <g fill="#3f4352" stroke="#1d1a17" stroke-width="3"><rect x="72" y="286" width="16" height="30" rx="3" /><rect x="99" y="286" width="16" height="30" rx="3" /><rect x="126" y="286" width="16" height="30" rx="3" /><rect x="153" y="286" width="16" height="30" rx="3" /><rect x="180" y="286" width="16" height="30" rx="3" /></g>
+        <rect x="46" y="50" width="188" height="122" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="44" width="188" height="122" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+        <path d="M96 150c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(76 148) rotate(-45)" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+          <rect x="36" y="-12" width="70" height="24" rx="4" fill="#3f4352" />
+          <rect x="104" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+        </g>
+        <path d="M30 100V70l34 -34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s05-word">المهارة</div>
+    </div>
+    <!-- the speaker -->
+    <div id="s05-me" class="stk c-sky">
+      <svg class="art" viewBox="-56 -58 112 130">
+        <path class="fl" fill="#4b4858" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+        <path class="fl" fill="#d6a074" d="M-13 20h26v14q-13 12 -26 0z" />
+        <path class="ln" stroke-width="4" d="M-25 37q25 20 50 0" />
+        <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+        <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+        <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+        <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+        <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+        <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+        <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <path class="ln" stroke-width="4" d="M-2 -5h4" />
+        <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+        <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div id="s05-tk1" class="tb s05-tk"></div>
+    <div id="s05-tk2" class="tb s05-tk"></div>
+   </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: أنا 0.00 · شخصياً 0.40 · أستعمل 0.90 · هذه 1.34 · المهارة 1.47 · في 2.23 · جميع 2.26 · إيميلاتي 2.71 · في 3.41 · جميع 3.56 · كتاباتي 3.84
+      const AT = { me: 0.02, nod: 0.40, use: 0.90, skill: 1.47, cable: 2.23, mail: 2.71, cable2: 3.41, docs: 3.84 };
+      const LEN = 4.511;
+      const tl = gsap.timeline({ paused: true });
+      const bump = function (sel, t, s) { tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }], immediateRender: false }, t); };
+      K.pop(tl, "#s05-me", AT.me, { from: 6, rot: 2, dur: 0.3 });
+      bump("#s05-me", AT.nod, 1.07);
+      // "أستعمل هذه المهارة": the cartridge beside him, it jumps on its word
+      K.pop(tl, "#s05-cart", AT.use - 0.05, { from: -10, rot: -3, dur: 0.36 });
+      bump("#s05-cart", AT.skill, 1.1);
+      // its cable runs to his emails, then on to his writing; each lands on its word, is plugged and ticked
+      const j = AT.mail - 0.1, e = AT.docs - 0.1;
+      K.show(tl, "#s05-co0, #s05-ci0", AT.cable);
+      gsap.utils.toArray("#s05-co0, #s05-ci0").forEach(function (el) {
+        el.setAttribute("pathLength", "1");
+        el.style.strokeDasharray = "1";
+        tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0.53, duration: j - AT.cable, ease: "none", autoRound: false }, AT.cable);
+        tl.to(el, { strokeDashoffset: 0, duration: e - AT.cable2, ease: "none", autoRound: false }, AT.cable2);
+      });
+      K.show(tl, "#s05-co1, #s05-ci1", j).draw(tl, "#s05-co1, #s05-ci1", j, 0.1, "none");
+      const land = function (i, sel, t, rot) {
+        K.pop(tl, sel, t - 0.06, { from: -rot * 3, rot: rot, dur: 0.34 });
+        tl.fromTo("#s05-p" + i, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.08, ease: "power2.in" }, t + 0.12);
+        tl.fromTo("#s05-sp" + i + " path", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, t + 0.2);
+        tl.to("#s05-sp" + i + " path", { opacity: 0, duration: 0.16 }, t + 0.4);
+        K.stamp(tl, "#s05-tk" + i, t + 0.26, { rot: 6, shake: sel, amp: 5 });
+      };
+      land(1, "#s05-mail", AT.mail, 2);
+      land(2, "#s05-docs", AT.docs, -2);
+      // leave
+      K.out(tl, "#s05-wire", LEN - 0.22, { scale: 1 }).out(tl, "#s05-me", LEN - 0.22, { y: 50, rot: 2 }).out(tl, "#s05-cart", LEN - 0.22, { y: 50, rot: -3 });
+      K.out(tl, "#s05-mail", LEN - 0.22, { y: 50 }).out(tl, "#s05-docs", LEN - 0.22, { y: 50 }).out(tl, ".s05-tk", LEN - 0.22, { y: 50 });
+      window.__timelines["s05"] = K.retime("s05", tl);
+    })();
+  </script>
+</template>

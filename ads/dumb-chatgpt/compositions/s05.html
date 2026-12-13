@@ -1,0 +1,199 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the rig: the screw press (frame x 500-1020) and, inside the same box so one shake moves both, their receipt */
+    #s05-rig { position: absolute; left: 500px; top: 986px; width: 520px; height: 514px; }
+    #s05-press { position: absolute; left: 0; top: 0; width: 520px; height: 514px; opacity: 0; }
+    #s05-press .s05-o { stroke: #1d1a17; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    #s05-press .s05-th { fill: none; stroke: #1d1a17; stroke-width: 4; stroke-linecap: round; }
+    #s05-press .s05-hi { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; opacity: 0.7; }
+    #s05-ticks path { opacity: 0; stroke-width: 8; }
+    /* their receipt, exactly where s04 left it (frame 68, 990; 370 x 490; tilted -2deg) */
+    #s05-rc { position: absolute; left: -432px; top: 4px; width: 370px; height: 490px; }
+    #s05-paper { position: absolute; left: 0; top: 0; width: 370px; height: 490px; filter: url(#kwob1); }
+    #s05-paper .s05-it { fill: none; stroke: #1d1a17; stroke-width: 6; stroke-linecap: round; }
+    #s05-paper .s05-dash { fill: none; stroke: #1d1a17; stroke-width: 3.5; stroke-dasharray: 10 9; stroke-linecap: round; }
+    #s05-who { position: absolute; right: 28px; top: 12px; font-size: 78px; line-height: 92px; white-space: nowrap; color: var(--ink); }
+    #s05-amt {
+      position: absolute; left: 0; top: 218px; width: 370px; height: 180px; direction: ltr; text-align: center; white-space: nowrap;
+      font-size: 160px; line-height: 180px; letter-spacing: -3px; color: var(--ink); rotate: -4deg;
+    }
+    /* the jar the riyals land in (frame x 110-450, y 1056-1480), one coin on each "ريال" */
+    #s05-jar { position: absolute; left: 96px; top: 1050px; width: 368px; height: 440px; opacity: 0; }
+    #s05-glass { position: absolute; left: 0; top: 0; width: 368px; height: 440px; }
+    .s05-coin { position: absolute; left: 89px; width: 190px; height: 190px; opacity: 0; }
+    .s05-coin svg { position: absolute; left: 0; top: 0; width: 190px; height: 190px; }
+    .s05-coin .tb { right: -24px; top: -4px; opacity: 0; }
+    #s05-c1 { top: 231px; }
+    #s05-c2 { top: 55px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <linearGradient id="s05-gg" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+      </linearGradient>
+      <path id="s05-edge" d="M17 5H353a12 12 0 0 1 12 12V466l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16l-20 16l-20 -16V17a12 12 0 0 1 12 -12z" />
+      <!-- a riyal coin: butter paper, ink rim, milled edge -->
+      <g id="s05-riyal">
+        <circle cx="7" cy="9" r="84" fill="rgba(0,0,0,.5)" />
+        <circle r="82" fill="#f7e29b" stroke="#f6f0df" stroke-width="13" />
+        <circle r="82" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" />
+        <circle r="72" fill="none" stroke="#1d1a17" stroke-width="3.5" stroke-dasharray="2 8.05" stroke-linecap="round" />
+        <circle r="62" fill="#fcf2c9" stroke="#1d1a17" stroke-width="4" />
+        <path d="M-48 -20a52 52 0 0 1 28 -28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+      </g>
+      <!-- the press, as one silhouette (for its drop shadow and its chalk edge) -->
+      <g id="s05-sil">
+        <rect x="52" y="110" width="40" height="320" rx="8" /><rect x="428" y="110" width="40" height="320" rx="8" />
+        <rect x="30" y="78" width="460" height="52" rx="14" /><rect x="216" y="54" width="88" height="28" rx="6" /><rect x="246" y="30" width="28" height="28" />
+        <rect x="140" y="10" width="240" height="26" rx="13" /><circle cx="140" cy="23" r="19" /><circle cx="380" cy="23" r="19" />
+        <rect x="22" y="420" width="476" height="48" rx="12" /><path d="M66 466h74l12 32h-98zM380 466h74l12 32h-98z" /><path d="M30 428l-44 30v18h22l36 -24z" />
+      </g>
+      <clipPath id="s05-under"><rect x="-20" y="130" width="560" height="400" /></clipPath>
+    </defs></svg>
+
+    <!-- the jar: glass, a rim, two shine marks; the coins sit inside its box so they leave with it -->
+    <div id="s05-jar" data-layout-allow-overlap>
+      <svg id="s05-glass" viewBox="0 0 368 440">
+        <g transform="translate(8 10)" fill="rgba(0,0,0,.5)"><path d="M84 40C84 72 14 76 14 132V396a34 34 0 0 0 34 34H320a34 34 0 0 0 34 -34V132C354 76 284 72 284 40z" /><rect x="64" y="6" width="240" height="40" rx="14" /></g>
+        <g fill="#f6f0df" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round"><path d="M84 40C84 72 14 76 14 132V396a34 34 0 0 0 34 34H320a34 34 0 0 0 34 -34V132C354 76 284 72 284 40z" /><rect x="64" y="6" width="240" height="40" rx="14" /></g>
+        <path d="M84 40C84 72 14 76 14 132V396a34 34 0 0 0 34 34H320a34 34 0 0 0 34 -34V132C354 76 284 72 284 40z" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <rect x="64" y="6" width="240" height="40" rx="14" fill="#e4f1f9" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M44 150V300M44 334v22" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".8" />
+        <path d="M88 26h70" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8" />
+      </svg>
+      <div id="s05-c1" class="s05-coin" data-layout-allow-overlap>
+        <svg viewBox="-95 -95 190 190"><use href="#s05-riyal" /><text x="0" y="17" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="56" fill="#1d1a17">ريال</text></svg>
+        <div id="s05-k1" class="tb"></div>
+      </div>
+      <div id="s05-c2" class="s05-coin" data-layout-allow-overlap>
+        <svg viewBox="-95 -95 190 190"><use href="#s05-riyal" /><text x="0" y="17" text-anchor="middle" direction="rtl" font-family="Lalezar" font-size="56" fill="#1d1a17">ريال</text></svg>
+        <div id="s05-k2" class="tb"></div>
+      </div>
+    </div>
+
+    <div id="s05-rig">
+      <!-- a screw press: frame, T-handle on the screw, the plate that comes down, the bed with a spout -->
+      <svg id="s05-press" viewBox="0 0 520 514" data-layout-allow-overlap>
+        <use href="#s05-sil" transform="translate(8 10)" fill="rgba(0,0,0,.5)" />
+        <use href="#s05-sil" fill="#f6f0df" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <!-- the plate and its screw: they travel; the screw shows only under the beam -->
+        <g clip-path="url(#s05-under)">
+          <g id="s05-ram">
+            <rect x="94" y="142" width="332" height="38" rx="10" fill="#f6f0df" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+            <rect class="s05-o" x="246" y="-130" width="28" height="280" fill="#c9cdd6" />
+            <path class="s05-th" d="M248 -104l24 -10M248 -84l24 -10M248 -64l24 -10M248 -44l24 -10M248 -24l24 -10M248 -4l24 -10M248 16l24 -10M248 36l24 -10M248 56l24 -10M248 76l24 -10M248 96l24 -10M248 116l24 -10M248 136l24 -10" />
+            <rect class="s05-o" x="224" y="130" width="72" height="18" rx="6" fill="#aeb3bf" />
+            <rect class="s05-o" x="94" y="142" width="332" height="38" rx="10" fill="#c9cdd6" />
+            <path class="s05-hi" d="M112 154h96" />
+          </g>
+        </g>
+        <!-- frame -->
+        <rect class="s05-o" x="52" y="110" width="40" height="320" rx="8" fill="#d3c8f4" /><rect class="s05-o" x="428" y="110" width="40" height="320" rx="8" fill="#d3c8f4" />
+        <path class="s05-hi" d="M64 150v96M440 150v96" />
+        <rect class="s05-o" x="246" y="30" width="28" height="28" fill="#c9cdd6" /><path class="s05-th" d="M248 52l24 -10" />
+        <rect class="s05-o" x="30" y="78" width="460" height="52" rx="14" fill="#d3c8f4" />
+        <path class="s05-hi" d="M52 94h120" />
+        <circle cx="66" cy="104" r="6" fill="#1d1a17" /><circle cx="454" cy="104" r="6" fill="#1d1a17" />
+        <rect class="s05-o" x="216" y="54" width="88" height="28" rx="6" fill="#aeb3bf" />
+        <!-- bed, feet, spout -->
+        <path class="s05-o" d="M66 466h74l12 32h-98zM380 466h74l12 32h-98z" fill="#aeb3bf" />
+        <path class="s05-o" d="M30 428l-44 30v18h22l36 -24z" fill="#aeb3bf" />
+        <rect class="s05-o" x="22" y="420" width="476" height="48" rx="12" fill="#d3c8f4" />
+        <path class="s05-hi" d="M44 434h150" />
+        <!-- the handle: the one red thing on the board -->
+        <g id="s05-handle">
+          <rect class="s05-o" x="140" y="10" width="240" height="26" rx="13" fill="#e5402a" />
+          <circle class="s05-o" cx="140" cy="23" r="19" fill="#e5402a" /><circle class="s05-o" cx="380" cy="23" r="19" fill="#e5402a" />
+          <path d="M132 16a9 9 0 0 1 8 -5M372 16a9 9 0 0 1 8 -5M170 18h60" fill="none" stroke="#f58a78" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- squeeze marks, in chalk -->
+        <g id="s05-ticks" data-layout-ignore>
+          <path class="chalk-line" d="M146 340L110 322" /><path class="chalk-line" d="M142 370H104" /><path class="chalk-line" d="M146 400L110 414" />
+          <path class="chalk-line" d="M374 340L410 322" /><path class="chalk-line" d="M378 370H416" /><path class="chalk-line" d="M374 400L410 414" />
+        </g>
+      </svg>
+
+      <!-- their receipt (the drawing of s04) -->
+      <div id="s05-rc" data-layout-allow-overlap>
+        <svg id="s05-paper" viewBox="0 0 370 490">
+          <use href="#s05-edge" transform="translate(8 10)" fill="rgba(0,0,0,.5)" />
+          <use href="#s05-edge" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+          <use href="#s05-edge" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <path d="M5 112V17a12 12 0 0 1 12 -12H353a12 12 0 0 1 12 12V112z" fill="#bfe5c6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <rect x="24" y="24" width="66" height="66" rx="17" fill="#74aa9c" stroke="#1d1a17" stroke-width="4" />
+          <path transform="translate(35 35) scale(1.8333)" fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+          <rect x="102" y="24" width="66" height="66" rx="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+          <path transform="translate(114 36) scale(1.75)" fill="url(#s05-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+          <path class="s05-it" d="M340 146H176M96 146H30M340 180H222M96 180H30" />
+          <path class="s05-dash" d="M24 212H346" />
+          <g fill="#1d1a17">
+            <rect x="92" y="412" width="6" height="36" /><rect x="104" y="412" width="12" height="36" /><rect x="122" y="412" width="4" height="36" /><rect x="132" y="412" width="8" height="36" /><rect x="146" y="412" width="4" height="36" />
+            <rect x="156" y="412" width="14" height="36" /><rect x="176" y="412" width="6" height="36" /><rect x="188" y="412" width="4" height="36" /><rect x="198" y="412" width="10" height="36" /><rect x="214" y="412" width="4" height="36" />
+            <rect x="224" y="412" width="12" height="36" /><rect x="242" y="412" width="6" height="36" /><rect x="254" y="412" width="4" height="36" /><rect x="264" y="412" width="14" height="36" />
+          </g>
+        </svg>
+        <div id="s05-who" data-layout-ignore>هم</div>
+        <div id="s05-amt" class="num" data-layout-ignore>$20</div>
+      </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: ولكن 0.06 · هم 0.61 · يحلّلون 0.79 · فلوسهم 1.28 · ريال 1.79 · ريال 2.40
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      // frame 0: their receipt stands exactly where s04 left it
+      tl.fromTo("#s05-rc", { x: 0, y: 0, scaleX: 1, scaleY: 1, rotation: -2 }, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotation: -2, duration: 0.01 }, 0);
+      // "ولكن": a press lands beside it
+      K.pop(tl, "#s05-press", 0.03, { from: 5, dur: 0.36, ease: "back.out(1.5)" });
+      // "هم": their receipt hops between the plate and the bed (receipt box centre = frame 253, 1235; the bed top is frame y 1406)
+      const S0 = 0.48, yOf = function (s) { return 1406 - 245 * s - 1235; };
+      tl.to("#s05-rc", { x: 507, y: yOf(S0), scaleX: S0, scaleY: S0, rotation: 0, duration: 0.19, ease: "power2.inOut" }, 0.49);
+      // one stroke of the press: the plate comes down d px (its underside starts at frame y 1166), the handle makes a half turn, the paper flattens
+      let turn = 1;
+      const press = function (t, d, dur, wide) {
+        const s = (240 - d) / 490;
+        turn = -turn;
+        tl.to("#s05-ram", { y: d, duration: dur, ease: "power3.in" }, t);
+        tl.to("#s05-handle", { scaleX: turn, svgOrigin: "260 23", duration: dur, ease: "power1.in" }, t);
+        tl.to("#s05-rc", { y: yOf(s), scaleY: s, scaleX: wide, duration: dur, ease: "power3.in" }, t);
+      };
+      tl.fromTo("#s05-ram", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      tl.fromTo("#s05-handle", { scaleX: 1, svgOrigin: "260 23" }, { scaleX: 1, svgOrigin: "260 23", duration: 0.01 }, 0);
+      // "يحلّلون": the squeeze, one clear down-stroke that hits on the word
+      press(0.68, 118, 0.12, 0.53);
+      K.shake(tl, "#s05-rig", 0.8, 9);
+      show("#s05-ticks path", 0.8);
+      K.draw(tl, "#s05-ticks path", 0.8, 0.14, "power2.out");
+      tl.to("#s05-ticks", { opacity: 0, duration: 0.12 }, 1.1);
+      // "فلوسهم": the jar their money goes into
+      K.pop(tl, "#s05-jar", 1.24, { from: -5, dur: 0.32, ease: "back.out(1.6)" });
+      // "ريال" · "ريال": one more turn each, and one riyal shoots out of the spout, over the rim and into the jar; it lands on the word and is ticked
+      const coin = function (c, tick, L, rest, d, wide) {
+        press(L - 0.4, d, 0.09, wide);
+        const t0 = L - 0.3, up = 0.18, fall = L - t0 - up; // the spout mouth is (404, 398) in the jar's box, the rim is at y 6
+        show(c, t0);
+        tl.fromTo(c, { x: 220 }, { x: 0, duration: up, ease: "power2.in" }, t0);
+        tl.fromTo(c, { y: 398 - rest }, { y: -28 - rest, duration: up, ease: "power2.out" }, t0);
+        tl.fromTo(c, { rotation: -200 }, { rotation: 0, duration: up + fall, ease: "power1.out" }, t0);
+        tl.fromTo(c, { scale: 0.28 }, { scale: 0.28, duration: up, ease: "none" }, t0);
+        tl.to(c, { y: 0, duration: fall, ease: "power2.in" }, t0 + up);
+        tl.to(c, { scale: 1, duration: fall, ease: "none" }, t0 + up);
+        K.shake(tl, "#s05-glass", L, 4);
+        K.pop(tl, tick, L, { dur: 0.24, from: -30 });
+      };
+      coin("#s05-c1", "#s05-k1", 1.77, 326, 168, 0.56);
+      coin("#s05-c2", "#s05-k2", 2.38, 150, 212, 0.59);
+      // leave (a touch early: the next scene is TALL and the footage is already moving over the board)
+      const LEN = 2.994, OUT = LEN - 0.26;
+      K.out(tl, "#s05-rig", OUT, { x: 60 }).out(tl, "#s05-jar", OUT, { y: 60 });
+      window.__timelines["s05"] = K.retime("s05", tl);
+    })();
+  </script>
+</template>

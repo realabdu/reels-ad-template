@@ -1,0 +1,136 @@
+<!-- s11 (SPLIT): "جماعة بكل أمانة أنا أشوف مستقبل الذكاء الاصطناعي ليس محادثات". Him on the right; on "أنا أشوف" a telescope
+     extends from his eye, on "مستقبل" its field of view opens to a round dark view on the left. In the view: the AI chip, then a chat
+     window that takes a red X on "ليس" and falls out of the view on "محادثات". Board: x 64-1010, y 992-1330. Reads right to left. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* him */
+    #s11-me { left: 786px; top: 996px; width: 224px; height: 296px; opacity: 0; }
+    #s11-ph { position: absolute; left: 12px; top: 12px; width: 192px; height: 208px; overflow: hidden; border-radius: 16px; border: 5px solid #1d1a17; background: #c3e0f2; }
+    #s11-ph svg { position: absolute; left: 0; top: 0; width: 182px; height: 212px; }
+    #s11-me .lbl { font-size: 54px; bottom: 0; }
+    #s11-ticks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s11-ticks path, #s11-cone path { opacity: 0; }
+    /* the telescope: its eyepiece on his eye */
+    #s11-scope { position: absolute; left: 580px; top: 1046px; width: 280px; height: 100px; rotate: 3deg; opacity: 0; }
+    #s11-cone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* what he sees */
+    #s11-view { left: 76px; top: 994px; width: 334px; height: 334px; border-radius: 50%; opacity: 0; }
+    #s11-chip { left: 248px; top: 1016px; width: 138px; height: 138px; opacity: 0; }
+    #s11-chip b { position: absolute; left: 0; right: 0; top: 37px; text-align: center; font: 900 46px/56px "Rubik", sans-serif; color: #f6f0df; direction: ltr; }
+    #s11-chat { left: 96px; top: 1108px; width: 206px; height: 180px; opacity: 0; }
+    #s11-chat .xb { left: 54px; top: 44px; scale: 1.5; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the view through the telescope: a dark round sticker with a few chalk stars -->
+    <div id="s11-view" class="stk c-ink">
+      <svg class="art" viewBox="0 0 326 326">
+        <g fill="none" stroke="#f6f0df" stroke-width="4" stroke-linecap="round" opacity=".55">
+          <path d="M70 70v18M61 79h18M250 236v14M243 243h14M120 36v10M115 41h10M286 150v12M280 156h12M52 190v12M46 196h12" />
+        </g>
+      </svg>
+    </div>
+    <svg id="s11-cone" viewBox="0 0 1080 1920" class="chalk-line" data-layout-ignore>
+      <path d="M582 1086L296 1002" /><path d="M582 1100L352 1286" />
+    </svg>
+
+    <!-- the AI chip -->
+    <div id="s11-chip" class="stk c-lav">
+      <svg class="art" viewBox="0 0 130 130">
+        <path d="M41 8v16M65 8v16M89 8v16M41 106v16M65 106v16M89 106v16M8 41h16M8 65h16M8 89h16M106 41h16M106 65h16M106 89h16" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" />
+        <rect x="27" y="27" width="84" height="84" rx="14" fill="rgba(29,26,23,.25)" />
+        <rect x="22" y="22" width="86" height="86" rx="14" fill="#23252c" stroke="#1d1a17" stroke-width="5" />
+        <circle cx="35" cy="35" r="3.5" fill="#f6f0df" />
+      </svg>
+      <b>AI</b>
+    </div>
+
+    <!-- a chat window: a title bar, two bubbles, the box you type in -->
+    <div id="s11-chat" class="stk c-paper">
+      <svg class="art" viewBox="0 0 198 172">
+        <path d="M0 20a20 20 0 0 1 20 -20h158a20 20 0 0 1 20 20v18H0z" fill="#c3e0f2" />
+        <path class="ln" d="M0 38h198" />
+        <circle cx="22" cy="19" r="6" fill="#1d1a17" /><circle cx="42" cy="19" r="6" fill="#1d1a17" /><circle cx="62" cy="19" r="6" fill="#1d1a17" />
+        <rect class="fl" x="16" y="52" width="104" height="34" rx="14" fill="#e8e0cd" />
+        <rect class="fl" x="78" y="94" width="104" height="34" rx="14" fill="#9ed8cb" />
+        <path class="ln" stroke-width="4" d="M30 69h70M94 111h70" />
+        <rect class="fl" x="16" y="138" width="166" height="24" rx="12" fill="#fff" />
+      </svg>
+      <div class="xb" data-layout-ignore></div>
+    </div>
+
+    <!-- him: curly hair, round glasses, moustache, the dark sweater of this video -->
+    <div id="s11-me" class="stk c-butter">
+      <div id="s11-ph">
+        <svg class="art" viewBox="-56 -58 112 130" data-layout-allow-overflow>
+          <path class="fl" fill="#4b4452" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+          <path class="fl" fill="#d6a074" d="M-13 20h26v14q-13 12 -26 0z" />
+          <path class="ln" stroke-width="4" d="M-24 37q24 20 48 0" />
+          <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+          <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+          <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+          <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+          <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+          <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+          <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+          <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+          <path class="ln" stroke-width="4" d="M-2 -5h4" />
+          <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+          <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="lbl">أنا</div>
+    </div>
+    <svg id="s11-ticks" viewBox="0 0 1080 1920" class="chalk-line" data-layout-ignore>
+      <path d="M770 1030l-30 -16" /><path d="M764 1076h-36" /><path d="M770 1122l-30 16" />
+    </svg>
+
+    <!-- the telescope: front rim, big tube, joint, small tube, eyepiece (on his eye) -->
+    <svg id="s11-scope" viewBox="0 0 280 100" data-layout-ignore>
+      <g fill="rgba(0,0,0,.5)" transform="translate(7 9)"><rect x="4" y="12" width="24" height="76" rx="8" /><rect x="24" y="22" width="110" height="56" rx="6" /><rect x="140" y="32" width="88" height="36" rx="5" /><rect x="232" y="38" width="42" height="24" rx="6" /></g>
+      <g stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+        <rect x="232" y="38" width="42" height="24" rx="6" fill="#6f7888" />
+        <rect x="140" y="32" width="88" height="36" rx="5" fill="#7cc4b5" />
+        <rect x="222" y="30" width="14" height="40" rx="5" fill="#fbf7ec" />
+        <rect x="24" y="22" width="110" height="56" rx="6" fill="#9ed8cb" />
+        <rect x="128" y="24" width="16" height="52" rx="6" fill="#fbf7ec" />
+        <rect x="4" y="12" width="24" height="76" rx="8" fill="#fbf7ec" />
+      </g>
+      <path d="M40 34h80M152 42h62" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: جماعة 0.06 · بكل 0.32 · أمانة 0.54 · أنا 0.94 · أشوف 1.15 · مستقبل 1.54 · الذكاء 2.08 · الاصطناعي 2.40 · ليس 2.91 · محادثات 3.32
+      const AT = { honest: 0.54, me: 0.94, see: 1.15, future: 1.54, ai: 2.08, chat: 2.4, not: 2.91, chats: 3.32 };
+      const LEN = 4.141;
+      const tl = gsap.timeline({ paused: true });
+      // him, from the first frame; "honestly": he jumps, chalk ticks beside him
+      K.pop(tl, "#s11-me", 0, { dur: 0.28, from: 8, rot: 2 });
+      tl.fromTo("#s11-me", { scale: 1 }, { keyframes: [{ scale: 1.07, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.24, ease: "back.out(2.2)" }], immediateRender: false }, AT.honest - 0.03);
+      K.show(tl, "#s11-ticks path", AT.honest); K.draw(tl, "#s11-ticks path", AT.honest, 0.2);
+      tl.to("#s11-ticks path", { opacity: 0, duration: 0.2 }, AT.honest + 0.32);
+      // "I see": the telescope extends from his eye and is out on "أشوف"
+      tl.fromTo("#s11-scope", { scaleX: 0.25, opacity: 0, transformOrigin: "100% 50%" }, { scaleX: 1, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }, AT.see - 0.2);
+      // "the future": its field of view opens to the round view
+      K.show(tl, "#s11-cone path", AT.future - 0.1); K.draw(tl, "#s11-cone path", AT.future - 0.1, 0.24, "power2.in");
+      K.pop(tl, "#s11-view", AT.future + 0.04, { from: -6, dur: 0.36 });
+      // "of AI": the chip; then a chat window, the red X on "ليس", and on "محادثات" the window falls out of the view
+      K.pop(tl, "#s11-chip", AT.ai - 0.05, { from: 10, rot: 4, dur: 0.34 });
+      K.pop(tl, "#s11-chat", AT.chat - 0.05, { from: -10, rot: -3, dur: 0.34 });
+      K.stamp(tl, "#s11-chat .xb", AT.not - 0.14, { shake: "#s11-chat", amp: 8 });
+      tl.to("#s11-chat", { y: 150, rotation: -24, opacity: 0, duration: 0.34, ease: "power2.in" }, AT.chats);
+      tl.to("#s11-chip", { x: -74, y: 76, scale: 1.3, rotation: 0, duration: 0.34, ease: "back.out(1.6)" }, AT.chats + 0.26); // the chip takes the middle of the view
+      // leave in the last 0.22 s
+      K.out(tl, "#s11-me", LEN - 0.22, { y: 50, rot: 2 }).out(tl, "#s11-view", LEN - 0.22, { y: 50 }).out(tl, "#s11-chip", LEN - 0.22, { x: -74, y: 126 });
+      K.out(tl, "#s11-cone", LEN - 0.22, { y: 50, scale: 1 });
+      tl.to("#s11-scope", { opacity: 0, y: 50, duration: 0.2, ease: "power2.in" }, LEN - 0.22);
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

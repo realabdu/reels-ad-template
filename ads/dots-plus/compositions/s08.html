@@ -1,0 +1,123 @@
+<!-- s08 (SPLIT): "أنا شخصياً أعامل Dots كمساعد شخصي". Him on the right (the speaker's avatar), a task sheet he hands over along a chalk
+     arrow, and on the left the Dot behind a desk: its nameplate "مساعد شخصي" stamps onto the desk and a headset drops onto its head.
+     Board: x 64-1010, y 996-1330 (his cut-out head stands over the board's lower centre). Reads right to left. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* him */
+    #s08-me { left: 770px; top: 996px; width: 240px; height: 306px; opacity: 0; }
+    #s08-ph { position: absolute; left: 16px; top: 14px; width: 208px; height: 216px; overflow: hidden; border-radius: 16px; border: 5px solid #1d1a17; background: #c3e0f2; }
+    #s08-ph svg { position: absolute; left: 0; top: 0; width: 198px; height: 230px; }
+    #s08-me .lbl { font-size: 54px; bottom: 2px; }
+    /* the task sheet and the arrow */
+    #s08-note { left: 566px; top: 1022px; width: 164px; height: 196px; opacity: 0; }
+    #s08-arrow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s08-arrow path { opacity: 0; }
+    /* the Dot at its desk */
+    #s08-desk { left: 64px; top: 996px; width: 452px; height: 332px; opacity: 0; }
+    #s08-hs { opacity: 0; }
+    #s08-plate { position: absolute; left: 70px; top: 228px; width: 312px; height: 82px; border-radius: 12px; background: #fbf7ec; border: 5px solid #1d1a17;
+      box-shadow: 5px 6px 0 rgba(29, 26, 23, 0.3); text-align: center; font-size: 56px; line-height: 76px; color: #1d1a17; white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <g id="s08-dotc"><circle cx="100" cy="98" r="52" /><circle cx="62" cy="70" r="34" /><circle cx="100" cy="52" r="36" /><circle cx="140" cy="70" r="34" /><circle cx="152" cy="108" r="32" /><circle cx="122" cy="138" r="34" /><circle cx="78" cy="138" r="34" /><circle cx="48" cy="108" r="32" /></g>
+    </defs></svg>
+
+    <!-- him: curly hair, round glasses, moustache, the dark sweater of this video -->
+    <div id="s08-me" class="stk c-butter">
+      <div id="s08-ph">
+        <svg class="art" viewBox="-56 -58 112 130" data-layout-allow-overflow>
+          <path class="fl" fill="#4b4452" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+          <path class="fl" fill="#d6a074" d="M-13 20h26v14q-13 12 -26 0z" />
+          <path class="ln" stroke-width="4" d="M-24 37q24 20 48 0" />
+          <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+          <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+          <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+          <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+          <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+          <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+          <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+          <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+          <path class="ln" stroke-width="4" d="M-2 -5h4" />
+          <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+          <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="lbl">أنا</div>
+    </div>
+
+    <!-- what he hands over: a sheet of tasks -->
+    <div id="s08-note" class="stk c-paper">
+      <svg class="art" viewBox="0 0 164 196">
+        <rect x="52" y="-12" width="60" height="30" rx="8" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+        <g fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round"><rect x="22" y="42" width="28" height="28" rx="6" /><rect x="22" y="88" width="28" height="28" rx="6" /><rect x="22" y="134" width="28" height="28" rx="6" /></g>
+        <path class="ln" d="M64 56h76M64 102h60M64 148h70" />
+      </svg>
+    </div>
+    <svg id="s08-arrow" viewBox="0 0 1080 1920" class="chalk-line" data-layout-ignore>
+      <path d="M752 1262c-60 34 -150 40 -218 12" stroke-width="8" />
+      <path d="M566 1244l-34 30l44 14" stroke-width="8" />
+    </svg>
+
+    <!-- the Dot behind its desk -->
+    <div id="s08-desk" class="stk c-sky">
+      <svg class="art" viewBox="0 0 452 332">
+        <!-- the wall behind: a small clock and a shelf line -->
+        <path class="ln" stroke-width="4" opacity=".35" d="M30 70h70M352 70h70" />
+        <!-- the Dot -->
+        <g transform="translate(126 18)">
+          <use href="#s08-dotc" fill="rgba(29,26,23,.25)" transform="translate(7 9)" />
+          <use href="#s08-dotc" fill="#1d1a17" stroke="#1d1a17" stroke-width="11" />
+          <use href="#s08-dotc" fill="#fbf9ff" />
+          <path d="M58 62c6 -14 18 -22 32 -24" fill="none" stroke="#d9d3ee" stroke-width="7" stroke-linecap="round" />
+          <ellipse cx="86" cy="98" rx="8" ry="13" fill="#1d1a17" /><ellipse cx="118" cy="98" rx="8" ry="13" fill="#1d1a17" />
+        </g>
+        <!-- the headset -->
+        <g id="s08-hs">
+          <path d="M152 112C152 -14 300 -14 300 112" fill="none" stroke="#1d1a17" stroke-width="17" stroke-linecap="round" />
+          <path d="M152 112C152 -14 300 -14 300 112" fill="none" stroke="#7d6bd6" stroke-width="8" stroke-linecap="round" />
+          <rect x="132" y="92" width="34" height="58" rx="14" fill="#7d6bd6" stroke="#1d1a17" stroke-width="5" />
+          <rect x="286" y="92" width="34" height="58" rx="14" fill="#7d6bd6" stroke="#1d1a17" stroke-width="5" />
+          <path d="M150 150c0 24 16 32 40 30" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" />
+          <rect x="186" y="170" width="26" height="18" rx="9" fill="#1d1a17" />
+        </g>
+        <!-- the desk -->
+        <rect class="sh" x="34" y="204" width="396" height="24" rx="8" />
+        <rect class="fl" x="42" y="212" width="368" height="112" rx="10" fill="#e0b07e" />
+        <rect class="fl" x="26" y="194" width="400" height="24" rx="8" fill="#c98f5a" />
+        <path d="M44 204h120" fill="none" stroke="#f0c9a0" stroke-width="4" stroke-linecap="round" />
+      </svg>
+      <div id="s08-plate">مساعد شخصي</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: أنا 0.05 · شخصياً 0.14 · أعامل 0.53 · Dots 1.11 · كمساعد 1.39 · شخصي 1.93
+      const AT = { me: 0.05, treat: 0.53, dots: 1.11, plate: 1.39, headset: 1.93 };
+      const LEN = 2.433;
+      const tl = gsap.timeline({ paused: true });
+      // him, from the first frame
+      K.pop(tl, "#s08-me", 0, { dur: 0.28, from: 8, rot: 2 });
+      // "I treat": the task sheet, and the arrow that carries it to the left
+      K.pop(tl, "#s08-note", AT.treat - 0.05, { from: 14, rot: 5, dur: 0.32 });
+      K.show(tl, "#s08-arrow path", AT.treat + 0.12);
+      K.draw(tl, "#s08-arrow path:first-child", AT.treat + 0.12, 0.28, "power2.in");
+      K.draw(tl, "#s08-arrow path:last-child", AT.treat + 0.38, 0.12);
+      // "Dots": the Dot behind its desk
+      K.pop(tl, "#s08-desk", AT.dots - 0.05, { from: -8, rot: -2, dur: 0.36 });
+      // "as a personal assistant": the nameplate stamps onto the desk, then the headset drops onto the Dot
+      K.stamp(tl, "#s08-plate", AT.plate - 0.16, { fromScale: 2, shake: "#s08-desk", amp: 6 });
+      tl.fromTo("#s08-hs", { y: -70, scale: 1.2, opacity: 0, svgOrigin: "226 90" }, { y: 0, scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.6)" }, AT.headset - 0.08);
+      // leave in the last 0.22 s
+      K.out(tl, "#s08-me", LEN - 0.22, { y: 50, rot: 2 }).out(tl, "#s08-note", LEN - 0.22, { y: 50, rot: 5 }).out(tl, "#s08-desk", LEN - 0.22, { y: 50, rot: -2 });
+      K.out(tl, "#s08-arrow", LEN - 0.22, { y: 50, scale: 1 });
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

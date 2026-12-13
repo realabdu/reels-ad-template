@@ -1,0 +1,91 @@
+<!-- s15 "جهزت لكم دورة في ChatGPT دورة عليها ضمان ذهبي": the course, a lesson player on a card, is there from the first frame; its word
+     "دورة" stamps on it on that word; the real ChatGPT mark stamps on its corner on its name; the card jumps on the second "دورة"; a
+     chalk arrow on "عليها" and the gold seal of the library's guarantee scene ("ضمان" / "ذهبي") stamps beside it on "ضمان", with a
+     shine on "ذهبي". Board: x 84-1010, y 986-1330. Reads right to left: the course, then its guarantee. Gold is only on the seal. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s15-card { left: 548px; top: 1004px; width: 462px; height: 326px; opacity: 0; }
+    #s15-card .lbl { font-size: 80px; line-height: 88px; bottom: 4px; opacity: 0; }
+    #s15-seal { position: absolute; left: 84px; top: 998px; opacity: 0; transform-origin: 172px 153px; }
+    #s15-arrow, #s15-sp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s15-arrow path { opacity: 0; }
+    #s15-sp path { fill: none; stroke: #f6f0df; stroke-width: 8; stroke-linecap: round; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the course -->
+    <div id="s15-card" class="stk c-sky">
+      <svg class="art" viewBox="0 0 254 179" preserveAspectRatio="xMidYMin meet">
+        <rect class="sh" x="10" y="10" width="234" height="112" rx="12" transform="translate(5 6)" />
+        <rect class="fl" x="10" y="10" width="234" height="112" rx="12" fill="#2b2c32" />
+        <path d="M26 34h58M26 54h36" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" opacity=".85" />
+        <path d="M24 96q12 -14 24 0t24 0" fill="none" stroke="#f6f0df" stroke-width="5" stroke-linecap="round" opacity=".5" />
+        <circle cx="131" cy="70" r="34" fill="rgba(0,0,0,.45)" />
+        <circle class="fl" cx="127" cy="66" r="34" fill="#fbf7ec" />
+        <path d="M117 48v36l30 -18z" fill="#1d1a17" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+      <div id="s15-word" class="lbl">دورة</div>
+    </div>
+    <svg id="s15-gpt" style="position: absolute; left: 470px; top: 984px; width: 150px; height: 150px; opacity: 0" viewBox="-76 -76 152 152" data-layout-ignore>
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="#74aa9c" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="#74aa9c" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <g transform="translate(-45.6 -45.6) scale(3.8)"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
+    </svg>
+    <svg id="s15-arrow" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s15-a1" class="chalk-line" stroke-width="9" d="M532 1180C506 1160 478 1158 446 1174" />
+      <path id="s15-a2" class="chalk-line" stroke-width="9" d="M474 1146L440 1178L484 1192" />
+    </svg>
+    <!-- its guarantee: the gold seal -->
+    <svg id="s15-seal" width="344" height="344" viewBox="-260 -230 520 520" data-layout-ignore>
+      <g stroke-linejoin="round">
+        <path d="M22 130L30 272L72 246L114 270L98 130Z" fill="rgba(0,0,0,.5)" transform="translate(6 8)" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="13" />
+        <path d="M22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="13" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      </g>
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <circle r="180.1" fill="#e09a1a" stroke="#1d1a17" stroke-width="5" />
+      <circle r="161" fill="none" stroke="#fbf7ec" stroke-width="10" stroke-dasharray="0.01 28.09" stroke-linecap="round" />
+      <circle r="141" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      <circle r="131" fill="none" stroke="#e09a1a" stroke-width="3" />
+      <text id="s15-t-top" x="0" y="-18" text-anchor="middle" font-size="90" fill="#1d1a17">ضمان</text>
+      <text id="s15-t-bottom" x="0" y="65" text-anchor="middle" font-size="90" fill="#1d1a17">ذهبي</text>
+      <path d="M-158.5 -106.9A191.2 191.2 0 0 1 -89.8 -168.8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75" />
+    </svg>
+    <svg id="s15-sp" viewBox="0 0 1080 1920" data-layout-ignore><path d="M98 1034l-22 -22" /><path d="M256 990v-30" /><path d="M414 1034l22 -22" /><path d="M74 1150h-30" /></svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: جهزت 0.07 · لكم 0.23 · دورة 0.48 · في 0.91 · ChatGPT 1.02 · دورة 1.91 · عليها 2.09 · ضمان 2.33 · ذهبي 2.61
+      const AT = { ready: 0.07, course: 0.48, gpt: 1.02, again: 1.91, onIt: 2.09, seal: 2.33, gold: 2.61 };
+      const LEN = 3.106;
+      const bump = function (sel, t, s) { tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }], immediateRender: false }, t); };
+      // "جهزت لكم دورة": the course is there right after the cut, named on its word
+      K.pop(tl, "#s15-card", AT.ready - 0.05, { from: 6, rot: 1.5, dur: 0.32 });
+      K.stamp(tl, "#s15-word", AT.course - 0.16, { rot: 0, fromScale: 2, shake: "#s15-card", amp: 5 });
+      // "في ChatGPT": the real mark
+      K.stamp(tl, "#s15-gpt", AT.gpt - 0.16, { rot: -7, fromScale: 2.2, shake: "#s15-card", amp: 6 });
+      bump("#s15-card", AT.again, 1.06);
+      // "عليها ضمان ذهبي"
+      K.show(tl, "#s15-a1", AT.onIt - 0.02).draw(tl, "#s15-a1", AT.onIt - 0.02, 0.16);
+      K.show(tl, "#s15-a2", AT.onIt + 0.12).draw(tl, "#s15-a2", AT.onIt + 0.12, 0.08);
+      K.stamp(tl, "#s15-seal", AT.seal - 0.16, { rot: -5, fromScale: 1.5 });
+      K.shake(tl, "#s15-seal", AT.seal, 9).shake(tl, "#s15-card", AT.seal, 4);
+      tl.fromTo("#s15-sp path", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, AT.gold - 0.02);
+      tl.to("#s15-sp path", { opacity: 0, duration: 0.2 }, AT.gold + 0.2);
+      bump("#s15-seal", AT.gold - 0.02, 1.06);
+      K.out(tl, "#s15-card", LEN - 0.22, { y: 50, rot: 1.5 }).out(tl, "#s15-gpt", LEN - 0.22, { y: 50, rot: -7 }).out(tl, "#s15-seal", LEN - 0.22, { y: 50, rot: -5 }).out(tl, "#s15-arrow", LEN - 0.22, { scale: 1 });
+      window.__timelines["s15"] = K.retime("s15", tl);
+    })();
+  </script>
+</template>

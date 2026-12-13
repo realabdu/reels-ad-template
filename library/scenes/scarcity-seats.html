@@ -1,0 +1,111 @@
+<!-- library scene: scarcity-seats
+     use: a limit the speaker puts on places ("I can only take 50 people"). Rows of seats fill in step with a counter, a red rope closes around the room and the number lands red.
+     group: numbers
+     from: ads/fahad s17
+     len: 3.021
+     hero: 2.7
+     mode: card
+     holds: no
+     Takes: TEXT.label (what is counted, one short word), N (the spoken number), AT.rows / AT.count / AT.land / AT.label.
+     N: a whole number from 1 to 99. The room is always 10 x 5 = 50 seats and is full on AT.land whatever N is, so at 50 a seat is a person;
+        at another number the room reads as "full" (best from about 10 up, and for a number that can be a room of seats). Three digits do not fit beside the room.
+     Needs about 0.9 s of speech before AT.count (the rows draw in, then the room steps aside) and 0.5 s or more between AT.count and AT.land.
+     Board: x 60-1020, y 986-1426. The room starts in the middle (x 282-798) and ends on the right (x 504-1020); the number and its label take the left (x 62-492). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the room: 10 x 5 seat outlines, there from the first frame. It stands in the middle of the board until the count starts,
+       then steps right to make room for the number (the wrapper moves; the sticker inside it pops and shakes) */
+    #sNN-gridw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #sNN-grid { left: 504px; top: 986px; width: 516px; height: 440px; --c: var(--paper); }
+    .sNN-d, .sNN-row, .sNN-rope { opacity: 0; }
+    /* hero number: counts in chalk, lands red */
+    #sNN-numw { position: absolute; left: 62px; top: 1006px; width: 430px; height: 250px; opacity: 0; }
+    #sNN-num, #sNN-red { position: absolute; left: 0; top: 0; width: 430px; height: 250px; text-align: center; font-size: 250px; line-height: 250px; white-space: nowrap; paint-order: stroke fill; text-shadow: 10px 12px 0 rgba(0, 0, 0, 0.5); }
+    #sNN-num { color: var(--chalk); -webkit-text-stroke: 6px var(--chalk); }
+    #sNN-red { color: var(--red); -webkit-text-stroke: 14px var(--chalk); opacity: 0; }
+    #sNN-lbl { left: 62px; top: 1276px; width: 430px; text-align: center; font-size: 116px; line-height: 1.2; opacity: 0; }
+    #sNN-burst { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="sNN-gridw">
+    <div id="sNN-grid" class="stk">
+      <svg class="art" viewBox="0 0 592 496">
+        <defs>
+          <g id="sNN-se"><rect x="-17" y="-33" width="34" height="38" rx="9" fill="#e7e2d3" stroke="#2b2c32" stroke-width="5.5" /><rect x="-23" y="0" width="46" height="21" rx="8" fill="#e7e2d3" stroke="#2b2c32" stroke-width="5.5" /></g>
+          <g id="sNN-sf"><rect x="-17" y="-33" width="34" height="38" rx="9" fill="#f6b93b" stroke="#1d1a17" stroke-width="4" /><rect x="-23" y="0" width="46" height="21" rx="8" fill="#e09a1a" stroke="#1d1a17" stroke-width="4" /><path d="M-9 -24h10" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" /></g>
+        </defs>
+        <g class="sNN-row"><use href="#sNN-se" x="548" y="82" /><use href="#sNN-se" x="492" y="82" /><use href="#sNN-se" x="436" y="82" /><use href="#sNN-se" x="380" y="82" /><use href="#sNN-se" x="324" y="82" /><use href="#sNN-se" x="268" y="82" /><use href="#sNN-se" x="212" y="82" /><use href="#sNN-se" x="156" y="82" /><use href="#sNN-se" x="100" y="82" /><use href="#sNN-se" x="44" y="82" /></g>
+        <g class="sNN-row"><use href="#sNN-se" x="548" y="168" /><use href="#sNN-se" x="492" y="168" /><use href="#sNN-se" x="436" y="168" /><use href="#sNN-se" x="380" y="168" /><use href="#sNN-se" x="324" y="168" /><use href="#sNN-se" x="268" y="168" /><use href="#sNN-se" x="212" y="168" /><use href="#sNN-se" x="156" y="168" /><use href="#sNN-se" x="100" y="168" /><use href="#sNN-se" x="44" y="168" /></g>
+        <g class="sNN-row"><use href="#sNN-se" x="548" y="254" /><use href="#sNN-se" x="492" y="254" /><use href="#sNN-se" x="436" y="254" /><use href="#sNN-se" x="380" y="254" /><use href="#sNN-se" x="324" y="254" /><use href="#sNN-se" x="268" y="254" /><use href="#sNN-se" x="212" y="254" /><use href="#sNN-se" x="156" y="254" /><use href="#sNN-se" x="100" y="254" /><use href="#sNN-se" x="44" y="254" /></g>
+        <g class="sNN-row"><use href="#sNN-se" x="548" y="340" /><use href="#sNN-se" x="492" y="340" /><use href="#sNN-se" x="436" y="340" /><use href="#sNN-se" x="380" y="340" /><use href="#sNN-se" x="324" y="340" /><use href="#sNN-se" x="268" y="340" /><use href="#sNN-se" x="212" y="340" /><use href="#sNN-se" x="156" y="340" /><use href="#sNN-se" x="100" y="340" /><use href="#sNN-se" x="44" y="340" /></g>
+        <g class="sNN-row"><use href="#sNN-se" x="548" y="426" /><use href="#sNN-se" x="492" y="426" /><use href="#sNN-se" x="436" y="426" /><use href="#sNN-se" x="380" y="426" /><use href="#sNN-se" x="324" y="426" /><use href="#sNN-se" x="268" y="426" /><use href="#sNN-se" x="212" y="426" /><use href="#sNN-se" x="156" y="426" /><use href="#sNN-se" x="100" y="426" /><use href="#sNN-se" x="44" y="426" /></g>
+        <g transform="translate(548 82)"><use id="sNN-d01" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(492 82)"><use id="sNN-d02" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(436 82)"><use id="sNN-d03" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(380 82)"><use id="sNN-d04" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(324 82)"><use id="sNN-d05" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(268 82)"><use id="sNN-d06" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(212 82)"><use id="sNN-d07" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(156 82)"><use id="sNN-d08" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(100 82)"><use id="sNN-d09" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(44 82)"><use id="sNN-d10" class="sNN-d" href="#sNN-sf" /></g>
+        <g transform="translate(548 168)"><use id="sNN-d11" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(492 168)"><use id="sNN-d12" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(436 168)"><use id="sNN-d13" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(380 168)"><use id="sNN-d14" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(324 168)"><use id="sNN-d15" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(268 168)"><use id="sNN-d16" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(212 168)"><use id="sNN-d17" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(156 168)"><use id="sNN-d18" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(100 168)"><use id="sNN-d19" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(44 168)"><use id="sNN-d20" class="sNN-d" href="#sNN-sf" /></g>
+        <g transform="translate(548 254)"><use id="sNN-d21" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(492 254)"><use id="sNN-d22" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(436 254)"><use id="sNN-d23" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(380 254)"><use id="sNN-d24" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(324 254)"><use id="sNN-d25" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(268 254)"><use id="sNN-d26" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(212 254)"><use id="sNN-d27" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(156 254)"><use id="sNN-d28" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(100 254)"><use id="sNN-d29" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(44 254)"><use id="sNN-d30" class="sNN-d" href="#sNN-sf" /></g>
+        <g transform="translate(548 340)"><use id="sNN-d31" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(492 340)"><use id="sNN-d32" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(436 340)"><use id="sNN-d33" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(380 340)"><use id="sNN-d34" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(324 340)"><use id="sNN-d35" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(268 340)"><use id="sNN-d36" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(212 340)"><use id="sNN-d37" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(156 340)"><use id="sNN-d38" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(100 340)"><use id="sNN-d39" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(44 340)"><use id="sNN-d40" class="sNN-d" href="#sNN-sf" /></g>
+        <g transform="translate(548 426)"><use id="sNN-d41" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(492 426)"><use id="sNN-d42" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(436 426)"><use id="sNN-d43" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(380 426)"><use id="sNN-d44" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(324 426)"><use id="sNN-d45" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(268 426)"><use id="sNN-d46" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(212 426)"><use id="sNN-d47" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(156 426)"><use id="sNN-d48" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(100 426)"><use id="sNN-d49" class="sNN-d" href="#sNN-sf" /></g><g transform="translate(44 426)"><use id="sNN-d50" class="sNN-d" href="#sNN-sf" /></g>
+        <!-- on the number: the room is roped off in red -->
+        <rect class="sNN-rope" x="9" y="24" width="574" height="448" rx="28" fill="none" stroke="#1d1a17" stroke-width="21" stroke-linecap="round" />
+        <rect class="sNN-rope" x="9" y="24" width="574" height="448" rx="28" fill="none" stroke="#e5402a" stroke-width="11" stroke-linecap="round" />
+      </svg>
+    </div>
+    </div>
+    <svg id="sNN-burst" viewBox="0 0 1080 1920" data-layout-ignore><path id="sNN-burst-p" class="chalk-line" stroke-width="8" d="M104 1030L78 1004M190 1012V984" /></svg>
+    <div id="sNN-numw">
+      <div id="sNN-num" class="num">0</div>
+      <div id="sNN-red" class="num">50</div>
+    </div>
+    <div id="sNN-lbl" class="chalk" dir="rtl"><span id="sNN-t-label">شخص</span></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { label: "شخص" }; // the word under the number: what is counted, as the speaker says it (one short word)
+      const N = 50; // the spoken number, 1 to 99: the counter runs 0 -> N and lands red on it (the room has 50 seats whatever N is, and is full on the landing)
+      const AT = { rows: 0.02, count: 1.32, land: 1.92, label: 2.32 }; // seconds inside the scene (cues.txt): the line starts · the word the count starts on ("take") · the number is said · the word under it
+      const LEN = 3.021; // the scene's length in cues.txt
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", TEXT);
+      document.querySelector("#sNN-red").textContent = String(N);
+      const STEP = (AT.land - AT.count) / 50; // seat k fills at AT.count + k * STEP; the 50th lands on the spoken number
+      // the room, in the middle of the board; its rows of empty seats are drawn in one by one and are all there just before the room moves
+      tl.fromTo("#sNN-grid", { scale: 0.6, rotation: 4 }, { scale: 1, rotation: 0.6, duration: 0.3, ease: "back.out(1.9)" }, 0);
+      const r0 = AT.rows + 0.08, rstep = Math.max(0.04, (AT.count - 0.54 - r0) / 4);
+      gsap.utils.toArray(".sNN-row").forEach(function (row, i) {
+        tl.fromTo(row, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(2.2)" }, r0 + i * rstep);
+      });
+      // just before the count: the room steps right and the counter pops in its place
+      tl.fromTo("#sNN-gridw", { x: -222 }, { x: 0, duration: 0.26, ease: "power3.inOut" }, AT.count - 0.28);
+      K.pop(tl, "#sNN-numw", AT.count - 0.06, { rot: -3, dur: 0.3 });
+      // the count: seats fill in gold right-to-left, row by row, and the number follows them
+      const seats = gsap.utils.toArray(".sNN-d");
+      gsap.set(seats, { transformOrigin: "50% 50%" });
+      seats.forEach(function (el, k) {
+        tl.fromTo(el, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.6)" }, AT.count + (k + 1) * STEP - 0.05);
+      });
+      const num = document.querySelector("#sNN-num"), p = { v: 0 };
+      tl.fromTo(p, { v: 0 }, { v: N, duration: AT.land - AT.count, ease: "none", onUpdate: function () { num.textContent = String(Math.min(N, Math.floor(p.v + 0.0001))); } }, AT.count);
+      // the landing: a red rope closes around the room as the number turns red: this many and no more
+      K.show(tl, ".sNN-rope", AT.land - 0.22);
+      K.draw(tl, ".sNN-rope", AT.land - 0.22, 0.22, "power1.in");
+      K.shake(tl, "#sNN-grid", AT.land, 9);
+      tl.fromTo("#sNN-num", { opacity: 1 }, { opacity: 0, duration: 0.02, ease: "none" }, AT.land);
+      tl.fromTo("#sNN-red", { opacity: 0 }, { opacity: 1, duration: 0.02, ease: "none" }, AT.land);
+      tl.fromTo("#sNN-numw", { scale: 1 }, { keyframes: [{ scale: 1.2 }, { scale: 1 }], duration: 0.26, ease: "power1.inOut", immediateRender: false }, AT.land);
+      K.show(tl, "#sNN-burst", AT.land);
+      K.draw(tl, "#sNN-burst-p", AT.land, 0.2);
+      // the label, on its word
+      K.pop(tl, "#sNN-lbl", AT.label - 0.04, { rot: -2, dur: 0.34 });
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-grid", LEN - 0.22, { y: 50 }).out(tl, "#sNN-numw", LEN - 0.22).out(tl, "#sNN-lbl", LEN - 0.22).out(tl, "#sNN-burst", LEN - 0.22);
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

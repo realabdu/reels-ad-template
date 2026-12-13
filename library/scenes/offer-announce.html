@@ -1,0 +1,149 @@
+<!-- library scene: offer-announce
+     use: an offer is announced, with its condition ("and now, everyone, there is an offer: if you sign up"). A megaphone shouts, a gift box stamps on a gold burst, a sign-up sheet is filled in and ticked. Wordless.
+     group: tall
+     from: ads/fahad s15
+     len: 2.688
+     hero: 2.2
+     mode: tall
+     holds: no
+     Takes: AT.start / AT.shout / AT.offer / AT.sign / AT.tick, SHEET (false: no sign-up sheet, the megaphone and the gift move to the middle). No TEXT: nothing on screen is written.
+     Board: the band above the title plate, x 96-952, y 64-268, read right to left. The speaker fills the frame below it. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* the band above the caption plate (x 30-1050, y 66-268), wordless, read right to left:
+       the megaphone shouts -> the gold offer (largest, in the middle) -> the sign-up sheet, filled in and ticked */
+    #sNN-mega { left: 748px; top: 86px; width: 204px; height: 172px; --c: var(--peach); opacity: 0; }
+    .sNN-wave { opacity: 0; }
+    #sNN-gift { position: absolute; left: 428px; top: 64px; opacity: 0; }
+    #sNN-form { left: 128px; top: 86px; width: 190px; height: 172px; --c: var(--mint); opacity: 0; }
+    .sNN-wr { opacity: 0; }
+    #sNN-ok { left: 96px; top: 186px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the announcement: the megaphone, shouting to the left -->
+    <div id="sNN-mega" class="stk">
+      <svg class="art" viewBox="0 20 186 156">
+        <g id="sNN-mg">
+          <g transform="rotate(10 96 94)">
+            <path class="sh" d="M150 74V108L78 140V42Z" transform="translate(7 8)" />
+            <rect class="fl" x="118" y="106" width="20" height="46" rx="7" fill="#8a5a33" transform="rotate(-14 128 108)" />
+            <rect class="fl" x="146" y="68" width="26" height="46" rx="9" fill="#fbf7ec" />
+            <path class="fl" d="M150 74V108L78 140V42Z" fill="#e5402a" />
+            <path d="M142 80L88 56" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+            <ellipse class="fl" cx="77" cy="91" rx="12" ry="51" fill="#fbf7ec" />
+            <path id="sNN-w1" class="ln sNN-wave" style="stroke-width: 6" d="M50 68q-11 23 0 46" /><path id="sNN-w2" class="ln sNN-wave" style="stroke-width: 6" d="M34 56q-18 35 0 70" /><path id="sNN-w3" class="ln sNN-wave" style="stroke-width: 6" d="M18 44q-25 47 0 94" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- the offer, in gold and without a word: a gift box on a gold burst -->
+    <svg id="sNN-gift" width="224" height="206" viewBox="-122 -112 244 224" data-layout-ignore>
+      <g id="sNN-burst">
+        <path d="M0.0 -106.0L18.7 -81.9L46.0 -95.5L52.4 -65.7L82.9 -66.1L75.7 -36.4L103.3 -23.6L84.0 0.0L103.3 23.6L75.7 36.4L82.9 66.1L52.4 65.7L46.0 95.5L18.7 81.9L0.0 106.0L-18.7 81.9L-46.0 95.5L-52.4 65.7L-82.9 66.1L-75.7 36.4L-103.3 23.6L-84.0 0.0L-103.3 -23.6L-75.7 -36.4L-82.9 -66.1L-52.4 -65.7L-46.0 -95.5L-18.7 -81.9Z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+        <path d="M0.0 -106.0L18.7 -81.9L46.0 -95.5L52.4 -65.7L82.9 -66.1L75.7 -36.4L103.3 -23.6L84.0 0.0L103.3 23.6L75.7 36.4L82.9 66.1L52.4 65.7L46.0 95.5L18.7 81.9L0.0 106.0L-18.7 81.9L-46.0 95.5L-52.4 65.7L-82.9 66.1L-75.7 36.4L-103.3 23.6L-84.0 0.0L-103.3 -23.6L-75.7 -36.4L-82.9 -66.1L-52.4 -65.7L-46.0 -95.5L-18.7 -81.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="15" stroke-linejoin="round" />
+        <path d="M0.0 -106.0L18.7 -81.9L46.0 -95.5L52.4 -65.7L82.9 -66.1L75.7 -36.4L103.3 -23.6L84.0 0.0L103.3 23.6L75.7 36.4L82.9 66.1L52.4 65.7L46.0 95.5L18.7 81.9L0.0 106.0L-18.7 81.9L-46.0 95.5L-52.4 65.7L-82.9 66.1L-75.7 36.4L-103.3 23.6L-84.0 0.0L-103.3 -23.6L-75.7 -36.4L-82.9 -66.1L-52.4 -65.7L-46.0 -95.5L-18.7 -81.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle r="72" fill="#ffd978" stroke="#1d1a17" stroke-width="4" />
+      </g>
+      <g id="sNN-box" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-44" y="-8" width="96" height="66" rx="5" fill="rgba(29,26,23,.35)" stroke="none" />
+        <rect x="-50" y="-14" width="100" height="68" rx="5" fill="#fbf7ec" />
+        <rect x="-12" y="-14" width="24" height="68" fill="#e09a1a" />
+        <g id="sNN-lid">
+          <rect x="-58" y="-38" width="116" height="28" rx="7" fill="#fbf7ec" />
+          <rect x="-13" y="-38" width="26" height="28" fill="#e09a1a" />
+          <path d="M0 -40c-10 -32 -50 -40 -52 -16c-1 16 30 18 52 16z" fill="#e09a1a" />
+          <path d="M0 -40c10 -32 50 -40 52 -16c1 16 -30 18 -52 16z" fill="#e09a1a" />
+          <circle cx="0" cy="-41" r="10" fill="#e09a1a" />
+          <path d="M-36 -50q10 -8 22 0M36 -50q-10 -8 -22 0" fill="none" stroke="#ffd978" stroke-width="4" />
+        </g>
+        <path d="M-38 6v34M-26 6v12" fill="none" stroke-width="4" opacity=".25" />
+      </g>
+    </svg>
+
+    <!-- the condition: the sign-up sheet on a clipboard; the pencil fills its last line and it is ticked -->
+    <div id="sNN-form" class="stk">
+      <svg class="art" viewBox="0 0 182 164">
+        <rect class="sh" x="26" y="20" width="112" height="134" rx="13" transform="translate(6 7)" />
+        <rect class="fl" x="26" y="20" width="112" height="134" rx="13" fill="#b9793f" />
+        <rect class="fl" x="37" y="34" width="90" height="108" rx="5" fill="#fbf7ec" />
+        <rect class="fl" x="60" y="8" width="44" height="26" rx="8" fill="#9aa3ad" /><circle cx="82" cy="20" r="5" fill="#1d1a17" />
+        <!-- three rows, read right to left: a box, then the line -->
+        <rect x="101" y="52" width="17" height="17" rx="4" fill="#fff" stroke="#1d1a17" stroke-width="3.5" />
+        <rect x="101" y="80" width="17" height="17" rx="4" fill="#fff" stroke="#1d1a17" stroke-width="3.5" />
+        <rect x="101" y="108" width="17" height="17" rx="4" fill="#fff" stroke="#1d1a17" stroke-width="3.5" />
+        <path class="ln" style="stroke-width: 6" d="M92 61h-44M92 89h-30" />
+        <path class="ln" style="stroke-width: 4" d="M104 61l4 5 8 -10M104 89l4 5 8 -10" />
+        <path id="sNN-line" class="ln sNN-wr" style="stroke-width: 6" d="M92 117h-44" />
+        <path id="sNN-tick" class="ln sNN-wr" style="stroke-width: 4" d="M104 117l4 5 8 -10" />
+        <!-- pencil, drawn with its point at (0,0) -->
+        <g id="sNN-pen">
+          <g transform="translate(5 6) rotate(32) translate(0 -42)"><path d="M-9 -66h18v86l-9 22l-9 -22z" fill="rgba(29,26,23,.25)" /></g>
+          <g transform="rotate(32) translate(0 -42)">
+            <rect x="-9" y="-54" width="18" height="74" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+            <rect x="-9" y="-66" width="18" height="16" rx="5" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+            <rect x="-9" y="-52" width="18" height="8" fill="#9aa3ad" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+            <path d="M-9 20h18l-9 22z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><path d="M-3 34h6l-3 8z" fill="#1d1a17" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div id="sNN-ok" class="tb" data-layout-ignore></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      // no TEXT: the scene is wordless
+      const AT = { start: 0.07, shout: 0.32, offer: 0.94, sign: 1.45, tick: 1.9 }; // seconds inside the scene (cues.txt): the line starts · the crowd is called · "offer" is said · "sign up" is said · the green tick lands
+      const LEN = 2.688; // the scene's length in cues.txt
+      const SHEET = true; // the sign-up sheet, written and ticked (false: an offer with no condition; AT.sign and AT.tick are not used)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      if (!SHEET) { // the megaphone and the gift alone sit in the middle of the band
+        document.querySelector("#sNN-mega").style.left = "598px";
+        document.querySelector("#sNN-gift").style.left = "278px";
+      }
+      const shout = function (t) {
+        tl.fromTo("#sNN-mg", { rotation: 0, scale: 1, svgOrigin: "96 98" }, { keyframes: [{ rotation: -6, scale: 1.12, duration: 0.1, ease: "power2.out" }, { rotation: 0, scale: 1, duration: 0.2, ease: "power2.inOut" }], immediateRender: false }, t);
+      };
+      // the line starts: the megaphone pops; the crowd is called: it shouts, the sound waves draw out of it
+      K.pop(tl, "#sNN-mega", AT.start - 0.04, { rot: 2, from: -10, dur: 0.34 });
+      shout(AT.shout - 0.04);
+      ["#sNN-w1", "#sNN-w2", "#sNN-w3"].forEach(function (id, i) {
+        K.show(tl, id, AT.shout - 0.02 + i * 0.07);
+        K.draw(tl, id, AT.shout - 0.02 + i * 0.07, 0.16);
+      });
+      // "offer": it shouts again and the gold offer lands in the middle on the word; the lid jumps
+      shout(AT.offer - 0.1);
+      K.stamp(tl, "#sNN-gift", AT.offer - 0.16, { rot: -3, fromScale: 1.9 });
+      K.shake(tl, "#sNN-gift", AT.offer, 7);
+      tl.fromTo("#sNN-lid", { y: 0, rotation: 0, svgOrigin: "0 -24" }, { keyframes: [{ y: -20, rotation: -8, duration: 0.12, ease: "power2.out" }, { y: 0, rotation: 0, duration: 0.16, ease: "bounce.out" }] }, AT.offer + 0.04);
+      tl.fromTo("#sNN-burst", { rotation: -24, svgOrigin: "0 0" }, { rotation: 0, duration: 0.5, ease: "power2.out" }, AT.offer - 0.16);
+      if (SHEET) {
+        // "sign up": the sheet pops; the pencil writes its last line right to left so that it ends where the box is ticked; the green tick lands on AT.tick
+        K.pop(tl, "#sNN-form", AT.sign - 0.09, { rot: -2, from: 8, dur: 0.3 });
+        const REST = [122, 142], A = [92, 117], B = [48, 117];
+        const mark = AT.tick - 0.16; // the line is finished, the box is ticked, the stamp starts to fall
+        const write = Math.min(0.4, Math.max(0.08, mark - AT.sign - 0.15)), w0 = mark - write; // the line takes the time between the word and the tick
+        tl.fromTo("#sNN-pen", { x: REST[0], y: REST[1] }, { x: A[0], y: A[1], duration: 0.1, ease: "power2.inOut" }, w0 - 0.1);
+        K.show(tl, "#sNN-line", w0);
+        K.draw(tl, "#sNN-line", w0, write, "none");
+        tl.fromTo("#sNN-pen", { x: A[0], y: A[1] }, { x: B[0], y: B[1], duration: write, ease: "none", immediateRender: false }, w0);
+        tl.fromTo("#sNN-pen", { x: B[0], y: B[1] }, { x: REST[0], y: REST[1], duration: 0.14, ease: "power2.inOut", immediateRender: false }, mark + 0.01);
+        K.show(tl, "#sNN-tick", mark);
+        K.draw(tl, "#sNN-tick", mark, 0.1);
+        K.stamp(tl, "#sNN-ok", mark, { rot: -8, fromScale: 2.4, shake: "#sNN-form", amp: 5 });
+      }
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-mega", LEN - 0.22, { y: -30, rot: 2 }).out(tl, "#sNN-gift", LEN - 0.22, { y: -30, rot: -3 });
+      if (SHEET) K.out(tl, "#sNN-form", LEN - 0.22, { y: -30, rot: -2 }).out(tl, "#sNN-ok", LEN - 0.22, { y: -30, rot: -8 });
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

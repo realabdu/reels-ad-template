@@ -1,0 +1,135 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s11-head { left: 400px; top: 986px; width: 280px; text-align: center; font-size: 62px; line-height: 1.24; padding: 4px 0 0; --c: var(--butter); opacity: 0; }
+    /* two plans side by side: ChatGPT on its green, Claude on paper. Each card reads: name on top, radio and mark under it, then a wordless column of
+       what the plan covers, so nothing that is read sits under the platform's buttons (x > 940) on the right card */
+    #s11-gpt { left: 560px; top: 1098px; width: 452px; height: 340px; --c: #74aa9c; opacity: 0; }
+    #s11-claude { left: 68px; top: 1098px; width: 452px; height: 340px; opacity: 0; }
+    .s11-dot, .s11-click, .s11-feat { opacity: 0; }
+    #s11-hand { position: absolute; left: 486px; top: 1300px; opacity: 0; }
+    .s11-click { position: absolute; top: 1235px; }
+    #s11-click1 { left: 560px; }
+    #s11-click2 { left: 68px; }
+    /* "كله موجود": a green tick lands on each plan's radio */
+    .s11-ok { left: 4px; top: 141px; width: 104px; height: 104px; border-width: 6px; opacity: 0; }
+    .s11-ok::after { left: 31px; top: 15px; width: 28px; height: 48px; border-width: 0 11px 11px 0; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <!-- what a plan covers, as wordless icons drawn around (0,0): chat, documents, speed -->
+        <g id="s11-ic-chat"><path d="M-32 -36h64a14 14 0 0 1 14 14v28a14 14 0 0 1 -14 14h-28l-20 18v-18h-16a14 14 0 0 1 -14 -14v-28a14 14 0 0 1 14 -14z" fill="#fff" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><circle cx="-18" cy="-8" r="5.5" fill="#1d1a17" /><circle cx="0" cy="-8" r="5.5" fill="#1d1a17" /><circle cx="18" cy="-8" r="5.5" fill="#1d1a17" /></g>
+        <g id="s11-ic-doc"><path d="M-28 -40h34l22 22v56h-56z" fill="#fff" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><path d="M6 -40v22h22" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><path d="M-15 -8h14M-15 6h30M-15 20h30" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" /></g>
+        <g id="s11-ic-bolt"><path d="M10 -42l-34 48h22l-8 36l34 -50h-22z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /></g>
+      </defs>
+    </svg>
+    <!-- plan: ChatGPT (real mark) -->
+    <div id="s11-gpt" class="stk">
+      <svg class="art" viewBox="0 0 456 340">
+        <text x="168" y="76" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="58" fill="#fff">ChatGPT</text>
+        <g transform="translate(116 108) scale(7.5)">
+          <path transform="translate(1 1.3)" fill="rgba(29,26,23,.25)" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+          <path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+        </g>
+        <!-- what is inside the plan: a wordless column on the card's right edge -->
+        <g id="s11-gpt-f1" class="s11-feat"><rect x="332" y="27" width="104" height="88" rx="18" fill="rgba(29,26,23,.25)" /><rect x="326" y="20" width="104" height="88" rx="18" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><use href="#s11-ic-chat" transform="translate(378 64) scale(0.7)" /></g>
+        <g id="s11-gpt-f2" class="s11-feat"><rect x="332" y="133" width="104" height="88" rx="18" fill="rgba(29,26,23,.25)" /><rect x="326" y="126" width="104" height="88" rx="18" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><use href="#s11-ic-doc" transform="translate(378 170) scale(0.7)" /></g>
+        <g id="s11-gpt-f3" class="s11-feat"><rect x="332" y="239" width="104" height="88" rx="18" fill="rgba(29,26,23,.25)" /><rect x="326" y="232" width="104" height="88" rx="18" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><use href="#s11-ic-bolt" transform="translate(378 276) scale(0.7)" /></g>
+        <!-- radio, on the card's left edge -->
+        <circle cx="62" cy="202" r="31" fill="rgba(0,0,0,.3)" />
+        <circle cx="58" cy="198" r="31" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <g transform="translate(58 198)"><g id="s11-gpt-dot" class="s11-dot"><circle r="20" fill="#e5402a" stroke="#1d1a17" stroke-width="4" /><path d="M-9 0l6 7 12 -14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+      </svg>
+      <div id="s11-ok1" class="tb s11-ok" data-layout-ignore></div>
+    </div>
+    <!-- plan: Claude (real mark, on paper) -->
+    <div id="s11-claude" class="stk c-paper">
+      <svg class="art" viewBox="0 0 456 340">
+        <text x="168" y="76" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="58" fill="#1d1a17">Claude</text>
+        <g transform="translate(116 108) scale(7.5)">
+          <path transform="translate(1 1.3)" fill="rgba(29,26,23,.25)" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+          <path fill="#d97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+        </g>
+        <!-- what is inside the plan: a wordless column on the card's right edge -->
+        <g id="s11-claude-f1" class="s11-feat"><rect x="332" y="27" width="104" height="88" rx="18" fill="rgba(29,26,23,.25)" /><rect x="326" y="20" width="104" height="88" rx="18" fill="#f8cdb9" stroke="#1d1a17" stroke-width="5" /><use href="#s11-ic-chat" transform="translate(378 64) scale(0.7)" /></g>
+        <g id="s11-claude-f2" class="s11-feat"><rect x="332" y="133" width="104" height="88" rx="18" fill="rgba(29,26,23,.25)" /><rect x="326" y="126" width="104" height="88" rx="18" fill="#f8cdb9" stroke="#1d1a17" stroke-width="5" /><use href="#s11-ic-doc" transform="translate(378 170) scale(0.7)" /></g>
+        <g id="s11-claude-f3" class="s11-feat"><rect x="332" y="239" width="104" height="88" rx="18" fill="rgba(29,26,23,.25)" /><rect x="326" y="232" width="104" height="88" rx="18" fill="#f8cdb9" stroke="#1d1a17" stroke-width="5" /><use href="#s11-ic-bolt" transform="translate(378 276) scale(0.7)" /></g>
+        <!-- radio, on the card's left edge -->
+        <circle cx="62" cy="202" r="31" fill="rgba(0,0,0,.3)" />
+        <circle cx="58" cy="198" r="31" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <g transform="translate(58 198)"><g id="s11-claude-dot" class="s11-dot"><circle r="20" fill="#e5402a" stroke="#1d1a17" stroke-width="4" /><path d="M-9 0l6 7 12 -14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+      </svg>
+      <div id="s11-ok2" class="tb s11-ok" data-layout-ignore></div>
+    </div>
+    <div id="s11-head" class="chip">خطتك</div>
+    <svg id="s11-click1" class="s11-click" data-layout-ignore width="120" height="120" viewBox="-60 -60 120 120"><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" /></svg>
+    <svg id="s11-click2" class="s11-click" data-layout-ignore width="120" height="120" viewBox="-60 -60 120 120"><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" /></svg>
+    <!-- hand cursor: fingertip is at (54, 6) of this svg -->
+    <svg id="s11-hand" data-layout-ignore width="150" height="190" viewBox="0 0 150 190">
+      <defs>
+        <g id="s11-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+        </g>
+      </defs>
+      <use href="#s11-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s11-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s11-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: تختار 0.06 · خطتك 0.33 · التعليمية 0.69 · تبي 1.48 · ChatGPT 1.65 · تبي 2.23 · Claude 2.56 · كله 3.13 · موجود 3.34
+      const UP = { scale: 1.04, y: -8 }, RED = "#e5402a", CHALK = "#f6f0df";
+      const GX = 80, MX = -412, HY = -5; // cursor offsets that put the fingertip on each radio
+      // "تختار": the two plans are there; "خطتك": the header
+      K.pop(tl, "#s11-gpt", 0.02, { rot: 1 });
+      K.pop(tl, "#s11-claude", 0.12, { rot: -1, from: 10 });
+      K.pop(tl, "#s11-head", 0.29, { rot: -2, dur: 0.36 });
+      // "التعليمية": what each plan teaches fills in, top to bottom, ChatGPT's column first
+      [["#s11-gpt-f1", 64], ["#s11-gpt-f2", 170], ["#s11-gpt-f3", 276], ["#s11-claude-f1", 64], ["#s11-claude-f2", 170], ["#s11-claude-f3", 276]].forEach(function (f, i) {
+        tl.fromTo(f[0], { scale: 0, opacity: 0, svgOrigin: "378 " + f[1] }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, 0.65 + i * 0.06);
+      });
+      const tap = function (t) {
+        tl.fromTo("#s11-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.2, ease: "power1.inOut", immediateRender: false }, t);
+      };
+      const pick = function (card, rot, click, t) {
+        tl.fromTo(card, { scale: 1, y: 0, rotation: rot, borderColor: CHALK }, { scale: UP.scale, y: UP.y, rotation: -rot, borderColor: RED, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, t);
+        tl.fromTo(card + "-dot", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.6)" }, t);
+        tl.fromTo(click, { scale: 0.4, opacity: 0, transformOrigin: "50% 58%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.12 }, { scale: 1.3, opacity: 0, duration: 0.16 }], ease: "power1.out" }, t);
+      };
+      const drop = function (card, rot, t) {
+        tl.fromTo(card, { scale: UP.scale, y: UP.y, rotation: -rot, borderColor: RED }, { scale: 1, y: 0, rotation: rot, borderColor: CHALK, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+        tl.fromTo(card + "-dot", { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, duration: 0.16, ease: "power2.in", immediateRender: false }, t);
+      };
+      // "تبي ChatGPT": the cursor comes up from under the board straight to the radio (it is never parked on the cards), taps, selects
+      tl.fromTo("#s11-hand", { x: GX + 30, y: HY + 300, opacity: 0 }, { x: GX, y: HY, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.28);
+      tap(1.58);
+      pick("#s11-gpt", 1, "#s11-click1", 1.63);
+      // "تبي Claude": the other one
+      tl.fromTo("#s11-hand", { x: GX, y: HY }, { x: MX, y: HY, duration: 0.32, ease: "power3.inOut", immediateRender: false }, 2.17);
+      tap(2.49);
+      drop("#s11-gpt", 1, 2.54);
+      pick("#s11-claude", -1, "#s11-click2", 2.54);
+      // "كله موجود": the cursor lets go, then a green tick lands on each plan, one on each word (0.16 s fall: it hits on the word)
+      tl.fromTo("#s11-hand", { x: MX, y: HY, opacity: 1 }, { x: MX, y: HY + 150, opacity: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, 2.76);
+      drop("#s11-claude", -1, 2.8);
+      K.stamp(tl, "#s11-ok1", 2.97, { rot: -6, fromScale: 2.8, shake: "#s11-gpt", amp: 6 });
+      K.stamp(tl, "#s11-ok2", 3.18, { rot: -6, fromScale: 2.8, shake: "#s11-claude", amp: 6 });
+      // leave
+      const LEN = 3.806;
+      K.out(tl, "#s11-head", LEN - 0.22, { y: -30 }).out(tl, "#s11-gpt", LEN - 0.22, { y: 50 }).out(tl, "#s11-claude", LEN - 0.22, { y: 50 });
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

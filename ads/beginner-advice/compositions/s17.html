@@ -1,0 +1,164 @@
+<!-- s17 (SPLIT, 4.7 s): "وبالأخير حسابي هذا مخصص لك أنت أنك تتعلم هذه الأدوات تستفيد منها أقصى استفادة". His profile card with "حسابي";
+     an arrow from it to the beginner, ringed in red on "أنت"; three lessons, one per tool, on "تتعلم هذه الأدوات", which fly into
+     him on "تستفيد منها" (a cap lands on his head); the usage dial of s04 comes back and this time its needle goes to the top on
+     "أقصى استفادة". Board: x 96-1004, y 1010-1330. Reads right to left: his account, the lessons, the beginner. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s17-card { left: 700px; top: 1010px; width: 304px; height: 320px; opacity: 0; }
+    #s17-av { position: absolute; left: 82px; top: 16px; width: 140px; height: 140px; border-radius: 50%; border: 5px solid var(--ink); background: #9fd0ee; overflow: hidden; }
+    #s17-av svg { position: absolute; left: 6px; top: 12px; width: 118px; height: 137px; }
+    #s17-t-acc { position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-size: 72px; line-height: 84px; opacity: 0; }
+    #s17-grid { position: absolute; left: 38px; top: 250px; width: 228px; height: 54px; }
+    #s17-ch { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s17-ch path { opacity: 0; }
+    #s17-me { left: 96px; top: 1040px; width: 258px; height: 290px; overflow: hidden; opacity: 0; }
+    #s17-me svg { position: absolute; left: 4px; top: 26px; width: 240px; height: 267px; }
+    #s17-f2 { opacity: 0; }
+    #s17-cap { position: absolute; left: 150px; top: 1004px; width: 150px; height: 106px; opacity: 0; }
+    .s17-les { width: 150px; height: 116px; opacity: 0; }
+    #s17-dial { left: 384px; top: 1044px; width: 292px; height: 284px; opacity: 0; }
+    #s17-dial svg { position: absolute; left: -4px; top: 14px; width: 300px; height: 136px; }
+    #s17-t-max { position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-size: 50px; line-height: 52px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s17-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+      <path id="s17-m-cl" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+      <path id="s17-m-gm" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      <linearGradient id="s17-gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" /></linearGradient>
+      <g id="s17-body">
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" />
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M76 100h28v24a14 14 0 0 1 -28 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M66 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="47" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="133" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="90" cy="66" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#5a3a22" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="74" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" /><circle cx="106" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" />
+      </g>
+    </defs></svg>
+    <svg id="s17-ch" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s17-ar1" class="chalk-line" d="M690 1120C600 1070 470 1076 378 1150" /><path id="s17-ar2" class="chalk-line" d="M420 1090l-44 62l72 -6" />
+      <path id="s17-ring" class="ring" d="M222 1022C100 1018 70 1110 76 1196C82 1300 150 1346 232 1344C330 1342 376 1280 374 1180C372 1084 330 1026 206 1024" />
+      <path id="s17-sp" class="chalk-line" d="M372 1090l-24 -20M690 1086l22 -22M366 1230l-30 6M694 1236l28 8" />
+    </svg>
+
+    <!-- "حسابي": his profile card -->
+    <div id="s17-card" class="stk c-paper">
+      <div id="s17-av">
+        <svg class="art" viewBox="-56 -58 112 130">
+          <path class="fl" fill="#fbf7ec" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+          <path class="fl" fill="#d6a074" d="M-13 20h26v16l-13 13l-13 -13z" />
+          <path class="ln" stroke-width="4" d="M-26 35l26 15l26 -15M0 50v42" />
+          <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+          <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+          <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+          <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+          <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+          <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+          <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+          <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+          <path class="ln" stroke-width="4" d="M-2 -5h4" />
+          <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+          <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div id="s17-t-acc">حسابي</div>
+      <svg id="s17-grid" viewBox="0 0 228 54"><rect x="3" y="3" width="66" height="48" rx="8" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" /><rect x="81" y="3" width="66" height="48" rx="8" fill="#bfe3d0" stroke="#1d1a17" stroke-width="4" /><rect x="159" y="3" width="66" height="48" rx="8" fill="#f4c7ae" stroke="#1d1a17" stroke-width="4" /><path d="M28 17l16 10l-16 10zM106 17l16 10l-16 10zM184 17l16 10l-16 10z" fill="#1d1a17" /></svg>
+    </div>
+
+    <!-- "لك أنت": the beginner -->
+    <div id="s17-me" class="stk c-butter">
+      <svg viewBox="0 0 180 200">
+        <g id="s17-emp">
+          <use href="#s17-body" fill="#7fb2d6" />
+          <g id="s17-pup"><circle cx="74" cy="75" r="5" fill="#1d1a17" /><circle cx="106" cy="75" r="5" fill="#1d1a17" /></g>
+          <path d="M60 56q8 -7 22 -6M120 56q-8 -7 -22 -6" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s17-f1" d="M80 97q10 7 20 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s17-f2" d="M74 94q16 18 32 0z" fill="#fff" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        </g>
+      </svg>
+    </div>
+    <svg id="s17-cap" viewBox="0 0 170 120" data-layout-ignore>
+      <path d="M85 14L160 48L85 82L10 48Z" transform="translate(6 7)" fill="rgba(0,0,0,.45)" />
+      <path d="M44 62v28c12 12 70 12 82 0V62" fill="#3f4a5a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M85 14L160 48L85 82L10 48Z" fill="#5b6472" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M150 50v34" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" /><circle cx="150" cy="92" r="9" fill="#e5402a" stroke="#1d1a17" stroke-width="4" />
+    </svg>
+
+    <!-- "تتعلم هذه الأدوات": three lessons, one per tool -->
+    <div id="s17-l1" class="stk c-paper s17-les" style="left: 508px; top: 1016px">
+      <svg class="art" viewBox="0 0 150 116"><rect x="10" y="10" width="130" height="74" rx="10" fill="#74aa9c" stroke="#1d1a17" stroke-width="4" /><use href="#s17-m-cg" transform="translate(22 24) scale(1.9)" fill="#fff" /><path d="M94 30l30 17l-30 17z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><path d="M14 100h122" fill="none" stroke="#c9cdd6" stroke-width="7" stroke-linecap="round" /><path d="M14 100h56" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" /></svg>
+    </div>
+    <div id="s17-l2" class="stk c-paper s17-les" style="left: 384px; top: 1112px">
+      <svg class="art" viewBox="0 0 150 116"><rect x="10" y="10" width="130" height="74" rx="10" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><use href="#s17-m-cl" transform="translate(22 24) scale(1.9)" fill="#d97757" /><path d="M94 30l30 17l-30 17z" fill="#1d1a17" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><path d="M14 100h122" fill="none" stroke="#c9cdd6" stroke-width="7" stroke-linecap="round" /><path d="M14 100h80" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" /></svg>
+    </div>
+    <div id="s17-l3" class="stk c-paper s17-les" style="left: 520px; top: 1208px">
+      <svg class="art" viewBox="0 0 150 116"><rect x="10" y="10" width="130" height="74" rx="10" fill="#fff" stroke="#1d1a17" stroke-width="4" /><use href="#s17-m-gm" transform="translate(22 24) scale(1.9)" fill="url(#s17-gg)" /><path d="M94 30l30 17l-30 17z" fill="#1d1a17" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><path d="M14 100h122" fill="none" stroke="#c9cdd6" stroke-width="7" stroke-linecap="round" /><path d="M14 100h34" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" /></svg>
+    </div>
+
+    <!-- "أقصى استفادة": the dial of s04; this time the needle gets to the top -->
+    <div id="s17-dial" class="stk c-sky">
+      <svg viewBox="0 0 300 136">
+        <path d="M46 122A104 104 0 0 1 254 122" fill="none" stroke="#1d1a17" stroke-width="30" stroke-linecap="butt" />
+        <path d="M46 122A104 104 0 0 1 254 122" fill="none" stroke="#fbf7ec" stroke-width="20" stroke-linecap="butt" />
+        <path d="M223.5 48.5A104 104 0 0 1 254 122" fill="none" stroke="#2fae66" stroke-width="20" stroke-linecap="butt" />
+        <path d="M46 122A104 104 0 0 1 76.5 48.5" fill="none" stroke="#e5402a" stroke-width="20" stroke-linecap="butt" />
+        <path d="M150 18v14M76.5 48.5l10 10M223.5 48.5l-10 10" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+        <g id="s17-needle"><path d="M150 122L144 50L150 36L156 50Z" fill="#1d1a17" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></g>
+        <circle cx="150" cy="122" r="14" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M34 122h232" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+      </svg>
+      <div id="s17-t-max">أقصى<br />استفادة</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: وبالأخير 0.05 · حسابي 0.46 · هذا 0.81 · مخصص 0.96 · لك 1.49 · أنت 1.66 · أنك 2.01 · تتعلم 2.18 · هذه 2.60 · الأدوات 2.75 · تستفيد 3.10 · منها 3.55 · أقصى 4.07 · استفادة 4.20
+      const LEN = 4.7;
+      // "وبالأخير حسابي": his card, then its name
+      K.pop(tl, "#s17-card", 0.0, { from: 6, dur: 0.26 });
+      // it starts in the middle of the board, a little bigger, and steps aside to the right when he turns to "لك"
+      tl.set("#s17-card", { x: -312, y: 0 }, 0);
+      tl.to("#s17-card", { x: 0, duration: 0.3, ease: "power2.inOut" }, 0.9);
+      tl.fromTo("#s17-t-acc", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power3.in" }, 0.42);
+      tl.fromTo("#s17-av", { scale: 1 }, { keyframes: [{ scale: 1.1, duration: 0.08 }, { scale: 1, duration: 0.16 }] }, 0.58);
+      tl.fromTo("#s17-grid", { y: 0 }, { keyframes: [{ y: -6, duration: 0.1 }, { y: 0, duration: 0.14 }] }, 0.8);
+      // "مخصص لك": from the card to the beginner; "أنت": ringed
+      K.show(tl, "#s17-ar1", 1.06); K.draw(tl, "#s17-ar1", 1.06, 0.3, "power2.inOut");
+      K.pop(tl, "#s17-me", 1.2, { from: -8, dur: 0.3 });
+      K.show(tl, "#s17-ar2", 1.34); K.draw(tl, "#s17-ar2", 1.34, 0.12);
+      K.show(tl, "#s17-ring", 1.62); K.draw(tl, "#s17-ring", 1.62, 0.3, "power1.inOut");
+      tl.fromTo("#s17-emp", { y: 0 }, { keyframes: [{ y: -7, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.16, ease: "power2.in" }] }, 1.68);
+      // "تتعلم هذه الأدوات": the arrow gives way to three lessons
+      tl.to("#s17-ar1, #s17-ar2", { opacity: 0, duration: 0.12, ease: "none" }, 2.06);
+      K.pop(tl, "#s17-l1", 2.14, { from: 10, rot: 4, dur: 0.3 }).pop(tl, "#s17-l2", 2.42, { from: -10, rot: -5, dur: 0.3 }).pop(tl, "#s17-l3", 2.7, { from: 10, rot: 3, dur: 0.3 });
+      // "تستفيد منها": they go into him, and the cap lands
+      tl.to("#s17-ring", { opacity: 0, duration: 0.12, ease: "none" }, 3.0);
+      tl.to("#s17-l1", { x: -350, y: 70, scale: 0.25, rotation: -20, opacity: 0, duration: 0.24, ease: "power2.in" }, 3.04);
+      tl.to("#s17-l2", { x: -226, y: -26, scale: 0.25, rotation: 20, opacity: 0, duration: 0.24, ease: "power2.in" }, 3.14);
+      tl.to("#s17-l3", { x: -362, y: -122, scale: 0.25, rotation: -20, opacity: 0, duration: 0.24, ease: "power2.in" }, 3.24);
+      [3.28, 3.38, 3.48].forEach(function (t) { tl.fromTo("#s17-me", { scale: 1 }, { keyframes: [{ scale: 1.06, duration: 0.05 }, { scale: 1, duration: 0.08 }] }, t); });
+      tl.fromTo("#s17-cap", { y: -90, rotation: -12, opacity: 0 }, { y: 0, rotation: -6, opacity: 1, duration: 0.16, ease: "power3.in" }, 3.5);
+      tl.set("#s17-f1", { opacity: 0 }, 3.66).set("#s17-f2", { opacity: 1 }, 3.66);
+      // the dial of s04; "أقصى استفادة": the needle goes all the way
+      K.slide(tl, "#s17-dial", 3.56, { x: 0, y: 90, from: -3, dur: 0.3 });
+      tl.fromTo("#s17-needle", { rotation: -78, svgOrigin: "150 122" }, { rotation: -30, duration: 0.2, ease: "power1.inOut", svgOrigin: "150 122" }, 3.84);
+      tl.to("#s17-needle", { keyframes: [{ rotation: 82, duration: 0.14, ease: "power3.in" }, { rotation: 66, duration: 0.08 }, { rotation: 74, duration: 0.08 }], svgOrigin: "150 122" }, 4.04);
+      // the words are the dial's top mark, on it from when it arrives; they jump when the needle gets there
+      tl.fromTo("#s17-t-max", { scale: 1 }, { keyframes: [{ scale: 1.22, duration: 0.08, ease: "power2.out" }, { scale: 1, duration: 0.16, ease: "power2.inOut" }] }, 4.18);
+      K.show(tl, "#s17-sp", 4.3); K.draw(tl, "#s17-sp", 4.3, 0.14);
+      tl.fromTo("#s17-dial", { rotation: 0 }, { keyframes: [{ rotation: 3 }, { rotation: -2 }, { rotation: 0 }], duration: 0.2, ease: "none" }, 4.32);
+      // leave in the last 0.22 s
+      ["#s17-card", "#s17-me", "#s17-cap", "#s17-dial", "#s17-ch"].forEach(function (s) { K.out(tl, s, LEN - 0.22, { y: 50 }); });
+      window.__timelines["s17"] = K.retime("s17", tl);
+    })();
+  </script>
+</template>

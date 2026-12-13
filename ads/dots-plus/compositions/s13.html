@@ -1,0 +1,123 @@
+<!-- s13, the end card (SPLIT, holds): "جربوا خاصية Dots يا جماعة وعطوني رأيكم فيها". The button and the hand of the library scene
+     cta-button: a red button "جرّبوا" on the board from the first frame, the Dot beside it on "Dots", the hand cursor presses the button
+     on "يا جماعة"; on "وعطوني رأيكم" a viewer and a comment bubble whose typing dots come one by one. No exit: in the end hold the
+     hand presses once more, the dots bob once, then stillness. Board: x 64-900, y 996-1326 (his cut-out head stands over the lower centre). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the call to action: the one red thing on the board. Left to right inside the button: the chevron, the word, a free end where the cursor presses */
+    #s13-btn {
+      position: absolute; left: 268px; top: 1018px; width: 612px; height: 140px; opacity: 0;
+      border-radius: 46px; background: var(--red); border: 6px solid var(--ink);
+      box-shadow: inset 0 -14px 0 #b02c1a, inset 0 7px 0 #ff6a4d, 0 0 0 5px var(--chalk), 10px 14px 0 5px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: center; padding-left: 140px; padding-right: 110px;
+      font-size: 112px; line-height: 1; color: #fff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); white-space: nowrap;
+    }
+    #s13-btn span { margin-top: -8px; }
+    #s13-chev { position: absolute; left: 36px; top: 19px; }
+    #s13-hand { position: absolute; left: 748px; top: 1098px; opacity: 0; } /* fingertip at (802, 1104): the button's free right end */
+    #s13-click { position: absolute; left: 742px; top: 1024px; opacity: 0; }
+    #s13-dot { position: absolute; left: 62px; top: 1000px; width: 190px; height: 176px; opacity: 0; }
+    /* "give me your opinion": a viewer and the comment being typed */
+    #s13-who { left: 586px; top: 1200px; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; opacity: 0; }
+    #s13-who svg { position: absolute; left: 10px; top: 4px; width: 94px; height: 118px; }
+    #s13-say { position: absolute; left: 96px; top: 1192px; width: 482px; height: 136px; opacity: 0; }
+    .s13-td { transform-box: fill-box; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <g id="s13-dotc"><circle cx="100" cy="98" r="52" /><circle cx="62" cy="70" r="34" /><circle cx="100" cy="52" r="36" /><circle cx="140" cy="70" r="34" /><circle cx="152" cy="108" r="32" /><circle cx="122" cy="138" r="34" /><circle cx="78" cy="138" r="34" /><circle cx="48" cy="108" r="32" /></g>
+    </defs></svg>
+
+    <!-- the Dot, die-cut -->
+    <svg id="s13-dot" viewBox="0 0 216 200" data-layout-ignore>
+      <use href="#s13-dotc" fill="rgba(0,0,0,.5)" transform="translate(16 18)" />
+      <use href="#s13-dotc" fill="#f6f0df" stroke="#f6f0df" stroke-width="26" />
+      <use href="#s13-dotc" fill="#1d1a17" stroke="#1d1a17" stroke-width="12" />
+      <use href="#s13-dotc" fill="#fbf9ff" />
+      <path d="M58 62c6 -14 18 -22 32 -24" fill="none" stroke="#d9d3ee" stroke-width="7" stroke-linecap="round" />
+      <ellipse cx="92" cy="98" rx="8" ry="13" fill="#1d1a17" /><ellipse cx="124" cy="98" rx="8" ry="13" fill="#1d1a17" />
+    </svg>
+
+    <!-- the comment: a bubble with its tail toward the viewer on its right, three typing dots -->
+    <svg id="s13-say" viewBox="0 0 482 136" data-layout-ignore>
+      <path d="M40 8h372a32 32 0 0 1 32 32v8l30 16l-30 16v8a32 32 0 0 1 -32 32h-372a32 32 0 0 1 -32 -32v-48a32 32 0 0 1 32 -32z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <path d="M40 8h372a32 32 0 0 1 32 32v8l30 16l-30 16v8a32 32 0 0 1 -32 32h-372a32 32 0 0 1 -32 -32v-48a32 32 0 0 1 32 -32z" fill="#fbf7ec" stroke="#f6f0df" stroke-width="12" stroke-linejoin="round" />
+      <path d="M40 8h372a32 32 0 0 1 32 32v8l30 16l-30 16v8a32 32 0 0 1 -32 32h-372a32 32 0 0 1 -32 -32v-48a32 32 0 0 1 32 -32z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <circle class="s13-td" cx="290" cy="64" r="17" fill="#1d1a17" /><circle class="s13-td" cx="226" cy="64" r="17" fill="#1d1a17" /><circle class="s13-td" cx="162" cy="64" r="17" fill="#1d1a17" />
+    </svg>
+    <div id="s13-who" class="stk c-butter">
+      <svg viewBox="0 0 160 200" data-layout-allow-overflow>
+        <g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="#2f9e8f" />
+          <path d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+          <path d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="3.5" />
+          <circle cx="80" cy="64" r="44" fill="#e2ad85" />
+          <path d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#2a1d17" />
+          <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+          <path d="M63 84h34c-2 11 -9 17 -17 17s-15 -6 -17 -17z" fill="#fbf7ec" stroke-width="4" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- the button -->
+    <div id="s13-btn" dir="rtl">
+      <span>جرّبوا</span>
+      <svg id="s13-chev" width="90" height="90" viewBox="-37 -37 74 74"><circle r="31" fill="#fff" stroke="#1d1a17" stroke-width="5" /><path d="M10 -14L-8 0L10 14" fill="none" stroke="#e5402a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+    <svg id="s13-click" width="120" height="120" viewBox="-60 -60 120 120" data-layout-ignore><path d="M-22 -34l-10 -18M0 -40v-20M22 -34l10 -18M-40 -10l-18 -8M40 -10l18 -8" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round" /></svg>
+    <!-- hand cursor: fingertip at (54, 6) of its viewBox -->
+    <svg id="s13-hand" width="150" height="190" viewBox="0 0 150 190" data-layout-ignore>
+      <defs>
+        <g id="s13-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+        </g>
+      </defs>
+      <use href="#s13-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s13-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s13-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: جربوا 0.06 · خاصية 0.51 · Dots 0.78 · يا 1.10 · جماعة 1.17 · وعطوني 1.54 · رأيكم 1.92 · فيها 2.14   (the speech ends near 2.6; the rest is the film's end hold)
+      const AT = { button: 0.06, dots: 0.78, press: 1.17, give: 1.54, opinion: 1.92, it: 2.14 };
+      const LEN = 4.193; // the end hold included: the last scene, it stays to the final frame
+      const tl = gsap.timeline({ paused: true });
+      const squash = function (t, deep) {
+        const sy = deep ? 0.84 : 0.93, sx = deep ? 1.04 : 1.015, dy = deep ? 10 : 5;
+        tl.fromTo("#s13-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, t - 0.04);
+        tl.fromTo("#s13-btn", { scaleX: 1, scaleY: 1, y: 0 }, { keyframes: [{ scaleX: sx, scaleY: sy, y: dy, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, y: 0, duration: 0.3, ease: "back.out(3)" }], immediateRender: false }, t - 0.02);
+        tl.fromTo("#s13-click", { scale: 0.4, opacity: 0, transformOrigin: "50% 58%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.12 }, { scale: 1.35, opacity: 0, duration: 0.18 }], ease: "power1.out", immediateRender: false }, t);
+      };
+      const bob = function (t) { // the typing dots, right to left, one small hop each
+        tl.fromTo(".s13-td", { y: 0 }, { keyframes: [{ y: -12, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.16, ease: "power2.in" }], stagger: 0.1, immediateRender: false }, t);
+      };
+      // "try": the button, on the board from the first frame
+      K.pop(tl, "#s13-btn", 0, { rot: -1.5, from: -6, dur: 0.3 });
+      // "Dots": the Dot beside it
+      K.pop(tl, "#s13-dot", AT.dots - 0.05, { from: -12, rot: -4, dur: 0.36 });
+      // "guys": the cursor comes up from below and presses the button's free right end
+      K.slide(tl, "#s13-hand", AT.press - 0.2, { x: 50, y: 210, dur: 0.2, ease: "power3.out" });
+      squash(AT.press, true);
+      // "and give me your opinion": a viewer, the comment bubble, its typing dots one by one up to "رأيكم"
+      K.pop(tl, "#s13-who", AT.give - 0.06, { dur: 0.3, from: 10 });
+      K.pop(tl, "#s13-say", AT.give, { dur: 0.32, from: -4, rot: -1 });
+      tl.fromTo(".s13-td", { scale: 0 }, { scale: 1, duration: 0.18, ease: "back.out(2.4)", stagger: (AT.opinion - AT.give - 0.2) / 2 }, AT.give + 0.2);
+      bob(AT.it);
+      // the hold after the speech: one lighter press of the button, the dots bob once more, then stillness for the last second
+      squash(LEN - 1.467, false);
+      bob(LEN - 1.1);
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

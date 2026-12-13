@@ -1,0 +1,97 @@
+<!-- s02 (SPLIT, 1.907 s): "أكبر مشكلة: الناس تسألني أبدأ في وش؟". Three people ask; their bubble types, then holds the question.
+     The bubble is handed to s03 (the same place on screen, y 276-396 of the frame): it does not leave with this scene.
+     Board: x 96-1000, y 992-1330. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the bubble: wrapper (pops) > paper + tail, the typing dots, then the words */
+    #s02-bw { position: absolute; left: 250px; top: 992px; width: 580px; height: 120px; transform-origin: 30% 100%; opacity: 0; }
+    #s02-bub { left: 0; top: 0; width: 580px; height: 120px; border-radius: 44px; }
+    #s02-tail { position: absolute; left: 150px; top: 108px; width: 60px; height: 50px; }
+    #s02-dots { position: absolute; left: 185px; top: 22px; width: 210px; height: 84px; }
+    #s02-t-ask { position: absolute; left: 0; right: 0; top: 8px; text-align: center; font-size: 86px; line-height: 108px; opacity: 0; }
+    /* the people who ask */
+    .s02-tok { position: absolute; top: 1166px; width: 164px; height: 164px; border-radius: 50%; border: 4px solid var(--chalk); box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.5); overflow: hidden; opacity: 0; }
+    .s02-tok svg { position: absolute; left: 10px; top: 18px; width: 136px; height: 151px; }
+    /* "أكبر مشكلة" */
+    #s02-warn { position: absolute; left: 778px; top: 1150px; width: 200px; height: 184px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <g id="s02-body">
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" />
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M76 100h28v24a14 14 0 0 1 -28 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M66 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="47" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="133" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="90" cy="66" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" />
+      </g>
+      <g id="s02-ask">
+        <circle cx="74" cy="72" r="5" fill="#1d1a17" /><circle cx="106" cy="72" r="5" fill="#1d1a17" />
+        <path d="M62 56q10 -8 20 -3M118 56q-10 -8 -20 -3" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+        <ellipse cx="90" cy="96" rx="8" ry="9" fill="#7a2f22" stroke="#1d1a17" stroke-width="3.5" />
+      </g>
+    </defs></svg>
+
+    <div id="s02-p1" class="s02-tok" style="left: 540px; background: #f7e29b">
+      <svg viewBox="0 0 180 200"><use href="#s02-body" fill="#7fb2d6" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#5a3a22" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><use href="#s02-ask" /></svg>
+    </div>
+    <div id="s02-p2" class="s02-tok" style="left: 346px; background: #d3c8f4">
+      <svg viewBox="0 0 180 200"><use href="#s02-body" fill="#e58a5e" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-10 -22 -24 -30 -44 -30s-34 8 -44 30z" fill="#1d1a17" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><use href="#s02-ask" /></svg>
+    </div>
+    <div id="s02-p3" class="s02-tok" style="left: 152px; background: #bfe5c6">
+      <svg viewBox="0 0 180 200"><use href="#s02-body" fill="#8f6fc9" />
+        <path d="M40 96c-12 -52 14 -90 50 -90s62 38 50 90c-4 -30 -14 -50 -24 -56c-18 8 -40 8 -52 2c-12 10 -20 28 -24 54z" fill="#7a4a2a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><use href="#s02-ask" /></svg>
+    </div>
+
+    <!-- "أكبر مشكلة": a die-cut warning triangle -->
+    <svg id="s02-warn" viewBox="0 0 200 184">
+      <path d="M100 14L190 168H10Z" transform="translate(8 9)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="22" stroke-linejoin="round" />
+      <path d="M100 14L190 168H10Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="22" stroke-linejoin="round" />
+      <path d="M100 14L190 168H10Z" fill="#e5402a" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      <path d="M100 66v50" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" /><circle cx="100" cy="144" r="10" fill="#fff" />
+    </svg>
+
+    <div id="s02-bw">
+      <div id="s02-bub" class="stk c-butter"></div>
+      <svg id="s02-tail" viewBox="0 0 60 50" data-layout-ignore>
+        <path d="M14 6L8 50L58 8z" fill="rgba(0,0,0,.5)" transform="translate(7 6)" />
+        <path d="M8 0L6 44L52 2" fill="#f7e29b" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      </svg>
+      <svg id="s02-dots" viewBox="0 0 210 84"><circle id="s02-d1" cx="33" cy="46" r="19" fill="#1d1a17" /><circle id="s02-d2" cx="105" cy="46" r="19" fill="#1d1a17" /><circle id="s02-d3" cx="177" cy="46" r="19" fill="#1d1a17" /></svg>
+      <div id="s02-t-ask">أبدأ في وش؟</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: أكبر 0.06 · مشكلة 0.27 · الناس 0.69 · تسألني 0.92 · أبدأ 1.36 · في 1.69 · وش؟ 1.81
+      const LEN = 1.907;
+      // the people, right to left, from the first frame; "مشكلة": the warning stamps
+      K.pop(tl, "#s02-p1", 0.02, { from: 8, dur: 0.3 }).pop(tl, "#s02-p2", 0.1, { from: -8, dur: 0.3 }).pop(tl, "#s02-p3", 0.18, { from: 8, dur: 0.3 });
+      K.stamp(tl, "#s02-warn", 0.15, { rot: 6, fromScale: 2.4, shake: "#s02-p1, #s02-p2, #s02-p3", amp: 6 });
+      // "الناس": they lean in, one after the other
+      ["#s02-p1", "#s02-p2", "#s02-p3"].forEach(function (p, i) {
+        tl.fromTo(p, { y: 0 }, { keyframes: [{ y: -16 }, { y: 0 }], duration: 0.24, ease: "sine.inOut" }, 0.66 + i * 0.07);
+      });
+      // "تسألني": their bubble, typing; "أبدأ في وش؟": the question
+      K.pop(tl, "#s02-bw", 0.86, { from: -5, dur: 0.3, ease: "back.out(1.5)" });
+      ["#s02-d1", "#s02-d2", "#s02-d3"].forEach(function (d, i) {
+        tl.fromTo(d, { y: 0 }, { keyframes: [{ y: -20 }, { y: 0 }], duration: 0.22, ease: "sine.inOut" }, 0.98 + i * 0.06);
+      });
+      tl.to("#s02-dots", { opacity: 0, duration: 0.04 }, 1.28);
+      tl.fromTo("#s02-t-ask", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.2)" }, 1.3);
+      // the people and the warning leave; the bubble stays up for s03
+      K.out(tl, "#s02-p1", LEN - 0.22, { y: 50 }).out(tl, "#s02-p2", LEN - 0.22, { y: 50 }).out(tl, "#s02-p3", LEN - 0.22, { y: 50 }).out(tl, "#s02-warn", LEN - 0.22, { y: 50 });
+      tl.to("#s02-tail", { opacity: 0, duration: 0.14 }, LEN - 0.2);
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

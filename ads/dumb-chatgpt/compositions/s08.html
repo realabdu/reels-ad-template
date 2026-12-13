@@ -1,0 +1,133 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* everything lives in the band above the caption plate (y 66-268), is wordless (the platform's interface covers part of the band;
+       the plate carries the words) and reads right to left: the engineer's ID badge, then four calendar years, the first nearest the badge */
+    #s08-badge { left: 680px; top: 84px; width: 360px; height: 180px; opacity: 0; }
+    #s08-chipm { opacity: 0; }
+    .s08-slot { position: absolute; top: 97px; width: 140px; height: 156px; border: 5px dashed rgba(246, 240, 223, 0.5); border-radius: 24px; opacity: 0; }
+    .s08-cal { top: 97px; width: 140px; height: 156px; opacity: 0; }
+    #s08-c1, #s08-o1 { left: 524px; } #s08-c2, #s08-o2 { left: 367px; } #s08-c3, #s08-o3 { left: 211px; } #s08-c4, #s08-o4 { left: 54px; } /* nothing left of x 50, tilt included */
+    #s08-c1 { color: #bfe5c6; } #s08-c2 { color: #f8cdb9; } #s08-c3 { color: #d3c8f4; } #s08-c4 { color: #f7e29b; }
+    .s08-done { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <!-- one calendar year (the drawing of s09 without its label): binder rings, red header, 12 month cells, empty -->
+        <symbol id="s08-cal" viewBox="0 0 200 224" overflow="visible">
+          <path fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" d="M-2 66V18a20 20 0 0 1 20 -20h164a20 20 0 0 1 20 20V66Z" />
+          <path fill="none" stroke="#f58a78" stroke-width="6" stroke-linecap="round" d="M30 48h140" />
+          <circle cx="54" cy="16" r="9" fill="#1d1a17" /><circle cx="146" cy="16" r="9" fill="#1d1a17" />
+          <rect x="46" y="-20" width="16" height="38" rx="8" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+          <rect x="138" y="-20" width="16" height="38" rx="8" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+          <g fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+            <rect x="18" y="80" width="35" height="38" rx="7" /><rect x="61" y="80" width="35" height="38" rx="7" /><rect x="104" y="80" width="35" height="38" rx="7" /><rect x="147" y="80" width="35" height="38" rx="7" />
+            <rect x="18" y="128" width="35" height="38" rx="7" /><rect x="61" y="128" width="35" height="38" rx="7" /><rect x="104" y="128" width="35" height="38" rx="7" /><rect x="147" y="128" width="35" height="38" rx="7" />
+            <rect x="18" y="176" width="35" height="38" rx="7" /><rect x="61" y="176" width="35" height="38" rx="7" /><rect x="104" y="176" width="35" height="38" rx="7" /><rect x="147" y="176" width="35" height="38" rx="7" />
+          </g>
+        </symbol>
+        <!-- the same year lived: every month tinted (cell tint = currentColor) and ticked off -->
+        <symbol id="s08-done" viewBox="0 0 200 224" overflow="visible">
+          <g fill="currentColor" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+            <rect x="18" y="80" width="35" height="38" rx="7" /><rect x="61" y="80" width="35" height="38" rx="7" /><rect x="104" y="80" width="35" height="38" rx="7" /><rect x="147" y="80" width="35" height="38" rx="7" />
+            <rect x="18" y="128" width="35" height="38" rx="7" /><rect x="61" y="128" width="35" height="38" rx="7" /><rect x="104" y="128" width="35" height="38" rx="7" /><rect x="147" y="128" width="35" height="38" rx="7" />
+            <rect x="18" y="176" width="35" height="38" rx="7" /><rect x="61" y="176" width="35" height="38" rx="7" /><rect x="104" y="176" width="35" height="38" rx="7" /><rect x="147" y="176" width="35" height="38" rx="7" />
+          </g>
+          <path fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M27 100l6 6l11 -13M70 100l6 6l11 -13M113 100l6 6l11 -13M156 100l6 6l11 -13M27 148l6 6l11 -13M70 148l6 6l11 -13M113 148l6 6l11 -13M156 148l6 6l11 -13M27 196l6 6l11 -13M70 196l6 6l11 -13M113 196l6 6l11 -13M156 196l6 6l11 -13" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- "وضغطت": four open slots where the years will land -->
+    <div id="s08-o1" class="s08-slot"></div><div id="s08-o2" class="s08-slot"></div><div id="s08-o3" class="s08-slot"></div><div id="s08-o4" class="s08-slot"></div>
+
+    <!-- "مهندس AI": the ID badge (photo of the speaker: curly hair, round glasses, moustache) -->
+    <div id="s08-badge" class="stk c-paper">
+      <svg class="art" viewBox="0 0 360 180">
+        <!-- header band with the lanyard slot, strap and clip -->
+        <path d="M0 34V20a20 20 0 0 1 20 -20h312a20 20 0 0 1 20 20v14z" fill="#9ed8cb" />
+        <path class="ln" d="M0 34h352" />
+        <rect x="146" y="9" width="60" height="16" rx="8" fill="#2b2c32" stroke="#1d1a17" stroke-width="4" />
+        <path d="M160 -22h32v36h-32z" fill="#d3c8f4" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <rect x="154" y="8" width="44" height="14" rx="5" fill="#c9cdd6" stroke="#1d1a17" stroke-width="4" />
+        <!-- the photo -->
+        <clipPath id="s08-clip"><rect x="226" y="46" width="116" height="122" rx="12" /></clipPath>
+        <rect x="226" y="46" width="116" height="122" rx="12" fill="#c3e0f2" />
+        <g clip-path="url(#s08-clip)">
+          <g transform="translate(284 106) scale(0.86)">
+            <path class="fl" fill="#fbf7ec" d="M-60 84c0 -36 24 -52 60 -52s60 16 60 52z" />
+            <path class="fl" fill="#d6a074" d="M-13 20h26v16l-13 12l-13 -12z" />
+            <path class="ln" d="M-24 36l24 14l24 -14" stroke-width="3.5" />
+            <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+            <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+            <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.4)" stroke="#1d1a17" stroke-width="4" />
+            <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.4)" stroke="#1d1a17" stroke-width="4" />
+            <path class="ln" d="M-2 -5h4" stroke-width="3.5" />
+            <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+            <path d="M-17 15c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+          </g>
+        </g>
+        <rect class="ln" x="226" y="46" width="116" height="122" rx="12" />
+        <!-- "AI": the film's chip as the badge's emblem (the letters are part of the drawing) -->
+        <g transform="translate(112 108)">
+          <g id="s08-chipm">
+            <rect x="-42" y="-40" width="96" height="96" rx="14" fill="rgba(29,26,23,.22)" />
+            <g stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" fill="#c9cdd6"><rect x="-62" y="-30" width="16" height="14" rx="3" /><rect x="46" y="-30" width="16" height="14" rx="3" /><rect x="-30" y="-62" width="14" height="16" rx="3" /><rect x="-30" y="46" width="14" height="16" rx="3" /><rect x="-62" y="-7" width="16" height="14" rx="3" /><rect x="46" y="-7" width="16" height="14" rx="3" /><rect x="-7" y="-62" width="14" height="16" rx="3" /><rect x="-7" y="46" width="14" height="16" rx="3" /><rect x="-62" y="16" width="16" height="14" rx="3" /><rect x="46" y="16" width="16" height="14" rx="3" /><rect x="16" y="-62" width="14" height="16" rx="3" /><rect x="16" y="46" width="14" height="16" rx="3" /></g>
+            <rect x="-48" y="-48" width="96" height="96" rx="14" fill="#23252c" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+            <rect x="-33" y="-33" width="66" height="66" rx="10" fill="#e5402a" stroke="#f6f0df" stroke-width="4" />
+            <text data-layout-ignore x="0" y="14" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="38" fill="#fff">AI</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- "خبرة 4 سنين": four calendar years, the first on the right; no words or numerals -->
+    <div id="s08-c1" class="stk c-paper s08-cal">
+      <svg class="art" viewBox="0 0 200 224"><use href="#s08-cal" /><use class="s08-done" href="#s08-done" /></svg>
+    </div>
+    <div id="s08-c2" class="stk c-paper s08-cal">
+      <svg class="art" viewBox="0 0 200 224"><use href="#s08-cal" /><use class="s08-done" href="#s08-done" /></svg>
+    </div>
+    <div id="s08-c3" class="stk c-paper s08-cal">
+      <svg class="art" viewBox="0 0 200 224"><use href="#s08-cal" /><use class="s08-done" href="#s08-done" /></svg>
+    </div>
+    <div id="s08-c4" class="stk c-paper s08-cal">
+      <svg class="art" viewBox="0 0 200 224"><use href="#s08-cal" /><use class="s08-done" href="#s08-done" /></svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: أنا 0.04 · مهندس 0.21 · AI 0.59 · وضغطت 1.25 · خبرة 1.67 · 4 1.98 · سنين 2.24 · من 2.76 · حياتي 2.94
+      // "مهندس": the badge with his photo; "AI": the chip pops onto it
+      K.pop(tl, "#s08-badge", 0.17, { rot: 2 });
+      tl.fromTo("#s08-chipm", { scale: 0, rotation: -30, opacity: 0, svgOrigin: "0 0" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 0.55);
+      // "وضغطت": four slots open, right to left
+      ["#s08-o1", "#s08-o2", "#s08-o3", "#s08-o4"].forEach(function (o, i) {
+        K.pop(tl, o, 1.21 + i * 0.05, { from: 0, dur: 0.24, ease: "back.out(1.6)" });
+      });
+      // "خبرة 4 سنين": a year lands in each slot, the fourth on "سنين"
+      [["#s08-c1", "#s08-o1", 2], ["#s08-c2", "#s08-o2", -1.5], ["#s08-c3", "#s08-o3", 1.5], ["#s08-c4", "#s08-o4", -2]].forEach(function (c, i) {
+        const t = 1.63 + i * 0.19;
+        K.pop(tl, c[0], t, { rot: c[2], from: i % 2 ? -14 : 14, dur: 0.36 });
+        tl.to(c[1], { opacity: 0, duration: 0.06 }, t + 0.12);
+        // "من حياتي": lived, one after the other: the months fill in and tick off
+        const d = 2.72 + i * 0.09;
+        tl.fromTo(c[0] + " .s08-done", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, d);
+        tl.fromTo(c[0], { y: 0 }, { keyframes: [{ y: -10, duration: 0.08, ease: "power2.out" }, { y: 0, duration: 0.12, ease: "power2.in" }], immediateRender: false }, d);
+      });
+      // leave: the badge first, the years last (s09 opens on them)
+      const LEN = 3.87;
+      // (inside the last 0.24 s, and done 0.07 s before the cut: the plate has left by then)
+      K.out(tl, "#s08-badge", LEN - 0.24, { y: -40, dur: 0.12 });
+      K.out(tl, ".s08-cal", LEN - 0.2, { y: 24, dur: 0.13 });
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

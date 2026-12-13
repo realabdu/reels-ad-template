@@ -1,0 +1,73 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the room is the whole board from the first frame: 10 x 5 seats, all of them still empty. The limit closes around it as a red chalk
+       line and locks; the hero number is stamped over the middle of the sheet (no placeholder waits for it) */
+    #s15-grid { left: 116px; top: 1004px; width: 884px; height: 436px; --c: var(--paper); opacity: 0; }
+    #s15-frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s15-lock { position: absolute; left: 60px; top: 1171px; width: 84px; height: 102px; opacity: 0; }
+    #s15-numw { position: absolute; left: 362px; top: 1117px; width: 392px; height: 210px; opacity: 0; }
+    #s15-red, #s15-ink, #s15-sh { position: absolute; left: 0; top: 0; width: 392px; height: 210px; text-align: center; font-size: 246px; line-height: 210px; white-space: nowrap; paint-order: stroke fill; }
+    #s15-red { color: var(--red); -webkit-text-stroke: 14px var(--chalk); }
+    #s15-ink { color: var(--ink); -webkit-text-stroke: 27px var(--ink); } /* the die-cut number's ink edge: it lands on paper, so chalk alone would not part it from the sheet */
+    #s15-sh { left: 10px; top: 12px; color: #000; -webkit-text-stroke: 27px #000; opacity: 0.5; } /* the hard drop shadow, as its own layer under the outline */
+    #s15-frame path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s15-grid" class="stk">
+      <svg class="art" viewBox="0 0 876 428">
+        <defs>
+          <g id="s15-se"><rect x="-23" y="-45" width="46" height="51" rx="12" fill="#e9e3d2" stroke="#1d1a17" stroke-width="5" /><rect x="-31" y="0" width="62" height="28" rx="11" fill="#e9e3d2" stroke="#1d1a17" stroke-width="5" /></g>
+        </defs>
+        <use href="#s15-se" x="816" y="58" /><use href="#s15-se" x="732" y="58" /><use href="#s15-se" x="648" y="58" /><use href="#s15-se" x="564" y="58" /><use href="#s15-se" x="480" y="58" /><use href="#s15-se" x="396" y="58" /><use href="#s15-se" x="312" y="58" /><use href="#s15-se" x="228" y="58" /><use href="#s15-se" x="144" y="58" /><use href="#s15-se" x="60" y="58" />
+        <use href="#s15-se" x="816" y="140" /><use href="#s15-se" x="732" y="140" /><use href="#s15-se" x="648" y="140" /><use href="#s15-se" x="564" y="140" /><use href="#s15-se" x="480" y="140" /><use href="#s15-se" x="396" y="140" /><use href="#s15-se" x="312" y="140" /><use href="#s15-se" x="228" y="140" /><use href="#s15-se" x="144" y="140" /><use href="#s15-se" x="60" y="140" />
+        <use href="#s15-se" x="816" y="222" /><use href="#s15-se" x="732" y="222" /><use href="#s15-se" x="648" y="222" /><use href="#s15-se" x="564" y="222" /><use href="#s15-se" x="480" y="222" /><use href="#s15-se" x="396" y="222" /><use href="#s15-se" x="312" y="222" /><use href="#s15-se" x="228" y="222" /><use href="#s15-se" x="144" y="222" /><use href="#s15-se" x="60" y="222" />
+        <use href="#s15-se" x="816" y="304" /><use href="#s15-se" x="732" y="304" /><use href="#s15-se" x="648" y="304" /><use href="#s15-se" x="564" y="304" /><use href="#s15-se" x="480" y="304" /><use href="#s15-se" x="396" y="304" /><use href="#s15-se" x="312" y="304" /><use href="#s15-se" x="228" y="304" /><use href="#s15-se" x="144" y="304" /><use href="#s15-se" x="60" y="304" />
+        <use href="#s15-se" x="816" y="386" /><use href="#s15-se" x="732" y="386" /><use href="#s15-se" x="648" y="386" /><use href="#s15-se" x="564" y="386" /><use href="#s15-se" x="480" y="386" /><use href="#s15-se" x="396" y="386" /><use href="#s15-se" x="312" y="386" /><use href="#s15-se" x="228" y="386" /><use href="#s15-se" x="144" y="386" /><use href="#s15-se" x="60" y="386" />
+      </svg>
+    </div>
+    <!-- "ما أقدر آخذ أكثر": two red chalk strokes leave the right side, go round the room and meet on the left -->
+    <svg id="s15-frame" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="s15-fr" d="M1014 1222V1020A30 30 0 0 0 984 990H132A30 30 0 0 0 102 1020V1222" fill="none" stroke="#e5402a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path class="s15-fr" d="M1014 1222V1424A30 30 0 0 1 984 1454H132A30 30 0 0 1 102 1424V1222" fill="none" stroke="#e5402a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <!-- ... where a padlock snaps shut -->
+    <svg id="s15-lock" viewBox="0 0 96 116" data-layout-ignore>
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <rect x="14" y="50" width="68" height="56" rx="13" fill="#000" stroke="#000" stroke-width="10" opacity=".5" transform="translate(5 6)" />
+        <path d="M29 54V36a19 19 0 0 1 38 0V54" fill="none" stroke="#f6f0df" stroke-width="24" />
+        <rect x="14" y="50" width="68" height="56" rx="13" fill="#f6f0df" stroke="#f6f0df" stroke-width="14" />
+        <path d="M29 54V36a19 19 0 0 1 38 0V54" fill="none" stroke="#1d1a17" stroke-width="16" />
+        <path d="M29 54V36a19 19 0 0 1 38 0V54" fill="none" stroke="#c9ced6" stroke-width="7" />
+        <rect x="14" y="50" width="68" height="56" rx="13" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M25 63h16" fill="none" stroke="#f58a78" stroke-width="5" />
+        <circle cx="48" cy="74" r="8" fill="#1d1a17" /><path d="M48 76v14" fill="none" stroke="#1d1a17" stroke-width="7" />
+      </g>
+    </svg>
+    <!-- "50": shadow, ink edge, then the red number with its chalk outline -->
+    <div id="s15-numw" data-layout-ignore><div id="s15-sh" class="num" aria-hidden="true" data-layout-ignore>50</div><div id="s15-ink" class="num" aria-hidden="true" data-layout-ignore>50</div><div id="s15-red" class="num">50</div></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: يا 0.07 · جماعة 0.13 · ترى 0.39 · ما 0.59 · أقدر 0.70 · آخذ 1.00 · أكثر 1.24 · من 1.39 · 50 1.56
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t); };
+      // the room of empty seats fills the board at once
+      K.pop(tl, "#s15-grid", 0, { rot: 0.4, from: 3, dur: 0.3 });
+      // "ما أقدر آخذ أكثر": the red line closes around the room and locks as it meets (0.16 s fall: the padlock hits on "أكثر")
+      show(".s15-fr", 0.55);
+      K.draw(tl, ".s15-fr", 0.55, 0.68, "power1.inOut");
+      K.stamp(tl, "#s15-lock", 1.08, { rot: -4, fromScale: 2.4, shake: "#s15-lock", amp: 5 });
+      // "50": the limit is stamped over the sheet, red, and the whole room takes the hit
+      K.stamp(tl, "#s15-numw", 1.4, { rot: -3, fromScale: 2.4, shake: "#s15-grid, #s15-frame, #s15-lock", amp: 10 });
+      // no exit: the "50" lands only 0.56 s before the cut, so the whole seat unit (sheet, red line, padlock, "50") holds still to the
+      // last frame, and s16 opens with the same unit in the same boxes (sheet rotation 0.4, padlock -4, "50" -3) and takes it off the board as one.
+      window.__timelines["s15"] = K.retime("s15", tl);
+    })();
+  </script>
+</template>

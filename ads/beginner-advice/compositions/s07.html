@@ -1,0 +1,83 @@
+<!-- s07 (SPLIT, 2.627 s): "حاول تنجز في هالبرنامج مهامك". His task list on a clipboard; each task flies into the app, comes back
+     as an answer in the chat, and its box ticks; the last tick and the clipboard's name land on "مهامك".
+     Board: x 96-1004, y 996-1336. Reads right to left: the app, then the clipboard. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s07-app { left: 540px; top: 1004px; width: 464px; height: 312px; overflow: hidden; opacity: 0; }
+    .s07-ans { opacity: 0; }
+    #s07-clip { left: 96px; top: 1010px; width: 330px; height: 326px; opacity: 0; }
+    #s07-t-name { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-size: 70px; line-height: 80px; opacity: 0; }
+    .s07-tick { opacity: 0; }
+    .s07-slip { position: absolute; left: 300px; width: 150px; height: 56px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><path id="s07-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></defs></svg>
+
+    <div id="s07-app" class="stk c-paper">
+      <svg class="art" viewBox="0 0 456 304">
+        <rect x="0" y="0" width="456" height="58" fill="#e8e0cd" /><path d="M0 58H456" fill="none" stroke="#1d1a17" stroke-width="5" />
+        <rect x="14" y="8" width="42" height="42" rx="11" fill="#74aa9c" stroke="#1d1a17" stroke-width="4" /><g transform="translate(21 15) scale(1.17)"><use href="#s07-m-cg" fill="#fff" /></g>
+        <rect x="70" y="18" width="150" height="22" rx="11" fill="#1d1a17" opacity=".55" />
+        <circle cx="388" cy="29" r="9" fill="#e5402a" stroke="#1d1a17" stroke-width="3" /><circle cx="414" cy="29" r="9" fill="#f6b93b" stroke="#1d1a17" stroke-width="3" /><circle cx="440" cy="29" r="9" fill="#2fae66" stroke="#1d1a17" stroke-width="3" />
+        <rect x="0" y="60" width="104" height="244" fill="#efe8d6" /><path d="M104 60V304" fill="none" stroke="#1d1a17" stroke-width="4" />
+        <path d="M18 92h66M18 122h50M18 152h60M18 182h44" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" opacity=".4" />
+        <!-- the three answers: a done task each -->
+        <g id="s07-a1" class="s07-ans"><rect class="fl" x="124" y="72" width="250" height="44" rx="18" fill="#bfe5c6" stroke-width="4" /><path d="M176 94h172" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".6" /><path d="M140 94l8 8l13 -15" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g id="s07-a2" class="s07-ans"><rect class="fl" x="124" y="124" width="220" height="44" rx="18" fill="#bfe5c6" stroke-width="4" /><path d="M176 146h142" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".6" /><path d="M140 146l8 8l13 -15" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g id="s07-a3" class="s07-ans"><rect class="fl" x="124" y="176" width="270" height="44" rx="18" fill="#bfe5c6" stroke-width="4" /><path d="M176 198h192" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".6" /><path d="M140 198l8 8l13 -15" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <rect class="fl" x="124" y="236" width="310" height="50" rx="25" fill="#fff" stroke-width="4" />
+        <path d="M150 261h18M159 252v18" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" /><g id="s07-send"><circle cx="406" cy="261" r="16" fill="#1d1a17" /><path d="M406 268v-14M399 259l7 -7l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+      </svg>
+    </div>
+
+    <!-- the clipboard: three tasks, their boxes -->
+    <div id="s07-clip" class="stk c-butter">
+      <svg class="art" viewBox="0 0 322 318">
+        <rect x="104" y="-22" width="114" height="46" rx="12" fill="rgba(0,0,0,.3)" transform="translate(5 6)" /><rect class="fl" x="104" y="-22" width="114" height="46" rx="12" fill="#c9cdd6" /><circle cx="161" cy="-2" r="8" fill="#1d1a17" />
+        <path d="M24 118H298" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" opacity=".35" />
+        <g fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round"><rect x="240" y="134" width="44" height="44" rx="10" /><rect x="240" y="192" width="44" height="44" rx="10" /><rect x="240" y="250" width="44" height="44" rx="10" /></g>
+        <path d="M222 156H70M222 214H96M222 272H60" fill="none" stroke="#1d1a17" stroke-width="8" stroke-linecap="round" opacity=".6" />
+        <g fill="none" stroke="#2fae66" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path id="s07-k1" class="s07-tick" d="M248 154l11 12l22 -26" /><path id="s07-k2" class="s07-tick" d="M248 212l11 12l22 -26" /><path id="s07-k3" class="s07-tick" d="M248 270l11 12l22 -26" />
+        </g>
+      </svg>
+      <div id="s07-t-name">مهامك</div>
+    </div>
+
+    <!-- a task on its way to the app -->
+    <div id="s07-s1" class="stk c-paper s07-slip" style="top: 1140px" data-layout-ignore><svg class="art" viewBox="0 0 142 48"><path class="ln" d="M22 24h98" stroke-width="7" opacity=".7" /></svg></div>
+    <div id="s07-s2" class="stk c-paper s07-slip" style="top: 1198px" data-layout-ignore><svg class="art" viewBox="0 0 142 48"><path class="ln" d="M22 24h98" stroke-width="7" opacity=".7" /></svg></div>
+    <div id="s07-s3" class="stk c-paper s07-slip" style="top: 1256px" data-layout-ignore><svg class="art" viewBox="0 0 142 48"><path class="ln" d="M22 24h98" stroke-width="7" opacity=".7" /></svg></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: حاول 0.07 · تنجز 0.62 · في 0.97 · هالبرنامج 1.08 · مهامك 2.08
+      const LEN = 2.627;
+      // the app and the clipboard are there from the first frame
+      K.pop(tl, "#s07-app", 0.02, { from: 4, dur: 0.3 });
+      K.pop(tl, "#s07-clip", 0.1, { from: -6, rot: -2, dur: 0.32 });
+      // each task leaves the clipboard, lands in the app's message box, comes back as a done answer, and its box ticks.
+      // The first leaves on "تنجز", the last tick lands on "مهامك".
+      const go = [0.6, 1.06, 1.52];
+      go.forEach(function (t, n) {
+        const i = n + 1, dy = [112, 54, -4][n];
+        tl.fromTo("#s07-s" + i, { x: 0, y: 0, scale: 0.7, rotation: -6, opacity: 0 }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.08 }, { x: 400, y: dy, rotation: 4, duration: 0.24, ease: "power2.in" }, { scale: 0.3, opacity: 0, duration: 0.06 }] }, t);
+        tl.fromTo("#s07-send", { scale: 1, svgOrigin: "406 261" }, { keyframes: [{ scale: 1.5, duration: 0.07 }, { scale: 1, duration: 0.12 }], svgOrigin: "406 261" }, t + 0.32);
+        tl.fromTo("#s07-a" + i, { scale: 0.5, opacity: 0, svgOrigin: "124 " + (94 + n * 52) }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2)", svgOrigin: "124 " + (94 + n * 52) }, t + 0.36);
+        K.show(tl, "#s07-k" + i, t + 0.42); K.draw(tl, "#s07-k" + i, t + 0.42, 0.14);
+      });
+      // "مهامك": the clipboard takes its name
+      K.stamp(tl, "#s07-t-name", 1.94, { rot: 0, fromScale: 2.2, shake: "#s07-clip", amp: 6 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s07-app", LEN - 0.22, { y: 50 }).out(tl, "#s07-clip", LEN - 0.22, { y: 50, rot: -2 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

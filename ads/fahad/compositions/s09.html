@@ -1,0 +1,116 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* in the band above the caption plate (x 30-1050, y 66-268), no words: the happy AI chip with its sparkles,
+       a thought bubble with three dots, then the chip goes dizzy (spiral eyes, a crack, stars circling) under a red X */
+    #s09-chip { position: absolute; left: 566px; top: 76px; width: 192px; height: 192px; opacity: 0; }
+    #s09-f2, #s09-crack { opacity: 0; }
+    .s09-sp { position: absolute; opacity: 0; }
+    #s09-sp1 { left: 772px; top: 76px; width: 60px; height: 60px; }
+    #s09-sp2 { left: 800px; top: 150px; width: 40px; height: 40px; }
+    #s09-sp3 { left: 516px; top: 66px; width: 44px; height: 44px; }
+    /* the thought bubble: two small puffs from the chip, then the cloud */
+    .s09-puff { position: absolute; opacity: 0; }
+    #s09-p1 { left: 530px; top: 196px; width: 30px; height: 30px; }
+    #s09-p2 { left: 486px; top: 170px; width: 44px; height: 44px; }
+    #s09-cloud { position: absolute; left: 214px; top: 66px; width: 272px; height: 172px; opacity: 0; }
+    /* the dizzy stars and the X */
+    .s09-star { position: absolute; left: 630px; top: 54px; width: 64px; height: 64px; opacity: 0; }
+    #s09-x { position: absolute; left: 700px; top: 160px; width: 104px; height: 104px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the thought bubble -->
+    <svg id="s09-p1" class="s09-puff" viewBox="-15 -15 30 30" data-layout-ignore><circle cx="2" cy="3" r="11" fill="rgba(0,0,0,.45)" /><circle r="11" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /></svg>
+    <svg id="s09-p2" class="s09-puff" viewBox="-22 -22 44 44" data-layout-ignore><circle cx="3" cy="4" r="17" fill="rgba(0,0,0,.45)" /><circle r="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /></svg>
+    <svg id="s09-cloud" viewBox="0 0 272 172">
+      <path transform="translate(7 9)" fill="rgba(0,0,0,.45)" d="M58 150a44 44 0 0 1 -14 -86a52 52 0 0 1 92 -28a46 46 0 0 1 78 20a42 42 0 0 1 4 82a40 40 0 0 1 -62 14a46 46 0 0 1 -62 4a40 40 0 0 1 -36 -6z" />
+      <path fill="#fbf7ec" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M58 150a44 44 0 0 1 -14 -86a52 52 0 0 1 92 -28a46 46 0 0 1 78 20a42 42 0 0 1 4 82a40 40 0 0 1 -62 14a46 46 0 0 1 -62 4a40 40 0 0 1 -36 -6z" />
+      <path fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" d="M58 150a44 44 0 0 1 -14 -86a52 52 0 0 1 92 -28a46 46 0 0 1 78 20a42 42 0 0 1 4 82a40 40 0 0 1 -62 14a46 46 0 0 1 -62 4a40 40 0 0 1 -36 -6z" />
+      <circle id="s09-d1" cx="186" cy="92" r="17" fill="#1d1a17" /><circle id="s09-d2" cx="134" cy="92" r="17" fill="#1d1a17" /><circle id="s09-d3" cx="82" cy="92" r="17" fill="#1d1a17" />
+    </svg>
+    <!-- the AI chip with a face (the chip of s01), die-cut; its face goes dizzy -->
+    <svg id="s09-chip" class="art" viewBox="-112 -112 224 224">
+      <g opacity=".5" transform="translate(8 10)" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="19" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+        <rect x="-82" y="-82" width="164" height="164" rx="30" stroke-width="18" />
+      </g>
+      <g fill="#f6f0df" stroke="#f6f0df" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="19" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+        <rect x="-82" y="-82" width="164" height="164" rx="30" stroke-width="18" />
+      </g>
+      <path class="ln" style="stroke-width: 7" d="M-42 -82v-20M0 -82v-20M42 -82v-20M-42 82v20M0 82v20M42 82v20M-82 -42h-20M-82 0h-20M-82 42h-20M82 -42h20M82 0h20M82 42h20" />
+      <rect class="fl" x="-82" y="-82" width="164" height="164" rx="30" fill="#d3c8f4" style="stroke-width: 6" />
+      <text data-layout-allow-safe-zone x="0" y="-22" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="46" fill="#1d1a17">AI</text>
+      <g id="s09-f1">
+        <circle cx="-31" cy="16" r="13" fill="#1d1a17" /><circle cx="31" cy="16" r="13" fill="#1d1a17" />
+        <path class="ln" style="stroke-width: 6" d="M-27 44q27 21 54 0" />
+      </g>
+      <g id="s09-f2">
+        <path class="ln" style="stroke-width: 5" d="M-31 16a3 3 0 0 1 6 0a6 6 0 0 1 -12 0a9 9 0 0 1 18 0a12 12 0 0 1 -24 0a15 15 0 0 1 28 -7" />
+        <path class="ln" style="stroke-width: 5" d="M31 16a3 3 0 0 1 6 0a6 6 0 0 1 -12 0a9 9 0 0 1 18 0a12 12 0 0 1 -24 0a15 15 0 0 1 28 -7" />
+        <path class="ln" style="stroke-width: 6" d="M-30 56q8 -13 16 -2t15 0t15 -3t14 4" />
+      </g>
+      <path id="s09-crack" class="ln" style="stroke-width: 5" d="M40 -82l-13 20l15 8l-11 18" />
+    </svg>
+    <svg id="s09-sp1" class="s09-sp" viewBox="-22 -22 44 44" data-layout-ignore><path d="M0 -20Q3 -3 20 0Q3 3 0 20Q-3 3 -20 0Q-3 -3 0 -20Z" fill="#f6f0df" /></svg>
+    <svg id="s09-sp2" class="s09-sp" viewBox="-22 -22 44 44" data-layout-ignore><path d="M0 -20Q3 -3 20 0Q3 3 0 20Q-3 3 -20 0Q-3 -3 0 -20Z" fill="#f6f0df" /></svg>
+    <svg id="s09-sp3" class="s09-sp" viewBox="-22 -22 44 44" data-layout-ignore><path d="M0 -20Q3 -3 20 0Q3 3 0 20Q-3 3 -20 0Q-3 -3 0 -20Z" fill="#f6f0df" /></svg>
+    <!-- "غباء": stars circle its head, the red X stamps on it -->
+    <svg id="s09-s1" class="s09-star" viewBox="-22 -22 44 44" data-layout-ignore><path d="M0 -19L5.6 -6.2L19 -5.5L8.6 3.2L12 17L0 9.6L-12 17L-8.6 3.2L-19 -5.5L-5.6 -6.2Z" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></svg>
+    <svg id="s09-s2" class="s09-star" viewBox="-22 -22 44 44" data-layout-ignore><path d="M0 -19L5.6 -6.2L19 -5.5L8.6 3.2L12 17L0 9.6L-12 17L-8.6 3.2L-19 -5.5L-5.6 -6.2Z" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></svg>
+    <svg id="s09-s3" class="s09-star" viewBox="-22 -22 44 44" data-layout-ignore><path d="M0 -19L5.6 -6.2L19 -5.5L8.6 3.2L12 17L0 9.6L-12 17L-8.6 3.2L-19 -5.5L-5.6 -6.2Z" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></svg>
+    <svg id="s09-x" viewBox="-52 -52 104 104" data-layout-ignore>
+      <circle cx="4" cy="5" r="44" fill="rgba(0,0,0,.45)" />
+      <circle r="44" fill="#fbf7ec" stroke="#e5402a" stroke-width="7" />
+      <path d="M-18 -18L18 18M18 -18L-18 18" fill="none" stroke="#e5402a" stroke-width="13" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: وتحس 0.08 · وتقول 0.81 · إنها 1.16 · عبارة 1.42 · عن 1.82 · غباء 1.94 · اصطناعي 2.21
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.02 }, t); };
+      const bounce = function (ids, t) {
+        ids.forEach(function (d, i) { tl.fromTo(d, { y: 0 }, { keyframes: [{ y: -20 }, { y: 0 }], duration: 0.22, ease: "sine.inOut" }, t + i * 0.06); });
+      };
+      // the happy chip is there from the first word, proud of itself
+      K.pop(tl, "#s09-chip", 0.02, { from: 8, dur: 0.26 });
+      K.pop(tl, "#s09-sp1", 0.2, { from: -40, dur: 0.26 }).pop(tl, "#s09-sp2", 0.32, { from: 40, dur: 0.26 }).pop(tl, "#s09-sp3", 0.44, { from: -40, dur: 0.26 });
+      // "وتقول": the thought bubble, puff by puff; its three dots tick on "إنها", "عبارة", "عن"
+      K.pop(tl, "#s09-p1", 0.66, { from: 0, dur: 0.16 }).pop(tl, "#s09-p2", 0.72, { from: 0, dur: 0.18 });
+      K.pop(tl, "#s09-cloud", 0.77, { from: 6, rot: -2, dur: 0.3, ease: "back.out(2.2)" });
+      bounce(["#s09-d1", "#s09-d2", "#s09-d3"], 1.12);
+      bounce(["#s09-d1", "#s09-d2", "#s09-d3"], 1.4);
+      bounce(["#s09-d1", "#s09-d2", "#s09-d3"], 1.66);
+      // "غباء": the red X stamps on the chip and it goes dizzy; the sparkles are gone
+      K.stamp(tl, "#s09-x", 1.78, { rot: 6, fromScale: 2.6, shake: "#s09-chip", amp: 8 });
+      tl.to(".s09-sp", { opacity: 0, scale: 0.3, duration: 0.1 }, 1.9);
+      tl.to("#s09-f1", { opacity: 0, duration: 0.02 }, 1.93);
+      show("#s09-f2", 1.93);
+      tl.to("#s09-chip", { keyframes: [{ rotation: -11, duration: 0.07 }, { rotation: 12, duration: 0.09 }, { rotation: -6, duration: 0.08 }, { rotation: 9, duration: 0.08 }], ease: "sine.inOut" }, 1.94);
+      // ... stars circle over its head (one and a quarter turns, then they stop)
+      const stars = ["#s09-s1", "#s09-s2", "#s09-s3"], orbit = { a: 0 };
+      const place = function () {
+        stars.forEach(function (st, i) {
+          const a = orbit.a + (i * Math.PI * 2) / 3;
+          gsap.set(st, { x: Math.cos(a) * 96, y: Math.sin(a) * 16, scale: 0.86 + 0.16 * Math.sin(a) });
+        });
+      };
+      place();
+      stars.forEach(function (st, i) { show(st, 1.96 + i * 0.05); });
+      tl.fromTo(orbit, { a: 0 }, { a: Math.PI * 2.5, duration: 0.66, ease: "power1.out", onUpdate: place }, 1.96);
+      // "اصطناعي": it cracks
+      show("#s09-crack", 2.19); K.draw(tl, "#s09-crack", 2.19, 0.14);
+      // leave
+      const LEN = 2.867;
+      K.out(tl, "#s09-chip", LEN - 0.22, { y: -40, dur: 0.15, rot: 9 }).out(tl, "#s09-x", LEN - 0.22, { y: -40, dur: 0.15, rot: 6 }).out(tl, "#s09-cloud", LEN - 0.22, { y: -40, dur: 0.15, rot: -2 });
+      tl.to(".s09-puff, .s09-star", { opacity: 0, duration: 0.1 }, LEN - 0.22);
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

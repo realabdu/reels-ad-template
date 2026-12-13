@@ -1,0 +1,98 @@
+<!-- s09 (ANIM, real B-roll): "يرد على الناس، يرد على إيميلاتي، يجدول مواعيدي، ويشتغل 24 ساعة". Two real clips of Dots in one paper
+     window: the dot's drafted email with "Review draft" and the user's "Looks good. Please send." (the video on the @OpenAI post), then,
+     on "يجدول", the dot moving a calendar event on its own computer (OpenAI's school-logistics film). Under the window a row of four
+     small stickers, right to left, each on its word: people, emails, appointments, 24 hours. Stage: x 60-1020, y 286-1034. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s09-win { left: 60px; top: 286px; width: 960px; height: 544px; opacity: 0; }
+    #s09-v1, #s09-v2 { width: 952px; }
+    #s09-v2 { opacity: 0; }
+    .s09-i { top: 864px; width: 200px; height: 166px; opacity: 0; }
+    #s09-i1 { left: 788px; } #s09-i2 { left: 556px; } #s09-i3 { left: 324px; } #s09-i4 { left: 92px; }
+    #s09-n { position: absolute; left: 100px; top: 40px; width: 96px; text-align: center; font: 900 70px/86px "Rubik", sans-serif; color: #e5402a; letter-spacing: -2px; direction: ltr; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s09-win" class="scr bare">
+      <div class="scr-view">
+        <video id="s09-v1" class="clip scr-media" style="width: 952px" src="broll/dots-reply.mp4" data-w="1920" data-vw="952" data-start="0" data-duration="1.77" data-media-start="1" data-track-index="40" data-has-audio="false" data-volume="0" muted playsinline data-layout-allow-overflow></video>
+        <video id="s09-v2" class="clip scr-media" style="width: 952px" src="broll/dots-calendar.mp4" data-w="1920" data-vw="952" data-start="1.77" data-duration="2.399" data-media-start="1.25" data-track-index="41" data-has-audio="false" data-volume="0" muted playsinline data-layout-allow-overflow></video>
+      </div>
+    </div>
+
+    <!-- replies to people: two chat bubbles -->
+    <div id="s09-i1" class="stk c-sky s09-i">
+      <svg class="art" viewBox="0 0 200 166">
+        <path class="sh" d="M30 24h94a16 16 0 0 1 16 16v34a16 16 0 0 1 -16 16h-54l-24 22v-22h-16a16 16 0 0 1 -16 -16v-34a16 16 0 0 1 16 -16z" transform="translate(6 7)" />
+        <path class="fl" d="M30 24h94a16 16 0 0 1 16 16v34a16 16 0 0 1 -16 16h-54l-24 22v-22h-16a16 16 0 0 1 -16 -16v-34a16 16 0 0 1 16 -16z" fill="#fbf7ec" />
+        <circle cx="50" cy="57" r="7" fill="#1d1a17" /><circle cx="77" cy="57" r="7" fill="#1d1a17" /><circle cx="104" cy="57" r="7" fill="#1d1a17" />
+        <path class="fl" d="M104 84h70a14 14 0 0 1 14 14v26a14 14 0 0 1 -14 14h-8v18l-20 -18h-42a14 14 0 0 1 -14 -14v-26a14 14 0 0 1 14 -14z" fill="#9ed8cb" />
+        <path class="ln" d="M108 104h62M108 122h40" />
+      </svg>
+    </div>
+    <!-- replies to my emails: an envelope with a reply arrow -->
+    <div id="s09-i2" class="stk c-peach s09-i">
+      <svg class="art" viewBox="0 0 200 166">
+        <rect class="sh" x="34" y="40" width="140" height="96" rx="12" />
+        <rect class="fl" x="26" y="32" width="140" height="96" rx="12" fill="#fbf7ec" />
+        <path class="ln" d="M30 40l66 50l66 -50" />
+        <path class="ln" stroke-width="4" opacity=".4" d="M30 122l44 -40M162 122l-44 -40" />
+        <circle cx="158" cy="118" r="28" fill="#1d1a17" />
+        <path d="M172 126c0 -14 -8 -20 -24 -20M158 94l-12 12l12 12" fill="none" stroke="#f6f0df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <!-- books my appointments: a calendar with one day ticked -->
+    <div id="s09-i3" class="stk c-mint s09-i">
+      <svg class="art" viewBox="0 0 200 166">
+        <rect class="sh" x="44" y="34" width="128" height="116" rx="12" />
+        <rect class="fl" x="36" y="26" width="128" height="116" rx="12" fill="#fbf7ec" />
+        <path d="M36 62V38a12 12 0 0 1 12 -12h104a12 12 0 0 1 12 12V62z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <rect x="62" y="12" width="14" height="30" rx="7" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" /><rect x="124" y="12" width="14" height="30" rx="7" fill="#f6f0df" stroke="#1d1a17" stroke-width="5" />
+        <g fill="#d8d2c2"><rect x="50" y="74" width="22" height="20" rx="5" /><rect x="80" y="74" width="22" height="20" rx="5" /><rect x="110" y="74" width="22" height="20" rx="5" /><rect x="50" y="104" width="22" height="20" rx="5" /><rect x="110" y="104" width="22" height="20" rx="5" /></g>
+        <rect x="76" y="98" width="32" height="32" rx="8" fill="#2fae66" stroke="#1d1a17" stroke-width="4" />
+        <path d="M84 114l6 7l11 -13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <!-- works 24 hours: a clock and the number -->
+    <div id="s09-i4" class="stk c-butter s09-i">
+      <svg class="art" viewBox="0 0 200 166">
+        <circle class="sh" cx="62" cy="90" r="42" />
+        <circle class="fl" cx="56" cy="83" r="42" fill="#fbf7ec" />
+        <path class="ln" stroke-width="4" d="M56 47v8M56 111v8M20 83h8M84 83h8" />
+        <path class="ln" stroke-width="6" d="M56 83V58M56 83l18 10" />
+        <circle cx="56" cy="83" r="5" fill="#1d1a17" />
+      </svg>
+      <div id="s09-n">24</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: يرد 0.04 · على 0.22 · الناس 0.34 · يرد 0.72 · على 1.00 · إيميلاتي 1.14 · يجدول 1.77 · مواعيدي 2.23 · ويشتغل 2.85 · 24 3.36 · ساعة 3.57
+      const AT = { people: 0.34, mail: 1.14, book: 1.77, dates: 2.23, day: 3.36 };
+      const LEN = 4.169;
+      const tl = gsap.timeline({ paused: true });
+      K.pop(tl, "#s09-win", 0.02, { from: -2, dur: 0.32 });
+      // clip 1 (the phone, the middle of the 16:9 picture): the drafted email, "Review draft", then "Looks good. Please send." on "إيميلاتي".
+      K.frame(tl, "#s09-v1", 0, [420, 10, 1083]);
+      K.push(tl, "#s09-v1", AT.mail - 0.3, 0.28, [420, 10, 1083], [420, 185, 1083], "power2.inOut"); // the chat scrolls up: room for his answer, which comes on "إيميلاتي"
+      // clip 2 (the dot's own computer, full width): the calendar, the event opens, its time is changed. The window bumps on the change.
+      K.frame(tl, "#s09-v2", 0, [0, 0, 1920]);
+      tl.set("#s09-v1", { opacity: 0 }, AT.book);
+      K.show(tl, "#s09-v2", AT.book);
+      tl.fromTo("#s09-win", { scale: 1 }, { keyframes: [{ scale: 1.035, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.24, ease: "back.out(2.2)" }], immediateRender: false }, AT.book - 0.02);
+      // the row under it, right to left, each on its word
+      K.pop(tl, "#s09-i1", AT.people - 0.05, { from: 10, rot: 2, dur: 0.32 });
+      K.pop(tl, "#s09-i2", AT.mail - 0.05, { from: -10, rot: -2, dur: 0.32 });
+      K.pop(tl, "#s09-i3", AT.dates - 0.05, { from: 10, rot: 2, dur: 0.32 });
+      K.stamp(tl, "#s09-i4", AT.day - 0.16, { rot: -2, fromScale: 2.2, shake: ".s09-i:not(#s09-i4)", amp: 5 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s09-win", LEN - 0.22, { y: 50 }).out(tl, ".s09-i", LEN - 0.22, { y: 50 });
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,83 @@
+<!-- s10 "رقم 3 رح أستعمل مهارة Unslop": the tracker ticks 2 and turns 3 red on "3". The skill, a cartridge (the one of the sister reel
+     ads/unslop), drops in on "رح", jumps on "أستعمل", takes its word "مهارة" on that word, and its name tag "Unslop" stamps beside it on
+     the name. Board: x 96-760, y 1000-1326. Reads right to left: the skill, then its name. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s10-trk { position: absolute; left: 772px; top: 992px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s10-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s10-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s10-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s10-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s10-tn .d { background: #2fae66; opacity: 0; }
+    .s10-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s10-n1 { left: 174px; } #s10-n2 { left: 95px; } #s10-n3 { left: 16px; }
+    #s10-cart { position: absolute; left: 506px; top: 1000px; width: 254px; height: 326px; opacity: 0; }
+    #s10-cart svg { position: absolute; left: 0; top: 0; width: 254px; height: 326px; filter: url(#kwob1); }
+    #s10-word { position: absolute; left: 16px; top: 170px; width: 222px; text-align: center; font-size: 62px; line-height: 70px; color: #1d1a17; white-space: nowrap; opacity: 0; }
+    #s10-name { left: 96px; top: 1092px; width: 384px; height: 150px; text-align: center; font-family: "Rubik", sans-serif; font-weight: 900; font-size: 92px; line-height: 142px; letter-spacing: -1px; color: var(--ink); opacity: 0; }
+    .s10-sp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s10-sp path { fill: none; stroke: #f6f0df; stroke-width: 8; stroke-linecap: round; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s10-trk" data-layout-ignore><div id="s10-n1" class="s10-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s10-n2" class="s10-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s10-n3" class="s10-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <!-- the skill -->
+    <div id="s10-cart">
+      <svg viewBox="0 0 268 344">
+        <path transform="translate(8 10)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f6f0df" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f7e29b" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#e9cf6f" d="M56 270H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8Z" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <g fill="#3f4352" stroke="#1d1a17" stroke-width="3"><rect x="72" y="286" width="16" height="30" rx="3" /><rect x="99" y="286" width="16" height="30" rx="3" /><rect x="126" y="286" width="16" height="30" rx="3" /><rect x="153" y="286" width="16" height="30" rx="3" /><rect x="180" y="286" width="16" height="30" rx="3" /></g>
+        <rect x="46" y="50" width="188" height="122" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="44" width="188" height="122" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+        <path d="M96 150c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(76 148) rotate(-45)" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+          <rect x="36" y="-12" width="70" height="24" rx="4" fill="#3f4352" />
+          <rect x="104" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+        </g>
+        <path d="M30 100V70l34 -34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s10-word">مهارة</div>
+    </div>
+    <!-- its name -->
+    <div id="s10-name" class="stk c-butter">Unslop</div>
+    <svg class="s10-sp" viewBox="0 0 1080 1920" data-layout-ignore><path d="M88 1076l-26 -18" /><path d="M150 1062l-8 -30" /><path d="M474 1258l26 18" /><path d="M418 1272l8 30" /></svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: رقم 0.09 · 3 0.26 · رح 0.48 · أستعمل 1.18 · مهارة 1.57 · Unslop 2.02
+      const AT = { three: 0.26, will: 0.48, use: 1.18, skill: 1.57, name: 2.02 };
+      const LEN = 2.628;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s10-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s10-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s10-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s10-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "d"); st(2, "a");
+      const bump = function (sel, t, s) { tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }], immediateRender: false }, t); };
+      // "رقم 3": the second thing is ticked, the third turns red
+      done(2, AT.three - 0.12); on(3, AT.three - 0.04);
+      // the skill drops in, jumps on "أستعمل", is named a skill on "مهارة"
+      tl.fromTo("#s10-cart", { y: -220, opacity: 0, rotation: -8 }, { y: 0, opacity: 1, rotation: -3, duration: 0.24, ease: "power2.in" }, AT.will - 0.2);
+      K.shake(tl, "#s10-cart", AT.will + 0.04, 6);
+      bump("#s10-cart", AT.use, 1.1);
+      K.pop(tl, "#s10-word", AT.skill - 0.04, { from: 0, dur: 0.24 });
+      // "Unslop"
+      K.stamp(tl, "#s10-name", AT.name - 0.16, { rot: 3, fromScale: 2.2, shake: "#s10-cart", amp: 5 });
+      tl.fromTo(".s10-sp path", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, AT.name + 0.02);
+      tl.to(".s10-sp path", { opacity: 0, duration: 0.18 }, AT.name + 0.24);
+      K.out(tl, "#s10-cart", LEN - 0.22, { y: 50, rot: -3 }).out(tl, "#s10-name", LEN - 0.22, { y: 50, rot: 3 });
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

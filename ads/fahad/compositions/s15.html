@@ -1,0 +1,127 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* the band above the caption plate (x 30-1050, y 66-268), wordless, read right to left:
+       the megaphone shouts -> the gold offer (largest, in the middle) -> the sign-up sheet, filled in and ticked */
+    #s15-mega { left: 748px; top: 86px; width: 204px; height: 172px; --c: var(--peach); opacity: 0; }
+    .s15-wave { opacity: 0; }
+    #s15-gift { position: absolute; left: 428px; top: 64px; opacity: 0; }
+    #s15-form { left: 128px; top: 86px; width: 190px; height: 172px; --c: var(--mint); opacity: 0; }
+    .s15-wr { opacity: 0; }
+    #s15-ok { left: 96px; top: 186px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "والحين يا جماعة": the megaphone, shouting to the left -->
+    <div id="s15-mega" class="stk">
+      <svg class="art" viewBox="0 20 186 156">
+        <g id="s15-mg">
+          <g transform="rotate(10 96 94)">
+            <path class="sh" d="M150 74V108L78 140V42Z" transform="translate(7 8)" />
+            <rect class="fl" x="118" y="106" width="20" height="46" rx="7" fill="#8a5a33" transform="rotate(-14 128 108)" />
+            <rect class="fl" x="146" y="68" width="26" height="46" rx="9" fill="#fbf7ec" />
+            <path class="fl" d="M150 74V108L78 140V42Z" fill="#e5402a" />
+            <path d="M142 80L88 56" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+            <ellipse class="fl" cx="77" cy="91" rx="12" ry="51" fill="#fbf7ec" />
+            <path id="s15-w1" class="ln s15-wave" style="stroke-width: 6" d="M50 68q-11 23 0 46" /><path id="s15-w2" class="ln s15-wave" style="stroke-width: 6" d="M34 56q-18 35 0 70" /><path id="s15-w3" class="ln s15-wave" style="stroke-width: 6" d="M18 44q-25 47 0 94" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- "عرض": the offer, in gold and without a word: a gift box on a gold burst -->
+    <svg id="s15-gift" width="224" height="206" viewBox="-122 -112 244 224" data-layout-ignore>
+      <g id="s15-burst">
+        <path d="M0.0 -106.0L18.7 -81.9L46.0 -95.5L52.4 -65.7L82.9 -66.1L75.7 -36.4L103.3 -23.6L84.0 0.0L103.3 23.6L75.7 36.4L82.9 66.1L52.4 65.7L46.0 95.5L18.7 81.9L0.0 106.0L-18.7 81.9L-46.0 95.5L-52.4 65.7L-82.9 66.1L-75.7 36.4L-103.3 23.6L-84.0 0.0L-103.3 -23.6L-75.7 -36.4L-82.9 -66.1L-52.4 -65.7L-46.0 -95.5L-18.7 -81.9Z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+        <path d="M0.0 -106.0L18.7 -81.9L46.0 -95.5L52.4 -65.7L82.9 -66.1L75.7 -36.4L103.3 -23.6L84.0 0.0L103.3 23.6L75.7 36.4L82.9 66.1L52.4 65.7L46.0 95.5L18.7 81.9L0.0 106.0L-18.7 81.9L-46.0 95.5L-52.4 65.7L-82.9 66.1L-75.7 36.4L-103.3 23.6L-84.0 0.0L-103.3 -23.6L-75.7 -36.4L-82.9 -66.1L-52.4 -65.7L-46.0 -95.5L-18.7 -81.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="15" stroke-linejoin="round" />
+        <path d="M0.0 -106.0L18.7 -81.9L46.0 -95.5L52.4 -65.7L82.9 -66.1L75.7 -36.4L103.3 -23.6L84.0 0.0L103.3 23.6L75.7 36.4L82.9 66.1L52.4 65.7L46.0 95.5L18.7 81.9L0.0 106.0L-18.7 81.9L-46.0 95.5L-52.4 65.7L-82.9 66.1L-75.7 36.4L-103.3 23.6L-84.0 0.0L-103.3 -23.6L-75.7 -36.4L-82.9 -66.1L-52.4 -65.7L-46.0 -95.5L-18.7 -81.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle r="72" fill="#ffd978" stroke="#1d1a17" stroke-width="4" />
+      </g>
+      <g id="s15-box" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-44" y="-8" width="96" height="66" rx="5" fill="rgba(29,26,23,.35)" stroke="none" />
+        <rect x="-50" y="-14" width="100" height="68" rx="5" fill="#fbf7ec" />
+        <rect x="-12" y="-14" width="24" height="68" fill="#e09a1a" />
+        <g id="s15-lid">
+          <rect x="-58" y="-38" width="116" height="28" rx="7" fill="#fbf7ec" />
+          <rect x="-13" y="-38" width="26" height="28" fill="#e09a1a" />
+          <path d="M0 -40c-10 -32 -50 -40 -52 -16c-1 16 30 18 52 16z" fill="#e09a1a" />
+          <path d="M0 -40c10 -32 50 -40 52 -16c1 16 -30 18 -52 16z" fill="#e09a1a" />
+          <circle cx="0" cy="-41" r="10" fill="#e09a1a" />
+          <path d="M-36 -50q10 -8 22 0M36 -50q-10 -8 -22 0" fill="none" stroke="#ffd978" stroke-width="4" />
+        </g>
+        <path d="M-38 6v34M-26 6v12" fill="none" stroke-width="4" opacity=".25" />
+      </g>
+    </svg>
+
+    <!-- "إذا سجلت": the sign-up sheet on a clipboard; the pencil fills its last line and it is ticked -->
+    <div id="s15-form" class="stk">
+      <svg class="art" viewBox="0 0 182 164">
+        <rect class="sh" x="26" y="20" width="112" height="134" rx="13" transform="translate(6 7)" />
+        <rect class="fl" x="26" y="20" width="112" height="134" rx="13" fill="#b9793f" />
+        <rect class="fl" x="37" y="34" width="90" height="108" rx="5" fill="#fbf7ec" />
+        <rect class="fl" x="60" y="8" width="44" height="26" rx="8" fill="#9aa3ad" /><circle cx="82" cy="20" r="5" fill="#1d1a17" />
+        <!-- three rows, read right to left: a box, then the line -->
+        <rect x="101" y="52" width="17" height="17" rx="4" fill="#fff" stroke="#1d1a17" stroke-width="3.5" />
+        <rect x="101" y="80" width="17" height="17" rx="4" fill="#fff" stroke="#1d1a17" stroke-width="3.5" />
+        <rect x="101" y="108" width="17" height="17" rx="4" fill="#fff" stroke="#1d1a17" stroke-width="3.5" />
+        <path class="ln" style="stroke-width: 6" d="M92 61h-44M92 89h-30" />
+        <path class="ln" style="stroke-width: 4" d="M104 61l4 5 8 -10M104 89l4 5 8 -10" />
+        <path id="s15-line" class="ln s15-wr" style="stroke-width: 6" d="M92 117h-44" />
+        <path id="s15-tick" class="ln s15-wr" style="stroke-width: 4" d="M104 117l4 5 8 -10" />
+        <!-- pencil, drawn with its point at (0,0) -->
+        <g id="s15-pen">
+          <g transform="translate(5 6) rotate(32) translate(0 -42)"><path d="M-9 -66h18v86l-9 22l-9 -22z" fill="rgba(29,26,23,.25)" /></g>
+          <g transform="rotate(32) translate(0 -42)">
+            <rect x="-9" y="-54" width="18" height="74" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+            <rect x="-9" y="-66" width="18" height="16" rx="5" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+            <rect x="-9" y="-52" width="18" height="8" fill="#9aa3ad" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+            <path d="M-9 20h18l-9 22z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /><path d="M-3 34h6l-3 8z" fill="#1d1a17" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div id="s15-ok" class="tb" data-layout-ignore></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: والحين 0.07 · يا 0.32 · جماعة 0.42 · في 0.81 · عرض 0.94 · إذا 1.35 · سجلت 1.45 · في 1.90 · الدورة 1.99
+      const show = function (sel, t) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t); };
+      const shout = function (t) {
+        tl.fromTo("#s15-mg", { rotation: 0, scale: 1, svgOrigin: "96 98" }, { keyframes: [{ rotation: -6, scale: 1.12, duration: 0.1, ease: "power2.out" }, { rotation: 0, scale: 1, duration: 0.2, ease: "power2.inOut" }], immediateRender: false }, t);
+      };
+      // "والحين": the megaphone pops; "يا جماعة": it shouts, the sound waves draw out of it
+      K.pop(tl, "#s15-mega", 0.03, { rot: 2, from: -10, dur: 0.34 });
+      shout(0.28);
+      ["#s15-w1", "#s15-w2", "#s15-w3"].forEach(function (id, i) {
+        show(id, 0.3 + i * 0.07);
+        K.draw(tl, id, 0.3 + i * 0.07, 0.16);
+      });
+      // "عرض": it shouts again and the gold offer lands in the middle; the lid jumps
+      shout(0.84);
+      K.stamp(tl, "#s15-gift", 0.94 - 0.16, { rot: -3, fromScale: 1.9 });
+      K.shake(tl, "#s15-gift", 0.94, 7);
+      tl.fromTo("#s15-lid", { y: 0, rotation: 0, svgOrigin: "0 -24" }, { keyframes: [{ y: -20, rotation: -8, duration: 0.12, ease: "power2.out" }, { y: 0, rotation: 0, duration: 0.16, ease: "bounce.out" }] }, 0.98);
+      tl.fromTo("#s15-burst", { rotation: -24, svgOrigin: "0 0" }, { rotation: 0, duration: 0.5, ease: "power2.out" }, 0.78);
+      // "إذا سجلت": the sign-up sheet pops; the pencil writes its last line right to left, the box is ticked, the green tick lands
+      K.pop(tl, "#s15-form", 1.36, { rot: -2, from: 8, dur: 0.3 });
+      const REST = [122, 142], A = [92, 117], B = [48, 117];
+      tl.fromTo("#s15-pen", { x: REST[0], y: REST[1] }, { x: A[0], y: A[1], duration: 0.1, ease: "power2.inOut" }, 1.5);
+      show("#s15-line", 1.6);
+      K.draw(tl, "#s15-line", 1.6, 0.14, "none");
+      tl.fromTo("#s15-pen", { x: A[0], y: A[1] }, { x: B[0], y: B[1], duration: 0.14, ease: "none", immediateRender: false }, 1.6);
+      tl.fromTo("#s15-pen", { x: B[0], y: B[1] }, { x: REST[0], y: REST[1], duration: 0.14, ease: "power2.inOut", immediateRender: false }, 1.75);
+      show("#s15-tick", 1.74);
+      K.draw(tl, "#s15-tick", 1.74, 0.1);
+      K.stamp(tl, "#s15-ok", 1.74, { rot: -8, fromScale: 2.4, shake: "#s15-form", amp: 5 });
+      // leave
+      const LEN = 2.688;
+      K.out(tl, "#s15-mega", LEN - 0.22, { y: -30, rot: 2 }).out(tl, "#s15-gift", LEN - 0.22, { y: -30, rot: -3 }).out(tl, "#s15-form", LEN - 0.22, { y: -30, rot: -2 }).out(tl, "#s15-ok", LEN - 0.22, { y: -30, rot: -8 });
+      window.__timelines["s15"] = K.retime("s15", tl);
+    })();
+  </script>
+</template>

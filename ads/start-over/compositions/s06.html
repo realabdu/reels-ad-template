@@ -1,0 +1,80 @@
+<!-- s06 "كل أسبوع تضيف مهمة أو مهمتين في شغلك": four weeks, right to left. Week 1 holds the one task from the first frame; the week plates
+     pop on "أسبوع"; a red plus on "تضيف"; one more task drops on week 2 on "مهمة", two more on week 3 on "مهمتين", one more on week 4 on "في شغلك".
+     A new task is butter with a red plus; what was there the week before is paper. Board: x 138-942, y 1012-1332. The tracker is in place (1 red). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s06-trk { position: absolute; left: 772px; top: 992px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s06-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s06-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s06-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s06-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s06-tn .d { background: #2fae66; opacity: 0; }
+    .s06-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s06-n1 { left: 174px; } #s06-n2 { left: 95px; } #s06-n3 { left: 16px; }
+    .s06-w { top: 1270px; width: 180px; height: 62px; border-radius: 18px; text-align: center; font-size: 42px; line-height: 56px; opacity: 0; }
+    .s06-w .num { font-size: 38px; }
+    .s06-b { position: absolute; width: 164px; height: 44px; border-radius: 10px; border: 4px solid var(--ink); background: var(--paper); box-shadow: 0 0 0 3px var(--chalk), 6px 8px 0 3px rgba(0, 0, 0, 0.5); opacity: 0; }
+    .s06-new { background: var(--butter); }
+    #s06-plus { position: absolute; left: 603px; top: 1082px; width: 82px; height: 82px; border-radius: 50%; background: var(--red); border: 5px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); opacity: 0; }
+    #s06-plus::before, #s06-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 10px; margin: -5px 0 0 -22px; background: #fff; border-radius: 5px; }
+    #s06-plus::after { rotate: 90deg; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s06-trk" data-layout-ignore><div id="s06-n1" class="s06-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s06-n2" class="s06-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s06-n3" class="s06-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <div id="s06-w1" class="stk c-sky s06-w" style="left: 762px">أسبوع <span class="num">1</span></div>
+    <div id="s06-b10" class="s06-b" style="left: 770px; top: 1212px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-w2" class="stk c-sky s06-w" style="left: 554px">أسبوع <span class="num">2</span></div>
+    <div id="s06-b20" class="s06-b" style="left: 562px; top: 1212px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b21" class="s06-b s06-new" style="left: 562px; top: 1162px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M46 18h50" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g><path d="M14 18h20M24 8v20" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" /></svg></div>
+    <div id="s06-w3" class="stk c-sky s06-w" style="left: 346px">أسبوع <span class="num">3</span></div>
+    <div id="s06-b30" class="s06-b" style="left: 354px; top: 1212px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b31" class="s06-b" style="left: 354px; top: 1162px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b32" class="s06-b s06-new" style="left: 354px; top: 1112px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M46 18h50" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g><path d="M14 18h20M24 8v20" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" /></svg></div>
+    <div id="s06-b33" class="s06-b s06-new" style="left: 354px; top: 1062px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M46 18h50" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g><path d="M14 18h20M24 8v20" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" /></svg></div>
+    <div id="s06-w4" class="stk c-sky s06-w" style="left: 138px">أسبوع <span class="num">4</span></div>
+    <div id="s06-b40" class="s06-b" style="left: 146px; top: 1212px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b41" class="s06-b" style="left: 146px; top: 1162px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b42" class="s06-b" style="left: 146px; top: 1112px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b43" class="s06-b" style="left: 146px; top: 1062px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M14 18h82" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g></svg></div>
+    <div id="s06-b44" class="s06-b s06-new" style="left: 146px; top: 1012px" data-layout-ignore><svg viewBox="0 0 156 36" width="156" height="36"><path d="M46 18h50" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".5" /><g stroke="#1d1a17" stroke-width="3"><rect x="112" y="18" width="9" height="12" fill="#9ed8cb" /><rect x="124" y="12" width="9" height="18" fill="#f7e29b" /><rect x="136" y="6" width="9" height="24" fill="#f8cdb9" /></g><path d="M14 18h20M24 8v20" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" /></svg></div>
+    <div id="s06-plus" data-layout-ignore></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: كل 0.02 · أسبوع 0.35 · تضيف 0.81 · مهمة 1.13 · أو 1.50 · مهمتين 1.61 · في 2.42 · شغلك 2.50
+      const AT = { week: 0.35, add: 0.81, one: 1.13, two: 1.61, yours: 2.42 };
+      const LEN = 3.028;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s06-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s06-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s06-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s06-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "a");
+      const drop = function (sel, t) { tl.fromTo(sel, { y: -130, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.2, ease: "power2.in" }, t - 0.2); K.shake(tl, sel, t, 4); };
+      const had = function (w, n, t) { for (let k = 0; k < n; k++) K.pop(tl, "#s06-b" + w + k, t + k * 0.05, { from: 0, dur: 0.24 }); };
+      // week 1 and its one task are there right after the cut; the other weeks on "أسبوع"
+      K.pop(tl, "#s06-w1", 0.02, { from: 0, dur: 0.26 }); had(1, 1, 0.06);
+      [2, 3, 4].forEach(function (w, i) { K.pop(tl, "#s06-w" + w, AT.week - 0.1 + i * 0.07, { from: 0, dur: 0.26 }); });
+      // week 2: last week's task, a plus on "تضيف", one more on "مهمة"
+      had(2, 1, AT.add - 0.24);
+      K.stamp(tl, "#s06-plus", AT.add - 0.16, { rot: 0, fromScale: 2.2 });
+      drop("#s06-b21", AT.one);
+      // week 3: two more on "مهمتين"
+      had(3, 2, AT.two - 0.34);
+      drop("#s06-b32", AT.two); drop("#s06-b33", AT.two + 0.2);
+      // week 4: it keeps growing; the new one lands on "في شغلك"
+      had(4, 4, AT.yours - 0.42);
+      drop("#s06-b44", AT.yours + 0.02);
+      K.out(tl, ".s06-w", LEN - 0.22, { y: 40 }).out(tl, ".s06-b", LEN - 0.22, { y: 40 }).out(tl, "#s06-plus", LEN - 0.22, { y: 40 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

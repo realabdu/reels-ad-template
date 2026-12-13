@@ -1,0 +1,122 @@
+<!-- s16 the end card (SPLIT, holds to the last frame): "وبضمان ذهبي. شيّك الرابط في البايو، وحياكم الله جميعاً". From the library's cta-button
+     (its red button, hand cursor and gold seal), laid out for the split board: everything that is read sits in y 990-1320.
+     The ChatGPT course tile is there from the first frame; a guarantee paper pops on "وبضمان" and the gold seal stamps on it on "ذهبي"
+     with its name. The red button "شيّك الرابط" lands on "شيّك", the hand presses it on "الرابط"; on "البايو" his real TikTok profile (the
+     screenshot he sent) pops under it, a red arrow and underline drawn onto its link. No exit; in the end hold the hand presses the button once more, then stillness.
+     Board: x 76-1012, y 996-1320. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s16-course { position: absolute; left: 822px; top: 1000px; width: 190px; height: 190px; opacity: 0; }
+    #s16-paper { left: 596px; top: 998px; width: 204px; height: 232px; opacity: 0; }
+    #s16-seal { position: absolute; left: 676px; top: 1086px; width: 176px; height: 176px; opacity: 0; }
+    #s16-name { left: 600px; top: 1254px; font-size: 48px; padding: 4px 24px 0; --c: var(--gold); opacity: 0; }
+    #s16-btn {
+      position: absolute; left: 76px; top: 1004px; width: 486px; height: 136px; opacity: 0;
+      border-radius: 44px; background: var(--red); border: 6px solid var(--ink);
+      box-shadow: inset 0 -13px 0 #b02c1a, inset 0 7px 0 #ff6a4d, 0 0 0 5px var(--chalk), 10px 14px 0 5px rgba(0, 0, 0, 0.5);
+      text-align: center; font-size: 90px; line-height: 116px; color: #fff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); white-space: nowrap;
+    }
+    #s16-hand { position: absolute; left: 440px; top: 1100px; opacity: 0; } /* fingertip at (494, 1106): the button's lower right end */
+    #s16-click { position: absolute; left: 426px; top: 1040px; width: 136px; height: 80px; opacity: 0; }
+    #s16-bio { left: 76px; top: 1172px; width: 486px; height: 150px; opacity: 0; }
+    #s16-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s16-ring path { opacity: 0; stroke-width: 7; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s16-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+    </defs></svg>
+
+    <!-- the ChatGPT course: its tile, a play badge on the corner -->
+    <svg id="s16-course" viewBox="0 0 160 160" data-layout-ignore>
+      <rect x="14" y="16" width="136" height="136" rx="28" fill="rgba(0,0,0,.5)" />
+      <rect x="6" y="6" width="136" height="136" rx="28" fill="#74aa9c" stroke="#f6f0df" stroke-width="12" stroke-linejoin="round" />
+      <rect x="6" y="6" width="136" height="136" rx="28" fill="#74aa9c" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s16-m-cg" fill="rgba(29,26,23,.25)" transform="translate(31 32) scale(3.6)" /><use href="#s16-m-cg" fill="#fff" transform="translate(29.8 30.8) scale(3.6)" />
+      <circle cx="126" cy="126" r="27" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path d="M118 112l24 14l-24 14z" fill="#e5402a" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+
+    <!-- the guarantee: a paper, then the gold seal on it -->
+    <div id="s16-paper" class="stk c-paper" data-layout-ignore>
+      <svg class="art" viewBox="0 0 176 200">
+        <path class="ln" d="M28 40h120M28 66h120M28 92h84" opacity=".75" />
+        <path class="ln" stroke-width="4" d="M30 150c10 -16 16 -16 22 0s12 16 20 -4" />
+        <path class="ln" stroke-width="4" d="M26 168h62" opacity=".5" />
+      </svg>
+    </div>
+    <svg id="s16-seal" viewBox="-260 -230 520 520" data-layout-ignore>
+      <g stroke-linejoin="round">
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="rgba(0,0,0,.5)" transform="translate(14 18)" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="34" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130ZM22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="12" />
+      </g>
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="rgba(0,0,0,.5)" transform="translate(14 18)" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="34" stroke-linejoin="round" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="12" stroke-linejoin="round" />
+      <circle r="160" fill="#e09a1a" stroke="#1d1a17" stroke-width="10" />
+      <circle r="112" fill="#fbf7ec" stroke="#1d1a17" stroke-width="10" />
+      <path d="M-52 2l36 38 68 -80" fill="none" stroke="#1d1a17" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-52 2l36 38 68 -80" fill="none" stroke="#2fae66" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <div id="s16-name" class="chip">ضمان ذهبي</div>
+
+    <!-- the bio: his own TikTok profile (the screenshot he sent, broll/tiktok-profile.png), on its "press here" line and the link -->
+    <div id="s16-bio" class="scr bare">
+      <div class="scr-view"><img id="s16-shot" class="scr-media" src="broll/tiktok-profile.png" alt="" style="width: 920px" data-w="920" data-vw="478" data-layout-allow-overflow /></div>
+    </div>
+    <svg id="s16-ring" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="ring" d="M92 1236C180 1240 330 1233 424 1237" /><path class="ring" d="M408 1172C404 1188 372 1198 322 1201" /><path class="ring" d="M348 1182L320 1201L352 1211" />
+    </svg>
+
+    <div id="s16-btn">شيّك الرابط</div>
+    <svg id="s16-click" viewBox="0 0 136 80" data-layout-ignore><path class="chalk-line" d="M22 54l-16 -14" /><path class="chalk-line" d="M68 34v-24" /><path class="chalk-line" d="M114 54l16 -14" /></svg>
+    <svg id="s16-hand" width="150" height="190" viewBox="0 0 150 190" data-layout-ignore>
+      <defs><g id="s16-hand-shape">
+        <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+        <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+        <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+      </g></defs>
+      <use href="#s16-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s16-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s16-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وبضمان 0.12 · ذهبي 0.68 · شيّك 1.29 · الرابط 1.48 · في 1.76 · البايو 1.86 · وحياكم 2.22 · الله 2.59 · جميعاً 2.74
+      const AT = { paper: 0.12, gold: 0.68, button: 1.29, press: 1.48, bio: 1.86, again: 3.7 };
+      // LEN 4.8: the speech ends near 3.2, the film then holds on this card (endHold 1.6 s). No exit.
+      const tl = gsap.timeline({ paused: true });
+      const press = function (t, deep) {
+        tl.fromTo("#s16-hand", { scale: 1, transformOrigin: "36% 4%" }, { keyframes: [{ scale: 0.84 }, { scale: 1 }], duration: 0.22, ease: "power1.inOut", immediateRender: false }, t - 0.04);
+        tl.fromTo("#s16-btn", { scaleX: 1, scaleY: 1, y: 0 }, { keyframes: [{ scaleX: 1 + 0.03 * deep, scaleY: 1 - 0.1 * deep, y: 7 * deep, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, y: 0, duration: 0.3, ease: "back.out(3)" }], immediateRender: false }, t - 0.02);
+        tl.fromTo("#s16-click", { scale: 0.5, opacity: 0, transformOrigin: "50% 100%" }, { keyframes: [{ scale: 1, opacity: 1, duration: 0.1 }, { scale: 1.3, opacity: 0, duration: 0.2 }], ease: "power1.out", immediateRender: false }, t);
+      };
+      // the course, from the first frame
+      K.pop(tl, "#s16-course", 0, { rot: 4, from: -4, dur: 0.26 });
+      // "with a guarantee": the paper; "gold": the seal stamps on it, with its name
+      K.pop(tl, "#s16-paper", AT.paper - 0.04, { rot: -4, dur: 0.3 });
+      K.stamp(tl, "#s16-seal", AT.gold - 0.16, { rot: 8, fromScale: 2.6, shake: "#s16-paper", amp: 7 });
+      K.pop(tl, "#s16-name", AT.gold + 0.08, { rot: -2, dur: 0.28 });
+      // "check the link": the button, the hand presses it on "الرابط"
+      K.pop(tl, "#s16-btn", AT.button - 0.04, { rot: -1.5, from: -8, dur: 0.34 });
+      K.slide(tl, "#s16-hand", AT.press - 0.2, { x: 40, y: 200, dur: 0.2, ease: "power3.out" });
+      press(AT.press, 1);
+      // "in the bio": the profile card, a ring round its link
+      K.pop(tl, "#s16-bio", AT.bio - 0.06, { from: 2, dur: 0.3 });
+      K.frame(tl, "#s16-shot", 0, [20, 603, 740]);
+      gsap.utils.toArray("#s16-ring path").forEach(function (el, i) { const t = AT.bio + 0.2 + [0.24, 0, 0.12][i]; K.show(tl, el, t).draw(tl, el, t, i ? 0.1 : 0.16); });
+      // the hold: one lighter press of the button, then stillness
+      press(AT.again, 0.6);
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

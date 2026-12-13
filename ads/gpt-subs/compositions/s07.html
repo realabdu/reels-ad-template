@@ -1,0 +1,86 @@
+<!-- s07 Dots (SPLIT, real B-roll): "وأيضاً يقدمون لك المساعد الشخصي اللي هو Dots". The real Plus card of the pricing page in a wide strip
+     window (the Plus ticket pinned on its corner): its name, then scrolled to its line "Dots, your proactive assistant", still before
+     "المساعد". Under the line the Dot (the drawing of ads/dots-plus) pops on "المساعد"; on "الشخصي" a headset drops onto it and its
+     nameplate lands; on "Dots" a red chalk ring closes round the word on the page. The window and the ticket are handed to s08 (no exit).
+     Board: x 64-1016, y 944-1414. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s07-win { left: 64px; top: 996px; width: 952px; height: 184px; opacity: 0; }
+    #s07-shot { width: 5700px; }
+    #s07-tk { position: absolute; left: 892px; top: 944px; width: 124px; height: 76px; opacity: 0; }
+    #s07-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s07-ring path { opacity: 0; }
+    #s07-dot { position: absolute; left: 100px; top: 1200px; width: 232px; height: 215px; opacity: 0; }
+    #s07-hs { opacity: 0; }
+    #s07-plate { left: 356px; top: 1232px; width: 318px; height: 92px; border-radius: 18px; text-align: center; font-size: 56px; line-height: 88px; white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <g id="s07-dotc"><circle cx="100" cy="98" r="52" /><circle cx="62" cy="70" r="34" /><circle cx="100" cy="52" r="36" /><circle cx="140" cy="70" r="34" /><circle cx="152" cy="108" r="32" /><circle cx="122" cy="138" r="34" /><circle cx="78" cy="138" r="34" /><circle cx="48" cy="108" r="32" /></g>
+    </defs></svg>
+    <div id="s07-win" class="scr bare">
+      <div class="scr-view"><img id="s07-shot" class="scr-media" src="broll/cards-row-en-sar.png" data-w="5700" data-vw="944" data-layout-allow-overflow /></div>
+    </div>
+    <div id="s07-tk" data-layout-ignore></div>
+    <svg id="s07-ring" viewBox="0 0 1080 1920" data-layout-ignore><path class="ring" d="M210 1088c-6 -30 36 -46 76 -46c42 0 76 14 74 42c-2 28 -38 40 -76 40c-40 0 -70 -10 -74 -36z" /></svg>
+    <!-- the Dot, die-cut, and the headset that drops onto it -->
+    <svg id="s07-dot" viewBox="0 0 216 200" data-layout-ignore>
+      <use href="#s07-dotc" fill="rgba(0,0,0,.5)" transform="translate(12 14)" />
+      <use href="#s07-dotc" fill="#f6f0df" stroke="#f6f0df" stroke-width="26" />
+      <use href="#s07-dotc" fill="#1d1a17" stroke="#1d1a17" stroke-width="12" />
+      <use href="#s07-dotc" fill="#fbf9ff" />
+      <path d="M58 62c6 -14 18 -22 32 -24" fill="none" stroke="#d9d3ee" stroke-width="7" stroke-linecap="round" />
+      <ellipse cx="86" cy="98" rx="8" ry="13" fill="#1d1a17" /><ellipse cx="118" cy="98" rx="8" ry="13" fill="#1d1a17" />
+      <g id="s07-hs">
+        <path d="M26 94C26 -32 174 -32 174 94" fill="none" stroke="#1d1a17" stroke-width="17" stroke-linecap="round" />
+        <path d="M26 94C26 -32 174 -32 174 94" fill="none" stroke="#7d6bd6" stroke-width="8" stroke-linecap="round" />
+        <rect x="6" y="74" width="34" height="58" rx="14" fill="#7d6bd6" stroke="#1d1a17" stroke-width="5" />
+        <rect x="160" y="74" width="34" height="58" rx="14" fill="#7d6bd6" stroke="#1d1a17" stroke-width="5" />
+        <path d="M24 132c0 24 16 32 40 30" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" />
+        <rect x="60" y="152" width="26" height="18" rx="9" fill="#1d1a17" />
+      </g>
+    </svg>
+    <div id="s07-plate" class="stk c-butter">مساعد شخصي</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وأيضاً 0.06 · يقدمون 0.32 · لك 0.77 · المساعد 0.94 · الشخصي 1.44 · اللي 1.86 · هو 2.01 · Dots 2.12
+      const AT = { offer: 0.32, helper: 0.94, personal: 1.44, dots: 2.12 };
+      const LEN = 2.612;
+      const mini = function (id, name, color, w, h, fs) {
+        const r = 11, n = 12, m = h / 2, x1 = w - 3, y1 = h - 5;
+        const d = "M" + (3 + r) + " 5H" + (x1 - r) + "A" + r + " " + r + " 0 0 1 " + x1 + " " + (5 + r) + "V" + (m - n) + "A" + n + " " + n + " 0 0 0 " + x1 + " " + (m + n) + "V" + (y1 - r) + "A" + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+          "H" + (3 + r) + "A" + r + " " + r + " 0 0 1 3 " + (y1 - r) + "V" + (m + n) + "A" + n + " " + n + " 0 0 0 3 " + (m - n) + "V" + (5 + r) + "A" + r + " " + r + " 0 0 1 " + (3 + r) + " 5Z";
+        document.getElementById(id).innerHTML = '<svg width="' + (w + 8) + '" height="' + (h + 10) + '" viewBox="0 0 ' + (w + 8) + " " + (h + 10) + '">' +
+          '<path d="' + d + '" fill="rgba(0,0,0,.5)" transform="translate(6 8)" /><path d="' + d + '" fill="' + color + '" stroke="#f6f0df" stroke-width="9" stroke-linejoin="round" />' +
+          '<path d="' + d + '" fill="' + color + '" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />' +
+          '<text x="' + w / 2 + '" y="' + (m + fs * 0.36) + '" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="' + fs + '" fill="#1d1a17">' + name + "</text></svg>";
+      };
+      mini("s07-tk", "Plus", "#bfe5c6", 116, 66, 34);
+      const tl = gsap.timeline({ paused: true });
+      // the real Plus card: its name, then down to its Dots line. Still before "المساعد".
+      const HEAD = [2890, 112, 1400], DOTS = [2928, 1589, 1032];
+      K.frame(tl, "#s07-shot", 0, HEAD);
+      K.pop(tl, "#s07-win", 0.02, { from: -2, dur: 0.3 });
+      K.pop(tl, "#s07-tk", 0.1, { rot: 5, from: 20, dur: 0.28 });
+      K.push(tl, "#s07-shot", AT.offer - 0.02, 0.54, HEAD, DOTS, "power2.inOut");
+      // "the assistant": the Dot, under its line
+      K.pop(tl, "#s07-dot", AT.helper - 0.05, { rot: -4, dur: 0.34 });
+      // "personal": the headset drops onto it, its nameplate lands
+      tl.fromTo("#s07-hs", { y: -70, scale: 1.2, opacity: 0, svgOrigin: "100 60" }, { y: 0, scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.6)" }, AT.personal - 0.08);
+      K.stamp(tl, "#s07-plate", AT.personal + 0.1, { rot: -3, fromScale: 2, shake: "#s07-dot", amp: 5 });
+      // "Dots": the ring on the page's own word
+      K.show(tl, "#s07-ring path", AT.dots - 0.04); K.draw(tl, "#s07-ring path", AT.dots - 0.04, 0.26);
+      // the Dot, the plate and the ring leave in the last 0.22 s; the window stays for s08
+      K.out(tl, "#s07-dot", LEN - 0.22, { y: 50, rot: -4 }).out(tl, "#s07-plate", LEN - 0.22, { y: 50, rot: -3 });
+      tl.to("#s07-ring", { opacity: 0, duration: 0.16, ease: "none" }, LEN - 0.2);
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

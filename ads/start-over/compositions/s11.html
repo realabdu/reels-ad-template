@@ -1,0 +1,146 @@
+<!-- s11 ANIM "وهي مهارة مختصة في إعادة كتابة الكلام بالـAI": the step itself. A page of text wearing the red AI badge, three tell-tale
+     habits marked on it (a long dash, a stock line, a list of three, drawn as shapes, as in the sister reel); the Unslop cartridge beside
+     it on "مهارة"; the three habits flash on "مختصة"; the pen strikes them out in red and an ordinary line is written in their place, one
+     on "إعادة", one on "كتابة", one on "الكلام"; the badge jumps on "بالـAI".
+     Frame: x 70-1000, y 300-900. Reads right to left: the page, then the skill. Page 620 x 540 at (380, 360). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s11-trk { position: absolute; left: 772px; top: 276px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s11-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s11-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s11-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s11-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s11-tn .d { background: #2fae66; opacity: 0; }
+    .s11-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s11-n1 { left: 174px; } #s11-n2 { left: 95px; } #s11-n3 { left: 16px; }
+    #s11-pw { position: absolute; left: 380px; top: 360px; width: 620px; height: 540px; opacity: 0; }
+    #s11-page { left: 0; top: 0; width: 620px; height: 540px; }
+    .s11-re, .s11-st { opacity: 0; }
+    .s11-tell { position: absolute; }
+    #s11-t1 { left: 222px; top: 148px; width: 130px; height: 44px; }
+    #s11-t2 { left: 150px; top: 212px; width: 424px; height: 56px; }
+    #s11-t3 { left: 280px; top: 286px; width: 294px; height: 150px; }
+    #s11-strike { position: absolute; left: 0; top: 0; width: 620px; height: 540px; }
+    #s11-ai { position: absolute; width: 178px; height: 110px; opacity: 0; border-radius: 20px; background: var(--red); border: 5px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); font-family: "Rubik", sans-serif; font-weight: 900; font-size: 78px; line-height: 98px; text-align: center; color: #fff; letter-spacing: 2px; }
+    #s11-ai { left: 318px; top: 330px; }
+    #s11-cart { position: absolute; left: 76px; top: 470px; width: 250px; height: 321px; opacity: 0; }
+    #s11-cart svg { position: absolute; left: 0; top: 0; width: 250px; height: 321px; filter: url(#kwob1); }
+    #s11-word { position: absolute; left: 14px; top: 172px; width: 222px; text-align: center; font-family: "Rubik", sans-serif; font-weight: 900; font-size: 50px; line-height: 60px; color: #1d1a17; }
+    #s11-pen { left: 728px; top: 340px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s11-trk" data-layout-ignore><div id="s11-n1" class="s11-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s11-n2" class="s11-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s11-n3" class="s11-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <!-- the skill -->
+    <div id="s11-cart">
+      <svg viewBox="0 0 268 344">
+        <path transform="translate(8 10)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f6f0df" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f7e29b" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#e9cf6f" d="M56 270H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8Z" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <g fill="#3f4352" stroke="#1d1a17" stroke-width="3"><rect x="72" y="286" width="16" height="30" rx="3" /><rect x="99" y="286" width="16" height="30" rx="3" /><rect x="126" y="286" width="16" height="30" rx="3" /><rect x="153" y="286" width="16" height="30" rx="3" /><rect x="180" y="286" width="16" height="30" rx="3" /></g>
+        <rect x="46" y="50" width="188" height="122" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="44" width="188" height="122" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+        <path d="M96 150c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(76 148) rotate(-45)" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+          <rect x="36" y="-12" width="70" height="24" rx="4" fill="#3f4352" />
+          <rect x="104" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+        </g>
+        <path d="M30 100V70l34 -34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s11-word">Unslop</div>
+    </div>
+    <!-- the page; its three habits sit on it and are struck out -->
+    <div id="s11-pw">
+      <div id="s11-page" class="stk c-paper">
+        <svg class="art" viewBox="0 0 620 540">
+          <path class="ln" stroke-width="11" d="M390 62h180" />
+          <path class="ln" stroke-width="6" opacity=".45" d="M50 116h520M366 170h204M50 170h158M50 240h84M50 312h214M50 360h170M50 408h200M50 468h520M210 510h360" />
+          <path id="s11-re1" class="ln s11-re" stroke-width="6" style="stroke: #2fae66" d="M352 170h-130" />
+          <path id="s11-re2" class="ln s11-re" stroke-width="6" style="stroke: #2fae66" d="M570 240h-420" />
+          <path id="s11-re3" class="ln s11-re" stroke-width="6" style="stroke: #2fae66" d="M570 320h-290M570 360h-210M570 400h-290" />
+        </svg>
+      </div>
+      <svg id="s11-t1" class="s11-tell" viewBox="0 0 130 44" data-layout-ignore>
+        <rect x="3" y="3" width="124" height="38" rx="10" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" />
+        <path d="M22 22h86" fill="none" stroke="#1d1a17" stroke-width="12" stroke-linecap="round" />
+      </svg>
+      <svg id="s11-t2" class="s11-tell" viewBox="0 0 424 56" data-layout-ignore>
+        <rect x="3" y="3" width="418" height="50" rx="10" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" />
+        <path d="M26 28h372" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" opacity=".6" />
+      </svg>
+      <svg id="s11-t3" class="s11-tell" viewBox="0 0 294 150" data-layout-ignore>
+        <rect x="3" y="3" width="288" height="144" rx="12" fill="#f8cdb9" stroke="#1d1a17" stroke-width="4" />
+        <g fill="#1d1a17"><circle cx="262" cy="34" r="11" /><circle cx="262" cy="75" r="11" /><circle cx="262" cy="116" r="11" /></g>
+        <path d="M40 34h196M84 75h152M56 116h180" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" opacity=".6" />
+      </svg>
+      <svg id="s11-strike" viewBox="0 0 620 540" data-layout-ignore>
+        <path id="s11-s1" class="ring s11-st" stroke-width="11" d="M362 166L212 174" />
+        <path id="s11-s2" class="ring s11-st" stroke-width="11" d="M584 236L140 244" />
+        <path id="s11-s3" class="ring s11-st" stroke-width="11" d="M584 300L272 426" />
+      </svg>
+    </div>
+    <div id="s11-ai" data-layout-ignore>AI</div>
+    <svg id="s11-pen" viewBox="0 0 200 200" style="position: absolute; width: 200px; height: 200px; opacity: 0" data-layout-ignore>
+      <g transform="translate(14 186) rotate(-45)" stroke-linejoin="round">
+        <path d="M6 0H220" stroke="rgba(0,0,0,.45)" stroke-width="50" stroke-linecap="round" fill="none" transform="translate(12 2)" />
+        <path d="M8 0H218" stroke="#f6f0df" stroke-width="48" stroke-linecap="round" fill="none" />
+        <g stroke="#1d1a17" stroke-width="5">
+          <rect x="52" y="-17" width="136" height="34" rx="5" fill="#3f4352" />
+          <rect x="186" y="-17" width="34" height="34" rx="12" fill="#e5402a" />
+          <rect x="38" y="-18" width="16" height="36" rx="4" fill="#e5402a" />
+          <path d="M0 0L38 -15V15Z" fill="#fbf7ec" />
+          <path d="M6 0h22" fill="none" stroke-width="3" stroke-linecap="round" />
+          <path d="M120 -26h70" fill="none" stroke="#c9cdd6" stroke-width="7" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: وهي 0.03 · مهارة 0.37 · مختصة 0.78 · في 1.49 · إعادة 1.72 · كتابة 2.26 · الكلام 2.70 · بالـAI 3.13
+      const AT = { skill: 0.37, special: 0.78, re: 1.72, write: 2.26, words: 2.70, ai: 3.13 };
+      const LEN = 3.445;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s11-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s11-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s11-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s11-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "d"); st(2, "d"); st(3, "a");
+      const bump = function (sel, t, s) { tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }], immediateRender: false }, t); };
+      // the page and its badge are there right after the cut; the skill on its word
+      K.pop(tl, "#s11-pw", 0.02, { from: 3, rot: 0.8, dur: 0.32, ease: "back.out(1.3)" });
+      K.stamp(tl, "#s11-ai", 0.1, { rot: -8, fromScale: 2.4, shake: "#s11-pw", amp: 6 });
+      K.pop(tl, "#s11-cart", AT.skill - 0.05, { from: -10, rot: -3, dur: 0.36 });
+      // "مختصة": what it is after, the three habits flash one after another
+      [1, 2, 3].forEach(function (n, i) { bump("#s11-t" + n, AT.special + i * 0.2, 1.12); });
+      // the pen: one habit struck out on each word, an ordinary line written in its place
+      // pen offsets from its home (tip on the right end of the first strike): [start x, y, end x, y]
+      const P = [[0, 0, -150, 8], [222, 70, -222, 78], [222, 134, -90, 260]];
+      K.slide(tl, "#s11-pen", AT.re - 0.24, { x: 170, y: -150, dur: 0.2, ease: "power3.out" });
+      [AT.re, AT.write, AT.words].forEach(function (t, i) {
+        const n = i + 1, p = P[i];
+        if (i) tl.to("#s11-pen", { x: p[0], y: p[1], duration: 0.16, ease: "power2.inOut" }, t - 0.2);
+        K.show(tl, "#s11-s" + n, t - 0.02).draw(tl, "#s11-s" + n, t - 0.02, 0.16, "none");
+        tl.to("#s11-pen", { x: p[2], y: p[3], duration: 0.16, ease: "none" }, t - 0.02);
+        tl.to("#s11-t" + n + ", #s11-s" + n, { opacity: 0, duration: 0.1, ease: "none" }, t + 0.3);
+        K.show(tl, "#s11-re" + n, t + 0.34).draw(tl, "#s11-re" + n, t + 0.34, 0.14, "none");
+      });
+      tl.to("#s11-pen", { x: 60, y: 330, rotation: 10, duration: 0.2, ease: "power2.out" }, AT.words + 0.26);
+      // "بالـAI"
+      bump("#s11-ai", AT.ai - 0.06, 1.18);
+      K.out(tl, "#s11-pw", LEN - 0.22, { y: 50, rot: 0.8 }).out(tl, "#s11-ai", LEN - 0.22, { y: 50, rot: -8 }).out(tl, "#s11-cart", LEN - 0.22, { y: 50, rot: -3 });
+      K.out(tl, "#s11-pen", LEN - 0.22, { y: 380, x: 60 });
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

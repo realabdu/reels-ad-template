@@ -1,0 +1,95 @@
+<!-- s12 "بتلاحظون إن الفرق هائل جداً، وفعلاً كلامك صار ما يبان AI": a gauge named "الفرق" whose needle slams to the far end on "هائل" and
+     jolts again on "جداً"; then the page with its red AI badge (the one from s02) and the cross over the badge on "ما يبان".
+     Board: x 70-1016, y 996-1330. Reads right to left: the gauge, then the page. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s12-g { left: 292px; top: 996px; width: 496px; height: 334px; opacity: 0; }
+    #s12-g .lbl { font-size: 62px; bottom: 2px; opacity: 0; }
+    #s12-page { left: 130px; top: 1000px; width: 300px; height: 326px; opacity: 0; }
+    #s12-bad { position: absolute; left: 70px; top: 1010px; width: 170px; height: 104px; opacity: 0; }
+    #s12-ai {
+      position: absolute; inset: 0; border-radius: 20px; background: var(--red); border: 5px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5);
+      font-family: "Rubik", sans-serif; font-weight: 900; font-size: 74px; line-height: 92px; text-align: center; color: #fff; letter-spacing: 2px;
+    }
+    #s12-x { position: absolute; left: 0; top: 0; width: 170px; height: 104px; }
+    #s12-x path { fill: none; stroke-linecap: round; opacity: 0; }
+    #s12-burst { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s12-burst path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the gauge: low on the left, the red end on the right -->
+    <div id="s12-g" class="stk c-sky">
+      <svg class="art" viewBox="0 0 496 334">
+        <path d="M78 232A170 170 0 0 1 418 232" fill="none" stroke="rgba(29,26,23,.22)" stroke-width="58" transform="translate(7 8)" />
+        <path d="M78 232A170 170 0 0 1 418 232" fill="none" stroke="#1d1a17" stroke-width="58" />
+        <path d="M78 232A170 170 0 0 1 163 84.8" fill="none" stroke="#d9d3c4" stroke-width="46" />
+        <path d="M163 84.8A170 170 0 0 1 333 84.8" fill="none" stroke="#f7e29b" stroke-width="46" />
+        <path d="M333 84.8A170 170 0 0 1 418 232" fill="none" stroke="#2fae66" stroke-width="46" />
+        <path class="ln" stroke-width="5" d="M163 84.8l11.5 20M333 84.8l-11.5 20M248 62v24" />
+        <path class="ln" stroke-width="4" d="M108 151l18 10M388 151l-18 10M204 68l5 20M292 68l-5 20" opacity=".6" />
+        <g id="s12-needle">
+          <path d="M236 232L248 66L260 232Z" fill="rgba(29,26,23,.25)" transform="translate(6 6)" />
+          <path d="M236 232L248 66L260 232Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <path d="M248 96v96" fill="none" stroke="#e5402a" stroke-width="6" stroke-linecap="round" />
+        </g>
+        <circle cx="248" cy="232" r="26" fill="#1d1a17" /><circle cx="248" cy="232" r="9" fill="#f6f0df" />
+      </svg>
+      <div id="s12-gl" class="lbl">الفرق</div>
+    </div>
+    <svg id="s12-burst" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g transform="translate(-228 0)" fill="none" stroke="#f6f0df" stroke-width="8" stroke-linecap="round"><path d="M486 1040l-34 -16" /><path d="M478 1110h-38" /><path d="M486 1180l-34 16" /></g>
+    </svg>
+    <!-- your words: the page, and the badge it used to wear -->
+    <div id="s12-page" class="stk c-paper">
+      <svg class="art" viewBox="0 0 300 326">
+        <path class="ln" stroke-width="10" d="M150 54h110" />
+        <path class="ln" stroke-width="6" opacity=".45" d="M40 96h220M80 128h180M40 160h220M120 192h140M40 232h220M90 264h170" />
+      </svg>
+    </div>
+    <div id="s12-bad">
+      <div id="s12-ai" data-layout-ignore>AI</div>
+      <svg id="s12-x" viewBox="0 0 170 104" data-layout-ignore>
+        <path id="s12-x1a" stroke="#1d1a17" stroke-width="20" d="M14 10L156 94" /><path id="s12-x1b" stroke="#f6f0df" stroke-width="9" d="M14 10L156 94" />
+        <path id="s12-x2a" stroke="#1d1a17" stroke-width="20" d="M156 10L14 94" /><path id="s12-x2b" stroke="#f6f0df" stroke-width="9" d="M156 10L14 94" />
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: بتلاحظون 0.04 · إن 0.47 · الفرق 0.59 · هائل 1.04 · جداً 1.45 · وفعلاً 1.76 · كلامك 2.08 · صار 2.62 · ما 2.78 · يبان 2.88 · AI 3.23
+      const AT = { start: 0.04, name: 0.59, huge: 1.04, very: 1.45, words: 2.08, badge: 2.4, no: 2.78 };
+      const LEN = 3.423;
+      const tl = gsap.timeline({ paused: true });
+      const needle = "#s12-needle";
+      gsap.set(needle, { svgOrigin: "248 232", rotation: -66 });
+      K.pop(tl, "#s12-g", AT.start, { from: 6, rot: 1.5, dur: 0.3 });
+      // a small tremble while he gets to the word, the name of the dial on "الفرق"
+      tl.to(needle, { keyframes: [{ rotation: -58, duration: 0.14 }, { rotation: -64, duration: 0.14 }, { rotation: -54, duration: 0.14 }, { rotation: -60, duration: 0.14 }], ease: "sine.inOut" }, AT.start + 0.3);
+      K.pop(tl, "#s12-gl", AT.name - 0.04, { from: 0, dur: 0.26 });
+      // "هائل": the needle slams to the far end; "جداً": it jolts past it again
+      tl.to(needle, { rotation: 78, duration: 0.13, ease: "power3.in" }, AT.huge - 0.13);
+      tl.to(needle, { keyframes: [{ rotation: 62, duration: 0.07 }, { rotation: 74, duration: 0.08 }, { rotation: 70, duration: 0.08 }], ease: "sine.inOut" }, AT.huge);
+      K.shake(tl, "#s12-g", AT.huge, 10);
+      tl.fromTo("#s12-burst path", { opacity: 0, scale: 0.3, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, AT.huge);
+      tl.to("#s12-burst path", { opacity: 0, duration: 0.18 }, AT.huge + 0.24);
+      tl.to(needle, { keyframes: [{ rotation: 84, duration: 0.08, ease: "power2.in" }, { rotation: 72, duration: 0.1 }, { rotation: 76, duration: 0.1 }] }, AT.very - 0.06);
+      K.shake(tl, "#s12-g", AT.very + 0.02, 7);
+      // "كلامك": the page and its badge; "ما يبان": crossed, one stroke on each word
+      tl.to("#s12-g", { x: 228, duration: 0.26, ease: "power3.inOut" }, AT.words - 0.3);
+      K.pop(tl, "#s12-page", AT.words - 0.04, { from: -6, rot: -2, dur: 0.32 });
+      K.stamp(tl, "#s12-bad", AT.badge - 0.16, { rot: -8, fromScale: 2.4, shake: "#s12-page", amp: 6 });
+      K.show(tl, "#s12-x1a, #s12-x1b", AT.no - 0.03).draw(tl, "#s12-x1a, #s12-x1b", AT.no - 0.03, 0.1, "power2.in");
+      K.show(tl, "#s12-x2a, #s12-x2b", AT.no + 0.09).draw(tl, "#s12-x2a, #s12-x2b", AT.no + 0.09, 0.1, "power2.in");
+      K.shake(tl, "#s12-page", AT.no + 0.19, 6);
+      // leave
+      K.out(tl, "#s12-g", LEN - 0.22, { y: 50, x: 228, rot: 1.5 }).out(tl, "#s12-page", LEN - 0.22, { y: 50, rot: -2 }).out(tl, "#s12-bad", LEN - 0.22, { y: 50, rot: -8 });
+      window.__timelines["s12"] = K.retime("s12", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,67 @@
+<!-- s07 (SPLIT, real B-roll): "ولكن الحمد لله الجماعة نزلوها في باقة الـ90 ريال". The real Plus card of the pricing page ("Plus · SAR 90 /
+     month"); on "الجماعة" the OpenAI mark, and on "نزلوها" the real line "Dots, your proactive assistant" comes down from it onto the
+     card; a red ring on "SAR 90" as he says 90. Board: x 64-1016, y 992-1328. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s07-card { left: 64px; top: 992px; width: 500px; height: 280px; opacity: 0; }
+    #s07-plan { width: 5700px; }
+    #s07-oa { left: 846px; top: 1000px; width: 164px; height: 164px; opacity: 0; }
+    #s07-line { left: 352px; top: 1218px; width: 664px; height: 112px; opacity: 0; } /* the whole line: the tick and all four words */
+    #s07-feat { width: 1232px; }
+    #s07-marks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s07-marks .ring, #s07-burst path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s07-m-oa" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+    </defs></svg>
+    <!-- the real Plus card -->
+    <div id="s07-card" class="scr bare">
+      <div class="scr-view"><img id="s07-plan" class="scr-media" src="broll/cards-row-en-sar.png" data-w="5700" data-vw="492" data-layout-allow-overflow /></div>
+    </div>
+    <!-- "the guys": the OpenAI mark -->
+    <div id="s07-oa" class="stk c-paper">
+      <svg class="art" viewBox="0 0 164 164"><g transform="translate(27 27) scale(4.6)"><use href="#s07-m-oa" fill="rgba(29,26,23,.22)" transform="translate(1 1.2)" /><use href="#s07-m-oa" fill="#1d1a17" /></g></svg>
+    </div>
+    <!-- the real line of the Plus card that names Dots -->
+    <div id="s07-line" class="scr bare">
+      <div class="scr-view"><img id="s07-feat" class="scr-media" src="broll/line-plus-dots.png" data-w="1232" data-vw="656" data-layout-allow-overflow /></div>
+    </div>
+    <svg id="s07-marks" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path class="ring" d="M80 1230c-6 -34 60 -50 134 -48c76 2 136 16 132 44c-4 28 -62 42 -136 40c-70 -2 -124 -12 -130 -36z" />
+      <g id="s07-burst" class="chalk-line"><path d="M590 1016l34 -20" /><path d="M602 1066h44" /><path d="M592 1114l34 18" /></g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: ولكن 0.05 · الحمد 0.48 · لله 0.74 · الجماعة 0.98 · نزلوها 1.35 · في 1.79 · باقة 2.02 · الـ90 2.26 · ريال 2.45
+      const AT = { card: 0.02, thanks: 0.48, they: 0.98, down: 1.35, price: 2.26 };
+      const LEN = 3.134;
+      const tl = gsap.timeline({ paused: true });
+      K.frame(tl, "#s07-plan", 0, [2900, 110, 1290]);
+      K.frame(tl, "#s07-feat", 0, [50, 0, 1050]);
+      K.pop(tl, "#s07-card", AT.card, { from: -4, rot: -1.5, dur: 0.32 });
+      // "thank God": the card jumps, a chalk burst
+      tl.fromTo("#s07-card", { scale: 1 }, { keyframes: [{ scale: 1.06, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.24, ease: "back.out(2.2)" }], immediateRender: false }, AT.thanks - 0.03);
+      K.show(tl, "#s07-burst path", AT.thanks); K.draw(tl, "#s07-burst path", AT.thanks, 0.2, "power2.out");
+      tl.to("#s07-burst path", { opacity: 0, duration: 0.2 }, AT.thanks + 0.34);
+      // "the guys": OpenAI
+      K.pop(tl, "#s07-oa", AT.they - 0.05, { from: 10, rot: 3, dur: 0.34 });
+      // "brought it down": the Dots line drops out of the mark onto the card
+      tl.fromTo("#s07-line", { x: 240, y: -190, scale: 0.3, rotation: 8, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: -2, opacity: 1, duration: 0.26, ease: "power3.in" }, AT.down - 0.24);
+      K.shake(tl, "#s07-card", AT.down + 0.02, 7);
+      // the ring lands on "SAR 90"
+      K.show(tl, "#s07-marks .ring", AT.price - 0.04); K.draw(tl, "#s07-marks .ring", AT.price - 0.04, 0.34);
+      // leave in the last 0.22 s
+      K.out(tl, "#s07-card", LEN - 0.22, { y: 50, rot: -1.5 }).out(tl, "#s07-oa", LEN - 0.22, { y: 50, rot: 3 }).out(tl, "#s07-line", LEN - 0.22, { y: 50, rot: -2 });
+      K.out(tl, "#s07-marks", LEN - 0.22, { y: 50, scale: 1 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

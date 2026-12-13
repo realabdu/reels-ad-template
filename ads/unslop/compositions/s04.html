@@ -1,0 +1,106 @@
+<!-- s04 "وتشيل منها الأشياء اللي تخليه يبان كأنه AI": one page with its tell-tale habits in red (a long dash, a stock line, a list of
+     three, drawn as shapes); tweezers pluck them out one by one into a basket, an ordinary line closes each gap, the page gets a
+     green tick and the basket a red AI badge. Board: x 62-1010, y 992-1332. Reads right to left: the page, then the basket. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s04-pw { position: absolute; left: 420px; top: 992px; width: 590px; height: 336px; opacity: 0; }
+    #s04-page { left: 0; top: 0; width: 590px; height: 336px; }
+    .s04-re { opacity: 0; }
+    .s04-tell { position: absolute; }
+    #s04-t1 { left: 215px; top: 123px; width: 90px; height: 22px; border-radius: 11px; background: var(--red); border: 3px solid var(--ink); }
+    #s04-t2 { left: 244px; top: 152px; width: 302px; height: 48px; }
+    #s04-t3 { left: 288px; top: 204px; width: 262px; height: 100px; }
+    #s04-bin { left: 70px; top: 1040px; width: 300px; height: 284px; opacity: 0; }
+    #s04-ai {
+      position: absolute; left: 62px; top: 1002px; width: 156px; height: 96px; opacity: 0; border-radius: 20px; background: var(--red); border: 5px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5);
+      font-family: "Rubik", sans-serif; font-weight: 900; font-size: 68px; line-height: 84px; text-align: center; color: #fff; letter-spacing: 2px;
+    }
+    #s04-tw { position: absolute; left: 0; top: 0; width: 120px; height: 160px; opacity: 0; }
+    #s04-ok { left: 386px; top: 998px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the basket the habits go into -->
+    <div id="s04-bin" class="stk c-peach">
+      <svg class="art" viewBox="0 0 300 284">
+        <path class="sh" d="M52 116h212l-22 142h-168z" transform="translate(8 8)" />
+        <path class="fl" fill="#23252c" d="M40 92h220v30h-220z" />
+        <path class="fl" fill="#fbf7ec" d="M48 112h204l-22 146h-160z" />
+        <path class="ln" stroke-width="4" opacity=".5" d="M98 128l10 116M150 128v116M202 128l-10 116" />
+        <rect class="fl" x="30" y="84" width="240" height="30" rx="12" fill="#c9cdd6" />
+      </svg>
+    </div>
+    <!-- the page; the three red pieces sit on it and are lifted off -->
+    <div id="s04-pw">
+      <div id="s04-page" class="stk c-paper">
+        <svg class="art" viewBox="0 0 590 336">
+          <path class="ln" stroke-width="10" d="M370 50h170" />
+          <path class="ln" stroke-width="6" opacity=".45" d="M50 92h490M320 134h220M50 134h150M50 176h180M50 218h220M50 250h170M50 292h490" />
+          <path id="s04-re1" class="ln s04-re" stroke-width="6" style="stroke: #9a968d" d="M312 134h-106" />
+          <path id="s04-re2" class="ln s04-re" stroke-width="6" style="stroke: #9a968d" d="M540 176h-296" />
+          <path id="s04-re3" class="ln s04-re" stroke-width="6" style="stroke: #9a968d" d="M540 218h-250M540 250h-180" />
+        </svg>
+      </div>
+      <div id="s04-t1" class="s04-tell" data-layout-ignore></div>
+      <svg id="s04-t2" class="s04-tell" viewBox="0 0 302 48" data-layout-ignore>
+        <rect x="3" y="3" width="296" height="42" rx="10" fill="#f6b9ad" stroke="#e5402a" stroke-width="5" />
+        <path d="M24 24h254" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".55" />
+      </svg>
+      <svg id="s04-t3" class="s04-tell" viewBox="0 0 262 100" data-layout-ignore>
+        <rect x="3" y="3" width="256" height="94" rx="12" fill="#fbf7ec" stroke="#e5402a" stroke-width="5" stroke-dasharray="12 9" />
+        <g fill="#e5402a" stroke="#1d1a17" stroke-width="3"><circle cx="234" cy="22" r="10" /><circle cx="234" cy="50" r="10" /><circle cx="234" cy="78" r="10" /></g>
+        <path d="M36 22h176M76 50h136M52 78h160" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".55" />
+      </svg>
+    </div>
+    <div id="s04-ok" class="tb"></div>
+    <div id="s04-ai" data-layout-ignore>AI</div>
+    <!-- tweezers: the tips are at (60, 154) of the box -->
+    <svg id="s04-tw" viewBox="0 0 120 160" data-layout-ignore>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 14C38 50 28 88 36 112L55 150M60 14C82 50 92 88 84 112L65 150" stroke="rgba(0,0,0,.45)" stroke-width="28" transform="translate(8 8)" />
+        <path d="M60 14C38 50 28 88 36 112L55 150M60 14C82 50 92 88 84 112L65 150" stroke="#f6f0df" stroke-width="32" />
+        <path d="M60 14C38 50 28 88 36 112L55 150M60 14C82 50 92 88 84 112L65 150" stroke="#1d1a17" stroke-width="21" />
+        <path d="M60 14C38 50 28 88 36 112L55 150M60 14C82 50 92 88 84 112L65 150" stroke="#c9cdd6" stroke-width="11" />
+      </g>
+      <rect x="40" y="0" width="40" height="36" rx="10" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وتشيل 0.00 · منها 0.94 · الأشياء 1.37 · اللي 1.89 · تخليه 2.06 · يبان 2.43 · كأنه 2.81 · AI 3.19
+      const AT = { start: 0.02, trips: [0.12, 0.8, 1.46], clean: 2.43, ai: 2.81 }; // each trip: the tweezers reach a red piece; it is in the basket 0.6 s later
+      const LEN = 3.389;
+      const tl = gsap.timeline({ paused: true });
+      const tw = "#s04-tw", tip = function (x, y) { return { x: x - 60, y: y - 154 }; };
+      K.pop(tl, "#s04-pw", AT.start, { from: -4, dur: 0.3 }).pop(tl, "#s04-bin", AT.start + 0.06, { from: 8, rot: -3, dur: 0.3 });
+      // the pieces (centre on the frame, and how far the basket's mouth is from it), the line that closes each gap
+      const B = [220, 1124];
+      const P = [["#s04-t1", 680, 1126, "#s04-re1", -24], ["#s04-t2", 815, 1168, "#s04-re2", 18], ["#s04-t3", 839, 1246, "#s04-re3", -16]];
+      tl.fromTo(tw, { ...tip(760, 1050), rotation: 14, opacity: 0, transformOrigin: "60px 154px" }, { ...tip(P[0][1], P[0][2]), rotation: 14, opacity: 1, duration: 0.1, ease: "power2.out" }, AT.trips[0] - 0.1);
+      P.forEach(function (p, i) {
+        const t = AT.trips[i];
+        if (i) tl.to(tw, { ...tip(p[1], p[2]), rotation: 14, duration: 0.2, ease: "power2.inOut" }, t - 0.2);
+        // pinch, lift, carry to the basket, let go
+        tl.to(tw, { scaleX: 0.8, duration: 0.06 }, t);
+        tl.to(tw, { ...tip(B[0], B[1]), rotation: -18, duration: 0.34, ease: "power2.inOut" }, t + 0.08);
+        tl.to(p[0], { x: B[0] - p[1], y: B[1] - p[2], rotation: p[4], scale: 0.62, duration: 0.34, ease: "power2.inOut" }, t + 0.08);
+        tl.to(tw, { scaleX: 1, duration: 0.06 }, t + 0.42);
+        tl.to(p[0], { y: B[1] - p[2] + 96, scale: 0.3, opacity: 0, duration: 0.16, ease: "power2.in" }, t + 0.44);
+        K.shake(tl, "#s04-bin", t + 0.58, 6);
+        K.show(tl, p[3], t + 0.3).draw(tl, p[3], t + 0.3, 0.24);
+      });
+      tl.to(tw, { x: "+=60", y: "-=120", opacity: 0, duration: 0.2, ease: "power2.in" }, AT.trips[2] + 0.66);
+      // the page is clean; what was taken out is what made it read as AI
+      K.stamp(tl, "#s04-ok", AT.clean - 0.16, { rot: -6, shake: "#s04-pw", amp: 5 });
+      K.stamp(tl, "#s04-ai", AT.ai - 0.16, { rot: -8, fromScale: 2.4, shake: "#s04-bin", amp: 7 });
+      // leave
+      K.out(tl, "#s04-pw", LEN - 0.22, { y: 50 }).out(tl, "#s04-bin", LEN - 0.22, { y: 50, rot: -3 }).out(tl, "#s04-ok", LEN - 0.22, { y: 50 }).out(tl, "#s04-ai", LEN - 0.22, { y: 50, rot: -8 });
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

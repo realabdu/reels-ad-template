@@ -1,0 +1,125 @@
+<!-- s12 (SPLIT, 3.14 s): "اللي يفرق حاجات بسيطة يمكن أنت ما تستعملها أو حتى ما تهمّك". The three bars of s11 are still up. A magnifier
+     runs over their tops and three small things come out (a switch, a slider, a puzzle piece). On "أنت" the bars leave and the beginner
+     arrives; the three things line up in front of him and gather dust on "ما تستعملها"; on "ما تهمّك" he shrugs and they drop.
+     The beginner stays up for s13. Board: x 84-1008, y 1016-1334. Reads right to left: the small things, then him. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s12-bar { width: 196px; transform-origin: 50% 100%; }
+    .s12-tile { position: absolute; width: 120px; height: 120px; border-radius: 30px; border: 5px solid var(--ink); box-shadow: 0 0 0 4px var(--chalk), 7px 9px 0 4px rgba(0, 0, 0, 0.5); }
+    .s12-tile svg { position: absolute; left: 19px; top: 19px; width: 72px; height: 72px; }
+    #s12-base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s12-mag { position: absolute; left: 650px; top: 1064px; width: 190px; height: 230px; opacity: 0; }
+    .s12-chip { left: 816px; width: 188px; height: 92px; opacity: 0; }
+    .s12-dust { position: absolute; inset: 0; border-radius: inherit; background: rgba(140, 136, 128, 0.84); opacity: 0; }
+    #s12-web { position: absolute; left: 412px; top: 1116px; width: 96px; height: 96px; opacity: 0; }
+    #s12-me { left: 96px; top: 1024px; width: 280px; height: 306px; overflow: hidden; opacity: 0; }
+    #s12-me svg { position: absolute; left: 6px; top: 20px; width: 260px; height: 289px; }
+    #s12-f2, #s12-arms { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s12-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+      <path id="s12-m-cl" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+      <path id="s12-m-gm" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      <linearGradient id="s12-gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" /></linearGradient>
+      <g id="s12-body">
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" />
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M76 100h28v24a14 14 0 0 1 -28 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M66 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="47" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="133" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="90" cy="66" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#5a3a22" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="74" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" /><circle cx="106" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" />
+      </g>
+    </defs></svg>
+    <svg id="s12-base" viewBox="0 0 1080 1920" data-layout-ignore><path class="chalk-line" d="M84 1334H790" /></svg>
+    <!-- the three bars, right to left in the order he names them: ChatGPT, Gemini, Claude. Nearly the same height -->
+    <div id="s12-b1" class="stk c-teal s12-bar" style="left: 580px; top: 1142px; height: 190px"></div>
+    <div id="s12-b2" class="stk c-lav s12-bar" style="left: 338px; top: 1152px; height: 180px"></div>
+    <div id="s12-b3" class="stk c-peach s12-bar" style="left: 96px; top: 1146px; height: 186px"></div>
+    <div id="s12-k1" class="s12-tile" style="left: 618px; top: 1016px; background: #74aa9c" data-layout-ignore><svg viewBox="0 0 24 24"><use href="#s12-m-cg" fill="#fff" /></svg></div>
+    <div id="s12-k2" class="s12-tile" style="left: 376px; top: 1026px; background: #fff" data-layout-ignore><svg viewBox="0 0 24 24"><use href="#s12-m-gm" fill="url(#s12-gg)" /></svg></div>
+    <div id="s12-k3" class="s12-tile" style="left: 134px; top: 1020px; background: #fbf7ec" data-layout-ignore><svg viewBox="0 0 24 24"><use href="#s12-m-cl" fill="#d97757" /></svg></div>
+    <!-- the magnifier over the tops of the bars -->
+    <svg id="s12-mag" viewBox="0 0 190 230" data-layout-ignore>
+      <path d="M108 128l52 78" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="30" stroke-linecap="round" transform="translate(8 9)" />
+      <circle cx="86" cy="84" r="70" fill="rgba(0,0,0,.4)" transform="translate(8 9)" />
+      <path d="M118 140l44 66" fill="none" stroke="#1d1a17" stroke-width="32" stroke-linecap="round" /><path d="M118 140l44 66" fill="none" stroke="#b9793f" stroke-width="21" stroke-linecap="round" />
+      <circle cx="82" cy="80" r="70" fill="rgba(195,224,242,.55)" stroke="#f6f0df" stroke-width="20" /><circle cx="82" cy="80" r="70" fill="none" stroke="#1d1a17" stroke-width="12" /><circle cx="82" cy="80" r="64" fill="none" stroke="#c9cdd6" stroke-width="6" />
+      <path d="M44 62q10 -22 34 -26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9" />
+    </svg>
+    <!-- "حاجات بسيطة": a switch, a slider, a puzzle piece -->
+    <div id="s12-c1" class="stk c-paper s12-chip" style="top: 1016px">
+      <svg class="art" viewBox="0 0 188 92"><rect x="44" y="22" width="100" height="48" rx="24" fill="#2fae66" stroke="#1d1a17" stroke-width="5" /><circle cx="120" cy="46" r="17" fill="#fff" stroke="#1d1a17" stroke-width="4" /></svg>
+      <div class="s12-dust"></div>
+    </div>
+    <div id="s12-c2" class="stk c-paper s12-chip" style="top: 1124px">
+      <svg class="art" viewBox="0 0 188 92"><path d="M30 46H158" fill="none" stroke="#1d1a17" stroke-width="12" stroke-linecap="round" /><path d="M30 46H158" fill="none" stroke="#c9cdd6" stroke-width="5" stroke-linecap="round" /><path d="M30 46H104" fill="none" stroke="#4a90d9" stroke-width="5" stroke-linecap="round" /><circle cx="104" cy="46" r="17" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /></svg>
+      <div class="s12-dust"></div>
+    </div>
+    <div id="s12-c3" class="stk c-paper s12-chip" style="top: 1232px">
+      <svg class="art" viewBox="0 0 188 92"><path d="M62 24h24a10 10 0 1 1 16 0h24v14a10 10 0 1 0 0 16v18h-64v-18a10 10 0 1 1 0 -16z" fill="#f2b84b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /></svg>
+      <div class="s12-dust"></div>
+    </div>
+    <svg id="s12-web" viewBox="0 0 96 96" data-layout-ignore><path d="M2 2L90 22M2 2L64 64M2 2L22 90M30 8Q32 24 10 28M56 14Q54 42 16 54M80 20Q74 60 22 80" fill="none" stroke="#f6f0df" stroke-width="3.5" stroke-linecap="round" /></svg>
+    <!-- "أنت": the beginner -->
+    <div id="s12-me" class="stk c-butter">
+      <svg viewBox="0 0 180 200">
+        <g id="s12-emp">
+          <g id="s12-arms">
+            <path d="M34 160C14 152 6 134 8 116M146 160C166 152 174 134 172 116" fill="none" stroke="#1d1a17" stroke-width="17" stroke-linecap="round" />
+            <path d="M34 160C14 152 6 134 8 116M146 160C166 152 174 134 172 116" fill="none" stroke="#7fb2d6" stroke-width="8" stroke-linecap="round" />
+            <circle cx="9" cy="110" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="171" cy="110" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+          </g>
+          <use href="#s12-body" fill="#7fb2d6" />
+          <g id="s12-pup"><circle cx="74" cy="75" r="5" fill="#1d1a17" /><circle cx="106" cy="75" r="5" fill="#1d1a17" /></g>
+          <g id="s12-brow"><path d="M60 58q8 -7 22 -6M120 58q-8 -7 -22 -6" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></g>
+          <path id="s12-f1" d="M80 98q10 5 20 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s12-f2" d="M80 100h20" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: اللي 0.04 · يفرق 0.13 · حاجات 0.32 · بسيطة 0.52 · يمكن 1.16 · أنت 1.26 · ما 1.45 · تستعملها 1.54 · أو 1.95 · حتى 2.33 · ما 2.54 · تهمّك 2.65
+      const LEN = 3.14;
+      const BARS = ["#s12-base", "#s12-b1", "#s12-b2", "#s12-b3", "#s12-k1", "#s12-k2", "#s12-k3"];
+      // "اللي يفرق": the magnifier runs over the tops of the bars
+      K.pop(tl, "#s12-mag", 0.02, { from: 16, dur: 0.26 });
+      tl.to("#s12-mag", { x: -500, rotation: -8, duration: 0.74, ease: "power1.inOut" }, 0.24);
+      // "حاجات بسيطة": three small things
+      K.pop(tl, "#s12-c1", 0.3, { from: 10, dur: 0.3 }).pop(tl, "#s12-c2", 0.5, { from: -10, dur: 0.3 }).pop(tl, "#s12-c3", 0.68, { from: 10, dur: 0.3 });
+      // "يمكن أنت": the bars go, the beginner comes, the three things line up in front of him
+      BARS.concat(["#s12-mag"]).forEach(function (s, i) { tl.to(s, { y: 70, opacity: 0, duration: 0.18, ease: "power2.in" }, 1.02 + (i % 4) * 0.02); });
+      K.pop(tl, "#s12-me", 1.2, { from: -8, dur: 0.32 });
+      tl.to("#s12-c1", { x: -396, y: 108, duration: 0.3, ease: "power2.inOut" }, 1.14);
+      tl.to("#s12-c2", { x: -196, duration: 0.3, ease: "power2.inOut" }, 1.18);
+      tl.to("#s12-c3", { x: 4, y: -108, duration: 0.3, ease: "power2.inOut" }, 1.22);
+      tl.fromTo("#s12-pup", { x: 0 }, { x: 5, duration: 0.12, ease: "power2.out" }, 1.5);
+      // "ما تستعملها": they gather dust
+      [1, 2, 3].forEach(function (i, n) { tl.fromTo("#s12-c" + i + " .s12-dust", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 1.52 + n * 0.1); });
+      tl.fromTo("#s12-web", { scale: 0, opacity: 0, transformOrigin: "0% 0%" }, { scale: 1, opacity: 1, duration: 0.24, ease: "power2.out", transformOrigin: "0% 0%" }, 1.66);
+      // "أو حتى": a second look; "ما تهمّك": he shrugs and they drop, one after the other
+      tl.fromTo("#s12-brow", { y: 0 }, { y: -6, duration: 0.14, ease: "power2.out" }, 2.3);
+      tl.fromTo("#s12-arms", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.18, ease: "back.out(2.4)" }, 2.56);
+      tl.fromTo("#s12-emp", { y: 0 }, { keyframes: [{ y: -8, duration: 0.12, ease: "power2.out" }, { y: 0, duration: 0.2, ease: "power2.inOut" }] }, 2.58);
+      tl.set("#s12-f1", { opacity: 0 }, 2.58).set("#s12-f2", { opacity: 1 }, 2.58);
+      tl.to("#s12-pup", { x: 0, duration: 0.1 }, 2.6);
+      tl.to("#s12-c3", { y: 150, rotation: 14, opacity: 0, duration: 0.24, ease: "power2.in" }, 2.6);
+      tl.to("#s12-c2", { y: 260, rotation: -12, opacity: 0, duration: 0.24, ease: "power2.in" }, 2.7);
+      tl.to("#s12-c1", { y: 370, rotation: 12, opacity: 0, duration: 0.24, ease: "power2.in" }, 2.8);
+      tl.to("#s12-web", { opacity: 0, duration: 0.12, ease: "none" }, 2.76);
+      // the beginner stays up for s13
+      window.__timelines["s12"] = K.retime("s12", tl);
+    })();
+  </script>
+</template>

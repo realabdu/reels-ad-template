@@ -1,0 +1,122 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: stickers sit above the footage */
+    /* three stickers in the band above the caption plate (x 30-1050, y 66-268), read right to left:
+       brain (X) -> light bulb (X) -> the tools (tick) */
+    #s06-brain { left: 838px; top: 72px; width: 196px; height: 190px; opacity: 0; }
+    #s06-bulb { left: 590px; top: 72px; width: 196px; height: 190px; opacity: 0; }
+    #s06-tools { left: 100px; top: 72px; width: 420px; height: 190px; opacity: 0; }
+    .s06-v { position: absolute; top: 172px; width: 98px; height: 98px; opacity: 0; }
+    #s06-x1 { left: 794px; }
+    #s06-x2 { left: 546px; }
+    #s06-ok { left: 56px; }
+    .s06-m { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "أذكى": a brain -->
+    <div id="s06-brain" class="stk c-sky">
+      <svg class="art" viewBox="0 0 188 182">
+        <g transform="translate(-6 4)">
+          <path class="sh" transform="translate(7 8)" d="M62 132C40 134 28 114 38 98C24 82 34 58 56 56C58 36 86 26 102 40C118 24 148 32 150 52C172 54 182 80 168 96C178 114 162 134 142 128C132 142 108 140 102 128C92 142 70 142 62 132Z" />
+          <path class="fl" fill="#e98aa0" d="M88 124v22q14 12 28 0v-22z" />
+          <path class="fl" fill="#f6a9ba" d="M62 132C40 134 28 114 38 98C24 82 34 58 56 56C58 36 86 26 102 40C118 24 148 32 150 52C172 54 182 80 168 96C178 114 162 134 142 128C132 142 108 140 102 128C92 142 70 142 62 132Z" />
+          <path class="ln" d="M102 40C95 58 110 66 103 84C97 100 109 110 102 128" />
+          <path class="ln" style="stroke-width: 4.5" d="M56 56C60 72 74 76 84 66M38 98C52 90 64 98 66 112M150 52C140 60 138 72 148 80M168 96C156 88 142 94 138 108M66 86C74 82 80 84 84 90M124 58C128 64 128 70 124 76" />
+          <path d="M50 76C50 68 54 64 60 62" fill="none" stroke="#fde3ea" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+    <svg id="s06-x1" class="s06-v" viewBox="-50 -50 100 100" data-layout-ignore>
+      <circle cx="4" cy="5" r="42" fill="rgba(0,0,0,.45)" />
+      <circle r="42" fill="#fbf7ec" stroke="#e5402a" stroke-width="7" />
+      <path d="M-17 -17L17 17M17 -17L-17 17" fill="none" stroke="#e5402a" stroke-width="12" stroke-linecap="round" />
+    </svg>
+
+    <!-- "عبقري": a light bulb -->
+    <div id="s06-bulb" class="stk c-lav">
+      <svg class="art" viewBox="0 0 188 182">
+        <g transform="translate(-2 6)">
+          <path class="sh" transform="translate(7 8)" d="M101 20A50 50 0 0 1 133 108C127 114 125 120 125 130H77C77 120 75 114 69 108A50 50 0 0 1 101 20Z" />
+          <path class="fl" fill="#ffd84a" d="M101 20A50 50 0 0 1 133 108C127 114 125 120 125 130H77C77 120 75 114 69 108A50 50 0 0 1 101 20Z" />
+          <path class="ln" style="stroke-width: 4.5" d="M90 130L85 92L101 105L117 92L112 130" />
+          <path d="M68 58A36 36 0 0 1 88 34" fill="none" stroke="#fff6bf" stroke-width="7" stroke-linecap="round" />
+          <rect class="fl" x="77" y="130" width="48" height="26" rx="7" fill="#8a94a6" />
+          <path class="ln" style="stroke-width: 3.5" d="M79 143h44" />
+          <path class="fl" fill="#1d1a17" d="M91 156h20l-4 9h-12z" />
+          <path class="ln" d="M40 70H24M162 70H178M56 28L45 17M146 28L157 17" />
+        </g>
+      </svg>
+    </div>
+    <svg id="s06-x2" class="s06-v" viewBox="-50 -50 100 100" data-layout-ignore>
+      <circle cx="4" cy="5" r="42" fill="rgba(0,0,0,.45)" />
+      <circle r="42" fill="#fbf7ec" stroke="#e5402a" stroke-width="7" />
+      <path d="M-17 -17L17 17M17 -17L-17 17" fill="none" stroke="#e5402a" stroke-width="12" stroke-linecap="round" />
+    </svg>
+
+    <!-- "هذه الأدوات": the three real marks on one tile -->
+    <div id="s06-tools" class="stk c-butter">
+      <svg class="art" viewBox="0 0 412 182">
+        <defs>
+          <linearGradient id="s06-gg" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#1d1a17" stroke-width="4" stroke-dasharray="11 10" stroke-linecap="round" opacity=".4">
+          <rect x="292" y="38" width="106" height="106" rx="22" /><rect x="172" y="38" width="106" height="106" rx="22" /><rect x="52" y="38" width="106" height="106" rx="22" />
+        </g>
+        <!-- ChatGPT (first from the right) -->
+        <g transform="translate(345 91)"><g id="s06-m1" class="s06-m">
+          <rect class="sh" x="-53" y="-53" width="106" height="106" rx="22" transform="translate(6 7)" />
+          <rect class="fl" x="-53" y="-53" width="106" height="106" rx="22" fill="#74aa9c" />
+          <g transform="translate(-36 -36) scale(3)"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
+        </g></g>
+        <!-- Claude -->
+        <g transform="translate(225 91)"><g id="s06-m2" class="s06-m">
+          <rect class="sh" x="-53" y="-53" width="106" height="106" rx="22" transform="translate(6 7)" />
+          <rect class="fl" x="-53" y="-53" width="106" height="106" rx="22" fill="#fbf7ec" />
+          <g transform="translate(-36 -36) scale(3)"><path fill="#d97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></g>
+        </g></g>
+        <!-- Gemini -->
+        <g transform="translate(105 91)"><g id="s06-m3" class="s06-m">
+          <rect class="sh" x="-53" y="-53" width="106" height="106" rx="22" transform="translate(6 7)" />
+          <rect class="fl" x="-53" y="-53" width="106" height="106" rx="22" fill="#fbf7ec" />
+          <g transform="translate(-36 -36) scale(3)"><path fill="url(#s06-gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" /></g>
+        </g></g>
+      </svg>
+    </div>
+    <svg id="s06-ok" class="s06-v" viewBox="-50 -50 100 100" data-layout-ignore>
+      <circle cx="4" cy="5" r="42" fill="rgba(0,0,0,.45)" />
+      <circle r="42" fill="#2fae66" stroke="#f6f0df" stroke-width="6" />
+      <path d="M-19 1l13 13l24 -28" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: مو 0.05 · لأن 0.20 · فهد 0.34 · أذكى 0.70 · منك 0.92 · ولا 1.46 · لأنه 1.55 · عبقري 1.68 · فقط 2.36 · لأنه 2.59 · قدر 2.83 · يستغل 3.04 · هذه 3.44 · الأدوات 3.72
+      // each sticker pops a beat before its word; the verdict hits ON the word (the stamp falls for 0.16 s)
+      K.pop(tl, "#s06-brain", 0.06, { from: 8, rot: -3, dur: 0.36 });
+      K.stamp(tl, "#s06-x1", 0.54, { rot: -6, fromScale: 2.6, shake: "#s06-brain", amp: 8 }); // "أذكى"
+      K.pop(tl, "#s06-bulb", 1.2, { from: -8, rot: 3, dur: 0.36 });
+      K.stamp(tl, "#s06-x2", 1.52, { rot: 5, fromScale: 2.6, shake: "#s06-bulb", amp: 8 }); // "عبقري"
+      // "فقط": the two wrong answers step back, the tile with three empty places arrives
+      K.pop(tl, "#s06-tools", 2.32, { from: 6, rot: -2, dur: 0.36 });
+      tl.to("#s06-brain, #s06-bulb", { opacity: 0.45, duration: 0.24, ease: "power1.out" }, 2.36);
+      // "قدر يستغل هذه": the marks land one by one, right to left
+      [["#s06-m1", 2.79], ["#s06-m2", 3.0], ["#s06-m3", 3.4]].forEach(function (m) {
+        tl.fromTo(m[0], { scale: 0, rotation: -12, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, m[1]);
+      });
+      // "الأدوات": the green tick
+      K.stamp(tl, "#s06-ok", 3.56, { rot: -6, fromScale: 2.6, shake: "#s06-tools", amp: 8 });
+      // leave
+      const LEN = 4.434;
+      ["#s06-brain", "#s06-x1", "#s06-bulb", "#s06-x2", "#s06-tools", "#s06-ok"].forEach(function (s) { K.out(tl, s, LEN - 0.22, { y: -40, dur: 0.15 }); });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

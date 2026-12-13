@@ -1,0 +1,137 @@
+<!-- s03 "اسم المهارة Unslop، وهدف هذه المهارة إنها تعالج جميع النصوص سواء كان بالعربي أو الإنجليزي": the skill as a machine in the middle;
+     its name stamps on its plate; marked pages are fed in on the right ("تعالج جميع النصوص") and come out clean on the left, one Arabic, one English.
+     Board: x 60-1010, y 992-1330. Reads right to left: pages in, the skill, pages out. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s03-mach { position: absolute; left: 340px; top: 992px; width: 420px; height: 340px; opacity: 0; }
+    #s03-mach svg { position: absolute; left: 0; top: 0; width: 420px; height: 340px; filter: url(#kwob1); }
+    #s03-name { position: absolute; left: 40px; top: 10px; width: 340px; height: 108px; text-align: center; font-family: "Rubik", sans-serif; font-weight: 900; font-size: 86px; line-height: 106px; color: #1d1a17; letter-spacing: -1px; opacity: 0; }
+    .s03-led { opacity: 0; }
+    #s03-flow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s03-flow path { opacity: 0; }
+    /* pages that go in: marked in red */
+    .s03-in { left: 820px; top: 1076px; width: 180px; height: 236px; opacity: 0; }
+    /* pages that come out: clean, one Arabic, one English */
+    .s03-out { top: 1104px; width: 128px; height: 180px; opacity: 0; }
+    #s03-p3 { left: 836px; top: 1088px; } #s03-p2 { left: 806px; top: 1066px; }
+    #s03-ar { left: 200px; } #s03-en { left: 60px; }
+    .s03-gl { position: absolute; left: 0; right: 0; top: 2px; text-align: center; color: #1d1a17; }
+    #s03-ar .s03-gl { font-size: 92px; line-height: 96px; }
+    #s03-en .s03-gl { font-family: "Rubik", sans-serif; font-weight: 900; font-size: 82px; line-height: 104px; }
+    .s03-tk { width: 56px; height: 56px; border-width: 4px; opacity: 0; }
+    .s03-tk::after { left: 16px; top: 8px; width: 15px; height: 26px; border-width: 0 6px 6px 0; }
+    #s03-tk1 { left: 290px; top: 1082px; } #s03-tk2 { left: 150px; top: 1082px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <!-- a page as it comes from the assistant: the red marks are its tell-tale habits (a long dash, a stock line, a list of three) -->
+      <g id="s03-dirty">
+        <path class="ln" stroke-width="8" d="M84 34h66" />
+        <path class="ln" stroke-width="5" opacity=".45" d="M30 66h120M96 96h54M30 96h8M30 196h120" />
+        <path d="M46 96h42" fill="none" stroke="#e5402a" stroke-width="9" stroke-linecap="round" />
+        <rect x="28" y="116" width="124" height="24" rx="6" fill="rgba(229,64,42,.3)" stroke="#e5402a" stroke-width="4" />
+        <path class="ln" stroke-width="5" opacity=".45" d="M40 128h100" />
+        <g fill="#e5402a"><circle cx="142" cy="160" r="7" /><circle cx="142" cy="178" r="7" /></g>
+        <path class="ln" stroke-width="5" opacity=".45" d="M60 160h68M76 178h52" />
+      </g>
+    </defs></svg>
+
+    <!-- the flow under everything: in on the right, out on the left -->
+    <svg id="s03-flow" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s03-f1" class="chalk-line" stroke-width="8" d="M1006 1322H786" /><path id="s03-f1h" class="chalk-line" stroke-width="8" d="M816 1298L784 1322L816 1346" />
+      <path id="s03-f2" class="chalk-line" stroke-width="8" d="M322 1322H76" /><path id="s03-f2h" class="chalk-line" stroke-width="8" d="M106 1298L74 1322L106 1346" />
+    </svg>
+
+    <div id="s03-out-ar" class="s03-outw">
+      <div id="s03-ar" class="stk c-paper s03-out">
+        <svg class="art" viewBox="0 0 128 180"><path class="ln" stroke-width="5" opacity=".45" d="M22 112h84M44 134h62M22 156h84" /></svg>
+        <div class="s03-gl" data-layout-ignore>ع</div>
+      </div>
+    </div>
+    <div id="s03-en" class="stk c-paper s03-out">
+      <svg class="art" viewBox="0 0 128 180"><path class="ln" stroke-width="5" opacity=".45" d="M22 112h84M22 134h62M22 156h84" /></svg>
+      <div class="s03-gl" data-layout-ignore>A</div>
+    </div>
+    <div id="s03-tk1" class="tb s03-tk"></div>
+    <div id="s03-tk2" class="tb s03-tk"></div>
+
+    <!-- pages in: one first, then a pile ("جميع النصوص") -->
+    <div id="s03-p3" class="stk c-paper s03-in"><svg class="art" viewBox="0 0 180 236"><use href="#s03-dirty" /></svg></div>
+    <div id="s03-p2" class="stk c-paper s03-in"><svg class="art" viewBox="0 0 180 236"><use href="#s03-dirty" /></svg></div>
+    <div id="s03-p1" class="stk c-paper s03-in"><svg class="art" viewBox="0 0 180 236"><use href="#s03-dirty" /></svg></div>
+    <div id="s03-p0" class="stk c-paper s03-in"><svg class="art" viewBox="0 0 180 236"><use href="#s03-dirty" /></svg></div>
+
+    <!-- the skill as a machine: name plate, the pen window of the cartridge, a slot on each side, three lamps -->
+    <div id="s03-mach">
+      <svg viewBox="0 0 420 340">
+        <g transform="translate(8 10)" fill="rgba(0,0,0,.5)"><rect x="8" y="48" width="404" height="274" rx="28" /><rect x="34" y="4" width="352" height="120" rx="20" /></g>
+        <g fill="#f6f0df"><rect x="7" y="47" width="406" height="276" rx="30" /><rect x="33" y="3" width="354" height="122" rx="22" /></g>
+        <rect x="60" y="312" width="70" height="16" rx="5" fill="#3f4352" stroke="#1d1a17" stroke-width="4" /><rect x="290" y="312" width="70" height="16" rx="5" fill="#3f4352" stroke="#1d1a17" stroke-width="4" />
+        <rect x="14" y="54" width="392" height="262" rx="24" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" />
+        <rect x="46" y="16" width="340" height="108" rx="16" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="10" width="340" height="108" rx="16" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <rect x="132" y="146" width="168" height="110" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="126" y="140" width="168" height="110" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+        <path d="M182 234c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+        <path d="M236 212h44M252 192h28" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" opacity=".35" />
+        <g transform="translate(160 232) rotate(-45)" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+          <rect x="36" y="-12" width="62" height="24" rx="4" fill="#3f4352" />
+          <rect x="96" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+          <path d="M4 0h16" fill="none" stroke-width="3" stroke-linecap="round" />
+        </g>
+        <rect x="376" y="146" width="30" height="112" rx="6" fill="#23252c" stroke="#1d1a17" stroke-width="4" />
+        <rect x="14" y="146" width="30" height="112" rx="6" fill="#23252c" stroke="#1d1a17" stroke-width="4" />
+        <g stroke="#1d1a17" stroke-width="4" fill="#8b8e97"><circle cx="170" cy="286" r="10" /><circle cx="210" cy="286" r="10" /><circle cx="250" cy="286" r="10" /></g>
+        <g stroke="#1d1a17" stroke-width="4" fill="#2fae66"><circle class="s03-led" cx="170" cy="286" r="10" /><circle class="s03-led" cx="210" cy="286" r="10" /><circle class="s03-led" cx="250" cy="286" r="10" /></g>
+        <path d="M30 120V84a14 14 0 0 1 14 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s03-name">Unslop</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: اسم 0.06 · المهارة 0.18 · Unslop 0.62 · وهدف 1.03 · هذه 1.44 · المهارة 1.57 · إنها 2.10 · تعالج 2.42 · جميع 2.83 · النصوص 3.09 · سواء 3.57 · كان 3.85 · بالعربي 4.05 · أو 4.47 · الإنجليزي 4.60
+      const AT = { skill: 0.06, name: 0.62, flowIn: 1.03, flowOut: 1.44, page: 2.10, feed: 2.42, pile: 2.83, feed2: 3.5, feed3: 3.82, ar: 4.05, en: 4.60 };
+      const LEN = 5.16;
+      const tl = gsap.timeline({ paused: true });
+      const mach = "#s03-mach";
+      // the skill, then its name stamps onto the plate
+      K.pop(tl, mach, AT.skill - 0.03, { from: -5, dur: 0.32 });
+      K.stamp(tl, "#s03-name", AT.name - 0.16, { rot: 0, fromScale: 2.2, shake: mach, amp: 8 });
+      // its purpose: something goes in, something comes out
+      K.show(tl, "#s03-f1", AT.flowIn).draw(tl, "#s03-f1", AT.flowIn, 0.22).show(tl, "#s03-f1h", AT.flowIn + 0.2).draw(tl, "#s03-f1h", AT.flowIn + 0.2, 0.1);
+      K.show(tl, "#s03-f2", AT.flowOut).draw(tl, "#s03-f2", AT.flowOut, 0.22).show(tl, "#s03-f2h", AT.flowOut + 0.2).draw(tl, "#s03-f2h", AT.flowOut + 0.2, 0.1);
+      // a marked page; "تعالج": it is pulled into the slot, the machine works, its lamps go green
+      const feed = function (sel, t) {
+        tl.to(sel, { x: -96, scaleX: 0.12, scaleY: 0.44, rotation: 0, opacity: 0, duration: 0.24, ease: "power2.in" }, t);
+        K.shake(tl, mach, t + 0.22, 6);
+      };
+      K.pop(tl, "#s03-p0", AT.page - 0.04, { from: 8, rot: 3, dur: 0.32 });
+      feed("#s03-p0", AT.feed - 0.06);
+      tl.to(".s03-led", { opacity: 1, duration: 0.04, stagger: 0.1 }, AT.feed + 0.16);
+      // "جميع النصوص": a pile of them, fed one after another
+      K.pop(tl, "#s03-p3", AT.pile - 0.04, { from: -10, rot: -7, dur: 0.3 }).pop(tl, "#s03-p2", AT.pile + 0.1, { from: 10, rot: 5, dur: 0.3 }).pop(tl, "#s03-p1", AT.pile + 0.24, { from: -6, rot: -1, dur: 0.3 });
+      feed("#s03-p1", AT.feed2);
+      feed("#s03-p2", AT.feed3);
+      // out on the left, clean: the Arabic one on its word, then the English one
+      const out = function (sel, tick, t, rot) {
+        tl.fromTo(sel, { x: 130, scale: 0.3, opacity: 0, rotation: 0 }, { x: 0, scale: 1, opacity: 1, rotation: rot, duration: 0.32, ease: "back.out(1.7)" }, t - 0.08);
+        K.stamp(tl, tick, t + 0.2, { rot: 6, fromScale: 2.2 });
+      };
+      out("#s03-ar", "#s03-tk1", AT.ar, 3);
+      out("#s03-en", "#s03-tk2", AT.en, -3);
+      // leave
+      K.out(tl, mach, LEN - 0.22, { y: 50 }).out(tl, "#s03-flow", LEN - 0.22, { scale: 1 }).out(tl, "#s03-p3", LEN - 0.22, { y: 50, rot: -7 });
+      K.out(tl, "#s03-ar", LEN - 0.22, { y: 50 }).out(tl, "#s03-en", LEN - 0.22, { y: 50 }).out(tl, "#s03-tk1", LEN - 0.22, { y: 50 }).out(tl, "#s03-tk2", LEN - 0.22, { y: 50 });
+      window.__timelines["s03"] = K.retime("s03", tl);
+    })();
+  </script>
+</template>

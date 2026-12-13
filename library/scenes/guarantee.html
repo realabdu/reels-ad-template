@@ -1,0 +1,262 @@
+<!-- library scene: guarantee
+     use: a money-back guarantee. A pen signs a paper and the gold seal stamps on it; the buyer's worry is swept off as banknotes fly back, even with the product crossed out.
+     group: offer
+     from: ads/fahad s14
+     len: 5
+     hero: 4.75
+     mode: card
+     holds: no
+     Takes: TEXT.top / TEXT.bottom (the two words on the seal), TEXT.mark, AT.sign / AT.seal / AT.trouble / AT.doubt / AT.back / AT.money / AT.course / AT.cross, EVEN_IF.
+     Board: the whole CARD board, x 60-1020, y 990-1440. Read right to left: the signed paper and its seal -> the money coming back -> the buyer. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the board, read right to left: the signed paper and its big gold seal (right) -> the money coming back -> you (left) */
+    #sNN-cert { left: 492px; top: 1000px; width: 520px; height: 428px; opacity: 0; }
+    #sNN-sign, #sNN-slot { opacity: 0; }
+    #sNN-pen { position: absolute; left: 704px; top: 1352px; opacity: 0; }
+    /* seal: 426 px box, rosette centre at (213, 189) of it = frame (812, 1206) */
+    #sNN-seal { position: absolute; left: 599px; top: 1017px; opacity: 0; transform-origin: 213px 189px; }
+    /* you: the buyer */
+    #sNN-you { left: 64px; top: 1206px; width: 214px; height: 226px; --c: var(--lav); opacity: 0; }
+    #sNN-you .fl, #sNN-you .ln { stroke-width: 6; }
+    #sNN-you .sNN-th { stroke-width: 4; }
+    #sNN-you .sNN-hf { stroke-width: 4.2; }
+    #sNN-you .sNN-ft { stroke-width: 3.4; }
+    #sNN-glad { opacity: 0; }
+    /* "يصير أي شي": trouble, over your head */
+    #sNN-warn { position: absolute; left: 76px; top: 1014px; opacity: 0; }
+    .sNN-q { font-size: 170px; line-height: 1; opacity: 0; }
+    #sNN-q1 { left: 232px; top: 990px; }
+    #sNN-q2 { left: 306px; top: 1066px; font-size: 104px; }
+    /* the way back */
+    #sNN-arrow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    .sNN-hd { opacity: 0; }
+    #sNN-stack { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 372px 1372px; }
+    .sNN-note { position: absolute; width: 176px; height: 97.5px; opacity: 0; }
+    #sNN-n1 { left: 246px; top: 1337px; }
+    #sNN-n2 { left: 272px; top: 1321px; }
+    #sNN-n3 { left: 298px; top: 1319px; }
+    #sNN-n4 { left: 322px; top: 1333px; }
+    #sNN-n5 { left: 262px; top: 1297px; }
+    #sNN-n6 { left: 306px; top: 1293px; }
+    #sNN-ok { position: absolute; left: 388px; top: 1246px; opacity: 0; }
+    /* "حتى لو ما استفدت من الدورة": the course, crossed out in grey */
+    #sNN-course { left: 70px; top: 1000px; width: 262px; height: 176px; --c: var(--sky); opacity: 0; }
+    #sNN-x { position: absolute; left: 131px; top: 1018px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="sNN" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- "ولك مني": a paper for you, signed by me; the place for the seal is printed on it -->
+    <div id="sNN-cert" class="stk c-paper">
+      <svg class="art" viewBox="0 0 512 420">
+        <rect x="13" y="13" width="486" height="394" rx="12" fill="none" stroke="#e09a1a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
+        <rect x="30" y="34" width="150" height="26" rx="13" fill="#1d1a17" />
+        <path class="ln" d="M30 98h112M30 132h84M30 166h100M30 200h66M30 234h88" />
+        <path d="M454 30l6 14 15 1 -12 10 4 15 -13 -8 -13 8 4 -15 -12 -10 15 -1z" fill="#f6b93b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <path class="ln" d="M424 386h58" />
+        <g transform="translate(316 206)"><circle id="sNN-slot" r="146" fill="none" stroke="#e09a1a" stroke-width="6" stroke-dasharray="16 14" stroke-linecap="round" /></g>
+        <!-- the signature line, and the signature (drawn right to left) -->
+        <path d="M30 378h192" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10" />
+        <path id="sNN-sign" class="ln" style="stroke-width: 6" d="M208 350c-10 -34 -24 20 -36 -8s-18 26 -32 -6s-20 22 -32 2s-18 14 -28 2s-18 12 -42 8" />
+      </svg>
+    </div>
+
+    <!-- the gold guarantee seal; its medallion carries the two words of TEXT -->
+    <svg id="sNN-seal" width="426" height="426" viewBox="-260 -230 520 520" data-layout-ignore>
+      <g stroke-linejoin="round">
+        <path d="M22 130L30 272L72 246L114 270L98 130Z" fill="rgba(0,0,0,.5)" transform="translate(6 8)" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="13" />
+        <path d="M22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#f6f0df" stroke-width="13" />
+        <path d="M-98 130L-114 270L-72 246L-30 272L-22 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M22 130L30 272L72 246L114 270L98 130Z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      </g>
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <path d="M0 -195.9A38.1 38.1 0 0 1 67 -184.1A38.1 38.1 0 0 1 125.9 -150.1A38.1 38.1 0 0 1 169.7 -98A38.1 38.1 0 0 1 192.9 -34A38.1 38.1 0 0 1 192.9 34A38.1 38.1 0 0 1 169.7 98A38.1 38.1 0 0 1 125.9 150.1A38.1 38.1 0 0 1 67 184.1A38.1 38.1 0 0 1 0 195.9A38.1 38.1 0 0 1 -67 184.1A38.1 38.1 0 0 1 -125.9 150.1A38.1 38.1 0 0 1 -169.7 98A38.1 38.1 0 0 1 -192.9 34A38.1 38.1 0 0 1 -192.9 -34A38.1 38.1 0 0 1 -169.7 -98A38.1 38.1 0 0 1 -125.9 -150.1A38.1 38.1 0 0 1 -67 -184.1A38.1 38.1 0 0 1 0 -195.9Z" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <circle r="180.1" fill="#e09a1a" stroke="#1d1a17" stroke-width="5" />
+      <circle r="161" fill="none" stroke="#fbf7ec" stroke-width="10" stroke-dasharray="0.01 28.09" stroke-linecap="round" />
+      <circle r="141" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      <circle r="131" fill="none" stroke="#e09a1a" stroke-width="3" />
+      <text id="sNN-t-top" x="0" y="-18" text-anchor="middle" font-size="90" fill="#1d1a17">ضمان</text>
+      <text id="sNN-t-bottom" x="0" y="65" text-anchor="middle" font-size="90" fill="#1d1a17">ذهبي</text>
+      <path d="M-158.5 -106.9A191.2 191.2 0 0 1 -89.8 -168.8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75" />
+    </svg>
+
+    <!-- the pen that signs: its point is at (0,0) of this svg -->
+    <svg id="sNN-pen" width="10" height="10" viewBox="0 0 10 10" data-layout-ignore>
+      <g transform="translate(6 8) rotate(52) scale(1.7) translate(0 -42)"><path d="M-9 -70h18v90l-9 22l-9 -22z" fill="rgba(0,0,0,.4)" /></g>
+      <g transform="rotate(52) scale(1.7) translate(0 -42)">
+        <rect x="-9" y="-58" width="18" height="78" fill="#3f4a5a" stroke="#1d1a17" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M-3 -52v66" stroke="#8a94a6" stroke-width="2.4" stroke-linecap="round" />
+        <rect x="-9" y="-70" width="18" height="16" rx="5" fill="#3f4a5a" stroke="#1d1a17" stroke-width="3.2" stroke-linejoin="round" />
+        <rect x="-9" y="-56" width="18" height="8" fill="#f6b93b" stroke="#1d1a17" stroke-width="3.2" stroke-linejoin="round" />
+        <rect x="-9" y="12" width="18" height="8" fill="#f6b93b" stroke="#1d1a17" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M-9 20h18l-9 22z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.2" stroke-linejoin="round" /><path d="M0 24v10M-3 35h6l-3 7z" fill="#1d1a17" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round" />
+      </g>
+    </svg>
+
+    <!-- you (the buyer): worried, then glad when the money is back -->
+    <div id="sNN-you" class="stk">
+      <svg class="art" viewBox="467 2 246 260">
+        <path class="sh" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" transform="translate(9 0)" />
+        <path class="fl" fill="#7fb2d6" d="M482 262c0 -64 44 -94 108 -94s108 30 108 94z" />
+        <path class="fl" fill="#f1c9a5" d="M573 144h34v28a17 17 0 0 1 -34 0z" />
+        <path class="fl sNN-th" fill="#fbf7ec" d="M560 178l30 34l30 -34l-12 -10l-18 20l-18 -20z" />
+        <g transform="translate(590 98) scale(1.46) translate(-128 -122)">
+          <circle class="fl sNN-hf" cx="128" cy="122" r="44" fill="#f1c9a5" />
+          <path class="fl sNN-hf" fill="#5a3a22" d="M84 120c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" />
+          <circle cx="112" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.8" /><circle cx="144" cy="128" r="10" fill="#fff" stroke="#1d1a17" stroke-width="2.8" />
+          <circle cx="113" cy="130" r="4.5" fill="#1d1a17" /><circle cx="143" cy="130" r="4.5" fill="#1d1a17" />
+          <g id="sNN-sad"><path class="ln sNN-ft" d="M98 113l19 -8M158 113l-19 -8" /><path class="ln sNN-ft" d="M114 152q7 -7 14 0t14 0" /></g>
+          <g id="sNN-glad"><path class="ln sNN-ft" d="M98 108q10 -8 19 -3M158 108q-10 -8 -19 -3" /><path d="M112 146q16 18 32 0z" fill="#fff" stroke="#1d1a17" stroke-width="3.4" stroke-linejoin="round" /></g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- "يصير أي شي": a warning sign and question marks over your head (no red here: the seal's ribbons are the board's red) -->
+    <svg id="sNN-warn" width="166" height="155" viewBox="0 0 284 266" data-layout-ignore>
+      <g opacity=".5" transform="translate(8 10)"><path d="M142 36L254 228H30Z" fill="#000" stroke="#000" stroke-width="38" stroke-linejoin="round" /></g>
+      <path d="M142 36L254 228H30Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="38" stroke-linejoin="round" />
+      <path d="M142 36L254 228H30Z" fill="#1d1a17" stroke="#1d1a17" stroke-width="28" stroke-linejoin="round" />
+      <path d="M142 36L254 228H30Z" fill="#3f4352" stroke="#3f4352" stroke-width="18" stroke-linejoin="round" />
+      <path d="M142 84L214 208H70Z" fill="#ffd84a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M100 196L142 124" fill="none" stroke="#fff1b0" stroke-width="7" stroke-linecap="round" />
+      <path d="M130 114h24l-5 54h-14z" fill="#1d1a17" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      <circle cx="142" cy="190" r="11" fill="#1d1a17" />
+    </svg>
+    <div id="sNN-q1" class="chalk sNN-q" data-layout-ignore><span id="sNN-t-mark">؟</span></div>
+    <div id="sNN-q2" class="chalk sNN-q" data-layout-ignore><span id="sNN-t-mark2">؟</span></div>
+
+    <!-- "حتى لو ما استفدت من الدورة": the course card -->
+    <div id="sNN-course" class="stk">
+      <svg class="art" viewBox="0 0 254 168">
+        <rect class="sh" x="10" y="10" width="234" height="112" rx="12" transform="translate(5 6)" />
+        <rect class="fl" x="10" y="10" width="234" height="112" rx="12" fill="#2b2c32" />
+        <path d="M26 34h58M26 54h36" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" opacity=".85" />
+        <path d="M24 96q12 -14 24 0t24 0" fill="none" stroke="#f6f0df" stroke-width="5" stroke-linecap="round" opacity=".5" />
+        <circle cx="131" cy="70" r="34" fill="rgba(0,0,0,.45)" />
+        <circle class="fl" cx="127" cy="66" r="34" fill="#fbf7ec" />
+        <path d="M117 48v36l30 -18z" fill="#1d1a17" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        <rect x="12" y="138" width="230" height="14" rx="7" fill="#1d1a17" opacity=".25" />
+        <rect x="12" y="138" width="96" height="14" rx="7" fill="#1d1a17" />
+        <circle cx="108" cy="145" r="12" fill="#fff" stroke="#1d1a17" stroke-width="4" />
+      </svg>
+    </div>
+    <svg id="sNN-x" width="140" height="140" viewBox="-70 -70 140 140" data-layout-ignore>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-36 -36L36 36M36 -36L-36 36" stroke="rgba(0,0,0,.5)" stroke-width="40" transform="translate(7 9)" />
+        <path d="M-36 -36L36 36M36 -36L-36 36" stroke="#f6f0df" stroke-width="40" />
+        <path d="M-36 -36L36 36M36 -36L-36 36" stroke="#1d1a17" stroke-width="30" />
+        <path d="M-36 -36L36 36M36 -36L-36 36" stroke="#8d919c" stroke-width="19" />
+      </g>
+    </svg>
+
+    <!-- "راح أرجّع لك فلوسك": the way back, from the seal to you -->
+    <svg id="sNN-arrow" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g opacity=".5"><path class="sNN-ar" d="M660 1072C612 1002 448 1002 404 1150" stroke="#000" stroke-width="34" /><path class="sNN-hd" d="M391.500 1192L436.600 1159.700L371.400 1140.300Z" fill="#000" stroke="#000" stroke-width="16" /></g>
+        <path class="sNN-ar" d="M652 1062C604 992 440 992 396 1140" stroke="#1d1a17" stroke-width="34" />
+        <path class="sNN-hd" d="M383.500 1182L428.600 1149.700L363.400 1130.300Z" fill="#1d1a17" stroke="#1d1a17" stroke-width="16" />
+        <path class="sNN-ar" d="M652 1062C604 992 440 992 396 1140" stroke="#f6f0df" stroke-width="20" />
+        <path class="sNN-hd" d="M383.500 1182L428.600 1149.700L363.400 1130.300Z" fill="#f6f0df" stroke="#f6f0df" stroke-width="2" />
+      </g>
+    </svg>
+    <div id="sNN-stack" data-layout-ignore>
+      <svg id="sNN-n1" class="sNN-note" viewBox="-130 -72 260 144">
+        <defs><g id="sNN-nt">
+          <rect x="-110" y="-50" width="240" height="124" rx="14" fill="rgba(0,0,0,.5)" />
+          <rect x="-120" y="-62" width="240" height="124" rx="14" fill="#7cc98a" stroke="#f6f0df" stroke-width="14" />
+          <rect x="-120" y="-62" width="240" height="124" rx="14" fill="#7cc98a" stroke="#1d1a17" stroke-width="6" />
+          <rect x="-104" y="-46" width="208" height="92" rx="7" fill="#a5dcae" stroke="#1d1a17" stroke-width="4" />
+          <path d="M-104 -18h30M-104 18h30M74 -18h30M74 18h30" stroke="#1d1a17" stroke-width="4" opacity=".35" />
+          <circle r="34" fill="#7cc98a" stroke="#1d1a17" stroke-width="6" />
+          <path d="M0 -19L5.4 -6.2L19.2 -5.1L8.7 4L11.9 17.6L0 10.3L-11.9 17.6L-8.7 4L-19.2 -5.1L-5.4 -6.2Z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+          <circle cx="-76" cy="0" r="11" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" /><circle cx="76" cy="0" r="11" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+        </g></defs><use href="#sNN-nt" /></svg>
+      <svg id="sNN-n2" class="sNN-note" viewBox="-130 -72 260 144"><use href="#sNN-nt" /></svg>
+      <svg id="sNN-n3" class="sNN-note" viewBox="-130 -72 260 144"><use href="#sNN-nt" /></svg>
+      <svg id="sNN-n4" class="sNN-note" viewBox="-130 -72 260 144"><use href="#sNN-nt" /></svg>
+      <svg id="sNN-n5" class="sNN-note" viewBox="-130 -72 260 144"><use href="#sNN-nt" /></svg>
+      <svg id="sNN-n6" class="sNN-note" viewBox="-130 -72 260 144"><use href="#sNN-nt" /></svg>
+      <!-- "فلوسك": back, ticked -->
+      <svg id="sNN-ok" width="104" height="104" viewBox="-58 -58 116 116"><g><circle cx="4" cy="5" r="50" fill="rgba(0,0,0,.4)" /><circle r="50" fill="#2fae66" stroke="#f6f0df" stroke-width="5" /><circle r="52.500" fill="none" stroke="#1d1a17" stroke-width="3" /><path d="M-22.600 0l16.100 16.100 29 -33.900" fill="none" stroke="#fff" stroke-width="14.500" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // ── yours to change ──────────────────────────────────────────────────────────────────────────
+      const TEXT = { top: "ضمان", bottom: "ذهبي", mark: "؟" }; // the two words on the seal (short: one word a line) and the question mark of the language
+      const AT = { // seconds inside the scene (cues.txt)
+        sign: 0.43, // "from me": the pen signs the paper
+        seal: 1.17, // the guarantee is named: the gold seal stamps (its place shows on the paper just before)
+        trouble: 1.52, // "whatever happens": the warning sign over the buyer
+        doubt: 1.96, // "anything": the question marks
+        back: 2.33, // "I give back": the trouble is swept off, the arrow draws from the seal to the buyer, the notes start to fly
+        money: 3.06, // "your money": the last note has landed, green tick, the buyer is glad
+        course: 3.5, // "even if": the product card
+        cross: 4.0, // "it did not help": the grey cross lands, then two more notes fly back (they need 0.75 s before the exit)
+      };
+      const LEN = 5; // the scene's length in cues.txt
+      const EVEN_IF = true; // the last part, the product crossed out and more money back (false: the scene rests on the returned money; AT.course and AT.cross are not used)
+      // ── the scene ────────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      K.words("sNN", Object.assign({ mark2: TEXT.mark }, TEXT));
+      // the buyer and a paper for them are there from the first frame
+      K.pop(tl, "#sNN-you", 0.02, { rot: -2, from: -9, dur: 0.3 });
+      K.pop(tl, "#sNN-cert", 0.02, { rot: 1, from: 5, dur: 0.3, ease: "back.out(1.3)" });
+      // sign: the pen comes down and signs it, right to left
+      tl.fromTo("#sNN-pen", { x: 130, y: -110, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.12, ease: "power2.out" }, AT.sign - 0.16);
+      K.show(tl, "#sNN-sign", AT.sign - 0.04);
+      K.draw(tl, "#sNN-sign", AT.sign - 0.04, 0.32, "none");
+      tl.fromTo("#sNN-pen", { x: 0, y: 0 }, { keyframes: [{ x: -36, y: -18 }, { x: -68, y: 6 }, { x: -100, y: -14 }, { x: -128, y: 4 }, { x: -168, y: 6 }], duration: 0.32, ease: "none", immediateRender: false }, AT.sign - 0.04);
+      tl.to("#sNN-pen", { x: -90, y: -130, opacity: 0, duration: 0.14, ease: "power2.in" }, AT.sign + 0.29);
+      // seal: its place shows on the paper, then the gold seal STAMPS into it and lands on the word (from 1.3x only: larger would cross the caption line)
+      tl.fromTo("#sNN-slot", { scale: 0.3, rotation: -50, opacity: 0, svgOrigin: "0 0" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, AT.seal - 0.36);
+      K.stamp(tl, "#sNN-seal", AT.seal - 0.16, { rot: -5, fromScale: 1.3 });
+      tl.to("#sNN-slot", { opacity: 0, duration: 0.02 }, AT.seal - 0.02);
+      K.shake(tl, "#sNN-seal", AT.seal, 10).shake(tl, "#sNN-cert", AT.seal, 10).shake(tl, "#sNN-you", AT.seal, 5);
+      // trouble: a warning over the buyer's head; doubt: and question marks
+      K.pop(tl, "#sNN-warn", AT.trouble - 0.04, { rot: -7, from: 12, dur: 0.32 });
+      K.pop(tl, "#sNN-q1", AT.doubt - 0.04, { rot: 8, from: -20, dur: 0.28, ease: "back.out(2.4)" });
+      K.pop(tl, "#sNN-q2", AT.doubt + 0.2, { rot: -6, from: 20, dur: 0.24, ease: "back.out(2.4)" });
+      // back: the guarantee answers it: the trouble is swept off and the way back draws from the seal to the buyer
+      K.out(tl, "#sNN-warn", AT.back - 0.03, { scale: 0.2, rot: -30, dur: 0.14 }).out(tl, "#sNN-q1", AT.back - 0.01, { scale: 0.2, dur: 0.12 }).out(tl, "#sNN-q2", AT.back + 0.01, { scale: 0.2, dur: 0.12 });
+      K.show(tl, "#sNN-arrow", AT.back);
+      K.draw(tl, "#sNN-arrow .sNN-ar", AT.back, 0.25, "power2.inOut");
+      tl.fromTo(".sNN-hd", { scale: 0, opacity: 0, svgOrigin: "396 1140" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.2)" }, AT.back + 0.22);
+      // the notes fly the same arc and land fanned out in front of the buyer: the first leaves right after "back", the last lands just before "money"
+      const fly = function (n, t) {
+        tl.fromTo(n[0], { opacity: 0 }, { opacity: 1, duration: 0.05 }, t);
+        tl.fromTo(n[0], { x: 664 - n[1], scale: 0.4, rotation: 70 }, { x: 0, scale: 1, rotation: n[3], duration: 0.34, ease: "power1.out" }, t);
+        tl.fromTo(n[0], { y: 1100 - n[2] }, { y: 1034 - n[2], duration: 0.15, ease: "sine.out" }, t);
+        tl.fromTo(n[0], { y: 1034 - n[2] }, { y: 0, duration: 0.19, ease: "sine.in", immediateRender: false }, t + 0.15);
+      };
+      const n0 = AT.back + 0.11, step = Math.max(0.04, (AT.money - 0.38 - n0) / 3);
+      [["#sNN-n1", 334, 1386, -13], ["#sNN-n2", 360, 1370, -4], ["#sNN-n3", 386, 1368, 5], ["#sNN-n4", 410, 1382, 13]].forEach(function (n, i) { fly(n, n0 + i * step); });
+      // money: the green tick lands on the word; the buyer is glad
+      K.stamp(tl, "#sNN-ok", AT.money - 0.15, { rot: -6, fromScale: 2.4, shake: "#sNN-stack", amp: 7 });
+      tl.to("#sNN-sad", { opacity: 0, duration: 0.02 }, AT.money + 0.01);
+      tl.fromTo("#sNN-glad", { opacity: 0 }, { opacity: 1, duration: 0.02 }, AT.money + 0.01);
+      tl.fromTo("#sNN-you", { scale: 1 }, { keyframes: [{ scale: 1.08 }, { scale: 1 }], duration: 0.26, ease: "power1.inOut", immediateRender: false }, AT.money + 0.01);
+      if (EVEN_IF) {
+        // course: the product card; cross: crossed out in grey, the cross lands on the word
+        K.pop(tl, "#sNN-course", AT.course - 0.04, { rot: 2, from: -8, dur: 0.32 });
+        K.stamp(tl, "#sNN-x", AT.cross - 0.18, { rot: 4, fromScale: 2.4, shake: "#sNN-course", amp: 7 });
+        // and the money still comes back
+        fly(["#sNN-n5", 350, 1346, -8], AT.cross);
+        fly(["#sNN-n6", 394, 1342, 9], AT.cross + 0.16);
+        K.shake(tl, "#sNN-stack", AT.cross + 0.5, 5);
+        K.out(tl, "#sNN-course", LEN - 0.22, { y: -30, rot: 2 }).out(tl, "#sNN-x", LEN - 0.22, { y: -30, rot: 4 });
+      }
+      // leave in the last 0.22 s
+      K.out(tl, "#sNN-cert", LEN - 0.22, { y: 50, rot: 1 }).out(tl, "#sNN-seal", LEN - 0.22, { y: 50 }).out(tl, "#sNN-you", LEN - 0.22, { y: 50, rot: -2 });
+      K.out(tl, "#sNN-stack", LEN - 0.22, { y: 50 }).out(tl, "#sNN-arrow", LEN - 0.22);
+      window.__timelines["sNN"] = K.retime("sNN", tl);
+    })();
+  </script>
+</template>

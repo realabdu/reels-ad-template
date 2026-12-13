@@ -35,7 +35,7 @@ node ad.mjs render my-ad draft                    # ads/my-ad/renders/my-ad-v1.m
 ## Layout of this repo
 
 ```
-ad.mjs              the CLI: new, build, hf, render
+ad.mjs              the CLI: new, build, hf, render, diff, footage, lib, scene, timeline, lock
 engine/gen.mjs      config.mjs -> index.html + captions + cue sheet
 kit/                shared look: stylesheet, motion helpers, board, fonts, sounds, logos
 docs/               LOOK.md (the rules), STICKERS.md (drawings to reuse), scene-template.html

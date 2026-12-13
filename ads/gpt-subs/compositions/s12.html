@@ -1,0 +1,142 @@
+<!-- s12 the verdict (SPLIT, real B-roll): "وبالأخير يا جماعة أنا أنصح الجميع يبدأ بباقة الـ Plus، 90 ريال". He is on the right; on "أنصح" his
+     speech bubble with a thumbs-up, on "الجميع" a row of four people under him, on "يبدأ" they hop and a chalk arrow points left, at the
+     film's three tickets (Go crossed out, Plus ticked, Pro), there from the first frame. On "بباقة" the Plus ticket steps up and the other
+     two dim, and on "Plus" the real Plus card of the pricing page ("Plus", "SAR 90 / month") stamps over them.
+     A red chalk ring closes round "SAR 90" on "90" and the green tick stamps on the card. Board: x 76-1010, y 972-1326. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s12-me { left: 852px; top: 998px; width: 152px; height: 190px; opacity: 0; }
+    #s12-me svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #s12-say { position: absolute; left: 610px; top: 1000px; width: 236px; height: 150px; opacity: 0; }
+    .s12-p { position: absolute; top: 1212px; width: 100px; height: 112px; opacity: 0; }
+    #s12-go { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s12-go path { opacity: 0; }
+    .s12-tk { position: absolute; top: 1052px; width: 147px; height: 175px; transform-origin: 50% 94%; opacity: 0; }
+    .s12-tk svg { position: absolute; left: 0; top: 0; width: 147px; height: 175px; }
+    #s12-t-go { left: 80px; } #s12-t-plus { left: 238px; } #s12-t-pro { left: 396px; }
+    #s12-t-go svg { opacity: 0.6; }
+    #s12-t-x { left: 108px; top: -12px; width: 50px; height: 50px; border-width: 4px; }
+    #s12-t-x::before, #s12-t-x::after { width: 28px; height: 6px; margin: -3px 0 0 -14px; }
+    #s12-t-ok { left: 110px; top: -12px; width: 50px; height: 50px; border-width: 4px; }
+    #s12-t-ok::after { left: 14px; top: 6px; width: 12px; height: 22px; border-width: 0 6px 6px 0; }
+    #s12-win { left: 76px; top: 1000px; width: 470px; height: 299px; opacity: 0; }
+    #s12-shot { width: 5700px; }
+    #s12-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s12-ring path { opacity: 0; }
+    #s12-ok { left: 500px; top: 972px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- him -->
+    <div id="s12-me" class="stk c-butter" data-layout-ignore>
+      <svg viewBox="0 0 160 200">
+        <g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="#2f9e8f" />
+          <path d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+          <path d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="3.5" />
+          <circle cx="80" cy="64" r="44" fill="#e2ad85" />
+          <path d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#2a1d17" />
+          <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+          <path d="M63 84h34c-2 11 -9 17 -17 17s-15 -6 -17 -17z" fill="#fbf7ec" stroke-width="4" />
+        </g>
+      </svg>
+    </div>
+    <!-- what he says: a bubble (its tail toward him) with a thumbs-up -->
+    <svg id="s12-say" viewBox="0 0 236 150" data-layout-ignore>
+      <path d="M36 8h140a28 28 0 0 1 28 28v18l26 14l-26 14v22a28 28 0 0 1 -28 28h-140a28 28 0 0 1 -28 -28v-68a28 28 0 0 1 28 -28z" fill="rgba(0,0,0,.5)" transform="translate(7 9)" />
+      <path d="M36 8h140a28 28 0 0 1 28 28v18l26 14l-26 14v22a28 28 0 0 1 -28 28h-140a28 28 0 0 1 -28 -28v-68a28 28 0 0 1 28 -28z" fill="#fbf7ec" stroke="#f6f0df" stroke-width="12" stroke-linejoin="round" />
+      <path d="M36 8h140a28 28 0 0 1 28 28v18l26 14l-26 14v22a28 28 0 0 1 -28 28h-140a28 28 0 0 1 -28 -28v-68a28 28 0 0 1 28 -28z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <g id="s12-thumb" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="58" y="62" width="26" height="50" rx="6" fill="#2f9e8f" />
+        <path d="M84 66c12 -6 18 -18 18 -34c0 -8 16 -6 16 8c0 8 -2 14 -4 20h24c8 0 12 6 10 13l-8 30c-2 6 -6 9 -13 9h-43z" fill="#e2ad85" />
+        <path d="M112 78h22M110 94h20" fill="none" stroke-width="4" />
+      </g>
+    </svg>
+    <!-- everyone -->
+    <div id="s12-p1" class="s12-p" style="left: 598px" data-layout-ignore></div>
+    <div id="s12-p2" class="s12-p" style="left: 702px" data-layout-ignore></div>
+    <div id="s12-p3" class="s12-p" style="left: 806px" data-layout-ignore></div>
+    <div id="s12-p4" class="s12-p" style="left: 910px" data-layout-ignore></div>
+    <svg id="s12-go" viewBox="0 0 1080 1920" class="chalk-line" data-layout-ignore><path d="M826 1178c-70 12 -150 10 -212 -6" stroke-width="8" /><path d="M648 1152l-36 20l32 26" stroke-width="8" /></svg>
+
+    <!-- the plans: the film's three tickets, then the real Plus card over them -->
+    <div id="s12-t-go" class="s12-tk" data-layout-ignore><div id="s12-t-x" class="xb"></div></div>
+    <div id="s12-t-plus" class="s12-tk" data-layout-ignore><div id="s12-t-ok" class="tb"></div></div>
+    <div id="s12-t-pro" class="s12-tk" data-layout-ignore></div>
+    <div id="s12-win" class="scr bare">
+      <div class="scr-view"><img id="s12-shot" class="scr-media" src="broll/cards-row-en-sar.png" data-w="5700" data-vw="462" data-layout-allow-overflow /></div>
+    </div>
+    <svg id="s12-ring" viewBox="0 0 1080 1920" data-layout-ignore><path class="ring" d="M96 1238c-6 -32 56 -48 124 -48c70 0 128 14 126 44c-2 32 -60 46 -128 46c-66 0 -118 -12 -122 -42z" /></svg>
+    <div id="s12-ok" class="tb" data-layout-ignore></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وبالأخير 0.03 · يا 0.47 · جماعة 0.54 · أنا 0.78 · أنصح 1.06 · الجميع 1.43 · يبدأ 1.95 · بباقة 2.54 · الـ Plus 3.04 · 90 3.43 · ريال 3.71
+      const AT = { me: 0.03, advise: 1.06, all: 1.43, start: 1.95, plan: 2.54, plus: 3.04, price: 3.43, riyal: 3.71 };
+      const LEN = 4.114;
+      // a person: head and shoulders, in a 100 x 112 box
+      const person = function (id, shirt, hair, skin) {
+        document.getElementById(id).innerHTML = '<svg width="100" height="112" viewBox="0 0 100 112"><g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M12 110c0 -34 16 -48 38 -48s38 14 38 48z" fill="rgba(0,0,0,.45)" stroke="none" transform="translate(6 2)" />' +
+          '<path d="M10 108c0 -34 18 -48 40 -48s40 14 40 48z" fill="' + shirt + '" /><circle cx="50" cy="38" r="27" fill="' + skin + '" />' +
+          '<path d="M23 36c-3 -24 12 -33 27 -33s30 9 27 33c-6 -10 -12 -15 -19 -16c-12 4 -24 4 -30 1c-2 5 -4 10 -5 15z" fill="' + hair + '" />' +
+          '<circle cx="41" cy="42" r="3.5" fill="#1d1a17" stroke="none" /><circle cx="59" cy="42" r="3.5" fill="#1d1a17" stroke="none" /><path d="M42 52q8 6 16 0" fill="none" stroke-width="3.5" /></g></svg>';
+      };
+      person("s12-p1", "#f8cdb9", "#2a1d17", "#e2ad85");
+      person("s12-p2", "#d3c8f4", "#5a3a22", "#f0c9a0");
+      person("s12-p3", "#c3e0f2", "#1d1a17", "#c98f5a");
+      person("s12-p4", "#f7e29b", "#2a1d17", "#e2ad85");
+      // the film's plan ticket (s02)
+      const ticket = function (k, name, color, rows) {
+        let r = "";
+        for (let i = 0; i < rows; i++) {
+          const y = 144 + i * 24;
+          r += '<path d="M30 ' + y + 'l7 7l12 -14" fill="none" stroke="#2fae66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M64 ' + y + "H" + (226 - (i % 3) * 26) + '" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".7" />';
+        }
+        const d = "M24 8H236A18 18 0 0 1 254 26V92A18 18 0 0 0 254 128V274A18 18 0 0 1 236 292H24A18 18 0 0 1 6 274V128A18 18 0 0 0 6 92V26A18 18 0 0 1 24 8Z";
+        document.getElementById("s12-t-" + k).insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 262 312">' +
+          '<path d="' + d + '" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />' +
+          '<path d="' + d + '" fill="#fbf7ec" stroke="#f6f0df" stroke-width="12" stroke-linejoin="round" />' +
+          '<path d="M24 8H236A18 18 0 0 1 254 26V92A18 18 0 0 0 236 110H24A18 18 0 0 0 6 92V26A18 18 0 0 1 24 8Z" fill="' + color + '" />' +
+          '<path d="' + d + '" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />' +
+          '<path d="M30 110H230" stroke="#1d1a17" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round" />' +
+          '<text x="130" y="82" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="64" fill="#1d1a17">' + name + "</text>" + r + "</svg>");
+      };
+      ticket("go", "Go", "#c3e0f2", 2);
+      ticket("plus", "Plus", "#bfe5c6", 4);
+      ticket("pro", "Pro", "#d3c8f4", 6);
+      const tl = gsap.timeline({ paused: true });
+      // him and the three plans, from the first frame
+      K.pop(tl, "#s12-t-go", 0.02, { rot: -3, from: -8, dur: 0.28 }).pop(tl, "#s12-t-plus", 0.08, { rot: 0, from: 6, dur: 0.28 }).pop(tl, "#s12-t-pro", 0.14, { rot: 3, from: 8, dur: 0.28 });
+      K.pop(tl, "#s12-me", AT.me, { rot: 3, from: -6, dur: 0.3 });
+      // "I advise": his bubble
+      K.pop(tl, "#s12-say", AT.advise - 0.06, { rot: -3, dur: 0.3 });
+      tl.fromTo("#s12-thumb", { rotation: -30, svgOrigin: "72 110" }, { rotation: 0, duration: 0.26, ease: "back.out(2.6)" }, AT.advise + 0.04);
+      // "everyone": four people
+      const P = ["#s12-p1", "#s12-p2", "#s12-p3", "#s12-p4"];
+      P.forEach(function (p, i) { K.pop(tl, p, AT.all - 0.04 + (3 - i) * 0.08, { dur: 0.26, from: 0 }); });
+      // "start": they hop, an arrow points the way
+      P.forEach(function (p, i) { tl.fromTo(p, { y: 0 }, { keyframes: [{ y: -18, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.14, ease: "power2.in" }], immediateRender: false }, AT.start - 0.04 + (3 - i) * 0.06); });
+      K.show(tl, "#s12-go path", AT.start + 0.06); K.draw(tl, "#s12-go path", AT.start + 0.06, 0.26);
+      // "with the plan": Plus steps up, the other two dim
+      tl.fromTo("#s12-t-plus", { scale: 1, y: 0 }, { scale: 1.14, y: -8, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, AT.plan - 0.04);
+      tl.to(["#s12-t-go", "#s12-t-pro"], { opacity: 0.45, scale: 0.92, duration: 0.2 }, AT.plan - 0.02);
+      // "Plus": the real card stamps into the slot
+      K.frame(tl, "#s12-shot", 0, [2869, 40, 1335]);
+      K.stamp(tl, "#s12-win", AT.plus - 0.16, { rot: -2, fromScale: 1.9, shake: "#s12-say", amp: 5 });
+      tl.to(".s12-tk", { opacity: 0, duration: 0.05, ease: "none" }, AT.plus - 0.03);
+      // "90": the ring on the price, then the tick
+      K.show(tl, "#s12-ring path", AT.price - 0.04); K.draw(tl, "#s12-ring path", AT.price - 0.04, 0.26);
+      K.stamp(tl, "#s12-ok", AT.riyal - 0.2, { rot: -6, fromScale: 2.8, shake: "#s12-win", amp: 6 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s12-me", LEN - 0.22, { y: 50, rot: 3 }).out(tl, "#s12-say", LEN - 0.22, { y: 50, rot: -3 }).out(tl, ".s12-p", LEN - 0.22, { y: 50 }).out(tl, "#s12-go", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s12-win", LEN - 0.22, { y: 50, rot: -2 }).out(tl, "#s12-ring", LEN - 0.22, { y: 50 }).out(tl, "#s12-ok", LEN - 0.22, { y: 50, rot: -6 });
+      window.__timelines["s12"] = K.retime("s12", tl);
+    })();
+  </script>
+</template>
