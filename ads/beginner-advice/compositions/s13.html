@@ -1,0 +1,98 @@
+<!-- s13 (SPLIT, 2.167 s): "لذلك أهم نصيحة أوصلها لك اليوم". The beginner of s12 is still there. The note of the hook comes back, big,
+     and is pinned on "أهم نصيحة"; on "أوصلها لك" it flies into his hands; a calendar leaf flips to today on "اليوم".
+     Board: x 96-1004, y 1010-1330. Reads right to left: the note, then him. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s13-me { left: 96px; top: 1024px; width: 280px; height: 306px; overflow: hidden; }
+    #s13-me svg { position: absolute; left: 6px; top: 20px; width: 260px; height: 289px; }
+    #s13-f2, #s13-arms { opacity: 0; }
+    #s13-ch { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s13-ch path { opacity: 0; }
+    #s13-nw { position: absolute; left: 470px; top: 1020px; width: 520px; height: 220px; opacity: 0; }
+    #s13-note { left: 0; top: 34px; width: 520px; height: 176px; rotate: -3deg; }
+    #s13-note div { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 124px; line-height: 150px; }
+    #s13-pin { position: absolute; left: 232px; top: 0; width: 56px; height: 70px; opacity: 0; }
+    #s13-cal { left: 664px; top: 1016px; width: 320px; height: 300px; opacity: 0; overflow: hidden; }
+    #s13-cal .s13-top { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: var(--red); border-bottom: 5px solid var(--ink); }
+    #s13-cal .s13-top i { position: absolute; top: 22px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); }
+    #s13-t-day { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 132px; line-height: 170px; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <g id="s13-body">
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" />
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M76 100h28v24a14 14 0 0 1 -28 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M66 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="47" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="133" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="90" cy="66" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#5a3a22" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="74" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" /><circle cx="106" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" />
+      </g>
+    </defs></svg>
+    <svg id="s13-ch" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s13-trail" class="chalk-line" d="M930 1150C800 1190 640 1250 420 1262" stroke-dasharray="2 22" />
+      <path id="s13-sp" class="chalk-line" d="M70 1060l-28 -22M56 1120h-36M400 1050l28 -24M416 1112h34" />
+    </svg>
+    <!-- the beginner, as s12 left him -->
+    <div id="s13-me" class="stk c-butter">
+      <svg viewBox="0 0 180 200">
+        <g id="s13-emp">
+          <use href="#s13-body" fill="#7fb2d6" />
+          <g id="s13-pup"><circle cx="74" cy="75" r="5" fill="#1d1a17" /><circle cx="106" cy="75" r="5" fill="#1d1a17" /></g>
+          <g id="s13-brow"><path d="M60 58q8 -7 22 -6M120 58q-8 -7 -22 -6" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></g>
+          <path id="s13-f1" d="M80 100h20" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s13-f2" d="M76 96q14 14 28 0z" fill="#fff" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+        </g>
+      </svg>
+    </div>
+    <!-- "أهم نصيحة": the note of the hook, pinned -->
+    <div id="s13-nw" data-layout-ignore>
+      <div id="s13-note" class="stk c-paper"><div>أهم نصيحة</div></div>
+      <svg id="s13-pin" viewBox="0 0 56 70">
+        <path d="M28 40v26" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <circle cx="32" cy="26" r="20" fill="rgba(0,0,0,.4)" /><circle cx="28" cy="22" r="20" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M17 16q4 -8 12 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" />
+      </svg>
+    </div>
+    <!-- "اليوم": the calendar leaf -->
+    <div id="s13-cal" class="stk c-paper">
+      <div class="s13-top"><i style="left: 70px"></i><i style="right: 70px"></i></div>
+      <div id="s13-t-day">اليوم</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: لذلك 0.06 · أهم 0.35 · نصيحة 0.63 · أوصلها 1.15 · لك 1.56 · اليوم 1.67
+      const LEN = 2.167;
+      // "لذلك": he looks up, to where the note will land
+      tl.fromTo("#s13-pup", { x: 0, y: 0 }, { x: 5, y: -2, duration: 0.14, ease: "power2.out" }, 0.06);
+      tl.fromTo("#s13-brow", { y: 0 }, { y: -6, duration: 0.14, ease: "power2.out" }, 0.06);
+      // "أهم نصيحة": the note stamps, then its pin
+      K.stamp(tl, "#s13-nw", 0.3, { rot: 0, fromScale: 2.2, shake: "#s13-me", amp: 6 });
+      tl.fromTo("#s13-pin", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.in" }, 0.62);
+      tl.fromTo("#s13-note", { x: 0 }, { keyframes: [{ x: 5 }, { x: -4 }, { x: 0 }], duration: 0.18, ease: "none" }, 0.76);
+      // "أوصلها لك": it flies into his hands
+      K.show(tl, "#s13-trail", 1.12); K.draw(tl, "#s13-trail", 1.12, 0.3, "power1.inOut");
+      tl.to("#s13-nw", { x: -494, y: 138, scale: 0.56, rotation: 5, duration: 0.34, ease: "power2.inOut" }, 1.12);
+      tl.set("#s13-f1", { opacity: 0 }, 1.42).set("#s13-f2", { opacity: 1 }, 1.42);
+      tl.to("#s13-pup", { x: 0, y: 3, duration: 0.12 }, 1.36);
+      tl.fromTo("#s13-emp", { y: 0 }, { keyframes: [{ y: -9, duration: 0.1, ease: "power2.out" }, { y: 0, duration: 0.16, ease: "power2.in" }] }, 1.46);
+      K.show(tl, "#s13-sp", 1.54); K.draw(tl, "#s13-sp", 1.54, 0.16);
+      tl.to("#s13-trail", { opacity: 0, duration: 0.1, ease: "none" }, 1.56);
+      // "اليوم": the leaf flips down to today
+      tl.fromTo("#s13-cal", { scaleY: 0.05, rotation: 0, opacity: 0, transformOrigin: "50% 0%" }, { scaleY: 1, rotation: 3, opacity: 1, duration: 0.22, ease: "back.out(2)", transformOrigin: "50% 0%" }, 1.62);
+      // leave in the last 0.22 s
+      K.out(tl, "#s13-me", LEN - 0.22, { y: 60, rot: -5 }).out(tl, "#s13-cal", LEN - 0.22, { y: 60, rot: 5 }).out(tl, "#s13-ch", LEN - 0.22, { y: 0, scale: 1 });
+      tl.to("#s13-nw", { y: 198, opacity: 0, duration: 0.2, ease: "power2.in" }, LEN - 0.22);
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

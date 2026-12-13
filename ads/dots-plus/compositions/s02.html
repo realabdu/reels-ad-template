@@ -1,0 +1,49 @@
+<!-- s02 proof (ANIM, real B-roll): "هذا الخبر خلى اشتراك Plus اللي بـ90 ريال في ChatGPT". The real @OpenAI post of 2 Dec 2026 in a paper
+     window: first the whole top of the post, then pushed in to its text (the name stays in view), a red ring on "Plus" as he says it. On "بـ90 ريال" the
+     real Plus card of the pricing page ("Plus · SAR 90 / month") pops under the post, on its lower edge. Stage: x 60-1020, y 280-1040. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s02-win { left: 60px; top: 280px; width: 960px; height: 500px; opacity: 0; }
+    #s02-post { width: 1652px; }
+    #s02-price { left: 516px; top: 760px; width: 500px; height: 278px; opacity: 0; } /* under the post's last line, not on its words */
+    #s02-card { width: 5700px; }
+    #s02-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s02-ring path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s02-win" class="scr bare">
+      <div class="scr-view"><img id="s02-post" class="scr-media" src="broll/x-dots-plus.png" data-w="1652" data-vw="952" data-layout-allow-overflow /></div>
+    </div>
+    <svg id="s02-ring" viewBox="0 0 1080 1920" data-layout-ignore><path class="ring" d="M520 442c-6 -26 26 -44 62 -42c34 2 60 16 56 40c-4 24 -34 36 -66 34c-30 -2 -50 -12 -52 -32z" /></svg>
+    <div id="s02-price" class="scr bare">
+      <div class="scr-view"><img id="s02-card" class="scr-media" src="broll/cards-row-en-sar.png" data-w="5700" data-vw="492" data-layout-allow-overflow /></div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: هذا 0.05 · الخبر 0.31 · خلى 0.60 · اشتراك 0.79 · Plus 1.11 · اللي 1.43 · بـ90 1.54 · ريال 1.85 · في 2.10 · ChatGPT 2.23
+      const AT = { news: 0.02, plus: 1.11, price: 1.54 };
+      const LEN = 2.929;
+      const tl = gsap.timeline({ paused: true });
+      // the post: its whole top (who posted it, the text), then in to the first paragraph. The picture is still before "Plus".
+      const WIDE = [0, 0, 1652], TEXT = [30, 30, 1400];
+      K.pop(tl, "#s02-win", AT.news, { from: -3, dur: 0.34 });
+      K.frame(tl, "#s02-post", 0, WIDE);
+      K.push(tl, "#s02-post", 0.42, 0.52, WIDE, TEXT, "power2.inOut");
+      // the ring lands on "Plus" in the post
+      K.show(tl, "#s02-ring path", AT.plus - 0.04); K.draw(tl, "#s02-ring path", AT.plus - 0.04, 0.3);
+      // the real price: the Plus card of the pricing page
+      K.frame(tl, "#s02-card", 0, [2880, 112, 1340]);
+      K.pop(tl, "#s02-price", AT.price - 0.05, { from: -8, rot: 3, dur: 0.36 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s02-win", LEN - 0.22, { y: 50 }).out(tl, "#s02-ring", LEN - 0.22, { y: 50 }).out(tl, "#s02-price", LEN - 0.22, { y: 50, rot: 3 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

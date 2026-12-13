@@ -1,0 +1,74 @@
+<!-- s06 "وخلني أوريك كيف تثبّتها": the skill cartridge, and the three steps laid out empty beside it (1, 2, 3), each with its red
+     number badge: the badge comes back on each of the next three scenes. Board: x 62-1010, y 996-1340. Reads right to left. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; z-index: 3; } /* TALL scene: above the footage */
+    /* the scene is drawn on the board (y 986-1500) and shown small in the free band above the caption, off his face */
+    #s06-lift { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 986px; transform: translateY(-910px) scale(0.55); }
+    #s06-cart { position: absolute; left: 748px; top: 996px; width: 268px; height: 344px; opacity: 0; }
+    #s06-cart svg { position: absolute; left: 0; top: 0; width: 268px; height: 344px; filter: url(#kwob1); }
+    #s06-word { position: absolute; left: 18px; top: 176px; width: 232px; text-align: center; font-size: 60px; line-height: 70px; color: #1d1a17; white-space: nowrap; }
+    .s06-c { top: 1004px; width: 216px; height: 296px; opacity: 0; }
+    #s06-c1 { left: 518px; } #s06-c2 { left: 290px; } #s06-c3 { left: 62px; }
+    .s06-n {
+      position: absolute; left: 40px; top: 20px; width: 136px; height: 136px; border-radius: 50%; background: var(--red); border: 5px solid var(--ink);
+      font-family: "Rubik", sans-serif; font-weight: 900; font-size: 98px; line-height: 124px; text-align: center; color: #fff;
+    }
+    #s06-ch { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s06-ch path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+   <div id="s06-lift" data-layout-allow-overflow>
+    <div id="s06-c1" class="stk c-paper s06-c"><svg class="art" viewBox="0 0 216 296"><rect x="28" y="184" width="160" height="84" rx="12" fill="none" stroke="#1d1a17" stroke-width="5" stroke-dasharray="12 10" opacity=".5" /></svg><div class="s06-n" data-layout-ignore>1</div></div>
+    <div id="s06-c2" class="stk c-paper s06-c"><svg class="art" viewBox="0 0 216 296"><rect x="28" y="184" width="160" height="84" rx="12" fill="none" stroke="#1d1a17" stroke-width="5" stroke-dasharray="12 10" opacity=".5" /></svg><div class="s06-n" data-layout-ignore>2</div></div>
+    <div id="s06-c3" class="stk c-paper s06-c"><svg class="art" viewBox="0 0 216 296"><rect x="28" y="184" width="160" height="84" rx="12" fill="none" stroke="#1d1a17" stroke-width="5" stroke-dasharray="12 10" opacity=".5" /></svg><div class="s06-n" data-layout-ignore>3</div></div>
+    <svg id="s06-ch" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s06-h0" class="chalk-line" stroke-width="8" d="M734 1342H86" />
+      <path id="s06-h1" class="chalk-line" stroke-width="8" d="M118 1316L84 1342L118 1368" />
+    </svg>
+    <div id="s06-cart">
+      <svg viewBox="0 0 268 344">
+        <path transform="translate(8 10)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f6f0df" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f7e29b" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#e9cf6f" d="M56 270H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8Z" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <g fill="#3f4352" stroke="#1d1a17" stroke-width="3"><rect x="72" y="286" width="16" height="30" rx="3" /><rect x="99" y="286" width="16" height="30" rx="3" /><rect x="126" y="286" width="16" height="30" rx="3" /><rect x="153" y="286" width="16" height="30" rx="3" /><rect x="180" y="286" width="16" height="30" rx="3" /></g>
+        <rect x="46" y="50" width="188" height="122" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="44" width="188" height="122" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+        <path d="M96 150c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(76 148) rotate(-45)" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+          <rect x="36" y="-12" width="70" height="24" rx="4" fill="#3f4352" />
+          <rect x="104" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+        </g>
+        <path d="M30 100V70l34 -34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s06-word">المهارة</div>
+    </div>
+   </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وخلني 0.06 · أوريك 0.23 · كيف 0.66 · تثبّتها 0.99
+      const AT = { skill: 0.04, how: 0.66, install: 0.99 }; // the three steps land between "كيف" and "تثبّتها"
+      const LEN = 1.604;
+      const tl = gsap.timeline({ paused: true });
+      K.pop(tl, "#s06-cart", AT.skill, { from: 8, rot: 3, dur: 0.3 });
+      const step = (AT.install - AT.how) / 2;
+      [[1, -3], [2, 2], [3, -2]].forEach(function (c, i) {
+        K.pop(tl, "#s06-c" + c[0], AT.how - 0.06 + i * step, { from: c[1] * 4, rot: c[1], dur: 0.32 });
+      });
+      // the order they go in: one chalk arrow under the three, right to left
+      K.show(tl, "#s06-h0", AT.how).draw(tl, "#s06-h0", AT.how, AT.install - AT.how + 0.1, "none");
+      K.show(tl, "#s06-h1", AT.install + 0.1).draw(tl, "#s06-h1", AT.install + 0.1, 0.1);
+      K.out(tl, "#s06-cart", LEN - 0.22, { y: 50, rot: 3 }).out(tl, ".s06-c", LEN - 0.22, { y: 50 }).out(tl, "#s06-ch", LEN - 0.22, { scale: 1 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

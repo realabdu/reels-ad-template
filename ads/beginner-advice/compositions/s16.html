@@ -1,0 +1,95 @@
+<!-- s16 (SPLIT, 2.767 s): "لأنها راح تشتتك أكثر من أنها تفيدك". A balance. Bells drop into one pan on "تشتتك" and it sinks all the way on
+     "أكثر"; one small light bulb lands in the other pan on "تفيدك" and barely moves it.
+     Board: x 130-1000, y 1000-1330. Reads right to left: the heavy pan (what distracts), then the light one (what helps). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s16-sc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    .s16-n, #s16-bulb, #s16-rays, #s16-down path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg id="s16-sc" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+      <g id="s16-bl">
+        <path d="M45 12c-18 0 -27 14 -27 31c0 17 -6 23 -12 31h78c-6 -8 -12 -14 -12 -31c0 -17 -9 -31 -27 -31z" transform="translate(5 6)" fill="rgba(0,0,0,.45)" />
+        <path d="M34 78a11 11 0 0 0 22 0z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M45 12c-18 0 -27 14 -27 31c0 17 -6 23 -12 31h78c-6 -8 -12 -14 -12 -31c0 -17 -9 -31 -27 -31z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M45 4v8" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" />
+        <circle cx="70" cy="22" r="15" fill="#e5402a" stroke="#f6f0df" stroke-width="4" />
+      </g>
+      </defs>
+      <!-- stand -->
+      <path d="M452 1330H644" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="22" stroke-linecap="round" />
+      <path d="M540 1322V1076" fill="none" stroke="#1d1a17" stroke-width="22" stroke-linecap="round" /><path d="M540 1322V1076" fill="none" stroke="#b9793f" stroke-width="12" stroke-linecap="round" />
+      <path d="M444 1322H636" fill="none" stroke="#1d1a17" stroke-width="24" stroke-linecap="round" /><path d="M444 1322H636" fill="none" stroke="#b9793f" stroke-width="14" stroke-linecap="round" />
+      <!-- the light pan (left): what helps -->
+      <g id="s16-pl">
+        <path d="M240 1076L150 1234M240 1076L330 1234" fill="none" stroke="#f6f0df" stroke-width="4" stroke-linecap="round" />
+        <g id="s16-bulb">
+          <path d="M224 1206h32v20h-32z" fill="#c9cdd6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <path d="M240 1130a36 36 0 0 1 22 64v14h-44v-14a36 36 0 0 1 22 -64z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <path d="M230 1206v-22l10 -12l10 12v22" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <path id="s16-rays" class="chalk-line" d="M240 1112v-22M190 1132l-16 -16M290 1132l16 -16" />
+        <path d="M130 1232q110 66 220 0z" transform="translate(6 8)" fill="rgba(0,0,0,.45)" />
+        <path d="M130 1232q110 66 220 0z" fill="#c9cdd6" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      </g>
+      <!-- the heavy pan (right): what distracts -->
+      <g id="s16-pr">
+        <path d="M840 1076L750 1234M840 1076L930 1234" fill="none" stroke="#f6f0df" stroke-width="4" stroke-linecap="round" />
+        <g id="s16-n1" class="s16-n"><use href="#s16-bl" transform="translate(748 1148) scale(.92)" /></g>
+        <g id="s16-n2" class="s16-n"><use href="#s16-bl" transform="translate(838 1150) scale(.92)" /></g>
+        <g id="s16-n3" class="s16-n"><use href="#s16-bl" transform="translate(790 1086) scale(.98) rotate(-8 45 50)" /></g>
+        <path d="M730 1232q110 66 220 0z" transform="translate(6 8)" fill="rgba(0,0,0,.45)" />
+        <path d="M730 1232q110 66 220 0z" fill="#c9cdd6" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+      </g>
+      <!-- beam -->
+      <g id="s16-beam">
+        <path d="M232 1076H848" fill="none" stroke="#1d1a17" stroke-width="22" stroke-linecap="round" /><path d="M232 1076H848" fill="none" stroke="#b9793f" stroke-width="12" stroke-linecap="round" />
+      </g>
+      <circle cx="540" cy="1076" r="20" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+      <g id="s16-down"><path id="s16-d1" class="ring" stroke-width="12" d="M984 1150V1296" /><path id="s16-d2" class="ring" stroke-width="12" d="M956 1262l28 36l28 -36" /></g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: لأنها 0.06 · راح 0.40 · تشتتك 0.69 · أكثر 1.25 · من 1.76 · أنها 1.90 · تفيدك 2.18
+      const LEN = 2.767;
+      const ARM = 300, PIV = "540 1076";
+      // the beam turns about its pivot; the pans hang from its ends and stay upright
+      function tilt(deg, t, dur, ease) {
+        const r = deg * Math.PI / 180, dy = ARM * Math.sin(r), dx = ARM * (Math.cos(r) - 1);
+        tl.to("#s16-beam", { rotation: deg, duration: dur, ease: ease, svgOrigin: PIV }, t);
+        tl.to("#s16-pr", { x: dx, y: dy, duration: dur, ease: ease }, t);
+        tl.to("#s16-pl", { x: -dx, y: -dy, duration: dur, ease: ease }, t);
+      }
+      tl.set("#s16-beam", { rotation: 0, svgOrigin: PIV }, 0).set("#s16-pr, #s16-pl", { x: 0, y: 0 }, 0);
+      // the balance is there from the first frame, swaying a little
+      K.pop(tl, "#s16-sc", 0.0, { from: 0, dur: 0.22 });
+      tilt(-2.5, 0.1, 0.26, "sine.inOut"); tilt(1.5, 0.36, 0.26, "sine.inOut");
+      // "تشتتك": the bells drop in, one after the other, and the pan gives a little each time
+      [[1, 0.62, 4], [2, 0.78, 6.5], [3, 0.94, 8.5]].forEach(function (b) {
+        tl.fromTo("#s16-n" + b[0], { y: -150, opacity: 1 }, { y: 0, opacity: 1, duration: 0.12, ease: "power2.in" }, b[1]);
+        tl.set("#s16-n" + b[0], { opacity: 0 }, 0).set("#s16-n" + b[0], { opacity: 1 }, b[1]);
+        tilt(b[2], b[1] + 0.12, 0.14, "back.out(2.5)");
+      });
+      // "أكثر": all the way down
+      tilt(14, 1.22, 0.3, "bounce.out");
+      K.show(tl, "#s16-d1", 1.26); K.draw(tl, "#s16-d1", 1.26, 0.2, "power2.in"); K.show(tl, "#s16-d2", 1.44); K.draw(tl, "#s16-d2", 1.44, 0.1);
+      // "من أنها تفيدك": one small bulb in the other pan; it barely moves the beam
+      tl.fromTo("#s16-bulb", { y: -120, opacity: 1 }, { y: 0, opacity: 1, duration: 0.14, ease: "power2.in" }, 2.04);
+      tl.set("#s16-bulb", { opacity: 0 }, 0).set("#s16-bulb", { opacity: 1 }, 2.04);
+      tilt(12.5, 2.18, 0.2, "back.out(3)");
+      K.show(tl, "#s16-rays", 2.22); K.draw(tl, "#s16-rays", 2.22, 0.16);
+      // leave in the last 0.22 s
+      K.out(tl, "#s16-sc", LEN - 0.22, { y: 50 });
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

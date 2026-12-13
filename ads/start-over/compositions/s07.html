@@ -1,0 +1,89 @@
+<!-- s07 "رقم 2 رح أستعمل خاصية المشاريع في ChatGPT أو Claude": the tracker ticks 1 and turns 2 red on "2". A project folder, named
+     "المشاريع" on its word; beside it REAL B-ROLL, the line of ChatGPT's own pricing card (the Plus plan) "Projects, scheduled tasks, and
+     custom GPTs", with a red ring round "Projects" on the same word; the real ChatGPT and Claude marks on their words.
+     The picture: broll/line-plus-projects.png (1232 x 256), region [40, 14, 930] fills the view (640 x 157).
+     Board: x 80-1014, y 992-1376 (the two marks sit in the right corner, clear of his head). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s07-trk { position: absolute; left: 772px; top: 992px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s07-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s07-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s07-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s07-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s07-tn .d { background: #2fae66; opacity: 0; }
+    .s07-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s07-n1 { left: 174px; } #s07-n2 { left: 95px; } #s07-n3 { left: 16px; }
+    #s07-fold { left: 80px; top: 1010px; width: 262px; height: 270px; opacity: 0; }
+    #s07-fold .lbl { font-size: 46px; bottom: 4px; opacity: 0; }
+    #s07-win { left: 366px; top: 1096px; width: 648px; height: 165px; opacity: 0; }
+    #s07-shot { width: 1232px; }
+    #s07-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s07-ring path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s07-trk" data-layout-ignore><div id="s07-n1" class="s07-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s07-n2" class="s07-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s07-n3" class="s07-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <!-- the project: a folder with papers in it -->
+    <div id="s07-fold" class="stk c-sky">
+      <svg class="art" viewBox="0 0 296 304">
+        <path class="sh" d="M36 96v-24a12 12 0 0 1 12 -12h70l22 24h108a12 12 0 0 1 12 12v118a12 12 0 0 1 -12 12h-200a12 12 0 0 1 -12 -12z" transform="translate(7 8)" />
+        <path class="fl" fill="#e2b84a" d="M36 96v-24a12 12 0 0 1 12 -12h70l22 24h108a12 12 0 0 1 12 12v118a12 12 0 0 1 -12 12h-200a12 12 0 0 1 -12 -12z" />
+        <g transform="rotate(-5 150 110)"><rect class="fl" x="66" y="72" width="150" height="90" rx="6" fill="#fbf7ec" /><path class="ln" stroke-width="4" opacity=".5" d="M84 92h110M84 108h80" /></g>
+        <rect class="fl" x="78" y="84" width="150" height="90" rx="6" fill="#fff" /><path class="ln" stroke-width="4" opacity=".5" d="M96 104h112M96 120h84" />
+        <path class="fl" fill="#f7d774" d="M26 124h244l-12 100a12 12 0 0 1 -12 10h-196a12 12 0 0 1 -12 -10z" />
+        <path d="M44 142h60" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s07-name" class="lbl">المشاريع</div>
+    </div>
+    <!-- real B-roll: one line of the Plus card on ChatGPT's pricing page -->
+    <div id="s07-win" class="scr bare">
+      <div class="scr-view"><img id="s07-shot" class="scr-media" src="broll/line-plus-projects.png" style="width: 1232px" data-w="1232" data-vw="640" alt="" data-layout-allow-overflow /></div>
+    </div>
+    <svg id="s07-ring" viewBox="0 0 1080 1920" data-layout-ignore><path class="ring" stroke-width="8" d="M455 1153c2 -30 48 -41 93 -41c50 0 91 13 91 41c0 26 -45 39 -93 39c-48 0 -93 -13 -91 -39z" /></svg>
+    <svg id="s07-gpt" style="position: absolute; left: 898px; top: 1268px; width: 108px; height: 108px; opacity: 0" viewBox="-76 -76 152 152" data-layout-ignore>
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="#74aa9c" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="#74aa9c" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <g transform="translate(-45.6 -45.6) scale(3.8)"><path fill="#fff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
+    </svg>
+    <svg id="s07-cl" style="position: absolute; left: 784px; top: 1268px; width: 108px; height: 108px; opacity: 0" viewBox="-76 -76 152 152" data-layout-ignore>
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <rect x="-64" y="-64" width="128" height="128" rx="26" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <g transform="translate(-45.6 -45.6) scale(3.8)"><path fill="#d97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: رقم 0.06 · 2 0.29 · رح 0.48 · أستعمل 0.92 · خاصية 1.29 · المشاريع 1.63 · في 2.22 · ChatGPT 2.33 · أو 2.98 · Claude 3.24
+      const AT = { two: 0.29, use: 0.48, feature: 1.29, projects: 1.63, gpt: 2.33, claude: 3.24 };
+      const LEN = 3.57;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s07-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s07-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s07-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s07-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "a");
+      // "رقم 2": the first thing is ticked, the second turns red
+      done(1, AT.two - 0.12); on(2, AT.two - 0.04);
+      K.pop(tl, "#s07-fold", AT.use - 0.02, { from: -8, rot: -2, dur: 0.34 });
+      // "خاصية": the real line; "المشاريع": the folder's name and the ring round the word on the page
+      K.frame(tl, "#s07-shot", 0, [40, 14, 930]);
+      K.pop(tl, "#s07-win", AT.feature - 0.05, { from: 3, rot: 1, dur: 0.32, ease: "back.out(1.5)" });
+      K.pop(tl, "#s07-name", AT.projects - 0.04, { from: 0, dur: 0.24 });
+      K.show(tl, "#s07-ring path", AT.projects - 0.02).draw(tl, "#s07-ring path", AT.projects - 0.02, 0.36);
+      K.stamp(tl, "#s07-gpt", AT.gpt - 0.16, { rot: 5, fromScale: 2.2 });
+      K.stamp(tl, "#s07-cl", AT.claude - 0.16, { rot: -5, fromScale: 2.2 });
+      K.out(tl, "#s07-fold", LEN - 0.22, { y: 50, rot: -2 }).out(tl, "#s07-win", LEN - 0.22, { y: 50, rot: 1 }).out(tl, "#s07-ring", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s07-gpt", LEN - 0.22, { y: 50, rot: 5 }).out(tl, "#s07-cl", LEN - 0.22, { y: 50, rot: -5 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,150 @@
+<!-- s01 (SPLIT, the hook, 5.233 s): "هذه أهم نصيحة أعطيها لكل الناس اللي يبون يبدؤون بـClaude وChatGPT وما يعرفون وش يسوون".
+     The film's cover: the beginner under a red "؟" between two tool tiles, on the board from the first frame.
+     Board: x 66-1014, y 990-1346. Reads right to left: Claude, the beginner, ChatGPT. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* a tool tile: wrapper > bumper (jumps when it lights) > the grey sticker and the lit one on top */
+    .s01-t { position: absolute; top: 1136px; width: 204px; height: 204px; }
+    .s01-b { position: absolute; inset: 0; }
+    .s01-k { left: 0; top: 0; width: 204px; height: 204px; }
+    .s01-k svg { position: absolute; left: 44px; top: 14px; width: 108px; height: 108px; }
+    .s01-k .lbl { font-family: "Rubik", sans-serif; font-weight: 800; font-size: 34px; bottom: 16px; direction: ltr; }
+    .s01-off { --c: #8b8e97; }
+    .s01-off .lbl { color: #4d4f57; }
+    .s01-on { opacity: 0; }
+    /* the beginner */
+    #s01-me { left: 400px; top: 1004px; width: 280px; height: 338px; overflow: hidden; }
+    #s01-me svg { position: absolute; left: 6px; top: 42px; width: 260px; height: 289px; }
+    #s01-f2, #s01-drop { opacity: 0; }
+    .s01-tok { position: absolute; top: 1232px; width: 112px; height: 112px; border-radius: 50%; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); overflow: hidden; opacity: 0; }
+    .s01-tok svg { position: absolute; left: 6px; top: 12px; width: 92px; height: 102px; }
+    /* the red question mark over his head, and the two small ones that land on the tiles */
+    #s01-q { position: absolute; left: 682px; top: 978px; width: 110px; height: 150px; text-align: center; font-size: 170px; line-height: 150px; color: var(--red); -webkit-text-stroke: 7px #f6f0df; paint-order: stroke fill; text-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); rotate: 10deg; }
+    .s01-qb { position: absolute; top: 1098px; width: 78px; height: 78px; border-radius: 50%; background: var(--red); border: 5px solid var(--chalk); box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.45); color: #fff; text-align: center; font-size: 60px; line-height: 70px; opacity: 0; }
+    /* the pinned note */
+    #s01-note { left: 70px; top: 996px; width: 318px; height: 118px; rotate: -3deg; opacity: 0; }
+    #s01-note div { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 78px; line-height: 96px; }
+    #s01-pin { position: absolute; left: 204px; top: 966px; width: 56px; height: 70px; opacity: 0; }
+    #s01-arr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s01-arr path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s01-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+      <path id="s01-m-cl" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+      <!-- one person, drawn once: the beginner and the two beside him -->
+      <g id="s01-body">
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" />
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M76 100h28v24a14 14 0 0 1 -28 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M66 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="47" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="133" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="90" cy="66" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" />
+      </g>
+    </defs></svg>
+
+    <!-- "لكل الناس": two more people, tucked behind his sticker -->
+    <div id="s01-p1" class="s01-tok" style="left: 664px; background: #d3c8f4">
+      <svg viewBox="0 0 180 200"><use href="#s01-body" fill="#e58a5e" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-10 -22 -24 -30 -44 -30s-34 8 -44 30z" fill="#1d1a17" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="74" cy="72" r="5" fill="#1d1a17" /><circle cx="106" cy="72" r="5" fill="#1d1a17" /><path d="M78 96q12 -7 24 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></svg>
+    </div>
+    <div id="s01-p2" class="s01-tok" style="left: 304px; background: #bfe5c6">
+      <svg viewBox="0 0 180 200"><use href="#s01-body" fill="#8f6fc9" />
+        <path d="M40 96c-12 -52 14 -90 50 -90s62 38 50 90c-4 -30 -14 -50 -24 -56c-18 8 -40 8 -52 2c-12 10 -20 28 -24 54z" fill="#7a4a2a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="74" cy="72" r="5" fill="#1d1a17" /><circle cx="106" cy="72" r="5" fill="#1d1a17" /><path d="M78 96q12 -7 24 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></svg>
+    </div>
+
+    <!-- Claude (right of him: named first) -->
+    <div id="s01-t1" class="s01-t" style="left: 810px">
+     <div id="s01-b1" class="s01-b">
+      <div id="s01-off1" class="stk s01-k s01-off"><svg viewBox="0 0 24 24"><use href="#s01-m-cl" fill="#5f626b" /></svg><div class="lbl" data-layout-ignore>Claude</div></div>
+      <div id="s01-on1" class="stk c-paper s01-k s01-on"><svg viewBox="0 0 24 24"><use href="#s01-m-cl" fill="rgba(29,26,23,.2)" transform="translate(.8 1)" /><use href="#s01-m-cl" fill="#d97757" /></svg><div class="lbl">Claude</div></div>
+     </div>
+    </div>
+    <!-- ChatGPT (left of him) -->
+    <div id="s01-t2" class="s01-t" style="left: 66px">
+     <div id="s01-b2" class="s01-b">
+      <div id="s01-off2" class="stk s01-k s01-off"><svg viewBox="0 0 24 24"><use href="#s01-m-cg" fill="#5f626b" /></svg><div class="lbl" data-layout-ignore>ChatGPT</div></div>
+      <div id="s01-on2" class="stk s01-k s01-on" style="--c: #74aa9c"><svg viewBox="0 0 24 24"><use href="#s01-m-cg" fill="rgba(29,26,23,.25)" transform="translate(.8 1)" /><use href="#s01-m-cg" fill="#fff" /></svg><div class="lbl" style="color: #fff">ChatGPT</div></div>
+     </div>
+    </div>
+
+    <!-- the beginner: the hero, there on the first frame -->
+    <div id="s01-me" class="stk c-butter">
+      <svg viewBox="0 0 180 200">
+        <g id="s01-emp">
+          <use href="#s01-body" fill="#7fb2d6" />
+          <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#5a3a22" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <circle cx="74" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" /><circle cx="106" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" />
+          <g id="s01-pup"><circle cx="74" cy="75" r="5" fill="#1d1a17" /><circle cx="106" cy="75" r="5" fill="#1d1a17" /></g>
+          <path d="M60 58q8 -9 22 -8M120 58q-8 -9 -22 -8" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s01-f1" d="M80 99q10 -6 20 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s01-f2" d="M78 100q5 -6 11 0t11 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          <path id="s01-drop" d="M140 28c7 10 10 15 10 20a10 10 0 0 1 -20 0c0 -5 3 -10 10 -20z" fill="#9fd0ee" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+      </svg>
+    </div>
+    <div id="s01-q" data-layout-ignore>؟</div>
+
+    <!-- "يبون يبدؤون": he reaches for one, then the other -->
+    <svg id="s01-arr" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s01-a1" class="chalk-line" d="M690 1196c34 -22 70 -24 104 -6" /><path id="s01-h1" class="chalk-line" d="M772 1172l24 18l-28 12" />
+      <path id="s01-a2" class="chalk-line" d="M390 1196c-34 -22 -70 -24 -104 -6" /><path id="s01-h2" class="chalk-line" d="M308 1172l-24 18l28 12" />
+    </svg>
+    <div id="s01-q1" class="s01-qb" style="left: 772px">؟</div>
+    <div id="s01-q2" class="s01-qb" style="left: 230px">؟</div>
+
+    <!-- "أهم نصيحة": the note this film is, pinned -->
+    <div id="s01-note" class="stk c-paper"><div>أهم نصيحة</div></div>
+    <svg id="s01-pin" viewBox="0 0 56 70" data-layout-ignore>
+      <path d="M28 40v26" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+      <circle cx="32" cy="26" r="20" fill="rgba(0,0,0,.4)" /><circle cx="28" cy="22" r="20" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <path d="M17 16q4 -8 12 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: هذه 0.16 · أهم 0.31 · نصيحة 0.65 · أعطيها 1.13 · لكل 1.59 · الناس 1.91 · يبون 2.48 · يبدؤون 2.67 · بـClaude 3.06 · وChatGPT 3.43 · وما 4.17 · يعرفون 4.36 · وش 4.67 · يسوون 4.82
+      const LEN = 5.233;
+      // the cover: he, the two grey tiles and the red "؟" are placed on frame 0; the "؟" rocks as the speech starts
+      tl.fromTo("#s01-q", { rotation: 0 }, { keyframes: [{ rotation: -14 }, { rotation: 8 }, { rotation: 0 }], duration: 0.5, ease: "sine.inOut" }, 0.14);
+      // "أهم نصيحة": the note stamps, then its pin
+      K.stamp(tl, "#s01-note", 0.5, { rot: 0, fromScale: 2.2, shake: "#s01-me", amp: 6 });
+      tl.fromTo("#s01-pin", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power3.in" }, 1.02);
+      K.shake(tl, "#s01-note", 1.16, 4);
+      // "لكل الناس": two more people beside him
+      K.pop(tl, "#s01-p1", 1.56, { from: 14, dur: 0.34 });
+      K.pop(tl, "#s01-p2", 1.86, { from: -14, dur: 0.34 });
+      // "يبون يبدؤون": he reaches for one tool, then the other
+      K.show(tl, "#s01-a1", 2.44); K.draw(tl, "#s01-a1", 2.44, 0.2); K.show(tl, "#s01-h1", 2.62);
+      K.show(tl, "#s01-a2", 2.66); K.draw(tl, "#s01-a2", 2.66, 0.2); K.show(tl, "#s01-h2", 2.84);
+      // each tool lights in its colours on its name
+      function light(i, t) {
+        tl.fromTo("#s01-on" + i, { opacity: 0 }, { opacity: 1, duration: 0.04, ease: "none" }, t);
+        tl.to("#s01-off" + i, { opacity: 0, duration: 0.01 }, t + 0.04);
+        tl.fromTo("#s01-b" + i, { scale: 1, rotation: 0 }, { keyframes: [{ scale: 1.14, rotation: i === 1 ? 4 : -4, duration: 0.09, ease: "power2.out" }, { scale: 1, rotation: 0, duration: 0.2, ease: "power2.inOut" }] }, t);
+      }
+      light(1, 3.04);
+      light(2, 3.41);
+      // "وما يعرفون وش يسوون": his mouth wobbles, his eyes go to one tool, then the other; a "؟" lands on each, a drop on his brow
+      tl.to("#s01-f1", { opacity: 0, duration: 0.02 }, 4.3); K.show(tl, "#s01-f2", 4.3);
+      tl.to("#s01-pup", { x: 6, duration: 0.12, ease: "power2.out" }, 4.34);
+      K.stamp(tl, "#s01-q1", 4.36, { rot: 8, fromScale: 2.2 });
+      tl.to("#s01-pup", { x: -6, duration: 0.14, ease: "power2.inOut" }, 4.66);
+      K.stamp(tl, "#s01-q2", 4.68, { rot: -8, fromScale: 2.2, shake: "#s01-me", amp: 5 });
+      tl.fromTo("#s01-drop", { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: "back.out(2)" }, 4.84);
+      // leave in the last 0.22 s
+      ["#s01-me", "#s01-t1", "#s01-t2", "#s01-p1", "#s01-p2", "#s01-q", "#s01-q1", "#s01-q2", "#s01-arr"].forEach(function (s) { K.out(tl, s, LEN - 0.22, { y: 50 }); });
+      K.out(tl, "#s01-note", LEN - 0.22, { y: -40 }).out(tl, "#s01-pin", LEN - 0.22, { y: -40 });
+      window.__timelines["s01"] = K.retime("s01", tl);
+    })();
+  </script>
+</template>

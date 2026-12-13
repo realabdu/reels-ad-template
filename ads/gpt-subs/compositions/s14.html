@@ -1,0 +1,104 @@
+<!-- s14 the turn to the course (SPLIT): "وإذا كنت بتنطلق في ChatGPT، جهزت لك". A rocket on its pad under a sky: on "بتنطلق" it lights, the
+     pad smokes and it lifts until its nose stands above the sticker; on "ChatGPT" the ChatGPT mark stamps onto it. On "جهزت" a course
+     card wrapped in a red ribbon slides in beside it (s15 says what it is). Board: x 124-1014, y 980-1322. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s14-sky { left: 124px; top: 996px; width: 400px; height: 326px; opacity: 0; }
+    #s14-flame, .s14-puff { opacity: 0; }
+    #s14-mark { position: absolute; left: 290px; top: 1054px; width: 88px; height: 88px; opacity: 0; }
+    #s14-course { position: absolute; left: 566px; top: 1014px; width: 448px; height: 280px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s14-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+    </defs></svg>
+
+    <!-- the launch: a sky, a pad with its tower, the rocket -->
+    <div id="s14-sky" class="stk c-sky">
+      <svg class="art" viewBox="0 0 400 326" style="overflow: visible">
+        <path class="fl" fill="#fff" stroke-width="4" d="M286 86a16 16 0 0 1 3 -31a25 25 0 0 1 47 -7a19 19 0 0 1 32 12a14 14 0 0 1 -3 27z" />
+        <path class="fl" fill="#fff" stroke-width="4" d="M34 136a12 12 0 0 1 2 -23a19 19 0 0 1 35 -5a14 14 0 0 1 24 9a10 10 0 0 1 -2 20z" />
+        <!-- the tower -->
+        <path class="ln" d="M96 290V112M126 290V112M96 112h30M96 150l30 30M126 150l-30 30M96 210l30 30M126 210l-30 30M126 168h30" />
+        <!-- the ground and the pad -->
+        <path d="M2 290H398V306a16 16 0 0 1 -16 16H18a16 16 0 0 1 -16 -16Z" fill="#bfe5c6" />
+        <path class="ln" d="M0 290H400" />
+        <rect class="fl" x="140" y="276" width="140" height="18" rx="6" fill="#8a94a6" />
+        <!-- smoke on the pad -->
+        <g stroke="#1d1a17" stroke-width="4" fill="#fbf7ec">
+          <circle class="s14-puff" cx="150" cy="276" r="26" /><circle class="s14-puff" cx="270" cy="276" r="26" /><circle class="s14-puff" cx="116" cy="284" r="20" /><circle class="s14-puff" cx="304" cy="284" r="20" /><circle class="s14-puff" cx="186" cy="282" r="18" /><circle class="s14-puff" cx="234" cy="282" r="18" />
+        </g>
+        <!-- the rocket -->
+        <g id="s14-rocket">
+          <g id="s14-flame"><path d="M184 254c-10 30 2 48 26 66c24 -18 36 -36 26 -66z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" /><path d="M196 256c-4 18 2 30 14 40c12 -10 18 -22 14 -40z" fill="#f7e29b" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" /></g>
+          <path class="sh" d="M210 40C246 76 254 130 254 190V236H166V190C166 130 174 76 210 40Z" transform="translate(8 8)" />
+          <path class="fl" d="M166 196l-38 58h38z" fill="#e5402a" /><path class="fl" d="M254 196l38 58h-38z" fill="#e5402a" />
+          <path class="fl" d="M210 40C246 76 254 130 254 190V236H166V190C166 130 174 76 210 40Z" fill="#fbf7ec" />
+          <path class="fl" d="M210 40C228 58 239 80 246 104H174C181 80 192 58 210 40Z" fill="#e5402a" />
+          <circle cx="210" cy="152" r="26" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" />
+          <path class="ln" stroke-width="4" d="M178 214h64" />
+          <rect class="fl" x="186" y="236" width="48" height="20" rx="5" fill="#6f7888" />
+        </g>
+      </svg>
+    </div>
+    <!-- the ChatGPT mark that stamps onto the rocket, where it stands after the lift -->
+    <svg id="s14-mark" viewBox="0 0 88 88" data-layout-ignore>
+      <circle cx="47" cy="48" r="38" fill="rgba(0,0,0,.45)" /><circle cx="44" cy="44" r="38" fill="#74aa9c" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s14-m-cg" fill="#fff" transform="translate(18.8 18.8) scale(2.1)" />
+    </svg>
+
+    <!-- what he made: a course card, wrapped in a ribbon -->
+    <svg id="s14-course" viewBox="0 0 480 300" data-layout-ignore>
+      <rect x="18" y="34" width="448" height="256" rx="24" fill="rgba(0,0,0,.5)" />
+      <rect x="10" y="24" width="448" height="256" rx="24" fill="#fbf7ec" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <rect x="10" y="24" width="448" height="256" rx="24" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      <!-- the video -->
+      <rect x="32" y="46" width="230" height="142" rx="12" fill="#74aa9c" stroke="#1d1a17" stroke-width="5" />
+      <circle cx="147" cy="117" r="36" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path d="M136 98l32 19l-32 19z" fill="#e5402a" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+      <path d="M36 212h222" fill="none" stroke="#1d1a17" stroke-width="12" stroke-linecap="round" /><path d="M36 212h222" fill="none" stroke="#fbf7ec" stroke-width="5" stroke-linecap="round" /><path d="M36 212h84" fill="none" stroke="#e5402a" stroke-width="5" stroke-linecap="round" />
+      <path d="M36 244h150M36 262h96" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      <!-- the lessons -->
+      <g stroke="#1d1a17" stroke-width="4"><rect x="284" y="50" width="52" height="36" rx="6" fill="#d3c8f4" /><rect x="284" y="100" width="52" height="36" rx="6" fill="#f8cdb9" /><rect x="284" y="150" width="52" height="36" rx="6" fill="#c3e0f2" /></g>
+      <path d="M350 60h80M350 76h50M350 110h80M350 126h50M350 160h80M350 176h50" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".7" />
+      <!-- the ribbon and its bow -->
+      <rect x="10" y="206" width="448" height="34" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <rect x="362" y="24" width="34" height="256" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <g id="s14-bow">
+        <path d="M379 222c-18 -44 -66 -52 -72 -26c-6 24 38 32 72 26zM379 222c18 -44 66 -52 72 -26c6 24 -38 32 -72 26z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M379 222l-26 52l22 -8l8 22zM379 222l30 50l-22 -6l-10 22z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="379" cy="222" r="14" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      </g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وإذا 0.06 · كنت 0.21 · بتنطلق 0.36 · في 0.82 · ChatGPT 0.94 · جهزت 1.64 · لك 2.01
+      const AT = { launch: 0.36, gpt: 0.94, made: 1.64 };
+      const LEN = 2.12;
+      const tl = gsap.timeline({ paused: true });
+      // the rocket on its pad
+      K.pop(tl, "#s14-sky", 0, { from: -4, rot: -1.5, dur: 0.28 });
+      // "take off": it lights, the pad smokes, it lifts and stands above the sticker
+      tl.fromTo("#s14-flame", { opacity: 0, scaleY: 0.3, svgOrigin: "210 254" }, { opacity: 1, scaleY: 1, duration: 0.12, ease: "power2.out" }, AT.launch - 0.06);
+      K.shake(tl, "#s14-sky", AT.launch, 7);
+      gsap.utils.toArray(".s14-puff").forEach(function (p, i) { tl.fromTo(p, { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, AT.launch - 0.02 + i * 0.045); });
+      tl.fromTo("#s14-rocket", { y: 0 }, { y: -50, duration: AT.gpt - 0.14 - AT.launch, ease: "power2.inOut" }, AT.launch + 0.04);
+      tl.fromTo("#s14-flame", { scaleY: 1 }, { keyframes: [{ scaleY: 1.25 }, { scaleY: 0.9 }, { scaleY: 1.2 }, { scaleY: 1 }], duration: 0.4, ease: "none", immediateRender: false }, AT.launch + 0.1);
+      // "ChatGPT": its mark stamps onto the rocket
+      K.stamp(tl, "#s14-mark", AT.gpt - 0.16, { rot: -8, fromScale: 2.6, shake: "#s14-sky", amp: 5 });
+      // "I made you": the wrapped course slides in, its bow bounces
+      K.slide(tl, "#s14-course", AT.made - 0.2, { x: 260, y: 0, rot: 2, from: 8, dur: 0.36 });
+      tl.fromTo("#s14-bow", { scale: 1, svgOrigin: "379 222" }, { keyframes: [{ scale: 1.25, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.6)" }], immediateRender: false }, AT.made + 0.14);
+      // leave: the launch in the last 0.22 s, the course (which s15 goes on with) a beat later
+      K.out(tl, "#s14-sky", LEN - 0.22, { y: 50, rot: -1.5 }).out(tl, "#s14-mark", LEN - 0.22, { y: 50, rot: -8 });
+      K.out(tl, "#s14-course", LEN - 0.14, { y: 40, rot: 2, dur: 0.13 });
+      window.__timelines["s14"] = K.retime("s14", tl);
+    })();
+  </script>
+</template>

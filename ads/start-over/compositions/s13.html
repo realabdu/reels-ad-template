@@ -1,0 +1,170 @@
+<!-- s13 "أنا أستعمل هالمهارة في جميع إيميلاتي الرسمية وجميع كتاباتي": the layout of the sister reel's s05. The speaker, the Unslop
+     cartridge beside him on "هالمهارة", its cable plugging into his emails on "إيميلاتي" (a red wax seal stamps on the envelope on
+     "الرسمية"), then into his writing on "كتاباتي"; each takes a green tick. The tracker ticks 3 after the last word and leaves with the
+     board: the three things are done. Board: x 96-1010, y 1046-1366. Reads right to left: him, the skill, emails, writing. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s13-trk { position: absolute; left: 772px; top: 992px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s13-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s13-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s13-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s13-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s13-tn .d { background: #2fae66; opacity: 0; }
+    .s13-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s13-n1 { left: 174px; } #s13-n2 { left: 95px; } #s13-n3 { left: 16px; }
+    #s13-me { left: 806px; top: 1076px; width: 204px; height: 228px; overflow: hidden; opacity: 0; }
+    #s13-cart { position: absolute; left: 600px; top: 1076px; width: 176px; height: 226px; opacity: 0; }
+    #s13-cart svg { position: absolute; left: 0; top: 0; width: 176px; height: 226px; filter: url(#kwob1); }
+    #s13-word { position: absolute; left: 10px; top: 118px; width: 156px; text-align: center; font-family: "Rubik", sans-serif; font-weight: 900; font-size: 36px; line-height: 46px; color: #1d1a17; }
+    .s13-use { top: 1068px; width: 220px; height: 240px; opacity: 0; }
+    #s13-mail { left: 350px; } #s13-docs { left: 104px; }
+    .s13-use .lbl { font-size: 46px; bottom: 6px; }
+    #s13-wire { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s13-co, .s13-ci, .s13-plug, .s13-sp path { opacity: 0; }
+    .s13-co { fill: none; stroke: #1d1a17; stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; }
+    .s13-ci { fill: none; stroke: #e5402a; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .s13-sp path { fill: none; stroke: #f6f0df; stroke-width: 7; stroke-linecap: round; }
+    .s13-tk { opacity: 0; top: 1046px; }
+    #s13-tk1 { left: 518px; } #s13-tk2 { left: 272px; }
+    #s13-seal { position: absolute; left: 424px; top: 1150px; width: 72px; height: 72px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s13-trk" data-layout-ignore><div id="s13-n1" class="s13-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s13-n2" class="s13-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s13-n3" class="s13-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <!-- his emails: a pile of envelopes -->
+    <div id="s13-mail" class="stk c-peach s13-use">
+      <svg class="art" viewBox="0 0 220 244">
+        <g transform="rotate(-9 110 100)"><rect class="fl" x="34" y="44" width="152" height="104" rx="10" fill="#f1e6cf" /><path class="ln" d="M34 52l76 52l76 -52" /></g>
+        <rect class="sh" x="30" y="58" width="160" height="110" rx="10" transform="translate(7 8)" />
+        <rect class="fl" x="30" y="58" width="160" height="110" rx="10" fill="#fbf7ec" />
+        <path class="ln" d="M30 66l80 58l80 -58M30 160l56 -50M190 160l-56 -50" />
+      </svg>
+      <div class="lbl">إيميلاتي</div>
+    </div>
+    <!-- official: a red wax seal on the envelope -->
+    <svg id="s13-seal" viewBox="-36 -36 72 72" data-layout-ignore>
+      <path d="M0 -30c7 0 8 5 14 6s11 0 13 6s-3 9 -2 15s6 9 2 14s-9 3 -14 7s-6 10 -13 10s-8 -6 -13 -10s-10 -2 -14 -7s1 -8 2 -14s-4 -9 -2 -15s7 -5 13 -6s7 -6 14 -6z" fill="#e5402a" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round" />
+      <circle r="15" fill="none" stroke="#1d1a17" stroke-width="3" opacity=".55" />
+      <path d="M-7 0l5 6l10 -11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <!-- his writing: pages and a pencil -->
+    <div id="s13-docs" class="stk c-mint s13-use">
+      <svg class="art" viewBox="0 0 220 244">
+        <g transform="rotate(8 110 100)"><rect class="fl" x="58" y="24" width="112" height="144" rx="8" fill="#f1e6cf" /></g>
+        <rect class="sh" x="48" y="26" width="112" height="144" rx="8" transform="translate(7 8)" />
+        <path class="fl" fill="#fbf7ec" d="M56 26h74l30 30v106a8 8 0 0 1 -8 8h-96a8 8 0 0 1 -8 -8v-128a8 8 0 0 1 8 -8z" />
+        <path class="ln" d="M130 26v30h30" />
+        <path class="ln" stroke-width="5" opacity=".5" d="M66 84h76M84 106h58M66 128h76M96 150h46" />
+        <g transform="translate(176 172) rotate(-58)" stroke="#1d1a17" stroke-width="4" stroke-linejoin="round">
+          <rect x="22" y="-9" width="74" height="18" rx="3" fill="#f6b93b" /><rect x="94" y="-9" width="14" height="18" rx="5" fill="#e5402a" /><path d="M0 0L22 -9V9Z" fill="#fbf7ec" />
+        </g>
+      </svg>
+      <div class="lbl">كتاباتي</div>
+    </div>
+    <!-- the cable: out of the cartridge, along the bottom, a plug up into each -->
+    <svg id="s13-wire" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s13-co0" class="s13-co" d="M688 1292V1330Q688 1358 660 1358L242 1358Q214 1358 214 1330L214 1326" />
+      <path id="s13-co1" class="s13-co" d="M488 1358Q460 1358 460 1330L460 1326" />
+      <path id="s13-ci0" class="s13-ci" d="M688 1292V1330Q688 1358 660 1358L242 1358Q214 1358 214 1330L214 1326" />
+      <path id="s13-ci1" class="s13-ci" d="M488 1358Q460 1358 460 1330L460 1326" />
+      <g id="s13-p1" class="s13-plug"><rect x="436" y="1300" width="48" height="38" rx="10" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path d="M450 1319h20" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></g>
+      <g id="s13-p2" class="s13-plug"><rect x="190" y="1300" width="48" height="38" rx="10" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" /><path d="M204 1319h20" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></g>
+      <g id="s13-sp1" class="s13-sp"><path d="M500 1328l20 8" /><path d="M498 1350l16 14" /><path d="M420 1328l-20 8" /><path d="M422 1350l-16 14" /></g>
+      <g id="s13-sp2" class="s13-sp"><path d="M254 1328l20 8" /><path d="M252 1350l16 14" /><path d="M174 1328l-20 8" /><path d="M176 1350l-16 14" /></g>
+    </svg>
+    <!-- the skill -->
+    <div id="s13-cart">
+      <svg viewBox="0 0 268 344">
+        <path transform="translate(8 10)" fill="rgba(0,0,0,.5)" stroke="rgba(0,0,0,.5)" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f6f0df" stroke="#f6f0df" stroke-width="14" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#f7e29b" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" d="M70 12H234a16 16 0 0 1 16 16V254a16 16 0 0 1 -16 16H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8V270H34a16 16 0 0 1 -16 -16V64Z" />
+        <path fill="#e9cf6f" d="M56 270H212V318a8 8 0 0 1 -8 8H64a8 8 0 0 1 -8 -8Z" stroke="#1d1a17" stroke-width="6" stroke-linejoin="round" />
+        <g fill="#3f4352" stroke="#1d1a17" stroke-width="3"><rect x="72" y="286" width="16" height="30" rx="3" /><rect x="99" y="286" width="16" height="30" rx="3" /><rect x="126" y="286" width="16" height="30" rx="3" /><rect x="153" y="286" width="16" height="30" rx="3" /><rect x="180" y="286" width="16" height="30" rx="3" /></g>
+        <rect x="46" y="50" width="188" height="122" rx="12" fill="rgba(29,26,23,.22)" />
+        <rect x="40" y="44" width="188" height="122" rx="12" fill="#fbf7ec" stroke="#1d1a17" stroke-width="6" />
+        <path d="M96 150c8 -8 14 8 22 0s14 8 22 0s14 8 22 0s14 8 22 0" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(76 148) rotate(-45)" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round">
+          <rect x="36" y="-12" width="70" height="24" rx="4" fill="#3f4352" />
+          <rect x="104" y="-12" width="16" height="24" rx="7" fill="#e5402a" />
+          <rect x="26" y="-13" width="12" height="26" rx="3" fill="#e5402a" />
+          <path d="M0 0L26 -11V11Z" fill="#f6f0df" />
+        </g>
+        <path d="M30 100V70l34 -34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s13-word">Unslop</div>
+    </div>
+    <!-- the speaker -->
+    <div id="s13-me" class="stk c-sky">
+      <svg class="art" viewBox="-56 -58 112 130">
+        <path class="fl" fill="#4b4858" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+        <path class="fl" fill="#d6a074" d="M-13 20h26v14q-13 12 -26 0z" />
+        <path class="ln" stroke-width="4" d="M-25 37q25 20 50 0" />
+        <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+        <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+        <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+        <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+        <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+        <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+        <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <path class="ln" stroke-width="4" d="M-2 -5h4" />
+        <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+        <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div id="s13-tk1" class="tb s13-tk"></div>
+    <div id="s13-tk2" class="tb s13-tk"></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: أنا 0.03 · أستعمل 0.14 · هالمهارة 0.53 · في 1.29 · جميع 1.38 · إيميلاتي 1.61 · الرسمية 2.11 · وجميع 2.80 · كتاباتي 3.20
+      const AT = { me: 0.03, use: 0.14, skill: 0.53, cable: 1.29, mail: 1.61, official: 2.11, cable2: 2.80, docs: 3.20 };
+      const LEN = 4.143;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s13-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s13-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s13-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s13-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "d"); st(2, "d"); st(3, "a");
+      const bump = function (sel, t, s) { tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: s, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }], immediateRender: false }, t); };
+      K.pop(tl, "#s13-me", AT.me - 0.01, { from: 6, rot: 2, dur: 0.28 });
+      // "أستعمل هالمهارة": the cartridge beside him, it jumps on its word
+      K.pop(tl, "#s13-cart", AT.use, { from: -10, rot: -3, dur: 0.32 });
+      bump("#s13-cart", AT.skill, 1.1);
+      // its cable runs to his emails, then on to his writing; each lands on its word, is plugged and ticked
+      const j = AT.mail - 0.1, e = AT.docs - 0.1;
+      K.show(tl, "#s13-co0, #s13-ci0", AT.cable);
+      gsap.utils.toArray("#s13-co0, #s13-ci0").forEach(function (el) {
+        el.setAttribute("pathLength", "1");
+        el.style.strokeDasharray = "1";
+        tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0.53, duration: j - AT.cable, ease: "none", autoRound: false }, AT.cable);
+        tl.to(el, { strokeDashoffset: 0, duration: e - AT.cable2, ease: "none", autoRound: false }, AT.cable2);
+      });
+      K.show(tl, "#s13-co1, #s13-ci1", j).draw(tl, "#s13-co1, #s13-ci1", j, 0.1, "none");
+      const land = function (i, sel, t, rot) {
+        K.pop(tl, sel, t - 0.06, { from: -rot * 3, rot: rot, dur: 0.34 });
+        tl.fromTo("#s13-p" + i, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.08, ease: "power2.in" }, t + 0.12);
+        tl.fromTo("#s13-sp" + i + " path", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, t + 0.2);
+        tl.to("#s13-sp" + i + " path", { opacity: 0, duration: 0.16 }, t + 0.4);
+        K.stamp(tl, "#s13-tk" + i, t + 0.26, { rot: 6, shake: sel, amp: 5 });
+      };
+      land(1, "#s13-mail", AT.mail, 2);
+      // "الرسمية": sealed
+      K.stamp(tl, "#s13-seal", AT.official - 0.16, { rot: -10, fromScale: 2.6, shake: "#s13-mail", amp: 6 });
+      land(2, "#s13-docs", AT.docs, -2);
+      // the third thing is ticked: all three done
+      done(3, AT.docs + 0.5);
+      K.out(tl, "#s13-wire", LEN - 0.22, { scale: 1 }).out(tl, "#s13-me", LEN - 0.22, { y: 50, rot: 2 }).out(tl, "#s13-cart", LEN - 0.22, { y: 50, rot: -3 });
+      K.out(tl, "#s13-mail", LEN - 0.22, { y: 50 }).out(tl, "#s13-docs", LEN - 0.22, { y: 50 }).out(tl, ".s13-tk", LEN - 0.22, { y: 50 }).out(tl, "#s13-seal", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s13-trk", LEN - 0.22, { y: -30 });
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

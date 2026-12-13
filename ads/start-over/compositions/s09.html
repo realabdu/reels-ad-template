@@ -1,0 +1,101 @@
+<!-- s09 "مو بكل مرة أشرح له مين أنا أو وش شغلي": the same message again and again, in a pile, on "بكل مرة", with the chalk arrows of
+     "again" beside it; a red X stamps on them on "أشرح"; inside the front message his face on "مين", "أنا" under it, a briefcase on "وش" and
+     "شغلي" under it. Board: x 86-1010, y 1004-1296. The tracker is in place (1 ticked, 2 red). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    /* the tracker: which of the three things is being explained (red, bigger), done (green tick), still to come (grey) */
+    #s09-trk { position: absolute; left: 772px; top: 992px; width: 242px; height: 70px; border-radius: 35px; background: #191a1f; border: 4px solid var(--chalk); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); direction: ltr; }
+    .s09-tn { position: absolute; top: 5px; width: 52px; height: 52px; }
+    .s09-tn i { position: absolute; inset: 0; border-radius: 50%; font: normal 900 34px/52px "Rubik", sans-serif; text-align: center; }
+    .s09-tn .o { background: #3a3c46; color: #b9b5aa; }
+    .s09-tn .a { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--chalk); opacity: 0; }
+    .s09-tn .d { background: #2fae66; opacity: 0; }
+    .s09-tn .d::after { content: ""; position: absolute; left: 18px; top: 9px; width: 13px; height: 25px; border: solid #fff; border-width: 0 6px 6px 0; rotate: 42deg; border-radius: 2px; }
+    #s09-n1 { left: 174px; } #s09-n2 { left: 95px; } #s09-n3 { left: 16px; }
+    .s09-m { width: 560px; height: 244px; border-radius: 44px 44px 12px 44px; opacity: 0; }
+    #s09-m1 { left: 150px; top: 1004px; } #s09-m2 { left: 118px; top: 1026px; } #s09-m3 { left: 86px; top: 1052px; }
+    #s09-face { position: absolute; left: 392px; top: 22px; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; border: 5px solid var(--ink); background: var(--butter); opacity: 0; }
+    #s09-face svg { position: absolute; left: 4px; top: 6px; width: 114px; height: 132px; }
+    #s09-case { position: absolute; left: 196px; top: 30px; width: 140px; height: 122px; opacity: 0; }
+    .s09-l { position: absolute; top: 158px; width: 180px; text-align: center; font-size: 56px; line-height: 70px; color: var(--ink); opacity: 0; }
+    #s09-l1 { left: 368px; } #s09-l2 { left: 176px; }
+    #s09-loop { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s09-loop path { opacity: 0; }
+    #s09-x { left: 815px; top: 1164px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <!-- the tracker: 1, 2, 3 read right to left -->
+    <div id="s09-trk" data-layout-ignore><div id="s09-n1" class="s09-tn" data-layout-ignore><i class="o" data-layout-ignore>1</i><i class="a" data-layout-ignore>1</i><i class="d" data-layout-ignore></i></div><div id="s09-n2" class="s09-tn" data-layout-ignore><i class="o" data-layout-ignore>2</i><i class="a" data-layout-ignore>2</i><i class="d" data-layout-ignore></i></div><div id="s09-n3" class="s09-tn" data-layout-ignore><i class="o" data-layout-ignore>3</i><i class="a" data-layout-ignore>3</i><i class="d" data-layout-ignore></i></div></div>
+    <div id="s09-m1" class="stk c-sky s09-m"></div>
+    <div id="s09-m2" class="stk c-sky s09-m"></div>
+    <!-- the message: who I am, what my job is -->
+    <div id="s09-m3" class="stk c-sky s09-m">
+      <svg class="art" viewBox="0 0 552 236"><path class="ln" stroke-width="6" opacity=".4" d="M36 62h110M36 96h80M36 130h100M36 164h70" /></svg>
+      <div id="s09-face" data-layout-ignore><svg class="art" viewBox="-56 -58 112 130">
+        <path class="fl" fill="#4b4858" d="M-64 100V86c0 -38 26 -54 64 -54s64 16 64 54v14z" />
+        <path class="fl" fill="#d6a074" d="M-13 20h26v14q-13 12 -26 0z" />
+        <path class="ln" stroke-width="4" d="M-25 37q25 20 50 0" />
+        <circle class="fl" cx="0" cy="-8" r="37" fill="#d6a074" />
+        <path fill="#a06f4c" d="M-36 4A37 37 0 0 0 36 4Q30 17 19 13Q0 28 -19 13Q-30 17 -36 4Z" />
+        <path class="ln" stroke-width="5" d="M-36.5 -2A37 37 0 0 0 36.5 -2" />
+        <path class="ln" stroke-width="3" d="M-7 20q7 4 14 0" />
+        <path class="fl" fill="#1d1a17" d="M-38 -10c-10 -8 -8 -24 2 -28c0 -12 12 -20 22 -14c6 -10 22 -10 28 -2c12 -4 24 6 22 18c8 6 8 18 2 26c-2 -14 -10 -22 -22 -24c-16 6 -36 6 -46 2c-6 4 -8 12 -10 22z" />
+        <path class="ln" stroke-width="4" d="M-28 -6l-9 -3M28 -6l9 -3" />
+        <circle cx="-15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="15" cy="-4" r="13" fill="rgba(255,255,255,.45)" stroke="#1d1a17" stroke-width="4" />
+        <path class="ln" stroke-width="4" d="M-2 -5h4" />
+        <circle cx="-15" cy="-3" r="3.5" fill="#1d1a17" /><circle cx="15" cy="-3" r="3.5" fill="#1d1a17" />
+        <path d="M-17 12c6 -7 13 -5 17 -1c4 -4 11 -6 17 1c-6 4 -12 4 -17 1c-5 3 -11 3 -17 -1z" fill="#1d1a17" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" />
+      </svg></div>
+      <svg id="s09-case" viewBox="0 0 140 122" data-layout-ignore><g class="art"><g transform="translate(10 6) scale(1)">
+          <rect x="4" y="26" width="112" height="76" rx="12" fill="rgba(29,26,23,.25)" transform="translate(6 7)" />
+          <path d="M40 26v-10a12 12 0 0 1 12 -12h16a12 12 0 0 1 12 12v10" fill="none" stroke="#1d1a17" stroke-width="8" stroke-linecap="round" />
+          <rect x="4" y="26" width="112" height="76" rx="12" fill="#8a5a33" stroke="#1d1a17" stroke-width="5" />
+          <path d="M4 38a12 12 0 0 1 12 -12h88a12 12 0 0 1 12 12v20h-112z" fill="#a8703f" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+          <rect x="50" y="48" width="20" height="20" rx="5" fill="#f6b93b" stroke="#1d1a17" stroke-width="5" />
+          <path d="M18 40h20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" />
+        </g></g></svg>
+      <div id="s09-l1" class="s09-l">أنا</div>
+      <div id="s09-l2" class="s09-l">شغلي</div>
+    </div>
+    <!-- again and again -->
+    <svg id="s09-loop" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s09-c1" class="chalk-line" stroke-width="11" d="M780 1166A80 80 0 0 1 928 1186" /><path id="s09-h1" class="chalk-line" stroke-width="11" d="M944 1146L930 1190L890 1172" />
+      <path id="s09-c2" class="chalk-line" stroke-width="11" d="M924 1238A80 80 0 0 1 776 1218" /><path id="s09-h2" class="chalk-line" stroke-width="11" d="M760 1258L774 1214L814 1232" />
+    </svg>
+    <div id="s09-x" class="xb"></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: مو 0.03 · بكل 0.18 · مرة 0.35 · أشرح 0.57 · له 0.93 · مين 1.03 · أنا 1.19 · أو 1.42 · وش 1.63 · شغلي 1.77
+      const AT = { every: 0.18, time: 0.35, explain: 0.57, who: 1.03, me: 1.19, what: 1.42, job: 1.52 }; // the briefcase and its word come on "أو", ahead of "وش شغلي": the scene ends 0.4 s after it and the word needs time to be read
+      const LEN = 2.183;
+      // the tracker. st(n, "a" | "d"): how a number stands when the scene opens · on(n, t): it turns red on its word · done(n, t): it is ticked
+      const st = function (n, k) { gsap.set("#s09-n" + n + " ." + k, { opacity: 1, scale: k === "a" ? 1.2 : 1 }); };
+      const on = function (n, t) { tl.fromTo("#s09-n" + n + " .a", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, t); };
+      const done = function (n, t) { tl.to("#s09-n" + n + " .a", { opacity: 0, scale: 1, duration: 0.1, ease: "none" }, t); tl.fromTo("#s09-n" + n + " .d", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "back.out(2.4)" }, t + 0.04); };
+      st(1, "d"); st(2, "a");
+      // "بكل مرة": the message piles up, and the arrows of "again" draw
+      K.pop(tl, "#s09-m1", 0.02, { from: 8, rot: 3, dur: 0.26 }).pop(tl, "#s09-m2", AT.every - 0.04, { from: -8, rot: -2, dur: 0.26 }).pop(tl, "#s09-m3", AT.time - 0.05, { from: 6, rot: 0, dur: 0.28 });
+      K.show(tl, "#s09-c1", AT.every - 0.06).draw(tl, "#s09-c1", AT.every - 0.06, 0.16, "none").show(tl, "#s09-h1", AT.every + 0.1).draw(tl, "#s09-h1", AT.every + 0.1, 0.06);
+      K.show(tl, "#s09-c2", AT.time - 0.06).draw(tl, "#s09-c2", AT.time - 0.06, 0.16, "none").show(tl, "#s09-h2", AT.time + 0.1).draw(tl, "#s09-h2", AT.time + 0.1, 0.06);
+      // "أشرح": no more of that
+      gsap.set("#s09-x", { scale: 1.5 });
+      tl.fromTo("#s09-x", { scale: 3.6, rotation: -14, opacity: 0 }, { scale: 1.5, rotation: 0, opacity: 1, duration: 0.16, ease: "power3.in" }, AT.explain - 0.16);
+      K.shake(tl, "#s09-loop", AT.explain, 7);
+      tl.to("#s09-loop path", { opacity: 0.45, duration: 0.12 }, AT.explain + 0.06);
+      // what the message said: who I am, what my job is
+      K.pop(tl, "#s09-face", AT.who - 0.05, { from: -10, dur: 0.28, ease: "back.out(2.4)" }).pop(tl, "#s09-l1", AT.me - 0.04, { from: 0, dur: 0.22 });
+      K.pop(tl, "#s09-case", AT.what - 0.05, { from: 10, dur: 0.28, ease: "back.out(2.4)" }).pop(tl, "#s09-l2", AT.job - 0.04, { from: 0, dur: 0.22 });
+      K.out(tl, ".s09-m", LEN - 0.22, { y: 50 }).out(tl, "#s09-loop", LEN - 0.22, { scale: 1 }).out(tl, "#s09-x", LEN - 0.22, { scale: 1 });
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,98 @@
+<!-- s08 Projects (SPLIT, real B-roll): "وأيضاً خواص أنا أعتبرها أساسية زي مثلاً الـ Projects". The window of s07 is still there (taken over
+     in place, no entrance) and scrolls on down the real Plus card to "Projects, scheduled tasks, and custom GPTs". He pops in the corner
+     on "أنا"; the red stamp "أساسية" lands on its word; a project folder pops on "زي" under the line; on "Projects" a red chalk ring
+     closes round the page's own word. Board: x 64-1016, y 944-1410. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s08-win { left: 64px; top: 996px; width: 952px; height: 184px; }
+    #s08-shot { width: 5700px; }
+    #s08-tk { position: absolute; left: 892px; top: 944px; width: 124px; height: 76px; rotate: 5deg; }
+    #s08-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s08-ring path { opacity: 0; }
+    #s08-me { left: 848px; top: 1206px; width: 152px; height: 190px; opacity: 0; }
+    #s08-me svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #s08-stamp { position: absolute; left: 500px; top: 1206px; width: 318px; height: 116px; border-radius: 24px; background: var(--red); color: #fff; border: 6px solid var(--chalk);
+      box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.55); text-align: center; font-size: 86px; line-height: 102px; white-space: nowrap; opacity: 0; }
+    #s08-folder { position: absolute; left: 96px; top: 1200px; width: 250px; height: 210px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s08-win" class="scr bare">
+      <div class="scr-view"><img id="s08-shot" class="scr-media" src="broll/cards-row-en-sar.png" data-w="5700" data-vw="944" data-layout-allow-overflow /></div>
+    </div>
+    <div id="s08-tk" data-layout-ignore></div>
+    <svg id="s08-ring" viewBox="0 0 1080 1920" data-layout-ignore><path class="ring" d="M214 1060c-6 -26 52 -38 110 -38c60 0 112 10 110 36c-2 26 -54 36 -112 36c-58 0 -104 -8 -108 -34z" /></svg>
+    <!-- him: "I consider them" -->
+    <div id="s08-me" class="stk c-butter" data-layout-ignore>
+      <svg viewBox="0 0 160 200">
+        <g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 196c0 -50 28 -74 66 -74s66 24 66 74z" fill="#2f9e8f" />
+          <path d="M66 98h28v24a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+          <path d="M56 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke-width="3.5" />
+          <circle cx="80" cy="64" r="44" fill="#e2ad85" />
+          <path d="M36 62c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#2a1d17" />
+          <circle cx="64" cy="70" r="5" fill="#1d1a17" stroke="none" /><circle cx="96" cy="70" r="5" fill="#1d1a17" stroke="none" />
+          <path d="M63 84h34c-2 11 -9 17 -17 17s-15 -6 -17 -17z" fill="#fbf7ec" stroke-width="4" />
+        </g>
+      </svg>
+    </div>
+    <div id="s08-stamp" data-layout-ignore>أساسية</div>
+    <!-- a project folder: its tab, papers in it, a chart and a checklist on the front -->
+    <svg id="s08-folder" viewBox="0 0 250 210" data-layout-ignore>
+      <path d="M14 40a12 12 0 0 1 12 -12h62l20 22h116a12 12 0 0 1 12 12v124a12 12 0 0 1 -12 12h-198a12 12 0 0 1 -12 -12z" fill="rgba(0,0,0,.5)" transform="translate(8 10)" />
+      <path d="M14 40a12 12 0 0 1 12 -12h62l20 22h116a12 12 0 0 1 12 12v124a12 12 0 0 1 -12 12h-198a12 12 0 0 1 -12 -12z" fill="#e0b84f" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <path d="M14 40a12 12 0 0 1 12 -12h62l20 22h116a12 12 0 0 1 12 12v124a12 12 0 0 1 -12 12h-198a12 12 0 0 1 -12 -12z" fill="#e0b84f" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <g id="s08-papers">
+        <rect x="40" y="26" width="150" height="110" rx="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" transform="rotate(-5 115 80)" />
+        <rect x="58" y="34" width="150" height="110" rx="8" fill="#c3e0f2" stroke="#1d1a17" stroke-width="5" transform="rotate(4 133 90)" />
+        <path d="M80 62h92M80 82h60" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" transform="rotate(4 133 90)" />
+      </g>
+      <path d="M14 84a12 12 0 0 1 12 -12h198a12 12 0 0 1 12 12v102a12 12 0 0 1 -12 12h-198a12 12 0 0 1 -12 -12z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+      <rect x="34" y="96" width="76" height="26" rx="8" fill="#fbf7ec" stroke="#1d1a17" stroke-width="4" />
+      <path d="M46 109h50" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" />
+      <path d="M40 148l7 7l12 -14M40 174l7 7l12 -14" fill="none" stroke="#2fae66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M72 150h60M72 176h44" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" opacity=".7" />
+      <g stroke="#1d1a17" stroke-width="4" stroke-linejoin="round"><rect x="156" y="158" width="16" height="26" fill="#fbf7ec" /><rect x="178" y="142" width="16" height="42" fill="#fbf7ec" /><rect x="200" y="124" width="16" height="60" fill="#2fae66" /></g>
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وأيضاً 0.06 · خواص 0.30 · أنا 0.65 · أعتبرها 0.89 · أساسية 1.37 · زي 1.94 · مثلاً 2.15 · الـ Projects 2.37
+      const AT = { more: 0.1, me: 0.65, key: 1.37, like: 1.94, projects: 2.37 };
+      const LEN = 3.022;
+      const mini = function (id, name, color, w, h, fs) {
+        const r = 11, n = 12, m = h / 2, x1 = w - 3, y1 = h - 5;
+        const d = "M" + (3 + r) + " 5H" + (x1 - r) + "A" + r + " " + r + " 0 0 1 " + x1 + " " + (5 + r) + "V" + (m - n) + "A" + n + " " + n + " 0 0 0 " + x1 + " " + (m + n) + "V" + (y1 - r) + "A" + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+          "H" + (3 + r) + "A" + r + " " + r + " 0 0 1 3 " + (y1 - r) + "V" + (m + n) + "A" + n + " " + n + " 0 0 0 3 " + (m - n) + "V" + (5 + r) + "A" + r + " " + r + " 0 0 1 " + (3 + r) + " 5Z";
+        document.getElementById(id).innerHTML = '<svg width="' + (w + 8) + '" height="' + (h + 10) + '" viewBox="0 0 ' + (w + 8) + " " + (h + 10) + '">' +
+          '<path d="' + d + '" fill="rgba(0,0,0,.5)" transform="translate(6 8)" /><path d="' + d + '" fill="' + color + '" stroke="#f6f0df" stroke-width="9" stroke-linejoin="round" />' +
+          '<path d="' + d + '" fill="' + color + '" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />' +
+          '<text x="' + w / 2 + '" y="' + (m + fs * 0.36) + '" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="' + fs + '" fill="#1d1a17">' + name + "</text></svg>";
+      };
+      mini("s08-tk", "Plus", "#bfe5c6", 116, 66, 34);
+      const tl = gsap.timeline({ paused: true });
+      // the window is where s07 left it, on the Dots line; it scrolls on to the Projects line
+      const DOTS = [2928, 1589, 1032], PROJ = [2928, 2414, 1032];
+      K.frame(tl, "#s08-shot", 0, DOTS);
+      K.push(tl, "#s08-shot", AT.more, 0.5, DOTS, PROJ, "power2.inOut");
+      // "I consider them": him, in the corner
+      K.pop(tl, "#s08-me", AT.me - 0.04, { rot: 3, dur: 0.32 });
+      // "essential": the stamp
+      K.stamp(tl, "#s08-stamp", AT.key - 0.16, { rot: -5, fromScale: 2.3, shake: "#s08-win", amp: 6 });
+      // "like": a project folder, its papers slip in
+      K.pop(tl, "#s08-folder", AT.like - 0.04, { rot: -4, dur: 0.32 });
+      tl.fromTo("#s08-papers", { y: -34 }, { y: 0, duration: 0.24, ease: "power2.out" }, AT.like + 0.14);
+      // "Projects": the ring on the page's own word
+      K.show(tl, "#s08-ring path", AT.projects - 0.04); K.draw(tl, "#s08-ring path", AT.projects - 0.04, 0.28);
+      // leave in the last 0.22 s
+      K.out(tl, "#s08-win", LEN - 0.22, { y: 50 }).out(tl, "#s08-tk", LEN - 0.22, { y: 50 }).out(tl, "#s08-ring", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s08-me", LEN - 0.22, { y: 50, rot: 3 }).out(tl, "#s08-stamp", LEN - 0.22, { y: 50, rot: -5 }).out(tl, "#s08-folder", LEN - 0.22, { y: 50, rot: -4 });
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

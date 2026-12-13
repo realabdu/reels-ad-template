@@ -1,0 +1,127 @@
+<!-- s11 the API credit (SPLIT, real B-roll): "وكذلك في الـ Pro يعطونك 2000 ريال هدية في استعمال الـ API حقهم، اللي هو خاص للتقنيين". The real
+     Pro card in the wide strip window (the Pro ticket pinned on its corner): its name, then scrolled to its line "Up to SAR 2,150 in
+     monthly API credits to build your own apps and agents.****" (the page's own number; he rounds it to 2000), still before "2000". A red
+     chalk ring closes round "SAR 2,150" on "2000"; a gift box opens under it on "هدية" and two riyal notes come out; on "API" a red
+     underline under "API credits" and a code window; on "للتقنيين" a developer at a laptop. Board: x 64-1016, y 944-1420. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s11-win { left: 64px; top: 996px; width: 952px; height: 192px; opacity: 0; }
+    #s11-shot { width: 5700px; }
+    #s11-tk { position: absolute; left: 892px; top: 944px; width: 124px; height: 76px; opacity: 0; }
+    #s11-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s11-ring path { opacity: 0; }
+    #s11-gift { position: absolute; left: 76px; top: 1216px; width: 208px; height: 194px; opacity: 0; }
+    .s11-note { position: absolute; width: 124px; height: 80px; opacity: 0; }
+    #s11-n1 { left: 236px; top: 1204px; } #s11-n2 { left: 252px; top: 1282px; }
+    #s11-code { left: 396px; top: 1208px; width: 340px; height: 122px; overflow: hidden; opacity: 0; }
+    #s11-code-bar { position: absolute; left: 0; top: 0; right: 0; height: 46px; background: #23252c; border-bottom: 5px solid #1d1a17; }
+    #s11-code-bar b { position: absolute; left: 20px; top: 2px; font: 900 34px/42px "Rubik", sans-serif; color: #fbf7ec; direction: ltr; }
+    #s11-arrow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s11-arrow path { opacity: 0; }
+    #s11-dev { left: 792px; top: 1206px; width: 212px; height: 214px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s11-win" class="scr bare">
+      <div class="scr-view"><img id="s11-shot" class="scr-media" src="broll/cards-row-en-sar.png" data-w="5700" data-vw="944" data-layout-allow-overflow /></div>
+    </div>
+    <div id="s11-tk" data-layout-ignore></div>
+    <svg id="s11-ring" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s11-r1" class="ring" d="M316 1050c-5 -24 48 -36 106 -36c60 0 110 10 108 34c-2 24 -52 34 -110 34c-58 0 -100 -8 -104 -32z" />
+      <path id="s11-r2" class="ring" d="M752 1078c60 -7 140 -6 206 -2" />
+    </svg>
+
+    <!-- the gift: a box whose lid lifts, two riyal notes come out -->
+    <svg id="s11-n1" class="s11-note" viewBox="0 0 124 80" data-layout-ignore><rect x="10" y="12" width="110" height="64" rx="9" fill="rgba(0,0,0,.45)" /><rect x="4" y="4" width="110" height="64" rx="9" fill="#bfe5c6" stroke="#1d1a17" stroke-width="5" /><circle cx="59" cy="36" r="17" fill="#8fcf9c" stroke="#1d1a17" stroke-width="4" /><path d="M18 18h14M86 54h14" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></svg>
+    <svg id="s11-n2" class="s11-note" viewBox="0 0 124 80" data-layout-ignore><rect x="10" y="12" width="110" height="64" rx="9" fill="rgba(0,0,0,.45)" /><rect x="4" y="4" width="110" height="64" rx="9" fill="#bfe5c6" stroke="#1d1a17" stroke-width="5" /><circle cx="59" cy="36" r="17" fill="#8fcf9c" stroke="#1d1a17" stroke-width="4" /><path d="M18 18h14M86 54h14" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" /></svg>
+    <svg id="s11-gift" viewBox="0 0 230 214" data-layout-ignore>
+      <rect x="34" y="96" width="178" height="112" rx="12" fill="rgba(0,0,0,.5)" />
+      <rect x="26" y="88" width="178" height="112" rx="12" fill="#f7e29b" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+      <rect x="26" y="88" width="178" height="112" rx="12" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" />
+      <rect x="98" y="88" width="34" height="112" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      <g id="s11-lid">
+        <rect x="12" y="52" width="206" height="44" rx="12" fill="#f8cdb9" stroke="#f6f0df" stroke-width="13" stroke-linejoin="round" />
+        <rect x="12" y="52" width="206" height="44" rx="12" fill="#f8cdb9" stroke="#1d1a17" stroke-width="5" />
+        <rect x="98" y="52" width="34" height="44" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+        <path d="M115 52c-14 -34 -52 -42 -58 -22c-5 18 30 26 58 22zM115 52c14 -34 52 -42 58 -22c5 18 -30 26 -58 22z" fill="#e5402a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="115" cy="50" r="11" fill="#e5402a" stroke="#1d1a17" stroke-width="5" />
+      </g>
+    </svg>
+
+    <!-- the API: a code window -->
+    <div id="s11-code" class="stk c-paper" data-layout-ignore>
+      <svg class="art" viewBox="0 0 356 122">
+        <path d="M30 70l-14 14l14 14M62 70l14 14l-14 14M52 64l-12 40" fill="none" stroke="#e5402a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M104 72h120" fill="none" stroke="#7d6bd6" stroke-width="8" stroke-linecap="round" /><path d="M240 72h70" fill="none" stroke="#2fae66" stroke-width="8" stroke-linecap="round" />
+        <path d="M104 98h60" fill="none" stroke="#2fae66" stroke-width="8" stroke-linecap="round" /><path d="M180 98h104" fill="none" stroke="#1d1a17" stroke-width="8" stroke-linecap="round" opacity=".7" />
+      </svg>
+      <div id="s11-code-bar"><b>API</b></div>
+    </div>
+    <svg id="s11-arrow" viewBox="0 0 1080 1920" class="chalk-line" data-layout-ignore><path d="M744 1262c14 14 26 18 44 16" stroke-width="8" /><path d="M770 1262l20 16l-24 14" stroke-width="8" /></svg>
+
+    <!-- the developer: glasses, a hoodie, a laptop whose lid says </> -->
+    <div id="s11-dev" class="stk c-mint" data-layout-ignore>
+      <svg class="art" viewBox="0 0 212 214">
+        <g stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 176c0 -50 28 -70 66 -70s66 20 66 70z" fill="#7d6bd6" />
+          <path d="M92 86h28v22a14 14 0 0 1 -28 0z" fill="#e2ad85" />
+          <circle cx="106" cy="56" r="42" fill="#e2ad85" />
+          <path d="M64 54c-6 -36 18 -50 42 -50s48 14 42 50c-10 -12 -22 -20 -40 -22c-18 2 -32 8 -44 22z" fill="#2a1d17" />
+          <rect x="74" y="50" width="26" height="20" rx="8" fill="#fbf7ec" stroke-width="4" /><rect x="112" y="50" width="26" height="20" rx="8" fill="#fbf7ec" stroke-width="4" /><path d="M100 60h12" fill="none" stroke-width="4" />
+          <path d="M94 80q12 8 24 0" fill="none" stroke-width="4" />
+        </g>
+        <path class="sh" d="M52 128h108l14 62h-136z" transform="translate(6 6)" />
+        <path class="fl" d="M52 128h108l14 62h-136z" fill="#fbf7ec" />
+        <path d="M92 146l-14 14l14 14M120 146l14 14l-14 14M111 142l-10 36" fill="none" stroke="#e5402a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="fl" d="M22 190h168v8a8 8 0 0 1 -8 8h-152a8 8 0 0 1 -8 -8z" fill="#6f7888" />
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      // cues: وكذلك 0.06 · في 0.61 · الـ Pro 0.74 · يعطونك 0.98 · 2000 1.59 · ريال 1.80 · هدية 2.28 · في 2.59 · استعمال 2.93 · الـ API 3.37 · حقهم 3.67 · اللي 4.13 · هو 4.37 · خاص 4.45 · للتقنيين 4.78
+      const AT = { pro: 0.74, give: 0.98, sum: 1.59, gift: 2.28, api: 3.37, only: 4.37, devs: 4.78 };
+      const LEN = 5.591;
+      const mini = function (id, name, color, w, h, fs) {
+        const r = 11, n = 12, m = h / 2, x1 = w - 3, y1 = h - 5;
+        const d = "M" + (3 + r) + " 5H" + (x1 - r) + "A" + r + " " + r + " 0 0 1 " + x1 + " " + (5 + r) + "V" + (m - n) + "A" + n + " " + n + " 0 0 0 " + x1 + " " + (m + n) + "V" + (y1 - r) + "A" + r + " " + r + " 0 0 1 " + (x1 - r) + " " + y1 +
+          "H" + (3 + r) + "A" + r + " " + r + " 0 0 1 3 " + (y1 - r) + "V" + (m + n) + "A" + n + " " + n + " 0 0 0 3 " + (m - n) + "V" + (5 + r) + "A" + r + " " + r + " 0 0 1 " + (3 + r) + " 5Z";
+        document.getElementById(id).innerHTML = '<svg width="' + (w + 8) + '" height="' + (h + 10) + '" viewBox="0 0 ' + (w + 8) + " " + (h + 10) + '">' +
+          '<path d="' + d + '" fill="rgba(0,0,0,.5)" transform="translate(6 8)" /><path d="' + d + '" fill="' + color + '" stroke="#f6f0df" stroke-width="9" stroke-linejoin="round" />' +
+          '<path d="' + d + '" fill="' + color + '" stroke="#1d1a17" stroke-width="4.5" stroke-linejoin="round" />' +
+          '<text x="' + w / 2 + '" y="' + (m + fs * 0.36) + '" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="' + fs + '" fill="#1d1a17">' + name + "</text></svg>";
+      };
+      mini("s11-tk", "Pro", "#d3c8f4", 116, 66, 36);
+      const tl = gsap.timeline({ paused: true });
+      // the real Pro card: its name; the ticket lands on "Pro"; then down to its API line, still before "2000"
+      const HEAD = [4259, 108, 1400], API = [4297, 2736, 1218];
+      K.frame(tl, "#s11-shot", 0, HEAD);
+      K.pop(tl, "#s11-win", 0.04, { from: -2, dur: 0.3 });
+      K.stamp(tl, "#s11-tk", AT.pro - 0.14, { rot: 5, fromScale: 2.4, shake: "#s11-win", amp: 4 });
+      K.push(tl, "#s11-shot", AT.give - 0.04, 0.54, HEAD, API, "power2.inOut");
+      // "2000 riyals": the ring on the page's own sum
+      K.show(tl, "#s11-r1", AT.sum - 0.04); K.draw(tl, "#s11-r1", AT.sum - 0.04, 0.28);
+      // "a gift": the box, its lid lifts, two notes come out
+      K.pop(tl, "#s11-gift", AT.gift - 0.06, { rot: -3, dur: 0.3 });
+      tl.fromTo("#s11-lid", { y: 0, rotation: 0, svgOrigin: "115 96" }, { y: -30, rotation: -9, duration: 0.2, ease: "back.out(2.4)" }, AT.gift + 0.16);
+      tl.fromTo("#s11-n1", { x: -110, y: 50, scale: 0.4, rotation: 0, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: 12, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }, AT.gift + 0.2);
+      tl.fromTo("#s11-n2", { x: -120, y: -20, scale: 0.4, rotation: 0, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: -9, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }, AT.gift + 0.32);
+      // "the API": the underline on the page, a code window
+      K.show(tl, "#s11-r2", AT.api - 0.02); K.draw(tl, "#s11-r2", AT.api - 0.02, 0.22);
+      K.pop(tl, "#s11-code", AT.api - 0.06, { rot: 2, dur: 0.32 });
+      // "which is only for": an arrow; "developers": one at a laptop
+      K.show(tl, "#s11-arrow path", AT.only - 0.1); K.draw(tl, "#s11-arrow path", AT.only - 0.1, 0.24);
+      K.pop(tl, "#s11-dev", AT.devs - 0.06, { rot: 3, dur: 0.34 });
+      // leave in the last 0.22 s
+      K.out(tl, "#s11-win", LEN - 0.22, { y: 50 }).out(tl, "#s11-tk", LEN - 0.22, { y: 50, rot: 5 }).out(tl, "#s11-ring", LEN - 0.22, { y: 50 });
+      K.out(tl, "#s11-gift", LEN - 0.22, { y: 50, rot: -3 }).out(tl, ".s11-note", LEN - 0.22, { y: 50 }).out(tl, "#s11-code", LEN - 0.22, { y: 50, rot: 2 });
+      K.out(tl, "#s11-arrow", LEN - 0.22, { y: 50 }).out(tl, "#s11-dev", LEN - 0.22, { y: 50, rot: 3 });
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

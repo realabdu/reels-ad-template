@@ -1,0 +1,75 @@
+<!-- s08 (ANIM, B-roll, 3.1 s): "مثلاً ChatGPT؟ خلاص استمر في ChatGPT، كمّل فيه". The real ChatGPT start screen (chatgpt.com, logged out)
+     fills the frame: its wordmark is ringed on the name, the picture pushes in to "Where should we begin?" and the message box,
+     a hand presses the box on "استمر", a green tick lands on the tool's tile on "كمّل فيه".
+     Frame: x 52-1020, y 282-1030. Picture: broll/chatgpt-home.png (2880x1800). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s08-w { position: absolute; left: 60px; top: 290px; width: 960px; height: 740px; opacity: 0; }
+    #s08-w .scr { left: 0; top: 0; width: 960px; height: 740px; }
+    #s08-w .scr-bar i { display: none; }
+    #s08-w .scr-bar b { left: 92px; }
+    #s08-tile { position: absolute; left: -8px; top: -10px; width: 84px; height: 84px; border-radius: 22px; border: 5px solid var(--ink); background: #74aa9c; box-shadow: 0 0 0 4px var(--chalk), 7px 8px 0 4px rgba(0, 0, 0, 0.45); }
+    #s08-tile svg { position: absolute; left: 11px; top: 11px; width: 52px; height: 52px; }
+    #s08-tick { left: 34px; top: 36px; width: 62px; height: 62px; opacity: 0; }
+    #s08-tick::after { left: 17px; top: 8px; width: 17px; height: 29px; border-width: 0 7px 7px 0; }
+    #s08-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s08-ring path { opacity: 0; }
+    #s08-hand { position: absolute; left: 470px; top: 700px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><path id="s08-m-cg" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></defs></svg>
+    <div id="s08-w">
+      <div class="scr">
+        <div class="scr-bar"><b data-layout-ignore>chatgpt.com</b></div>
+        <div class="scr-view"><img id="s08-shot" class="scr-media" src="broll/chatgpt-home.png" style="width: 2880px" data-w="2880" data-vw="952" data-layout-allow-overflow /></div>
+      </div>
+      <div id="s08-tile" data-layout-ignore><svg viewBox="0 0 24 24"><use href="#s08-m-cg" fill="#fff" /></svg></div>
+      <div id="s08-tick" class="tb" data-layout-ignore></div>
+    </div>
+    <svg id="s08-ring" viewBox="0 0 1080 1920" data-layout-ignore><path class="ring" d="M78 398c-10 -38 142 -56 172 -14c24 36 -30 56 -92 54c-50 -2 -74 -14 -80 -40z" /></svg>
+    <svg id="s08-hand" width="150" height="190" viewBox="0 0 150 190" data-layout-ignore>
+      <defs><g id="s08-hand-shape">
+          <rect x="40" y="6" width="28" height="92" rx="14" /><rect x="66" y="50" width="26" height="58" rx="13" />
+          <rect x="90" y="56" width="25" height="54" rx="12.5" /><rect x="113" y="64" width="23" height="50" rx="11.5" />
+          <rect x="40" y="80" width="96" height="78" rx="24" /><rect x="8" y="84" width="28" height="66" rx="14" transform="rotate(-32 22 117)" />
+      </g></defs>
+      <use href="#s08-hand-shape" fill="rgba(0,0,0,.45)" transform="translate(8 10)" />
+      <rect x="52" y="150" width="76" height="28" rx="7" fill="#6f7888" stroke="#1d1a17" stroke-width="5" />
+      <use href="#s08-hand-shape" fill="#1d1a17" stroke="#1d1a17" stroke-width="10" stroke-linejoin="round" />
+      <use href="#s08-hand-shape" fill="#fff" />
+      <path d="M67 64v30M91 70v26M114 76v22M52 22h4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+    </svg>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: مثلاً 0.03 · ChatGPT؟ 0.51 · خلاص 0.94 · استمر 1.37 · في 1.69 · ChatGPT 1.81 · كمّل 2.58 · فيه 2.76
+      const LEN = 3.1;
+      // regions [x, y, w] of the 2880 px picture: the page's top-left with its wordmark · the greeting and the message box
+      const TOP = [0, 0, 1400], BOX = [900, 300, 1620], BOX2 = [940, 330, 1540];
+      K.pop(tl, "#s08-w", 0.02, { from: -3, dur: 0.34 });
+      K.frame(tl, "#s08-shot", 0, TOP);
+      // "ChatGPT؟": its own wordmark, ringed
+      K.show(tl, "#s08-ring path", 0.48); K.draw(tl, "#s08-ring path", 0.48, 0.3);
+      tl.to("#s08-ring", { opacity: 0, duration: 0.12 }, 0.86);
+      // "خلاص": in to where the work happens; "استمر": the hand comes up and presses the message box
+      K.push(tl, "#s08-shot", 0.92, 0.38, TOP, BOX, "power2.inOut");
+      K.slide(tl, "#s08-hand", 1.16, { x: 60, y: 200, dur: 0.22, ease: "power3.out" });
+      tl.to("#s08-hand", { keyframes: [{ scale: 0.84, duration: 0.07 }, { scale: 1, duration: 0.14 }], transformOrigin: "36% 4%" }, 1.37);
+      K.shake(tl, "#s08-w", 1.4, 4);
+      // "في ChatGPT": the tool's tile jumps; the picture keeps drifting closer
+      K.push(tl, "#s08-shot", 1.5, LEN - 0.22 - 1.5, BOX, BOX2, "none");
+      tl.fromTo("#s08-tile", { scale: 1, rotation: 0 }, { keyframes: [{ scale: 1.5, rotation: -10, duration: 0.1, ease: "power2.out" }, { scale: 1, rotation: 0, duration: 0.2, ease: "power2.inOut" }] }, 1.79);
+      // "كمّل فيه": a green tick on it
+      K.stamp(tl, "#s08-tick", 2.44, { rot: 0, fromScale: 2.6 });
+      K.out(tl, "#s08-w", LEN - 0.22, { y: 60 }).out(tl, "#s08-hand", LEN - 0.22, { y: 60 });
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

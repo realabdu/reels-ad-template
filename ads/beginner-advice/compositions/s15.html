@@ -1,0 +1,149 @@
+<!-- s15 (SPLIT, 3.627 s): "وحرفياً سكّر إذنك عن البرامج الباقية وتحديثات الباقية". Two tools shout at the beginner through megaphones; red
+     ear-muffs come down and clamp on "سكّر إذنك" and the noise stops short of him; the two shout harder on "البرامج الباقية";
+     on "وتحديثات" a real update banner arrives (Gemini's start page, as captured) under a ringing bell, and he does not hear it either.
+     Board: x 76-1004, y 1010-1330. Reads right to left: him, then the noise. Real picture: broll/gemini-home.png. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    #s15-me { left: 716px; top: 1010px; width: 288px; height: 320px; overflow: hidden; }
+    #s15-me svg { position: absolute; left: 6px; top: 24px; width: 268px; height: 298px; }
+    #s15-calm, #s15-band, #s15-cl, #s15-cr { opacity: 0; }
+    .s15-u { position: absolute; left: 84px; width: 330px; height: 140px; opacity: 0; }
+    .s15-u .s15-tile { position: absolute; left: 0; top: 14px; width: 112px; height: 112px; border-radius: 28px; border: 5px solid var(--ink); box-shadow: 0 0 0 4px var(--chalk), 6px 8px 0 4px rgba(0, 0, 0, 0.5); }
+    .s15-u .s15-tile svg { position: absolute; left: 18px; top: 18px; width: 66px; height: 66px; }
+    .s15-u .s15-mega { position: absolute; left: 126px; top: 0; width: 200px; height: 140px; }
+    #s15-wv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s15-wv path { opacity: 0; }
+    #s15-w { position: absolute; left: 76px; top: 1034px; width: 600px; height: 290px; opacity: 0; }
+    #s15-w .scr { left: 0; top: 0; width: 600px; height: 290px; }
+    #s15-bell { position: absolute; left: 520px; top: -40px; width: 126px; height: 140px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+      <path id="s15-m-cl" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+      <path id="s15-m-gm" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+      <linearGradient id="s15-gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4" /><stop offset="0.5" stop-color="#9b72cb" /><stop offset="1" stop-color="#d96570" /></linearGradient>
+      <g id="s15-body">
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" transform="translate(8 0)" fill="rgba(29,26,23,.22)" />
+        <path d="M18 196c0 -52 30 -76 72 -76s72 24 72 76z" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M76 100h28v24a14 14 0 0 1 -28 0z" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M66 128l24 28l24 -28l-10 -8l-14 16l-14 -16z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="47" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" /><circle cx="133" cy="72" r="9" fill="#f1c9a5" stroke="#1d1a17" stroke-width="4" />
+        <circle cx="90" cy="66" r="44" fill="#f1c9a5" stroke="#1d1a17" stroke-width="5" />
+        <path d="M46 64c-6 -38 18 -56 44 -56s50 18 44 56c-8 -16 -18 -26 -30 -28c-18 8 -40 8 -50 2c-4 8 -6 16 -8 26z" fill="#5a3a22" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="74" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" /><circle cx="106" cy="74" r="11" fill="#fff" stroke="#1d1a17" stroke-width="3" />
+      </g>
+      <g id="s15-mg">
+        <path d="M24 52h40l96 -38v112l-96 -38h-40z" transform="translate(7 8)" fill="rgba(0,0,0,.45)" />
+        <path d="M46 88v34h22v-30" fill="#3f4a5a" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M24 52h40l96 -38v112l-96 -38h-40z" fill="#f2b84b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M64 52v36" fill="none" stroke="#1d1a17" stroke-width="5" /><path d="M24 52h40v36h-40z" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <ellipse cx="160" cy="70" rx="13" ry="56" fill="#fbf7ec" stroke="#1d1a17" stroke-width="5" />
+      </g>
+      <g id="s15-bl">
+        <path d="M45 12c-18 0 -27 14 -27 31c0 17 -6 23 -12 31h78c-6 -8 -12 -14 -12 -31c0 -17 -9 -31 -27 -31z" transform="translate(5 6)" fill="rgba(0,0,0,.45)" />
+        <path d="M34 78a11 11 0 0 0 22 0z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M45 12c-18 0 -27 14 -27 31c0 17 -6 23 -12 31h78c-6 -8 -12 -14 -12 -31c0 -17 -9 -31 -27 -31z" fill="#f7e29b" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" />
+        <path d="M45 4v8" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" />
+        <circle cx="70" cy="22" r="15" fill="#e5402a" stroke="#f6f0df" stroke-width="4" />
+      </g>
+    </defs></svg>
+
+    <!-- the noise: the two other tools, each with a megaphone -->
+    <div id="s15-u1" class="s15-u" style="top: 1012px" data-layout-ignore>
+      <div class="s15-tile" style="background: #fff"><svg viewBox="0 0 24 24"><use href="#s15-m-gm" fill="url(#s15-gg)" /></svg></div>
+      <svg class="s15-mega" viewBox="0 0 200 140"><use href="#s15-mg" /></svg>
+    </div>
+    <div id="s15-u2" class="s15-u" style="top: 1182px" data-layout-ignore>
+      <div class="s15-tile" style="background: #fbf7ec"><svg viewBox="0 0 24 24"><use href="#s15-m-cl" fill="#d97757" /></svg></div>
+      <svg class="s15-mega" viewBox="0 0 200 140"><use href="#s15-mg" /></svg>
+    </div>
+    <svg id="s15-wv" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s15-a1" class="chalk-line" d="M430 1052q22 30 0 60" /><path id="s15-a2" class="chalk-line" d="M486 1036q34 46 0 92" /><path id="s15-a3" class="chalk-line" d="M546 1020q46 62 0 124" /><path id="s15-a4" class="chalk-line" d="M612 1006q56 76 0 152" />
+      <path id="s15-b1" class="chalk-line" d="M430 1222q22 30 0 60" /><path id="s15-b2" class="chalk-line" d="M486 1206q34 46 0 92" /><path id="s15-b3" class="chalk-line" d="M546 1190q46 62 0 124" /><path id="s15-b4" class="chalk-line" d="M612 1176q56 76 0 152" />
+      <path id="s15-wall" class="ring" d="M694 1040q-30 130 0 260" />
+    </svg>
+
+    <!-- "وتحديثات": a real update banner, under a bell -->
+    <div id="s15-w">
+      <div class="scr">
+        <div class="scr-bar"><i></i><i></i><i></i><b data-layout-ignore>gemini.google.com</b></div>
+        <div class="scr-view"><img id="s15-shot" class="scr-media" src="broll/gemini-home.png" style="width: 2880px" data-w="2880" data-vw="592" data-layout-allow-overflow /></div>
+      </div>
+      <svg id="s15-bell" viewBox="0 0 90 100" data-layout-ignore><use href="#s15-bl" /></svg>
+    </div>
+
+    <!-- the beginner; the ear-muffs come down over his head -->
+    <div id="s15-me" class="stk c-butter">
+      <svg viewBox="0 0 180 200">
+        <g id="s15-emp">
+          <use href="#s15-body" fill="#7fb2d6" />
+          <g id="s15-wince">
+            <circle cx="74" cy="75" r="5" fill="#1d1a17" /><circle cx="106" cy="75" r="5" fill="#1d1a17" />
+            <path d="M58 52q12 8 24 4M122 52q-12 8 -24 4" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+            <path d="M76 100q5 -6 11 0t11 0t6 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <g id="s15-calm">
+            <circle cx="74" cy="74" r="13.5" fill="#f1c9a5" /><circle cx="106" cy="74" r="13.5" fill="#f1c9a5" />
+            <path d="M63 74q11 9 22 0M95 74q11 9 22 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+            <path d="M78 96q12 10 24 0" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <g id="s15-band"><path d="M40 62C40 -6 140 -6 140 62" fill="none" stroke="#1d1a17" stroke-width="15" stroke-linecap="round" /><path d="M40 62C40 -6 140 -6 140 62" fill="none" stroke="#e5402a" stroke-width="7" stroke-linecap="round" /></g>
+          <g id="s15-cl"><ellipse cx="40" cy="74" rx="15" ry="25" fill="#e5402a" stroke="#1d1a17" stroke-width="5" /><path d="M36 60v28" fill="none" stroke="#f6f0df" stroke-width="4" stroke-linecap="round" opacity=".7" /></g>
+          <g id="s15-cr"><ellipse cx="140" cy="74" rx="15" ry="25" fill="#e5402a" stroke="#1d1a17" stroke-width="5" /><path d="M144 60v28" fill="none" stroke="#f6f0df" stroke-width="4" stroke-linecap="round" opacity=".7" /></g>
+        </g>
+      </svg>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: وحرفياً 0.05 · سكّر 0.35 · إذنك 0.94 · عن 1.46 · البرامج 1.59 · الباقية 2.02 · وتحديثات 2.43 · الباقية 2.94
+      const LEN = 3.627;
+      const SHUT = 0.98;   // from here the noise stops at the muffs
+      const BAN = [1180, 470, 1100], BAN2 = [1290, 496, 880];
+      // the two megaphones are shouting from the first frame
+      K.pop(tl, "#s15-u1", 0.0, { from: -6, dur: 0.22 }).pop(tl, "#s15-u2", 0.1, { from: 6, dur: 0.22 });
+      function shout(p, t0, t1) {
+        for (let t = t0; t < t1; t += 0.4) {
+          [1, 2, 3, 4].forEach(function (i) {
+            if (i === 4 && t + 0.24 >= SHUT - 0.1) return;
+            tl.set("#s15-" + p + i, { opacity: 1 }, t + (i - 1) * 0.08);
+            tl.set("#s15-" + p + i, { opacity: 0 }, t + 0.36);
+          });
+        }
+      }
+      shout("a", 0.06, 2.3); shout("b", 0.22, 2.3);
+      tl.fromTo("#s15-emp", { x: 0 }, { keyframes: [{ x: 3 }, { x: -2 }, { x: 3 }, { x: 0 }], duration: 0.3, ease: "none" }, 0.1);
+      // "سكّر": the band comes down; "إذنك": the cups clamp
+      tl.fromTo("#s15-band", { y: -80, opacity: 1 }, { y: 0, opacity: 1, duration: 0.22, ease: "back.out(1.6)" }, 0.33);
+      tl.fromTo("#s15-cl", { x: -34, opacity: 1 }, { x: 0, opacity: 1, duration: 0.1, ease: "power3.in" }, 0.86);
+      tl.fromTo("#s15-cr", { x: 34, opacity: 1 }, { x: 0, opacity: 1, duration: 0.1, ease: "power3.in" }, 0.86);
+      tl.set("#s15-cl, #s15-cr, #s15-band", { opacity: 0 }, 0); tl.set("#s15-band", { opacity: 1 }, 0.33); tl.set("#s15-cl, #s15-cr", { opacity: 1 }, 0.86);
+      K.shake(tl, "#s15-me", 0.96, 6);
+      tl.set("#s15-wince", { opacity: 0 }, SHUT).set("#s15-calm", { opacity: 1 }, SHUT);
+      K.show(tl, "#s15-wall", SHUT); K.draw(tl, "#s15-wall", SHUT, 0.18);
+      // "البرامج الباقية": each of the two shouts harder, and nothing gets through
+      tl.to("#s15-u1", { keyframes: [{ scale: 1.16, rotation: -5, duration: 0.1, ease: "power2.out" }, { scale: 1, rotation: 0, duration: 0.2, ease: "power2.inOut" }] }, 1.56);
+      tl.to("#s15-u2", { keyframes: [{ scale: 1.16, rotation: 5, duration: 0.1, ease: "power2.out" }, { scale: 1, rotation: 0, duration: 0.2, ease: "power2.inOut" }] }, 1.99);
+      [1.66, 2.09].forEach(function (t) { tl.fromTo("#s15-wall", { x: 0 }, { keyframes: [{ x: 8 }, { x: -4 }, { x: 0 }], duration: 0.18, ease: "none" }, t); });
+      // "وتحديثات": they give way to a real update banner, with its bell
+      K.out(tl, "#s15-u1", 2.26, { x: -80, scale: 0.8, dur: 0.16 }).out(tl, "#s15-u2", 2.3, { x: -80, scale: 0.8, dur: 0.16 });
+      K.frame(tl, "#s15-shot", 0, BAN);
+      K.slide(tl, "#s15-w", 2.38, { x: -220, y: 0, dur: 0.3 });
+      K.push(tl, "#s15-shot", 2.5, LEN - 0.22 - 2.5, BAN, BAN2, "power1.inOut");
+      K.stamp(tl, "#s15-bell", 2.6, { rot: 10, fromScale: 2.4 });
+      tl.to("#s15-bell", { keyframes: [{ rotation: -14 }, { rotation: 16 }, { rotation: -10 }, { rotation: 12 }, { rotation: -6 }, { rotation: 10 }], duration: 0.6, ease: "sine.inOut", transformOrigin: "50% 8%" }, 2.78);
+      tl.fromTo("#s15-wall", { x: 0 }, { keyframes: [{ x: 8 }, { x: -4 }, { x: 0 }], duration: 0.18, ease: "none" }, 2.94);
+      tl.fromTo("#s15-emp", { y: 0 }, { keyframes: [{ y: -6, duration: 0.14, ease: "sine.out" }, { y: 0, duration: 0.2, ease: "sine.in" }] }, 2.96);
+      // leave in the last 0.22 s
+      K.out(tl, "#s15-me", LEN - 0.22, { y: 60, rot: 4 }).out(tl, "#s15-w", LEN - 0.22, { y: 60, rot: -3 }).out(tl, "#s15-wv", LEN - 0.22, { y: 0, scale: 1 });
+      window.__timelines["s15"] = K.retime("s15", tl);
+    })();
+  </script>
+</template>
