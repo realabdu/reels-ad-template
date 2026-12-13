@@ -3,15 +3,16 @@
 //   node ad.mjs new <slug> <video> [--lang ar]   raw footage -> ads/<slug>/ with a captions-only cut you can already render
 //   node ad.mjs build <slug>                     config.mjs -> index.html, compositions/captions.html, cues.txt
 //   node ad.mjs hf <slug> <args...>              any hyperframes command inside the ad (check, snapshot, preview, ...)
-//   node ad.mjs render <slug> [draft|looks|delivery]   build + render to renders/<slug>-vN.mp4, then measure it
-//   node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout]   the finishing pass of docs/FOOTAGE.md (grade in Resolve, skin, backdrop)
+//   node ad.mjs render <slug> [draft|looks] [--workers N] [--no-check]   build, check, render to renders/<slug>-vN.mp4, then measure it against the version before
+//   node ad.mjs diff <slug> [vA vB]              two renders of one ad compared frame by frame (the last two by default): where the picture changed, and whether the sound did
+//   node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout | face]   the finishing pass of docs/FOOTAGE.md (grade in Resolve, skin, backdrop)
 //   node ad.mjs lib [name]                       the scene library (library/scenes): list it, build the reel of all scenes or of one
 //   node ad.mjs lib [name] snap <seconds,...> | check | render    look at it: frames, the layout check, library/reel.mp4 + library/catalogue.jpg
 //   node ad.mjs scene <slug> <id> <name>         copy a library scene into an ad as compositions/<id>.html, ready for its words and times
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { homedir, tmpdir } from "node:os";
+import { homedir, tmpdir, userInfo } from "node:os";
 import { fileURLToPath } from "node:url";
 import { gen } from "./engine/gen.mjs";
 import { names, reel, take } from "./engine/lib.mjs";
@@ -66,7 +67,8 @@ function ingest(dir, video) {
   console.log(`Encoding assets/talk.mp4 (${W}x${H})...`);
   run("ffmpeg", ["-y", "-hide_banner", "-nostats", "-i", input, "-vf", `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30${tone}`,
     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", // a keyframe every second: the cuts seek cleanly
-    "-af", loud, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", join(dir, "assets/talk.mp4")]);
+    "-af", loud, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", join(dir, "assets/talk.part.mp4")]);
+  renameSync(join(dir, "assets/talk.part.mp4"), join(dir, "assets/talk.mp4")); // a run that is killed half way leaves no talk.mp4, so the next run starts this step again
   return [W, H];
 }
 
@@ -215,8 +217,29 @@ async function footage(slug, [step, ...rest]) {
     const only = (c.modes ?? []).flatMap(([m, t], i, all) => (m === "split" ? [[t, all[i + 1]?.[1] ?? end]] : []))
       .flatMap(([a, b]) => c.cuts.filter(([x, y]) => y > a - 0.5 && x < b + 0.5).map(([x, y]) => `${r3(Math.max(x, a - 0.5))}-${r3(Math.min(y, b + 0.5))}`));
     if (!only.length) die("config.mjs has no split stretch in modes: nothing to cut out");
-    run("uv", ["run", "-q", "--python", "3.12", join(ROOT, "engine/cutout.py"), talk, join(dir, "assets"), "--only", only.join(","), "--threads", String(f.threads ?? 8)], { show: true });
-    return console.log(`Set cutout: true in config.mjs and build. Run this again after the cut, the modes or the footage change.`);
+    run("uv", ["run", "-q", "--python", "3.12", join(ROOT, "engine/cutout.py"), talk, join(dir, "assets"), "--only", only.join(","), "--threads", String(f.threads ?? 8),
+      ...(existsSync(join(dir, "work/face.json")) ? ["--track", join(dir, "work/face.json")] : [])], { show: true }); // the track keeps only his head above the panel
+    return console.log(`Set cutout: true in config.mjs and build. Run this again after the cut, the modes or the footage change.${existsSync(join(work, "cutout-check.jpg")) ? `\nLook at ads/${slug}/work/cutout-check.jpg before rendering: the frames the head limit worked hardest on (docs/LOOK.md).` : ""}`);
+  }
+  if (step === "face") { // where his nose sits on the seconds the cuts use, from work/face.json: the values for size, face and each split / tall stretch
+    const track = join(work, "face.json");
+    if (!existsSync(track)) die(`no ${track}: the footage run writes it (node ad.mjs footage ${slug})`);
+    const fr = JSON.parse(readFileSync(track, "utf8")).frames, end = c.cuts.at(-1)[1];
+    const mid = (v) => v.sort((p, q) => p - q)[v.length >> 1], at = (v, q) => v[Math.round(q * (v.length - 1))];
+    const stat = (a, b) => {
+      const rows = c.cuts.flatMap(([x, y]) => fr.slice(Math.ceil(Math.max(a, x) * 30), Math.max(0, Math.floor(Math.min(b, y) * 30))).filter(Boolean));
+      if (!rows.length) return null;
+      const [xs, ys, es] = [0, 1, 2].map((k) => rows.map((r) => r[k]).sort((p, q) => p - q));
+      return { x: Math.round(mid(xs)), y: Math.round(mid(ys)), eyes: Math.round(mid(es)), from: Math.round(at(xs, 0.05)), to: Math.round(at(xs, 0.95)), n: rows.length };
+    };
+    const all = stat(0, end);
+    if (!all) die("work/face.json has no face on the seconds the cuts use");
+    console.log(`${slug}: config.mjs has size [${c.size}], face [${c.face}]. On the cuts the nose sits at [${all.x}, ${all.y}] (x from ${all.from} to ${all.to}), eyes ${all.eyes} px apart.`);
+    (c.modes ?? []).forEach(([m, t, x], i, list) => {
+      const s = m === "anim" ? null : stat(t, list[i + 1]?.[1] ?? end);
+      console.log(`  ${m.padEnd(5)} from ${t}: ${s ? `nose x ${s.x} (${s.from} to ${s.to}, ${s.n} frames)` : "no speaker"}${s && x != null ? `, config has ${x}${Math.abs(x - s.x) > 60 ? "  <- change it" : ""}` : ""}`);
+    });
+    return;
   }
   const graded = home(f.graded ?? `~/Videos/reels-ads/${slug}-graded.mov`);
   if (!existsSync(graded)) die(`no graded clip at ${graded}: grade and render it first (docs/FOOTAGE.md, step 1), or set footage.graded in config.mjs`);
@@ -229,9 +252,11 @@ async function footage(slug, [step, ...rest]) {
     run("uv", [...tool, "--still", rest[0], "--out", out, ...room(name), ...look], { show: true });
     return console.log(`ads/${slug}/work/${out.split("/").pop()} (before | after, face crop) and its -full.jpg (the whole frame, to check edges)`);
   }
-  if (step !== undefined) die("usage: node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout]");
+  if (step !== undefined) die("usage: node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout | face]");
   if (!c.cuts?.length) die("config.mjs has no cuts: fix the cut first, only the seconds it uses are processed");
   const talk = join(dir, "assets/talk.mp4"), out = join(work, "talk-new.mp4"), audio = home(f.audio ?? c.source);
+  // a Resolve render that was stopped half way is found now, not after the 40 minute run
+  if (existsSync(talk) && Math.abs(frames(graded)[2] - frames(talk)[2]) > 1) die(`${graded} has ${frames(graded)[2]} frames, assets/talk.mp4 has ${frames(talk)[2]}: the graded render is not complete, or is another clip. Render it again in Resolve.`);
   if (!existsSync(audio)) die(`no such file: ${audio} (the voice: footage.audio, or source, in config.mjs)`);
   run("uv", [...tool, out, "--audio", audio, "--only", c.cuts.map(([a, b]) => `${a}-${b}`).join(","), "--track", join(work, "face.json"), "--threads", String(f.threads ?? 8), ...room(f.backdrop), ...look], { show: true });
   const [w, h, n] = frames(out);
@@ -265,6 +290,20 @@ function warnDrift(dir, g) {
   const d = drift(dir, g);
   if (!d || (!d.added.length && !d.rate)) return;
   console.warn(`  cut changed since picture lock (${d.locked}):${d.rate ? ` speed ${d.rate[0]} -> ${d.rate[1]};` : ""}${d.added.length ? ` source seconds not in the locked cut: ${d.added.map(([a, b]) => `${a}-${b}`).join(", ")} (a finished footage does not cover them: docs/FOOTAGE.md).` : ""} Accept the new cut with: node ad.mjs lock <slug>`);
+}
+
+// the renders of an ad, oldest first: [[version number, path], ...]
+const versions = (dir) => (existsSync(join(dir, "renders")) ? readdirSync(join(dir, "renders")) : []).flatMap((x) => (/-v(\d+)\.mp4$/.test(x) ? [[Number(x.match(/-v(\d+)\.mp4$/)[1]), join(dir, "renders", x)]] : [])).sort((p, q) => p[0] - q[0]);
+// the decoded sound of a file as one hash: two renders with the same hash say the same words
+const sound = (file) => run("ffmpeg", ["-v", "error", "-i", file, "-vn", "-f", "md5", "-"]).trim();
+// The renderer keeps every clip's frames in the temp folder and never clears them. Where /tmp is memory (Linux) it fills in a few renders and the
+// next one fails with ENOSPC, with the disk half empty. Before a render, drop the frame folders no running render holds.
+function sweep() {
+  const cache = join(tmpdir(), `hyperframes-extract-cache-${userInfo().uid}`);
+  if (!existsSync(cache)) return;
+  const all = readdirSync(cache), free = all.filter((d) => /^hfcache-[\w-]+$/.test(d) && !all.some((x) => x.startsWith(d + ".")));
+  for (const d of free) rmSync(join(cache, d), { recursive: true, force: true });
+  if (free.length) console.log(`cleared ${free.length} old frame folders from ${cache}`);
 }
 
 const [, , cmd, slug, ...rest] = process.argv;
@@ -312,14 +351,30 @@ if (cmd === "new") {
 } else if (cmd === "hf") {
   process.exit(hf(adDir(slug), rest).status ?? 1);
 } else if (cmd === "render") {
-  const dir = adDir(slug);
+  // node ad.mjs render <slug> [draft|looks] [--workers N] [--no-check]. --workers 2 beside a footage run; --no-check only for a rough draft with scenes still unwritten.
+  const dir = adDir(slug), opt = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : null);
+  const quality = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--workers") ?? "looks";
   await gen(dir);
+  if (!rest.includes("--no-check") && hf(dir, ["check", "--safe-zone", "reels"]).status !== 0) die("\nThe check reports errors: fix them and render again. Nothing was rendered.");
+  sweep();
   mkdirSync(join(dir, "renders"), { recursive: true });
-  const n = 1 + Math.max(0, ...readdirSync(join(dir, "renders")).map((x) => Number(x.match(/-v(\d+)\.mp4$/)?.[1] ?? 0)));
+  const n = 1 + Math.max(0, ...versions(dir).map(([v]) => v));
   const out = `renders/${slug}-v${n}.mp4`;
-  if (hf(dir, ["render", "--quality", rest[0] ?? "looks", "--output", out]).status !== 0) die("render failed");
+  if (hf(dir, ["render", "--quality", quality, ...(opt("--workers") ? ["--workers", opt("--workers")] : []), "--output", out]).status !== 0) die("render failed");
   const lufs = run("ffmpeg", ["-hide_banner", "-nostats", "-i", join(dir, out), "-vn", "-af", "ebur128", "-f", "null", "-"]).match(/I:\s+(-?[\d.]+) LUFS(?![\s\S]*I:\s+-?[\d.]+ LUFS)/)?.[1];
   console.log(`\nads/${slug}/${out}  ·  ${lufs} LUFS (target -15)`);
+  const before = versions(dir).filter(([v]) => v < n).at(-1);
+  if (before) console.log(`Against v${before[0]}: the sound is ${sound(join(dir, out)) === sound(before[1]) ? "the same, bit for bit (no word can be lost: only the picture needs checking)" : "different (transcribe the render and compare it with the script)"}. Where the picture changed: node ad.mjs diff ${slug}`);
+} else if (cmd === "diff") {
+  // node ad.mjs diff <slug> [vA vB]: two renders compared frame by frame. In a film with the cut-out, only the band where his head stands above the panel (the place a matte fault shows).
+  const dir = adDir(slug), all = versions(dir), c = (await import(join(dir, "config.mjs"))).default;
+  const pick = (v) => all.find(([n]) => n === Number(String(v).replace(/^v/, "")))?.[1] ?? die(`no renders/${slug}-${v}.mp4`);
+  if (all.length < 2 && rest.length < 2) die("needs two renders");
+  const [a, b] = rest.length >= 2 ? [pick(rest[0]), pick(rest[1])] : [all.at(-2)[1], all.at(-1)[1]];
+  const top = 920 + (c.cutout === true ? 170 : Number(c.cutout) || 0), sheet = join(dir, "work", `diff-${a.match(/-(v\d+)\.mp4$/)[1]}-${b.match(/-(v\d+)\.mp4$/)[1]}.jpg`);
+  mkdirSync(join(dir, "work"), { recursive: true });
+  console.log(`${a.split("/").pop()} -> ${b.split("/").pop()}: the sound is ${sound(a) === sound(b) ? "the same, bit for bit" : "different"}`);
+  run("uv", ["run", "-q", "--python", "3.12", join(ROOT, "engine/vdiff.py"), a, b, sheet, ...(c.cutout ? ["--band", `${top - 210}:240`] : [])], { show: true });
 } else if (cmd === "footage") {
   await footage(slug, rest);
 } else if (cmd === "lib") {
@@ -361,5 +416,5 @@ if (cmd === "new") {
     console.log(`${t.out.replace(ROOT + "/", "")}  ·  from library/scenes/${name}.html\n${t.cue ? `${t.cue.head}\n    ${t.cue.words}\nSet LEN = ${t.cue.len} and the AT times from these cues, and the words in TEXT.` : `${id} is not in cues.txt yet: add ["${id}", <source second>] to scenes in config.mjs, build, then set LEN and AT from cues.txt.`}`);
   } catch (e) { die(e.message); }
 } else if (cmd !== undefined || import.meta.url === `file://${process.argv[1]}`) {
-  die("usage:\n  node ad.mjs new <slug> <video> [--lang ar]\n  node ad.mjs build <slug>\n  node ad.mjs hf <slug> <hyperframes args...>\n  node ad.mjs render <slug> [draft|looks|delivery]\n  node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout]\n  node ad.mjs lib [name] [snap <seconds,...> | check | render]\n  node ad.mjs scene <slug> <id> <name>\n  node ad.mjs timeline [slug]\n  node ad.mjs lock <slug>");
+  die("usage:\n  node ad.mjs new <slug> <video> [--lang ar]\n  node ad.mjs build <slug>\n  node ad.mjs hf <slug> <hyperframes args...>\n  node ad.mjs render <slug> [draft|looks] [--workers N] [--no-check]\n  node ad.mjs diff <slug> [vA vB]\n  node ad.mjs footage <slug> [prep | still <second> [backdrop] | cutout | face]\n  node ad.mjs lib [name] [snap <seconds,...> | check | render]\n  node ad.mjs scene <slug> <id> <name>\n  node ad.mjs timeline [slug]\n  node ad.mjs lock <slug>");
 }

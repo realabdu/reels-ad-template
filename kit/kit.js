@@ -91,6 +91,26 @@
       });
       return K;
     },
+    // ── real B-roll inside a .scr window (docs/BROLL.md). A region is [x, y, w]: the left, top and width, in the picture's own pixels,
+    // of the part that fills the window's view. data-w on the media is the picture's pixel width.
+    // frame: show that region from second t on. push: move from region a to region b (a slow push-in, a scroll, a pan).
+    _reg: function (el, r) {
+      var pw = Number(el.getAttribute("data-w")), lw = parseFloat(el.style.width) || el.offsetWidth || pw; // picture pixels, laid-out pixels
+      var s = (Number(el.getAttribute("data-vw")) || el.parentNode.clientWidth) / r[2];
+      return { scale: s * (pw / lw), x: -r[0] * s, y: -r[1] * s };
+    },
+    frame: function (tl, target, t, r) {
+      var el = typeof target === "string" ? document.querySelector(target) : target;
+      tl.set(el, K._reg(el, r), t);
+      return K;
+    },
+    push: function (tl, target, t, dur, a, b, ease) {
+      var el = typeof target === "string" ? document.querySelector(target) : target;
+      var to = K._reg(el, b);
+      to.duration = dur; to.ease = ease || "power1.inOut";
+      tl.fromTo(el, K._reg(el, a), to, t);
+      return K;
+    },
     // Scenes are authored against the first cut's timing (tools/cues.txt). When the speech is tightened or
     // sped up later, index.html provides window.RETIME[sceneId] = [[authoredFrom, authoredTo, newFrom, newTo], ...]
     // and the authored timeline is driven through those pieces, so every sticker still lands on its word.

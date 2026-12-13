@@ -8,6 +8,8 @@ description: Turn a raw talking-head video into a finished vertical ad (chalkboa
 Input: one talking-head video (any phone or camera file, landscape or portrait, Arabic unless told otherwise). One clip often holds several takes
 of the same script, and one shoot often holds several ads: each ad is its own `ads/<slug>/`, made from the clip that has its best takes.
 Output: `ads/<slug>/renders/<slug>-vN.mp4`, 1080x1920, 30 fps, with the look in `docs/LOOK.md`.
+Several films at once (a shoot with four or five takes): read `docs/BATCH.md` first. It has the order of work, who does what, the limits of
+the machine, and how the person sees and receives the films.
 
 Read first, in this order: `docs/LOOK.md`, the picture `docs/look.jpg`, `docs/LIBRARY.md` with the picture `library/catalogue.jpg`
 (the finished scenes a new ad is built from), then the worked example `ads/ai-course/` (`config.mjs`, `SHOTS.md`, two or three files in
@@ -32,7 +34,7 @@ The work runs in the order an editor's does. A stage is finished when its gate i
 | Finishing: footage (2b), graphics (3, 4), sound (5), side by side | 2b to 5 | every scene is written and `node ad.mjs timeline <slug>` lists nothing to look at |
 | Quality check | 6 | the check reports 0 errors, the review sheets are read, `REVIEW.md` is written |
 | Review | 6 | every note of the person is in `NOTES.md` and closed by a version |
-| Delivery | 6 | `node ad.mjs render <slug> looks` |
+| Delivery | 6 | `node ad.mjs render <slug> looks`, the files in the person's hands (`docs/BATCH.md`, "Delivery") |
 
 `node ad.mjs timeline <slug>` is the editor's view at any stage: the tracks of the film (parts, graphics, captions, layout, footage, sound) on one
 timeline, the pacing numbers, the open notes and the state of the lock, in `ads/<slug>/timeline.html`. With no slug it prints the numbers of every
@@ -47,6 +49,8 @@ node ad.mjs new <slug> <video> [--lang ar]
 It converts the footage (HDR to SDR, 30 fps, voice at -15 LUFS) to `assets/talk.mp4`, transcribes it to `words.json`, finds the pauses and
 drafts `config.mjs`: a tight cut list, caption groups and one scene per sentence. The ad already renders as a captions-only cut.
 Each step is skipped when its output exists, so a failed run resumes; delete `config.mjs` to draft again.
+It takes minutes: start it so that it outlives the session (`systemd-run --user --unit=ingest-<slug> --collect --working-directory=$PWD node ad.mjs new ...`);
+a background shell is killed with the session.
 Transcription runs `mlx_whisper` on a Mac (`uv tool install mlx-whisper`) and `engine/whisper.py` everywhere else (run by `uv`, same flags, on the CPU:
 a few minutes); `AD_WHISPER` sets any other openai-whisper compatible command.
 
@@ -61,6 +65,12 @@ Every time in `config.mjs` is a source second of `assets/talk.mp4`. After each e
    of the same shoot can be borrowed, picture and sound: `docs/FOOTAGE.md`, section 2b.
    The draft already trims pauses inside sentences and breaths after a sentence (marked "cut N s of sound after the last word"; raise that row's
    `out` if a frame or a transcript shows a word was clipped). The person wants tight speech and has approved `rate: 1.08`.
+   Once the cut is settled, take the dead air out with `python3 engine/tighten.py <slug>` (prints what it would trim; `--write` rewrites `cuts` and
+   freezes the old list as `authored`, so scenes already written are retimed): it leaves 0.03 s before the first sound of a cut, 0.05 s after
+   the last, and cuts pauses over 0.2 s down to 0.08 s. The person asked for this on a v1 ("leading silences before each clip"): do it before the
+   lock. It rewrites `cuts`, so a footage run or a cut-out made before it has to be made again.
+   A transcript that drops the first letter of a cut does not prove the word is clipped: `python3 engine/tighten.py <slug> --level <source second>`
+   prints the voice level in 10 ms steps around the in-point; move the cut only if speech (above about -45 dB) starts before it.
    The film ends when the last cut ends. If the closing card needs longer on screen, set `endHold: 1` (seconds): the last frame stays up after the speech
    and the final scene gets that much longer (give it a small beat there, then stillness). Raising the last `out` into the silence works only if the
    speaker stays put in those frames: look at them first.
@@ -87,6 +97,10 @@ Every time in `config.mjs` is a source second of `assets/talk.mp4`. After each e
    Two more modes: `["split", t, faceX]` puts the graphics on the top half and the speaker, with no frame, on the bottom half (its scenes are
    ordinary CARD scenes, shown higher), and `["anim", t]` gives the whole frame to the graphics with no speaker (its scenes are authored on the
    frame, x 60-1020, y 270-1040). Their captions stay `m: "card"`; the engine centres the headline.
+   `plate: false` makes TALL a clean full-screen speaker with no caption plate and no frame line (see `docs/LOOK.md`): the third layout of a SPLIT and ANIM film.
+   **The person's format for organic reels is those three, from the first version**: SPLIT with `cutout: true` as the base, ANIM for a real
+   screen, `plate: false` TALL for the lines said straight to the viewer. A v1 that stayed in SPLIT got "I'm always facing the camera, we should
+   variate"; CARD and the caption plate got "never have the boxed layouts, they are sloppy". CARD is for the paid ads that already use it.
    With `cutout: true` the speaker's head stands above the SPLIT panel (run `node ad.mjs footage <slug> cutout` once the cut and modes are settled). See `docs/LOOK.md`.
    Captions inside a TALL stretch are `m: "tall"` groups with two lines (line 1 short, line 2 the rest), see the example.
    With landscape footage give each TALL entry the face x of that stretch (the speaker drifts: check a frame from it) and add a `pans` entry for a
@@ -123,7 +137,9 @@ node ad.mjs footage <slug> still <second>        # one frame, before | after: sh
 node ad.mjs footage <slug>                       # 35 to 45 minutes: assets/talk.mp4 graded, skin cleaned, in the new room
 ```
 
-Then set `size` and `face` for the new footage and read frames of the result (the doc lists what has gone wrong before).
+Then `node ad.mjs footage <slug> face` prints the new `size`, `face` and the face x of every SPLIT and TALL stretch in `modes` (each stretch has
+its own: he shifts between takes). Set them, and read frames of the result taken inside the cuts (the doc lists what has gone wrong before).
+For a film with `cutout: true`, `node ad.mjs footage <slug> cutout` comes last and ends with `work/cutout-check.jpg`: read it (`docs/LOOK.md`).
 The run replaces `talk.mp4` frame for frame, so it does not block anything: write `SHOTS.md` and the scenes while it runs, and run it again
 whenever the grade, the room or the cut changes. Changing only the room is one word in `config.mjs` and the same run.
 
@@ -139,6 +155,12 @@ One row per scene: what is said, the graphic, and which word each element lands 
 - One hero per scene. A spoken number is a hero number that counts and lands on its word.
 - Labels name objects; they never add a claim the speaker did not make. Do not invent a call to action the speaker does not say.
 - Reuse the drawings in `docs/STICKERS.md`; keep one drawing for one recurring idea (the AI chip returns in four scenes of the example).
+- A real page, post, price or product he names is shown as the real thing (`docs/BROLL.md`), two to five times a film. When he tells the viewer
+  how to do something, every step is the real page, full screen in an ANIM stretch, never a drawn mock-up of a site (the first note on a v1).
+  "The link is in the bio" is his real profile with an arrow on the bio link (`docs/BROLL.md`, "The end card").
+- Be sure which real thing he means before capturing it: several products can share a name (three public skills were called Unslop).
+  A number on the real page that differs from the one he says, or a page you had to choose between, is a question for him: put it in
+  `REVIEW.md` with the answer you recommend and ask all of them together when you show v1.
 - The hook scene is understood in half a second with the sound off: its hero is on the board from the first frame (already placed, then it moves),
   because that frame is the cover the feed shows.
 - The last scene has no exit: it holds to the final frame. It is the offer card: what he offers in his own words, the button he names, and one more
@@ -166,6 +188,8 @@ Rules that have each broken a render before:
 - No negative `z-index` (lint error). A TALL scene's `#root` gets `z-index: 3`.
 - Decorative shapes that overlap on purpose (stacked banknotes, tiny numerals) take `data-layout-ignore`.
 - Clear the board in the last 0.22 s (`K.out`), except in the final scene.
+- A scene you generate with a script (a typing sequence with one screenshot per word) says so in its first comment and in `SHOTS.md`, with
+  the script's path: running the script again overwrites any edit made by hand.
 - CARD: stay inside x 60-1020, y 986-1500; labels above y 1427, and from y 1080 down left of x 940 (the platform's like / comment / share buttons cover
   the right edge; wordless art may sit under them). TALL: read a TALL frame of this footage first, never draw on the face, nothing readable below y 1250.
 
@@ -185,26 +209,44 @@ No music bed unless the person asks (the catalog needs the HeyGen CLI and `npx h
 ```bash
 node ad.mjs hf <slug> check --safe-zone reels      # must report 0 errors
 node ad.mjs hf <slug> snapshot --review            # every scene at its start and middle, strips around every cut, phone width
-node ad.mjs render <slug> draft                    # renders/<slug>-vN.mp4 and its loudness
+node ad.mjs render <slug> draft                    # runs the check again and stops on an error; then renders/<slug>-vN.mp4, its loudness, and whether its sound differs from the version before
+node ad.mjs diff <slug>                            # the last two versions frame by frame: the seconds where the picture changed, and a sheet of them
 ```
+
+Always render with `node ad.mjs render` (add `--workers 2` while a footage run or another render is using the machine), not with a bare
+`hf render`: it numbers the version, refuses to render a film whose check has errors, and clears the renderer's frame folders from the
+temp folder first (left alone they fill `/tmp` and the render fails with `ENOSPC`).
 
 - Read the review sheets, and the hero moment of every scene with `snapshot --at` (the review set samples starts and middles, which often come before the hero lands).
   Per scene: stickers fully in frame, labels readable at phone width, nothing on the face, board clear at the end.
 - At each TALL to CARD change, look at the frames just after the cut: if the first caption word sits on the still-moving card, give that word a time 0.2 s after the cut.
 - Make a 1.5 fps sheet of the render (`ffmpeg -i renders/x.mp4 -vf "fps=1.5,scale=270:-1,tile=8x4" work/sheet_%02d.jpg`) and read the whole film in order.
 - Transcribe the render (the commands in step 2 on the rendered file) and compare it with the script: no word lost at a cut.
+  A line missing from that transcript is first transcribed again on its own slice (`-ss <start> -t 15`): whisper skips whole lines that are
+  there. Only when the slice also lacks it is the cut suspected. When the render says its sound is bit for bit the sound of the version
+  before, the words are the same and this step is done.
+- A version that changes only the picture: `node ad.mjs diff <slug>` must show changes at the seconds you meant to change and nowhere else.
+  Read its sheet.
+- A film with the cut-out: read `work/cutout-check.jpg`, and look at full-size frames of the last 2.5 s and of every stretch where he leans
+  in or raises a hand (`ffmpeg -ss <t> -i renders/x.mp4 -t 2.5 -vf "fps=5,crop=1080:420:0:880,tile=5x3" -frames:v 1 -update 1 work/top.jpg`).
+  A 270 px sheet of the whole film hides every fault the person found there: a piece of a hand above the panel, his forehead cut when he
+  leans in, his head dropping behind the panel in the end hold.
 - Loudness within 1 LU of -15 is fine; if it is hotter, lower the `sfx` volumes.
 - Ask a subagent that has seen none of your work for a frame-by-frame review against `docs/LOOK.md` (and the person's reference video if they gave one). Fix what it finds.
+  Do it before the person sees v1, also when the batch is late: in the batch where it was skipped, he found the faults himself.
 - Warnings that are expected: `outside_safe_zone` at the bottom for board rows in the `"full"` layout and at the top for stickers above the TALL plate,
   `line_unread` on short closing lines, `text_below_floor` for texture numerals, `composition_file_too_large` for a scene with many drawings,
   `contrast_aa_failure` for white on a brand colour. `content_overlap` and `text_occluded` are real unless the shapes are decoration (`data-layout-ignore`).
 - Write `REVIEW.md` in the ad: the creative calls, what you measured, what you looked at, what nobody checked (the audio, by ear), the weakest shots,
   and the questions that are the person's to answer (other companies' logos on screen in a paid placement, which frame to set as the cover).
-- Show the person each rendered version and wait for their notes before starting the next round. Write every note into `ads/<slug>/NOTES.md`
+- Show the person each rendered version on the review page (`docs/BATCH.md`, "Showing it to the person": he cannot play a video embedded
+  from this machine) and wait for their notes before starting the next round. Write every note into `ads/<slug>/NOTES.md`
   before acting on it, one line each, pinned to a scene or a time: `- [ ] s05+1.2 the tick covers his chin` or `- [ ] 0:12 caption is late`.
   Tick it and name the version that fixed it: `- [x] s05+1.2 the tick covers his chin (v4)`. The timeline shows the open ones as markers.
   A note that has now come up in two ads is a rule: add it to `docs/LOOK.md` or to this file, so the next ad passes it before the person sees it. Every version stays in `renders/`, so two can be
-  compared side by side. Final delivery: `node ad.mjs render <slug> looks`.
-- While a footage run is using the machine, render with `node ad.mjs hf <slug> render --quality looks --workers 2 --output renders/<slug>-vN.mp4`.
+  compared side by side. Final delivery: `node ad.mjs render <slug> looks`, then the files to the person (`docs/BATCH.md`, "Delivery").
+  A change made after he approved a film is reported as exactly what changed, with the output of `node ad.mjs diff`.
 
-A render needs about 1 GB free. If it fails with `ENOSPC`, delete `ads/<slug>/.hyperframes/artifacts/snapshots` and `ads/<slug>/work/sdr.mov`.
+A render needs about 1 GB free on the disk and in the temp folder. If it still fails with `ENOSPC`, look at both (`df -h . /tmp`): on the disk,
+delete `ads/<slug>/.hyperframes/artifacts/snapshots` and `ads/<slug>/work/sdr.mov`; in `/tmp`, the frame folders of a render that is still running
+are the only ones `node ad.mjs render` leaves, so wait for it.

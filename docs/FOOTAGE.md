@@ -13,10 +13,13 @@ so every time in `config.mjs` stays valid and it can be redone at any point, eve
 | 2 | Grade it in DaVinci Resolve, render it | Resolve MCP (section 1) | 10 min |
 | 3 | Choose the room, or generate a new one | `backdrops/`, `backdrops/BRIEF.md` (section 3) | 10 min |
 | 4 | Look at one frame, then run the clip | `node ad.mjs footage <slug> still <second>`, then `node ad.mjs footage <slug>` | 35 to 45 min |
-| 5 | Set `size` and `face`, read the result | section 4 | 10 min |
+| 5 | Set `size`, `face` and each stretch's face x (`node ad.mjs footage <slug> face`), read the result | section 4 | 10 min |
+| 6 | With `cutout: true`: cut him out for the SPLIT stretches, read the check sheet | `node ad.mjs footage <slug> cutout`, `docs/LOOK.md` | 8 to 17 min |
 
-Fix the cut before step 4: only the seconds the cuts use (and a quarter second around each) are cleaned and get the room, which is most of the run
-time saved. A cut that later moves outside those seconds shows the old room and the acne: run step 4 again.
+Fix the cut before step 4, tightening included (`engine/tighten.py`): only the seconds the cuts use (and a quarter second around each) are cleaned
+and get the room, which is most of the run time saved. A cut that later moves outside those seconds shows the old room and the acne: run step 4 again.
+Several films at once: `docs/BATCH.md` has the order that keeps the disk and the memory from running out (one film's `hlg.mov` and graded
+file on disk at a time, at most two heavy jobs, footage units paused while Resolve renders).
 Everything else (captions, scenes, sound) can be written before, during or after.
 
 The settings live in `config.mjs`, and the comment above `source` says how `talk.mp4` was made:
@@ -37,6 +40,12 @@ Resolve converts it). The free Linux edition cannot open the phone's HEVC file, 
 
 1. **Connect.** `resolve_control get_version` must answer. The free edition talks to the MCP only through the in-app bridge: with a project open, click
    Workspace > Scripts > resolve_bridge once per start (version 21.0.x; 21.1 and later refuse scripting in the free edition).
+   An agent can do both without the person, on Linux. Start Resolve in a unit of its own, so it outlives the session and can be found again:
+   `systemd-run --user --unit=resolve-app --collect --working-directory=<Resolve 21.0 folder> --setenv=PYTHON3HOME=<a Python 3.11 home> --setenv=DISPLAY="$DISPLAY" --setenv=WAYLAND_DISPLAY="$WAYLAND_DISPLAY" --setenv=XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" --setenv=HOME="$HOME" --setenv=PATH="$PATH" <Resolve 21.0 folder>/bin/resolve`
+   (the two paths of this machine are in the agent's memory note on the footage pipeline; check `systemctl --user is-active resolve-app` first, not `pgrep`).
+   Then click with `engine/xwin.py`: `list` finds the windows, `shot` gives a picture of one to read the positions from, `click <x> <y> 2`
+   opens the project in the Project Manager, and three clicks open Workspace > Scripts > resolve_bridge. Read the positions from a fresh
+   picture every time; then `get_version` must answer. After Resolve has been restarted, set the CDL again and capture a frame before rendering.
 2. **Project.** Open "Reels Ads" (`project_manager`), or create it and set, with `project_manager safe_set_project_settings`, before any timeline exists:
    `colorScienceMode: davinciYRGBColorManagedv2`, `isAutoColorManage: 0`, `rcmPresetMode: Custom`, `separateColorSpaceAndGamma: 1`,
    `colorSpaceInput: Rec.2020`, `colorSpaceInputGamma: Rec.2100 HLG` (phone HDR), `colorSpaceTimeline: DaVinci WG`, `colorSpaceTimelineGamma: DaVinci Intermediate`,
@@ -48,6 +57,9 @@ Resolve converts it). The free Linux edition cannot open the phone's HEVC file, 
    **Slope 1.22 1.22 1.22, Offset -0.175 -0.163 -0.1605, Power 1 1 1, Saturation 1.18.** Start there.
    Slope and a lower offset give the flat converted picture its contrast; the differences between the three offsets set the white balance
    (red lower than blue = less yellow). In this working space the offsets are sensitive: 0.001 moves a white by about one point.
+   Those values are where to start, not the answer: measure every shoot against the targets in step 5. The December 2026 shoot was brighter
+   (forehead highlight 229/186/157) and took Slope 1.17, Offset -0.166 -0.154 -0.1515, Saturation 1.24. One CDL serves every clip of a shoot
+   (`safe_set_cdl` with `timeline_name` for each); write the values used into the comment above `footage` in each `config.mjs`.
 5. **Judge on captured frames**: `resolve_control open_page` (`color`), then `timeline_frame capture` (`timecode` counts from 01:00:00:00, so second 18 is
    `01:00:18:00`; `quality: preview`, `max_width: 1280`). Look at two or three moments, with numbers and by eye: a white object within about 10 points of
    neutral (for this person a cream: red about 10 above green, blue about 11 below), the forehead near R180 G135 B112, under 2% of the frame clipped.
@@ -56,7 +68,11 @@ Resolve converts it). The free Linux edition cannot open the phone's HEVC file, 
    `format: mov`, `codec: DNxHRHQX_10`, `custom_name: <slug>-graded`, `settings: { SelectAllFrames: true, ExportVideo: true, ExportAudio: false,
    FormatWidth: 2560, FormatHeight: 1440, FrameRate: 30 }`, then `render start` with the job id. A couple of minutes a clip. After a change to the CDL,
    start the same job again. On Linux the free edition only writes inside `~/Videos`.
-7. Pull a few frames from the render and look at them (`ffmpeg -ss 18 -i ~/Videos/reels-ads/<slug>-graded.mov -frames:v 1 x.jpg`). It has no sound: the voice comes from the raw clip in section 2.
+7. The render is finished when the file has the clip's frame count (`ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 <file>`
+   answers with the number `footage prep` printed), not when its size stops growing: a render whose Resolve was killed also stops growing.
+   Wait on "ffprobe answers, or the `resolve-app` unit is no longer active". The footage run refuses a graded file with the wrong count.
+   Then pull a few frames from it and look at them (`ffmpeg -ss 18 -i ~/Videos/reels-ads/<slug>-graded.mov -frames:v 1 x.jpg`). It has no sound: the voice comes from the raw clip in section 2.
+   Once the frames look right, remove the clip from the media pool and delete `work/hlg.mov` (Resolve keeps a deleted file's space until then).
 
 Two clips from one shoot take the same project and the same CDL, one timeline each. Scripting can only set the CDL of an existing node: no new nodes,
 no Magic Mask, no face refinement, which is why skin and background happen outside Resolve, in section 2.
@@ -81,8 +97,10 @@ Started from an agent session it must outlive the session: `systemd-run --user -
 - Backdrop: the speaker is cut out (Robust Video Matting) and put over the image. `footage.match` (default 0.7) pulls the room's light toward the colour of the
   light on him, keeps the room a little darker than his face, tints his shadows with the room and wraps its light around his outline. Without it he looks pasted on.
 - Changing only the room later is one word in `footage.backdrop` and the same long run again; nothing else in the ad moves.
-- A 110 s clip at 2560x1440 takes 35 to 45 minutes on 8 threads. Two clips can run side by side; do not start a full render at the same time
-  (the machine runs out of memory; a render limited with `hf <slug> render --workers 2` beside one run is fine).
+- A 110 s clip at 2560x1440 takes 35 to 45 minutes on 8 threads on a quiet machine, about 50 with agents working beside it. Two clips can run
+  side by side only when nothing else heavy does; do not start a full render at the same time (the machine runs out of memory; a render
+  with `node ad.mjs render <slug> looks --workers 2` beside one run is fine). While Resolve renders, pause the run
+  (`systemctl --user kill -s SIGSTOP footage-<slug>`, `SIGCONT` after).
 
 ## 2b. A line from another take
 
@@ -115,8 +133,10 @@ overwrite the wrong line's seconds (and the unused footage around it) in the gra
 
 ## 4. After the run
 
-- Set `size` in `config.mjs` to the new pixels (the command prints them) and measure `face` again: the average nose position in `work/face.json` over the cuts.
-  A `grade` block is no longer needed.
+- `node ad.mjs footage <slug> face` prints, from `work/face.json`, where his nose sits on the seconds the cuts use: for the whole film (`face`)
+  and for every SPLIT and TALL stretch (the third value of its `modes` row; he shifts between takes, by up to 100 px). Set `size` to the
+  new pixels and those values. A `grade` block is no longer needed.
+- Look at the result on frames taken from the middle of cuts. A frame from a second no cut uses shows the old room and the acne, and proves nothing.
 - Read a sheet of frames across the film, and a strip of consecutive frames wherever a hand moves fast. Things that have gone wrong:
   the hand-held microphone dropping out of the cut-out (a grey fur ball: `Matte.held` finds it by its colour and keeps it, with its black stem; a prop of another
   colour needs its own rule there), that same rule keeping a grey chair back or the old room's lamp shade beside his shoulder (smooth, faintly coloured

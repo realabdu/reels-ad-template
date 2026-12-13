@@ -166,7 +166,7 @@ CAPS.forEach((g, gi) => {
   const pos = g.m === "tall" ? "tall" : { split: "split", anim: "anim" }[modeAt(tin)] ?? "card"; // a headline sits where the footage of its stretch leaves room
   CAPS_PLACED.push({ m: g.m, pos, in: tin, out: tout, lines: g.l.map((line) => line.map(([w, t, hl]) => [w, T(t), !!hl])) });
   capHtml += `    <div id="cg${gi}" class="cg cg-${pos}" data-in="${tin}" data-out="${tout}"${hold}${join}>\n`;
-  if (g.m === "tall") capHtml += `      <div class="plate"></div>\n`;
+  if (g.m === "tall" && cfg.plate !== false) capHtml += `      <div class="plate"></div>\n`;
   g.l.forEach((line, li) => {
     capHtml += `      <div class="ln ln${li + 1}" dir="rtl">`;
     let i = 0;
@@ -216,7 +216,11 @@ const captions = `<template>
     .cg-tall .ln { position: absolute; left: 96px; width: 888px; text-align: center; }
     .cg-tall .ln1 { top: 12px; font-size: 70px; }
     .cg-tall .ln2 { top: 100px; font-size: 58px; color: #e9e2cf; }
-    .cg-tall .ln2 .hl { padding: 0 9px; }
+    .cg-tall .ln2 .hl { padding: 0 9px; }${cfg.plate === false ? `
+    /* plate: false: the same two lines as plain text on the board, like a SPLIT headline */
+    .cg-tall .ln { text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+    .cg-tall .ln1 { top: 0; font-size: 80px; }
+    .cg-tall .ln2 { top: 98px; font-size: 62px; }` : ""}
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
 ${capHtml}  </div>
@@ -272,9 +276,11 @@ const TS = (Math.ceil(Math.max(1080 / W, 1450 / H) * 20 - 1e-9) / 20) * (cfg.tal
 if (2 * HALF > W) throw new Error(`tallZoom ${cfg.tallZoom} is too small: the footage is not wide enough to fill the frame`);
 const TY = cfg.tallTop ?? clamp(Math.round(FACE_Y - 405 / TS), 0, Math.max(0, Math.floor(H - TVIS)));
 const TROWS = Math.min(TVIS, H - TY); // source rows on screen
+// plate: false = TALL with no boxes: no caption plate and no frame line, the footage has the SPLIT panel's rounded top and the captions are plain text above it
+const PLAIN = cfg.plate === false;
 const tallGeo = (fx0) => {
   const fx = clamp(fx0 ?? FACE_X, HALF, W - HALF);
-  return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, a: 1, f: 1, pop: [TY, W - (fx + HALF), H - TY, fx - HALF], clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, 0, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, TROWS < TVIS ? Math.round(TROWS) : Math.round(TVIS) + 45, 0] };
+  return { s: TS, x: -(fx - HALF) * TS, y: 470 - TY * TS, a: 1, f: PLAIN ? 0 : 1, pop: [TY, W - (fx + HALF), H - TY, fx - HALF], clip: [TY, W - (fx + HALF), Math.max(0, Math.round(H - TY - TVIS)), fx - HALF, PLAIN ? Math.round(SPLIT.r / TS) : 0, 0], rect: [fx - HALF - 30, TY, 2 * HALF + 60, TROWS < TVIS ? Math.round(TROWS) : Math.round(TVIS) + 45, 0] };
 };
 // CARD: a source crop around the face in the card slot (1000 px wide, top-left at (40, CARD_TOP)).
 // cardZoom below 1 shows more of the footage in a narrower, centred card. Portrait footage has no width to spare, so it starts at 0.8.
@@ -322,8 +328,10 @@ const videos = segs
 
 // the cut-out speaker over the board, on the cuts that play in a SPLIT stretch: the same frames as the footage under it, twice
 const splitAt = (a, b) => POP && MODES.some(([m, t], i) => m === "split" && a < (MODES[i + 1]?.[1] ?? TOTAL) + D && b > t - D);
+// (the end hold too: without its own clip his head dropped back behind the panel edge for the film's last seconds)
 const popVideos = (name, file, track) => segs.filter((s) => splitAt(s.start, s.start + s.dur)).map((s) =>
-  `          <video id="${name}${s.id}" class="clip cut" src="assets/${file}" data-start="${s.start}" data-duration="${s.dur}" data-media-start="${s.in}" data-playback-rate="${RATE}" data-track-index="${track}" data-has-audio="false" data-volume="0" muted playsinline></video>`).join("\n");
+  `          <video id="${name}${s.id}" class="clip cut" src="assets/${file}" data-start="${s.start}" data-duration="${s.dur}" data-media-start="${s.in}" data-playback-rate="${RATE}" data-track-index="${track}" data-has-audio="false" data-volume="0" muted playsinline></video>`).join("\n") + (HOLD && splitAt(NEW.total, TOTAL) ? `
+          <video id="${name}hold" class="clip cut" src="assets/${file}" data-start="${NEW.total}" data-duration="${HOLD}" data-media-start="${r3(segs.at(-1).out - 0.1 * HOLD - 1 / FPS)}" data-playback-rate="0.1" data-track-index="${track}" data-has-audio="false" data-volume="0" muted playsinline></video>` : "");
 const popHtml = POP ? `
       <!-- The speaker cut out above the SPLIT panel: the board is darkened where he stands (multiply), then he is added on top -->
       <div id="vhole" class="vpop" data-layout-allow-overflow><div class="vz">

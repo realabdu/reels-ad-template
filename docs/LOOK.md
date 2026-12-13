@@ -29,14 +29,32 @@ The engine owns the footage. It has four modes, set per stretch in `config.mjs` 
   stickers, never the caption or a label the viewer must read) and the plate's corners (never its text).
   Nothing readable below y 1250 (the Reels overlay covers it), nothing within 30 px of a frame edge.
   A TALL scene's `#root` needs `z-index: 3` so its stickers sit above the footage.
+  `plate: false` in `config.mjs` is TALL with no boxes: no caption plate and no frame line, the footage has the SPLIT panel's rounded top and
+  the two caption lines are plain text on the board above it. Use it in a film that is otherwise SPLIT and ANIM (the person finds the boxed
+  layouts sloppy next to the cut-out split). Its scenes keep only the band above the caption (y 70-270): draw the scene on the board as usual
+  and show it small there with a wrapper (`ads/unslop/compositions/s05.html`, `#s05-lift`).
 
 - **SPLIT**: graphics on the top half, the speaker on the bottom half: full width from y 920 to the frame bottom, top corners rounded, no frame.
   A SPLIT scene is authored exactly like a CARD scene (the same board, x 60-1020, y 986-1500); the engine shows that board at y 270-784,
   so a CARD or library scene plays in SPLIT unchanged. The headline is centred under the board (y 796-894). Captions stay `m: "card"`.
-  `cutout: true` cuts the speaker out of his background above the panel: the panel starts 170 px lower (y 1090) and his head and raised hands
-  stand over the board (a number instead of `true` sets how many px). It needs `node ad.mjs footage <slug> cutout` first, and again after the cut,
-  the modes or the footage change. Keep his head under the headline: check a SPLIT frame, and lower `splitZoom` or raise `splitTop` if it reaches y 894.
+  `cutout: true` cuts the speaker out of his background above the panel: the panel starts 170 px lower (y 1090) and only his head
+  stands over the board (a number instead of `true` sets how many px). It needs `node ad.mjs footage <slug> cutout` first, and again after
+  the cut, the modes or the footage change. Keep his head under the headline: check a SPLIT frame, and lower `splitZoom` or raise `splitTop` if it reaches y 894.
   `splitZoom` (above 1 = the speaker bigger) and `splitTop` (the source row at the top of the panel) adjust the crop.
+  The head limit (`engine/cutout.py`, from `work/face.json`) keeps only his head above the panel: a raised hand stays inside the panel,
+  the outline grows with him when he leans in to the camera, a finger resting on his temple is patched out, and the face track is put
+  right where a hand crosses his face. The engine also holds the cut-out through the `endHold`.
+  **Checking it.** The run writes `work/cutout-check.jpg`: his head over green on the frames where the limit did the most, each marked with
+  why (L lean, N nose put back, P loose piece, S skin above the hairline, F finger). Read it before rendering: a forehead cut flat, a
+  bite in his hair, a piece that is not him. Then, in the render, full-size frames of the stretches it marks and of the film's last 2.5 s.
+  Every fault the person has found in this layout was one of these and none showed on a small sheet of the whole film.
+  **Changing it.** Try a change to the limit on a few seconds first (`uv run engine/cutout.py assets/talk.mp4 <scratch folder> --track work/face.json --remask`
+  writes there and leaves `assets/` alone; the model's own matte is kept in `work/cut-*.raw.mp4`, so this never mattes again and never
+  works on its own result), and look at ordinary frames as much as at the fault: two attempts at a fingertip damaged hundreds of good
+  frames. Then render and run `node ad.mjs diff <slug>`: the picture above the panel may change only where the fault was.
+  A fault of a third of a second that the person has not noticed is worth one attempt, not an evening.
+  From film second to source second: `grep -o 'src="assets/cut-fg.mp4" data-start="[^"]*" data-duration="[^"]*" data-media-start="[^"]*"' ads/<slug>/index.html`,
+  then source = media-start + (film second - start) x `rate`.
 - **ANIM**: the graphics own the whole frame and the speaker is gone (he fades out and comes back with the next mode); his voice carries on.
   An ANIM scene is authored on the frame itself, not on the board: x 60-1020, y 270-1040. The headline is centred under it (y 1076-1174);
   nothing readable below y 1250. Captions stay `m: "card"`. Keep an ANIM stretch short (one idea, 2 to 5 s): the face is what holds the viewer.

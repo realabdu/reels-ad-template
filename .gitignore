@@ -21,3 +21,10 @@ library/reel.mp4
 
 # the editor's view of an ad, rebuilt by `node ad.mjs timeline <slug>`
 ads/*/timeline.html
+
+# scratch of a batch: the job queue and its logs (engine/queue.sh)
+/work/
+
+# the shared B-roll library: its clips stay on your disk like the footage (86 MB); the stills and the manifest are in git.
+# A clip an ad uses is copied into ads/<slug>/broll/, which is in git.
+broll/**/video/

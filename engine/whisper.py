@@ -10,8 +10,10 @@
 Runs on the CPU (a few minutes per ad). For an NVIDIA GPU add the CUDA libraries, which are a 1.3 GB download:
     uv run --with nvidia-cublas-cu12 --with "nvidia-cudnn-cu12>=9,<10" engine/whisper.py ...
 Writes openai-whisper shaped JSON (segments[].words[] with start, end, probability).
+One transcription runs at a time on a machine: a second call waits for the first (large-v3 holds up to 6 GB, and three at once beside a
+footage run brought a 16 GB machine to a stop).
 """
-import argparse, ctypes, glob, json, os, subprocess, sys
+import argparse, ctypes, glob, json, os, subprocess, sys, tempfile
 
 import numpy as np
 
@@ -25,6 +27,13 @@ p.add_argument("--output-dir", default=".")
 p.add_argument("--output-name")
 p.add_argument("--initial-prompt")
 a = p.parse_args()
+
+try:
+    import fcntl
+    _one = open(os.path.join(tempfile.gettempdir(), "reels-ads-whisper.lock"), "w")
+    fcntl.flock(_one, fcntl.LOCK_EX)  # held until this process ends
+except ImportError:  # Windows: no lock
+    pass
 
 # mlx model ids name the same weights: mlx-community/whisper-large-v3-mlx -> large-v3, ...-large-v3-turbo -> large-v3-turbo
 model = a.model.split("/")[-1].removeprefix("whisper-").removesuffix("-mlx")
