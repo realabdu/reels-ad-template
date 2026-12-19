@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s06-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s06-i { opacity: 0; }
+    .s06-i svg.art, .s06-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s06-i .lbl { direction: rtl; }
+    #s06-n { left: 490px; top: 1000px; width: 108px; height: 108px; border-radius: 50%; opacity: 0; }
+    #s06-n b { position: absolute; inset: 0; text-align: center; font: 900 68px/104px "Rubik", sans-serif; color: #fff; }
+    #s06-u { position: absolute; left: 200px; top: 1273.96px; width: 680px; height: 40px; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s06-c" id="s06-t" style="top:1130px; font-size:118px">السؤال الأهم</div>
+    <svg id="s06-u" viewBox="0 0 680 40"><path class="ring" d="M10 22c110-16 220 14 330 0s220-14 330 2"/></svg>
+    <div class="chalk s06-c" id="s06-s" style="top:1325.96px; font-size:60px; color:#e9e2cf">الدورة هذي لمن؟</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 2.766;
+      K.slide(tl, "#s06-t", 0.05, { y: 50 });
+      K.draw(tl, "#s06-u path", 0.38, 0.4);
+      K.slide(tl, "#s06-s", 1.27, { y: 30 });
+
+      K.out(tl, "#s06-n, #s06-t, #s06-u, #s06-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

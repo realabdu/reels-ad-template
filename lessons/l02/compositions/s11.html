@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s11-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s11-i { opacity: 0; }
+    .s11-i svg.art, .s11-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s11-i .lbl { direction: rtl; }
+    .s11-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s11-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s11-c s11-head" style="top:1000px; font-size:66px">الحالة الثانية</div>
+    <div class="stk c-sky s11-i" id="s11-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="fl" fill="#d3c8f4" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="sh" transform="translate(6 7)" d="M60 16a22 22 0 1 0 .1 0z"/><path class="fl" fill="#f8cdb9" d="M60 16a22 22 0 1 0 .1 0z"/></svg><div class="lbl" style="font-size:41px; bottom:10px">اشتراك <span class="num">Pro</span></div></div>
+    <div class="stk c-butter s11-i" id="s11-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#fbf7ec" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#f6b93b" d="M40 100c4-14 16-14 20-26c4 12 16 12 20 26z"/></svg><div class="lbl" style="font-size:48px; bottom:10px">الحد يخلص</div></div>
+    <div class="s11-a" id="s11-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s11-i" id="s11-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="fl" fill="#e5402a" d="M40 76l-22 8l10 20zM80 76l22 8l-10 20z"/><path class="sh" transform="translate(6 7)" d="M60 8c22 18 26 52 16 80H44C34 60 38 26 60 8z"/><path class="fl" fill="#fbf7ec" d="M60 8c22 18 26 52 16 80H44C34 60 38 26 60 8z"/><circle class="fl" fill="#8ec5e8" cx="60" cy="46" r="11"/><path class="fl" fill="#f6b93b" d="M50 90h20l-10 24z"/></svg><div class="lbl" style="font-size:34px; bottom:10px">رقّي إلى <span class="num">Max</span></div></div>
+    <div class="s11-a" id="s11-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 9.7;
+      K.slide(tl, ".s11-head", 0.05, { y: 30 });
+      K.pop(tl, "#s11-i0", 2.47, { rot: 2.4 });
+      K.show(tl, "#s11-a1", 4.63);
+      K.pop(tl, "#s11-i1", 4.81, { rot: -1.8 });
+      K.show(tl, "#s11-a2", 8.13);
+      K.pop(tl, "#s11-i2", 8.31, { rot: 1.2 });
+
+      K.out(tl, ".s11-head, .s11-i, .s11-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,39 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s14-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s14-i { opacity: 0; }
+    .s14-i svg.art, .s14-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s14-i .lbl { direction: rtl; }
+    #s14-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s14-c s14-head" style="top:992px; font-size:66px">أدوات <span class="num">AI</span> تزيد</div>
+    <div class="stk c-butter s14-i" id="s14-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="fl" fill="#f7e29b" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="ln" d="M44 94h32M48 106h24M52 62l8-14l8 14"/></svg><div class="lbl" style="font-size:56px; bottom:12px">الذكي ذكاء</div></div>
+    <div class="tb" id="s14-am" style="left:920px; top:1074px; opacity:0; scale:1.25"></div>
+    <div class="stk c-peach s14-i" id="s14-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 10l52 94H8z"/><path class="fl" fill="#f6b93b" d="M60 10l52 94H8z"/><path class="ln" style="stroke-width:10" d="M60 44v30"/><circle cx="60" cy="90" r="6" fill="#1d1a17"/></svg><div class="lbl" style="font-size:56px; bottom:12px">الغبي غباء</div></div>
+    <div class="xb" id="s14-bm" style="left:80px; top:1074px; opacity:0; scale:1.25"></div>
+    <div class="chalk" id="s14-vs">و</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.1;
+      K.slide(tl, ".s14-head", 0.05, { y: 30 });
+      K.pop(tl, "#s14-a", 2.54, { rot: 2 });
+      K.pop(tl, "#s14-b", 4.84, { rot: -2 });
+      K.pop(tl, "#s14-vs", 4.59);
+      K.stamp(tl, "#s14-am", 3.04, { rot: 8, shake: "#s14-a", amp: 5 });
+      K.stamp(tl, "#s14-bm", 5.34, { rot: -8, shake: "#s14-b", amp: 5 });
+
+      K.out(tl, ".s14-head, .s14-i, #s14-vs, #s14-am, #s14-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s14"] = K.retime("s14", tl);
+    })();
+  </script>
+</template>

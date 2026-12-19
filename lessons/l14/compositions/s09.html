@@ -1,0 +1,33 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s09-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s09-i { opacity: 0; }
+    .s09-i svg.art, .s09-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s09-i .lbl { direction: rtl; }
+    #s09-k { left: 100px; top: 1030px; width: 880px; height: 190px; opacity: 0; }
+    #s09-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s09-k svg.art, #s09-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s09-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M60 22a38 38 0 1 0 .1 0z"/><g fill="#c9c4b6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round"><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(0 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(45 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(90 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(135 60 60)"/><circle cx="60" cy="60" r="34"/></g><circle class="fl" fill="#fbf7ec" cx="60" cy="60" r="14"/></svg><span style="font-size:82px"><span class="num">Computer use</span></span></div>
+    <div class="chalk s09-c" id="s09-d" style="top:1262px; font-size:68px">غالبًا ما تتفعّل لحالها</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 4.767;
+      K.pop(tl, "#s09-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s09-d", 2.77, { y: 30 });
+
+      K.out(tl, "#s09-k, #s09-d, #s09-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

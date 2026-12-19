@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s13-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s13-i { opacity: 0; }
+    .s13-i svg.art, .s13-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s13-i .lbl { direction: rtl; }
+    #s13-k { left: 296.85px; top: 1030px; width: 486.29999999999995px; height: 190px; opacity: 0; }
+    #s13-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s13-k svg.art, #s13-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s13-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M10 20h100v80H10z"/><path class="fl" fill="#2b2c32" d="M10 20h100v80H10z"/><path d="M42 44L26 60l16 16M78 44l16 16l-16 16M66 38L54 82" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:104px"><span class="num">MCP</span></span></div>
+    <div class="chalk s13-c" id="s13-d" style="top:1262px; font-size:41px">الواجهة اللي تقدمها الخدمات للربط مع <span class="num">Claude</span></div>
+    <div class="chalk s13-c" id="s13-m" style="top:1370px; font-size:56px; color:#e9e2cf">مصطلح تقني</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 9.934;
+      K.pop(tl, "#s13-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s13-d", 3.61, { y: 30 });
+      K.slide(tl, "#s13-m", 2.41, { y: 30 });
+
+      K.out(tl, "#s13-k, #s13-d, #s13-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

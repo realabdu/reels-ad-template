@@ -1,0 +1,39 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s12-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s12-i { opacity: 0; }
+    .s12-i svg.art, .s12-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s12-i .lbl { direction: rtl; }
+    #s12-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s12-c s12-head" style="top:992px; font-size:66px">في آخر اليوم</div>
+    <div class="stk c-peach s12-i" id="s12-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#fbf7ec" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#f6b93b" d="M40 100c4-14 16-14 20-26c4 12 16 12 20 26z"/></svg><div class="lbl" style="font-size:56px; bottom:12px"><span class="num">8</span> ساعات</div></div>
+    <div class="xb" id="s12-am" style="left:920px; top:1074px; opacity:0; scale:1.25"></div>
+    <div class="stk c-mint s12-i" id="s12-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M68 8L26 66h28l-10 46l50-62H64z"/><path class="fl" fill="#f6b93b" d="M68 8L26 66h28l-10 46l50-62H64z"/></svg><div class="lbl" style="font-size:56px; bottom:12px"><span class="num">4</span> ساعات</div></div>
+    <div class="tb" id="s12-bm" style="left:80px; top:1074px; opacity:0; scale:1.25"></div>
+    <div class="chalk" id="s12-vs">←</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.134;
+      K.slide(tl, ".s12-head", 0.05, { y: 30 });
+      K.pop(tl, "#s12-a", 2.84, { rot: 2 });
+      K.pop(tl, "#s12-b", 4.24, { rot: -2 });
+      K.pop(tl, "#s12-vs", 3.99);
+      K.stamp(tl, "#s12-am", 3.34, { rot: 8, shake: "#s12-a", amp: 5 });
+      K.stamp(tl, "#s12-bm", 4.74, { rot: -8, shake: "#s12-b", amp: 5 });
+
+      K.out(tl, ".s12-head, .s12-i, #s12-vs, #s12-am, #s12-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s12"] = K.retime("s12", tl);
+    })();
+  </script>
+</template>

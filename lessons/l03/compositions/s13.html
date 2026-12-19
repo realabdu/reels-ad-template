@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s13-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s13-i { opacity: 0; }
+    .s13-i svg.art, .s13-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s13-i .lbl { direction: rtl; }
+    #s13-k { left: 183px; top: 1030px; width: 714px; height: 190px; opacity: 0; }
+    #s13-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s13-k svg.art, #s13-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s13-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M38 30a24 24 0 1 0 .1 0z"/><path class="fl" fill="#f6b93b" d="M38 30a24 24 0 1 0 .1 0z"/><circle class="fl" fill="#fbf7ec" cx="38" cy="54" r="8"/><path class="ln" style="stroke-width:10" d="M62 54h46M92 54v18M106 54v14"/></svg><span style="font-size:104px">أول مفتاح</span></div>
+    <div class="chalk s13-c" id="s13-d" style="top:1262px; font-size:68px">حمّل التطبيق على جهازك</div>
+    <div class="chalk s13-c" id="s13-m" style="top:1370px; font-size:56px; color:#e9e2cf">تعطيه صلاحيات لإنجاز مهام كثير</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 10.067;
+      K.pop(tl, "#s13-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s13-d", 4.27, { y: 30 });
+      K.slide(tl, "#s13-m", 7.71, { y: 30 });
+
+      K.out(tl, "#s13-k, #s13-d, #s13-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

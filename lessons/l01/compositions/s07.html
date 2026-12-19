@@ -1,0 +1,37 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s07-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s07-i { opacity: 0; }
+    .s07-i svg.art, .s07-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s07-i .lbl { direction: rtl; }
+    .s07-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s07-c s07-head" style="top:992px; font-size:66px">لأي شخص يبي ينجز مهام وأعمال</div>
+    <div class="stk c-mint s07-i" id="s07-i0" style="left:799px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M24 22h72v54H24z"/><path class="fl" fill="#fbf7ec" d="M24 22h72v54H24z"/><path class="fl" fill="#8ec5e8" d="M32 30h56v38H32z"/><path class="sh" transform="translate(6 7)" d="M10 80h100l-8 16H18z"/><path class="fl" fill="#c9c4b6" d="M10 80h100l-8 16H18z"/><path class="ln" d="M50 88h20"/></svg><div class="lbl" style="font-size:50px">موظف</div></div>
+    <div class="stk c-peach s07-i" id="s07-i1" style="left:553px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M10 24c18-6 34-4 50 6c16-10 32-12 50-6v72c-18-6-34-4-50 6c-16-10-32-12-50-6z"/><path class="fl" fill="#f7e29b" d="M10 24c18-6 34-4 50 6c16-10 32-12 50-6v72c-18-6-34-4-50 6c-16-10-32-12-50-6z"/><path class="ln" d="M60 30v72M24 46c8-2 16-2 24 2M24 64c8-2 16-2 24 2M72 48c8-4 16-4 24-2M72 66c8-4 16-4 24-2"/></svg><div class="lbl" style="font-size:50px">معلم</div></div>
+    <div class="stk c-sky s07-i" id="s07-i2" style="left:307px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="fl" fill="#f7e29b" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="ln" d="M44 94h32M48 106h24M52 62l8-14l8 14"/></svg><div class="lbl" style="font-size:50px">طالب</div></div>
+    <div class="stk c-butter s07-i" id="s07-i3" style="left:61px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="fl" fill="#d3c8f4" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="sh" transform="translate(6 7)" d="M60 16a22 22 0 1 0 .1 0z"/><path class="fl" fill="#f8cdb9" d="M60 16a22 22 0 1 0 .1 0z"/></svg><div class="lbl" style="font-size:50px">دكتور</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 11.367;
+      K.slide(tl, ".s07-head", 0.05, { y: 30 });
+      K.pop(tl, "#s07-i0", 4.47, { rot: -2.5 });
+      K.pop(tl, "#s07-i1", 4.97, { rot: 1.8 });
+      K.pop(tl, "#s07-i2", 5.51, { rot: -1.2 });
+      K.pop(tl, "#s07-i3", 7.27, { rot: 2.4 });
+
+      K.out(tl, ".s07-head, .s07-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

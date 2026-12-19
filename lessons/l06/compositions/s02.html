@@ -1,0 +1,33 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    .s02-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s02-c s02-head" style="top:992px; font-size:66px">تتعامل بدون صعوبة مع</div>
+    <div class="stk c-mint s02-i" id="s02-i0" style="left:553px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="fl" fill="#e5402a" d="M40 76l-22 8l10 20zM80 76l22 8l-10 20z"/><path class="sh" transform="translate(6 7)" d="M60 8c22 18 26 52 16 80H44C34 60 38 26 60 8z"/><path class="fl" fill="#fbf7ec" d="M60 8c22 18 26 52 16 80H44C34 60 38 26 60 8z"/><circle class="fl" fill="#8ec5e8" cx="60" cy="46" r="11"/><path class="fl" fill="#f6b93b" d="M50 90h20l-10 24z"/></svg><div class="lbl" style="font-size:50px">أي أداة</div></div>
+    <div class="stk c-peach s02-i" id="s02-i1" style="left:227px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path d="M94 60a34 34 0 1 1-12-26" fill="none" stroke="#1d1a17" stroke-width="13" stroke-linecap="round"/><path class="fl" fill="#1d1a17" d="M72 12l22 22l-30 6z"/></svg><div class="lbl" style="font-size:50px">أي تحديث</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.067;
+      K.slide(tl, ".s02-head", 0.05, { y: 30 });
+      K.pop(tl, "#s02-i0", 2.27, { rot: -2.5 });
+      K.pop(tl, "#s02-i1", 4.77, { rot: 1.8 });
+
+      K.out(tl, ".s02-head, .s02-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

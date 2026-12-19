@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s14-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s14-i { opacity: 0; }
+    .s14-i svg.art, .s14-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s14-i .lbl { direction: rtl; }
+    .s14-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s14-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s14-c s14-head" style="top:1000px; font-size:66px">الأداة مو في السوق؟</div>
+    <div class="stk c-sky s14-i" id="s14-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 22a38 38 0 1 0 .1 0z"/><g fill="#c9c4b6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round"><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(0 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(45 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(90 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(135 60 60)"/><circle cx="60" cy="60" r="34"/></g><circle class="fl" fill="#fbf7ec" cx="60" cy="60" r="14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">توفر <span class="num">MCP</span></div></div>
+    <div class="stk c-butter s14-i" id="s14-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M38 30a24 24 0 1 0 .1 0z"/><path class="fl" fill="#f6b93b" d="M38 30a24 24 0 1 0 .1 0z"/><circle class="fl" fill="#fbf7ec" cx="38" cy="54" r="8"/><path class="ln" style="stroke-width:10" d="M62 54h46M92 54v18M106 54v14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">خذ الرابط</div></div>
+    <div class="s14-a" id="s14-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s14-i" id="s14-i2" style="left:81px; top:1120px; width:250px; height:290px"><img class="s14-img" src="assets/logos/claude.svg" style="top:16px;width:170px;height:170px" /><div class="lbl" style="font-size:30px; bottom:10px">حطه في <span class="num">Claude</span></div></div>
+    <div class="s14-a" id="s14-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 14.4;
+      K.slide(tl, ".s14-head", 0.05, { y: 30 });
+      K.pop(tl, "#s14-i0", 6.44, { rot: 2.4 });
+      K.show(tl, "#s14-a1", 9.56);
+      K.pop(tl, "#s14-i1", 9.74, { rot: -1.8 });
+      K.show(tl, "#s14-a2", 10.93);
+      K.pop(tl, "#s14-i2", 11.11, { rot: 1.2 });
+
+      K.out(tl, ".s14-head, .s14-i, .s14-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s14"] = K.retime("s14", tl);
+    })();
+  </script>
+</template>

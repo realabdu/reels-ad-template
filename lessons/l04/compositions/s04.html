@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s04-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s04-i { opacity: 0; }
+    .s04-i svg.art, .s04-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s04-i .lbl { direction: rtl; }
+    #s04-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s04-c s04-head" style="top:992px; font-size:66px">تنجز تقريبا كل الأشياء</div>
+    <div class="stk c-butter s04-i" id="s04-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M10 20h100v80H10z"/><path class="fl" fill="#2b2c32" d="M10 20h100v80H10z"/><path d="M42 44L26 60l16 16M78 44l16 16l-16 16M66 38L54 82" fill="none" stroke="#f6f0df" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lbl" style="font-size:50px; bottom:12px"><span class="num">Claude Code</span></div></div>
+    <div class="stk c-mint s04-i" id="s04-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M12 20h96v60H58L34 102V80H12z"/><path class="fl" fill="#c3e0f2" d="M12 20h96v60H58L34 102V80H12z"/><circle cx="40" cy="50" r="6" fill="#1d1a17"/><circle cx="60" cy="50" r="6" fill="#1d1a17"/><circle cx="80" cy="50" r="6" fill="#1d1a17"/></svg><div class="lbl" style="font-size:50px; bottom:12px"><span class="num">Claude Chat</span></div></div>
+    <div class="chalk" id="s04-vs">=</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.933;
+      K.slide(tl, ".s04-head", 0.05, { y: 30 });
+      K.pop(tl, "#s04-a", 2.74, { rot: 2 });
+      K.pop(tl, "#s04-b", 4.71, { rot: -2 });
+      K.pop(tl, "#s04-vs", 4.46);
+
+      K.out(tl, ".s04-head, .s04-i, #s04-vs, #s04-am, #s04-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    .s02-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s02-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s02-c s02-head" style="top:1000px; font-size:66px"><span class="num">Claude</span> فهم وش تبي</div>
+    <div class="stk c-sky s02-i" id="s02-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M14 22h92v84H14z"/><path class="fl" fill="#fbf7ec" d="M14 22h92v84H14z"/><path class="fl" fill="#e5402a" d="M14 22h92v22H14z"/><path class="ln" d="M36 12v18M84 12v18M30 62h14M54 62h14M78 62h14M30 84h14M54 84h14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">كل يوم</div></div>
+    <div class="stk c-butter s02-i" id="s02-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 14a46 46 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M60 14a46 46 0 1 0 .1 0z"/><path class="ln" style="stroke-width:7" d="M60 34v28l18 12"/><circle cx="60" cy="62" r="5" fill="#e5402a"/></svg><div class="lbl" style="font-size:48px; bottom:10px"><span class="num">12</span> الظهر</div></div>
+    <div class="s02-a" id="s02-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s02-i" id="s02-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 12a48 48 0 1 0 .1 0z"/><path class="fl" fill="#2fae66" d="M60 12a48 48 0 1 0 .1 0z"/><path d="M38 62l15 15l30-33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lbl" style="font-size:37px; bottom:10px">ينفّذ المهمة</div></div>
+    <div class="s02-a" id="s02-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.6;
+      K.slide(tl, ".s02-head", 0.05, { y: 30 });
+      K.pop(tl, "#s02-i0", 3.37, { rot: 2.4 });
+      K.show(tl, "#s02-a1", 4.13);
+      K.pop(tl, "#s02-i1", 4.31, { rot: -1.8 });
+      K.show(tl, "#s02-a2", 5.0600000000000005);
+      K.pop(tl, "#s02-i2", 5.24, { rot: 1.2 });
+
+      K.out(tl, ".s02-head, .s02-i, .s02-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

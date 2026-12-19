@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s07-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s07-i { opacity: 0; }
+    .s07-i svg.art, .s07-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s07-i .lbl { direction: rtl; }
+    #s07-k { left: 137px; top: 1030px; width: 806px; height: 190px; opacity: 0; }
+    #s07-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s07-k svg.art, #s07-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s07-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M12 20h96v60H58L34 102V80H12z"/><path class="fl" fill="#c3e0f2" d="M12 20h96v60H58L34 102V80H12z"/><circle cx="40" cy="50" r="6" fill="#1d1a17"/><circle cx="60" cy="50" r="6" fill="#1d1a17"/><circle cx="80" cy="50" r="6" fill="#1d1a17"/></svg><span style="font-size:104px">نماذج لغوية</span></div>
+    <div class="chalk s07-c" id="s07-d" style="top:1262px; font-size:66px">مبنية على اللغة.. على الكلام</div>
+    <div class="chalk s07-c" id="s07-m" style="top:1370px; font-size:56px; color:#e9e2cf">طريقة كلامك تفرق</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 13.634;
+      K.pop(tl, "#s07-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s07-d", 7.71, { y: 30 });
+      K.slide(tl, "#s07-m", 11.74, { y: 30 });
+
+      K.out(tl, "#s07-k, #s07-d, #s07-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

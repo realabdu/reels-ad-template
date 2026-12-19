@@ -1,0 +1,44 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s03-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s03-i { opacity: 0; }
+    .s03-i svg.art, .s03-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s03-i .lbl { direction: rtl; }
+    .s03-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s03-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s03-c s03-head" style="top:1000px; font-size:66px">أعطه المهمة</div>
+    <div class="stk c-sky s03-i" id="s03-i0" style="left:843px; top:1120px; width:177px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:117px;height:117px"><path class="sh" transform="translate(6 7)" d="M12 22h96v78H12z"/><path class="fl" fill="#fbf7ec" d="M12 22h96v78H12z"/><path class="fl" fill="#c9c4b6" d="M12 22h96v20H12z"/><circle cx="24" cy="32" r="4" fill="#e5402a"/><circle cx="36" cy="32" r="4" fill="#f6b93b"/><circle cx="48" cy="32" r="4" fill="#2fae66"/><path class="ln" d="M26 58h46M26 72h68M26 86h34"/></svg><div class="lbl" style="font-size:48px; bottom:10px">الرابط</div></div>
+    <div class="stk c-butter s03-i" id="s03-i1" style="left:582px; top:1120px; width:177px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:117px;height:117px"><path class="sh" transform="translate(6 7)" d="M38 30a24 24 0 1 0 .1 0z"/><path class="fl" fill="#f6b93b" d="M38 30a24 24 0 1 0 .1 0z"/><circle class="fl" fill="#fbf7ec" cx="38" cy="54" r="8"/><path class="ln" style="stroke-width:10" d="M62 54h46M92 54v18M106 54v14"/></svg><div class="lbl" style="font-size:27px; bottom:10px">ادخل بحسابي</div></div>
+    <div class="s03-a" id="s03-a1" style="left:759px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s03-i" id="s03-i2" style="left:321px; top:1120px; width:177px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:117px;height:117px"><path class="sh" transform="translate(6 7)" d="M60 12a48 48 0 1 0 .1 0z"/><path class="fl" fill="#2fae66" d="M60 12a48 48 0 1 0 .1 0z"/><path d="M38 62l15 15l30-33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lbl" style="font-size:27px; bottom:10px">نفّذ المهمة</div></div>
+    <div class="s03-a" id="s03-a2" style="left:498px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-teal s03-i" id="s03-i3" style="left:60px; top:1120px; width:177px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:117px;height:117px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22M42 52h36M42 68h36M42 84h22"/></svg><div class="lbl" style="font-size:48px; bottom:10px">المخرج</div></div>
+    <div class="s03-a" id="s03-a3" style="left:237px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.933;
+      K.slide(tl, ".s03-head", 0.05, { y: 30 });
+      K.pop(tl, "#s03-i0", 1.51, { rot: 2.4 });
+      K.show(tl, "#s03-a1", 2.69);
+      K.pop(tl, "#s03-i1", 2.87, { rot: -1.8 });
+      K.show(tl, "#s03-a2", 4.79);
+      K.pop(tl, "#s03-i2", 4.97, { rot: 1.2 });
+      K.show(tl, "#s03-a3", 6.33);
+      K.pop(tl, "#s03-i3", 6.51, { rot: -2.5 });
+
+      K.out(tl, ".s03-head, .s03-i, .s03-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s03"] = K.retime("s03", tl);
+    })();
+  </script>
+</template>

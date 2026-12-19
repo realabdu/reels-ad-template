@@ -1,0 +1,37 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s10-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s10-i { opacity: 0; }
+    .s10-i svg.art, .s10-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s10-i .lbl { direction: rtl; }
+    #s10-n { left: 490px; top: 1000px; width: 108px; height: 108px; border-radius: 50%; opacity: 0; }
+    #s10-n b { position: absolute; inset: 0; text-align: center; font: 900 68px/104px "Rubik", sans-serif; color: #fff; }
+    #s10-u { position: absolute; left: 200px; top: 1273.96px; width: 680px; height: 40px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s10-n" class="stk c-red"><b>3</b></div>
+    <div class="chalk s10-c" id="s10-t" style="top:1130px; font-size:118px">تطبيق <span class="num">Claude</span></div>
+    <svg id="s10-u" viewBox="0 0 680 40"><path class="ring" d="M10 22c110-16 220 14 330 0s220-14 330 2"/></svg>
+    <div class="chalk s10-c" id="s10-s" style="top:1325.96px; font-size:60px; color:#e9e2cf">أفضل طريقة وأكثرها اعتمادية</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.667;
+      K.pop(tl, "#s10-n", 0.05, { rot: -6 });
+      K.slide(tl, "#s10-t", 0.18, { y: 50 });
+      K.draw(tl, "#s10-u path", 0.5, 0.4);
+      K.slide(tl, "#s10-s", 2.77, { y: 30 });
+
+      K.out(tl, "#s10-n, #s10-t, #s10-u, #s10-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s19-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s19-i { opacity: 0; }
+    .s19-i svg.art, .s19-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s19-i .lbl { direction: rtl; }
+    .s19-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s19-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s19-c s19-head" style="top:1000px; font-size:66px">حمّلوا التطبيق</div>
+    <div class="stk c-sky s19-i" id="s19-i0" style="left:582px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M38 8h44a8 8 0 0 1 8 8v88a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z"/><path class="fl" fill="#fbf7ec" d="M38 8h44a8 8 0 0 1 8 8v88a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z"/><path class="fl" fill="#8ec5e8" d="M38 22h44v68H38z"/><path class="ln" d="M52 15h16"/><circle cx="60" cy="101" r="4" fill="#1d1a17"/></svg><div class="lbl" style="font-size:48px; bottom:10px">الجوال</div></div>
+    <div class="stk c-butter s19-i" id="s19-i1" style="left:248px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M24 22h72v54H24z"/><path class="fl" fill="#fbf7ec" d="M24 22h72v54H24z"/><path class="fl" fill="#8ec5e8" d="M32 30h56v38H32z"/><path class="sh" transform="translate(6 7)" d="M10 80h100l-8 16H18z"/><path class="fl" fill="#c9c4b6" d="M10 80h100l-8 16H18z"/><path class="ln" d="M50 88h20"/></svg><div class="lbl" style="font-size:48px; bottom:10px">اللابتوب</div></div>
+    <div class="s19-a" id="s19-a1" style="left:498px">+</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.233;
+      K.slide(tl, ".s19-head", 0.05, { y: 30 });
+      K.pop(tl, "#s19-i0", 1.87, { rot: 2.4 });
+      K.show(tl, "#s19-a1", 2.69);
+      K.pop(tl, "#s19-i1", 2.87, { rot: -1.8 });
+
+      // the lesson's last scene holds to the final frame
+      window.__timelines["s19"] = K.retime("s19", tl);
+    })();
+  </script>
+</template>

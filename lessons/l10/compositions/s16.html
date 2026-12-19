@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s16-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s16-i { opacity: 0; }
+    .s16-i svg.art, .s16-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s16-i .lbl { direction: rtl; }
+    .s16-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s16-c s16-head" style="top:992px; font-size:63px">سوّها مرة ثانية في <span class="num">Projects</span></div>
+    <div class="stk c-mint s16-i" id="s16-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22"/><path class="fl" fill="#2fae66" d="M14 50h62v38H14z"/><path d="M34 60l22 18M56 60L34 78" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><div class="lbl" style="font-size:50px"><span class="num">Excel</span></div></div>
+    <div class="stk c-peach s16-i" id="s16-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22M42 52h36M42 68h36M42 84h22"/></svg><div class="lbl" style="font-size:50px">تقرير</div></div>
+    <div class="stk c-sky s16-i" id="s16-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22"/><path class="fl" fill="#e8843c" d="M14 50h62v38H14z"/><text x="45" y="78" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="24" fill="#fff">PPT</text></svg><div class="lbl" style="font-size:40px"><span class="num">PowerPoint</span></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 10.266;
+      K.slide(tl, ".s16-head", 0.05, { y: 30 });
+      K.pop(tl, "#s16-i0", 4.34, { rot: -2.5 });
+      K.pop(tl, "#s16-i1", 5.51, { rot: 1.8 });
+      K.pop(tl, "#s16-i2", 7.47, { rot: -1.2 });
+
+      K.out(tl, ".s16-head, .s16-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

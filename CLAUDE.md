@@ -16,8 +16,13 @@ node ad.mjs scene <slug> <id> <name>   # copy a library scene into an ad, ready 
 node ad.mjs timeline [slug]         # the editor's view: tracks, pacing numbers, open notes, lock -> ads/<slug>/timeline.html (no slug: every ad's numbers)
 node ad.mjs lock <slug>             # picture lock: the cut is agreed; later builds report any change to it
 node test.mjs                       # engine self-check
+node lesson.mjs                     # the course format: its commands (docs/COURSE.md)
 ```
 
+- **Course lessons (16:9, camera + screen recording): follow `.claude/skills/make-lesson/SKILL.md`.** `node lesson.mjs` (new, join, script,
+  words, hear, frame, build, recheck, snap, render, web, clean), one lesson per `lessons/<slug>/`, engine in `engine/course.mjs` and
+  `engine/course-scenes.mjs`. `docs/COURSE.md`: the reference, the build's warnings, private details, the speaker's standing choices, a
+  batch of lessons, the review page and delivery. `docs/LESSON-BRIEF.md` and `docs/LESSON-FIX-BRIEF.md`: the briefs for producer agents.
 - `library/scenes/`: finished, reusable scenes taken from the signed-off ads (drawings + choreography; the words, beats and length in one
   block at the top). `docs/LIBRARY.md`: how to use one, its form, how to add one. `library/catalogue.jpg` and `library/reel.mp4` show them all.
   New ads are planned from the library first. `engine/lib.mjs` builds the reel and copies a scene into an ad.

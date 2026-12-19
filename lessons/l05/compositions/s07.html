@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s07-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s07-i { opacity: 0; }
+    .s07-i svg.art, .s07-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s07-i .lbl { direction: rtl; }
+    #s07-k { left: 229px; top: 1030px; width: 622px; height: 190px; opacity: 0; }
+    #s07-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s07-k svg.art, #s07-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s07-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="fl" fill="#f4b6c0" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="ln" d="M42 44c6 0 8 6 4 10M44 68c4-4 10-2 10 4M78 44c-6 0-8 6-4 10M76 68c-4-4-10-2-10 4"/></svg><span style="font-size:104px">النموذج</span></div>
+    <div class="chalk s07-c" id="s07-d" style="top:1262px; font-size:68px">العقل اللي يشتغل ورا الأداة</div>
+    <div class="chalk s07-c" id="s07-m" style="top:1370px; font-size:56px; color:#e9e2cf">والأداة هي الأداة نفسها</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 5.1;
+      K.pop(tl, "#s07-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s07-d", 0.67, { y: 30 });
+      K.slide(tl, "#s07-m", 3.54, { y: 30 });
+
+      K.out(tl, "#s07-k, #s07-d, #s07-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

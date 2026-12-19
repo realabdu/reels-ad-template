@@ -1,0 +1,37 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s04-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s04-i { opacity: 0; }
+    .s04-i svg.art, .s04-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s04-i .lbl { direction: rtl; }
+    .s04-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s04-c s04-head" style="top:992px; font-size:66px">ما يوصل لملفات جهازك</div>
+    <div class="stk c-mint s04-i" id="s04-i0" style="left:799px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M10 34h36l10 12h54v54H10z"/><path class="fl" fill="#f6b93b" d="M10 34h36l10 12h54v54H10z"/><path class="ln" d="M10 56h100"/></svg><div class="lbl" style="font-size:32px">ملفات الشركة</div></div>
+    <div class="stk c-peach s04-i" id="s04-i1" style="left:553px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22"/><path class="fl" fill="#2fae66" d="M14 50h62v38H14z"/><path d="M34 60l22 18M56 60L34 78" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><div class="lbl" style="font-size:50px"><span class="num">Excel</span></div></div>
+    <div class="stk c-sky s04-i" id="s04-i2" style="left:307px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22"/><path class="fl" fill="#e8843c" d="M14 50h62v38H14z"/><text x="45" y="78" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="24" fill="#fff">PPT</text></svg><div class="lbl" style="font-size:28px"><span class="num">PowerPoint</span></div></div>
+    <div class="stk c-butter s04-i" id="s04-i3" style="left:61px; top:1100px; width:220px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:150px;height:150px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22"/><path class="fl" fill="#e5402a" d="M14 50h62v38H14z"/><text x="45" y="78" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="24" fill="#fff">PDF</text></svg><div class="lbl" style="font-size:50px"><span class="num">PDF</span></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 17.334;
+      K.slide(tl, ".s04-head", 0.05, { y: 30 });
+      K.pop(tl, "#s04-i0", 8.97, { rot: -2.5 });
+      K.pop(tl, "#s04-i1", 10.47, { rot: 1.8 });
+      K.pop(tl, "#s04-i2", 10.97, { rot: -1.2 });
+      K.pop(tl, "#s04-i3", 12.51, { rot: 2.4 });
+
+      K.out(tl, ".s04-head, .s04-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

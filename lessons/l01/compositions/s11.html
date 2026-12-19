@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s11-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s11-i { opacity: 0; }
+    .s11-i svg.art, .s11-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s11-i .lbl { direction: rtl; }
+    #s11-k { left: 252px; top: 1030px; width: 576px; height: 190px; opacity: 0; }
+    #s11-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s11-k svg.art, #s11-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s11-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="fl" fill="#f7e29b" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="ln" d="M44 94h32M48 106h24M52 62l8-14l8 14"/></svg><span style="font-size:104px">نصيحتي</span></div>
+    <div class="chalk s11-c" id="s11-d" style="top:1262px; font-size:68px">دائماً <span class="hl-red">طبّق</span></div>
+    <div class="chalk s11-c" id="s11-m" style="top:1370px; font-size:56px; color:#e9e2cf">كلام بعضه نظري.. وبعضه عملي</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.467;
+      K.pop(tl, "#s11-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s11-d", 2.91, { y: 30 });
+      K.slide(tl, "#s11-m", 5.34, { y: 30 });
+
+      K.out(tl, "#s11-k, #s11-d, #s11-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s11"] = K.retime("s11", tl);
+    })();
+  </script>
+</template>

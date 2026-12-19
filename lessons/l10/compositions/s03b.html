@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s03b-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s03b-i { opacity: 0; }
+    .s03b-i svg.art, .s03b-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s03b-i .lbl { direction: rtl; }
+    #s03b-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s03b" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s03b-c s03b-head" style="top:992px; font-size:66px">الفرق بين</div>
+    <div class="stk c-butter s03b-i" id="s03b-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M34 92a24 24 0 0 1-2-48a30 30 0 0 1 58 4a22 22 0 0 1-2 44z"/><path class="fl" fill="#c3e0f2" d="M34 92a24 24 0 0 1-2-48a30 30 0 0 1 58 4a22 22 0 0 1-2 44z"/></svg><div class="lbl" style="font-size:42px; bottom:12px"><span class="num">Upload Folder</span></div></div>
+    <div class="stk c-mint s03b-i" id="s03b-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M24 22h72v54H24z"/><path class="fl" fill="#fbf7ec" d="M24 22h72v54H24z"/><path class="fl" fill="#8ec5e8" d="M32 30h56v38H32z"/><path class="sh" transform="translate(6 7)" d="M10 80h100l-8 16H18z"/><path class="fl" fill="#c9c4b6" d="M10 80h100l-8 16H18z"/><path class="ln" d="M50 88h20"/></svg><div class="lbl" style="font-size:32px; bottom:12px"><span class="num">Link Local Folder</span></div></div>
+    <div class="chalk" id="s03b-vs">و</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.5;
+      K.slide(tl, ".s03b-head", 0.05, { y: 30 });
+      K.pop(tl, "#s03b-a", 2.44, { rot: 2 });
+      K.pop(tl, "#s03b-b", 3.67, { rot: -2 });
+      K.pop(tl, "#s03b-vs", 3.42);
+
+      K.out(tl, ".s03b-head, .s03b-i, #s03b-vs, #s03b-am, #s03b-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s03b"] = K.retime("s03b", tl);
+    })();
+  </script>
+</template>

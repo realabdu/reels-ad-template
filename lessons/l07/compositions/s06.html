@@ -1,0 +1,34 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s06-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s06-i { opacity: 0; }
+    .s06-i svg.art, .s06-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s06-i .lbl { direction: rtl; }
+    #s06-k { left: 90px; top: 1040px; width: 900px; height: 260.08000000000004px; opacity: 0; }
+    #s06-k .tx { position: absolute; left: 230px; right: 30px; top: 31.000000000000014px; text-align: center; direction: rtl; font-size: 72px; line-height: 1.32; color: #1d1a17; white-space: nowrap; }
+    #s06-k .tx div { white-space: nowrap; }
+    #s06-k svg.art, #s06-k img { position: absolute; left: 28px; right: auto; top: 29.04000000000002px; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-paper" id="s06-k"><svg class="art" viewBox="0 0 120 120" style="width:190px;height:190px"><path class="sh" transform="translate(6 7)" d="M44 8h34l18 18v62H44z"/><path class="fl" fill="#c9c4b6" d="M44 8h34l18 18v62H44z"/><path class="sh" transform="translate(6 7)" d="M24 28h34l18 18v66H24z"/><path class="fl" fill="#fbf7ec" d="M24 28h34l18 18v66H24z"/><path class="ln" d="M58 28v18h18M34 64h30M34 78h30M34 92h18"/></svg><div class="tx"><div>بيانات كثيرة؟</div><div>صعب <span class="hl-red">تراجعها</span> كلها</div></div></div>
+    <div class="chalk s06-c" id="s06-s" style="top:1340.08px; font-size:62px">وتتأكد أنها صحيحة</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.066;
+      K.pop(tl, "#s06-k", 0.05, { rot: -1.2 });
+      K.slide(tl, "#s06-s", 3.61, { y: 30 });
+
+      K.out(tl, "#s06-k, #s06-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

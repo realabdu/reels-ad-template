@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    .s02-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s02-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s02-c s02-head" style="top:1000px; font-size:66px">والنتيجة</div>
+    <div class="stk c-sky s02-i" id="s02-i0" style="left:582px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/><path class="fl" fill="#f6b93b" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/></svg><div class="lbl" style="font-size:41px; bottom:10px">مخرجات أفضل</div></div>
+    <div class="stk c-butter s02-i" id="s02-i1" style="left:248px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M56 104c0-18 10-28 26-28s26 10 26 28z"/><path class="fl" fill="#c9c4b6" d="M56 104c0-18 10-28 26-28s26 10 26 28z"/><circle class="fl" fill="#c9c4b6" cx="82" cy="52" r="15"/><path class="sh" transform="translate(6 7)" d="M12 108c0-22 13-34 32-34s32 12 32 34z"/><path class="fl" fill="#d3c8f4" d="M12 108c0-22 13-34 32-34s32 12 32 34z"/><circle class="fl" fill="#f8cdb9" cx="44" cy="44" r="19"/></svg><div class="lbl" style="font-size:28px; bottom:10px">تشاركها مع الناس</div></div>
+    <div class="s02-a" id="s02-a1" style="left:498px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 4.734;
+      K.slide(tl, ".s02-head", 0.05, { y: 30 });
+      K.pop(tl, "#s02-i0", 0.05, { rot: 2.4 });
+      K.show(tl, "#s02-a1", 0.8600000000000001);
+      K.pop(tl, "#s02-i1", 1.04, { rot: -1.8 });
+
+      K.out(tl, ".s02-head, .s02-i, .s02-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s05-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s05-i { opacity: 0; }
+    .s05-i svg.art, .s05-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s05-i .lbl { direction: rtl; }
+    .s05-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s05-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s05-c s05-head" style="top:1000px; font-size:66px">أنجز مهامي بـ<span class="num">Claude</span></div>
+    <div class="stk c-sky s05-i" id="s05-i0" style="left:582px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/><path class="fl" fill="#f6b93b" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/></svg><div class="lbl" style="font-size:48px; bottom:10px">جودة أعلى</div></div>
+    <div class="stk c-butter s05-i" id="s05-i1" style="left:248px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 14a46 46 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M60 14a46 46 0 1 0 .1 0z"/><path class="ln" style="stroke-width:7" d="M60 34v28l18 12"/><circle cx="60" cy="62" r="5" fill="#e5402a"/></svg><div class="lbl" style="font-size:48px; bottom:10px">وقت أقل</div></div>
+    <div class="s05-a" id="s05-a1" style="left:498px">+</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 4.867;
+      K.slide(tl, ".s05-head", 0.05, { y: 30 });
+      K.pop(tl, "#s05-i0", 2.74, { rot: 2.4 });
+      K.show(tl, "#s05-a1", 3.4299999999999997);
+      K.pop(tl, "#s05-i1", 3.61, { rot: -1.8 });
+
+      K.out(tl, ".s05-head, .s05-i, .s05-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s05"] = K.retime("s05", tl);
+    })();
+  </script>
+</template>

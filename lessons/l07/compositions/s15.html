@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s15-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s15-i { opacity: 0; }
+    .s15-i svg.art, .s15-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s15-i .lbl { direction: rtl; }
+    .s15-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s15-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s15-c s15-head" style="top:1000px; font-size:66px">اللي بيصير</div>
+    <div class="stk c-sky s15-i" id="s15-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22"/><path class="fl" fill="#2fae66" d="M14 50h62v38H14z"/><path d="M34 60l22 18M56 60L34 78" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><div class="lbl" style="font-size:30px; bottom:10px">داشبورد <span class="num">Excel</span></div></div>
+    <div class="stk c-butter s15-i" id="s15-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M22 66h18v34H22zM50 44h18v56H50zM78 22h18v78H78z"/><path class="fl" fill="#8ec5e8" d="M22 66h18v34H22z"/><path class="fl" fill="#f6b93b" d="M50 44h18v56H50z"/><path class="fl" fill="#e5402a" d="M78 22h18v78H78z"/><path class="ln" style="stroke-width:7" d="M10 14v90h102"/></svg><div class="lbl" style="font-size:30px; bottom:10px">داشبورد تفاعلية</div></div>
+    <div class="s15-a" id="s15-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s15-i" id="s15-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M56 104c0-18 10-28 26-28s26 10 26 28z"/><path class="fl" fill="#c9c4b6" d="M56 104c0-18 10-28 26-28s26 10 26 28z"/><circle class="fl" fill="#c9c4b6" cx="82" cy="52" r="15"/><path class="sh" transform="translate(6 7)" d="M12 108c0-22 13-34 32-34s32 12 32 34z"/><path class="fl" fill="#d3c8f4" d="M12 108c0-22 13-34 32-34s32 12 32 34z"/><circle class="fl" fill="#f8cdb9" cx="44" cy="44" r="19"/></svg><div class="lbl" style="font-size:37px; bottom:10px">رابط للإدارة</div></div>
+    <div class="s15-a" id="s15-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.566;
+      K.slide(tl, ".s15-head", 0.05, { y: 30 });
+      K.pop(tl, "#s15-i0", 2.51, { rot: 2.4 });
+      K.show(tl, "#s15-a1", 4.09);
+      K.pop(tl, "#s15-i1", 4.27, { rot: -1.8 });
+      K.show(tl, "#s15-a2", 5.5600000000000005);
+      K.pop(tl, "#s15-i2", 5.74, { rot: 1.2 });
+
+      K.out(tl, ".s15-head, .s15-i, .s15-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s15"] = K.retime("s15", tl);
+    })();
+  </script>
+</template>

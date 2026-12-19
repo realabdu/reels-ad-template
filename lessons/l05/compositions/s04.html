@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s04-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s04-i { opacity: 0; }
+    .s04-i svg.art, .s04-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s04-i .lbl { direction: rtl; }
+    .s04-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s04-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s04-c s04-head" style="top:1000px; font-size:66px">كل نموذج له إصدارات</div>
+    <div class="stk c-sky s04-i" id="s04-i0" style="left:749px; top:1120px; width:250px; height:290px"><div class="lbl" style="font-size:48px; bottom:10px"><span class="num">Fable 5</span></div></div>
+    <div class="stk c-butter s04-i" id="s04-i1" style="left:415px; top:1120px; width:250px; height:290px"><div class="lbl" style="font-size:48px; bottom:10px"><span class="num">Fable 6</span></div></div>
+    <div class="s04-a" id="s04-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s04-i" id="s04-i2" style="left:81px; top:1120px; width:250px; height:290px"><div class="lbl" style="font-size:48px; bottom:10px"><span class="num">Fable 7</span></div></div>
+    <div class="s04-a" id="s04-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.967;
+      K.slide(tl, ".s04-head", 0.05, { y: 30 });
+      K.pop(tl, "#s04-i0", 1.84, { rot: 2.4 });
+      K.show(tl, "#s04-a1", 3.19);
+      K.pop(tl, "#s04-i1", 3.37, { rot: -1.8 });
+      K.show(tl, "#s04-a2", 4.16);
+      K.pop(tl, "#s04-i2", 4.34, { rot: 1.2 });
+
+      K.out(tl, ".s04-head, .s04-i, .s04-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

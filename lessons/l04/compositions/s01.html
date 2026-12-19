@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s01-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s01-i { opacity: 0; }
+    .s01-i svg.art, .s01-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s01-i .lbl { direction: rtl; }
+    .s01-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s01-c s01-head" style="top:992px; font-size:66px">نستكشف واجهة <span class="num">Claude</span></div>
+    <div class="stk c-mint s01-i" id="s01-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 6c6 34 20 48 54 54c-34 6-48 20-54 54c-6-34-20-48-54-54c34-6 48-20 54-54z"/><path class="fl" fill="#f6b93b" d="M60 6c6 34 20 48 54 54c-34 6-48 20-54 54c-6-34-20-48-54-54c34-6 48-20 54-54z"/></svg><div class="lbl" style="font-size:50px">الخصائص</div></div>
+    <div class="stk c-peach s01-i" id="s01-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10v88l22-20l14 32l16-7l-14-31h30z"/><path class="fl" fill="#fbf7ec" d="M30 10v88l22-20l14 32l16-7l-14-31h30z"/></svg><div class="lbl" style="font-size:50px">وين نضغط</div></div>
+    <div class="stk c-sky s01-i" id="s01-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M56 20a42 42 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M56 20a42 42 0 1 0 .1 0z"/><circle class="fl" fill="#e5402a" cx="56" cy="62" r="27"/><circle class="fl" fill="#fbf7ec" cx="56" cy="62" r="13"/><path class="ln" style="stroke-width:7" d="M56 62l44-44M88 18h14v14"/></svg><div class="lbl" style="font-size:50px">وين نروح</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 5.467;
+      K.slide(tl, ".s01-head", 0.05, { y: 30 });
+      K.pop(tl, "#s01-i0", 0.27, { rot: -2.5 });
+      K.pop(tl, "#s01-i1", 3.01, { rot: 1.8 });
+      K.pop(tl, "#s01-i2", 4.11, { rot: -1.2 });
+
+      K.out(tl, ".s01-head, .s01-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s01"] = K.retime("s01", tl);
+    })();
+  </script>
+</template>

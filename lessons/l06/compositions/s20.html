@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s20-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s20-i { opacity: 0; }
+    .s20-i svg.art, .s20-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s20-i .lbl { direction: rtl; }
+    #s20-n { left: 60px; width: 960px; top: 1010px; text-align: center; direction: ltr; font: 900 300px/1.1 "Rubik", sans-serif; color: #f6f0df; text-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45); opacity: 0; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk" id="s20-n"><span id="s20-v">0</span></div>
+    <div class="chalk s20-c" id="s20-l" style="top:1352px; font-size:70px">عناصر مهمة في البرومت</div>
+    <div class="chalk s20-c" id="s20-s" style="top:1442px; font-size:52px; color:#e9e2cf">يجب أنك تلتزم فيها</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 4.8;
+      K.show(tl, "#s20-n", 0.54);
+      K.count(tl, "#s20-v", 0, 3, 0.54, 0.7);
+      tl.to("#s20-n", { color: "#e5402a", duration: 0.05 }, 1.24);
+      K.shake(tl, "#s20-n", 1.24, 9);
+      K.slide(tl, "#s20-l", 1.49, { y: 30 });
+      K.slide(tl, "#s20-s", 3.11, { y: 30 });
+
+      K.out(tl, "#s20-n, #s20-l, #s20-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s20"] = K.retime("s20", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s10-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s10-i { opacity: 0; }
+    .s10-i svg.art, .s10-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s10-i .lbl { direction: rtl; }
+    .s10-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s10-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s10-c s10-head" style="top:1000px; font-size:66px">مثال: أداة تسعير الخدمات</div>
+    <div class="stk c-sky s10-i" id="s10-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 22a38 38 0 1 0 .1 0z"/><g fill="#c9c4b6" stroke="#1d1a17" stroke-width="5" stroke-linejoin="round"><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(0 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(45 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(90 60 60)"/><rect x="50" y="8" width="20" height="104" rx="5" transform="rotate(135 60 60)"/><circle cx="60" cy="60" r="34"/></g><circle class="fl" fill="#fbf7ec" cx="60" cy="60" r="14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">عندك خدمة</div></div>
+    <div class="stk c-butter s10-i" id="s10-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M30 10v88l22-20l14 32l16-7l-14-31h30z"/><path class="fl" fill="#fbf7ec" d="M30 10v88l22-20l14 32l16-7l-14-31h30z"/></svg><div class="lbl" style="font-size:32px; bottom:10px">تختار الخيارات</div></div>
+    <div class="s10-a" id="s10-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s10-i" id="s10-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 16a44 44 0 1 0 .1 0z"/><path class="fl" fill="#f6b93b" d="M60 16a44 44 0 1 0 .1 0z"/><circle class="ln" cx="60" cy="60" r="31"/><path class="ln" d="M60 42v36M50 52h14a7 7 0 0 1 0 14H50"/></svg><div class="lbl" style="font-size:48px; bottom:10px">سعر متوقع</div></div>
+    <div class="s10-a" id="s10-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.1;
+      K.slide(tl, ".s10-head", 0.05, { y: 30 });
+      K.pop(tl, "#s10-i0", 2.44, { rot: 2.4 });
+      K.show(tl, "#s10-a1", 3.69);
+      K.pop(tl, "#s10-i1", 3.87, { rot: -1.8 });
+      K.show(tl, "#s10-a2", 5.49);
+      K.pop(tl, "#s10-i2", 5.67, { rot: 1.2 });
+
+      K.out(tl, ".s10-head, .s10-i, .s10-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

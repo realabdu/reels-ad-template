@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s16-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s16-i { opacity: 0; }
+    .s16-i svg.art, .s16-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s16-i .lbl { direction: rtl; }
+    .s16-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s16-c s16-head" style="top:992px; font-size:66px">تنقلك إلى مستوى آخر</div>
+    <div class="stk c-mint s16-i" id="s16-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/><path class="fl" fill="#f6b93b" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/></svg><div class="lbl" style="font-size:50px">جودة العمل</div></div>
+    <div class="stk c-peach s16-i" id="s16-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="fl" fill="#f4b6c0" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="ln" d="M42 44c6 0 8 6 4 10M44 68c4-4 10-2 10 4M78 44c-6 0-8 6-4 10M76 68c-4-4-10-2-10 4"/></svg><div class="lbl" style="font-size:50px">الذكاء</div></div>
+    <div class="stk c-sky s16-i" id="s16-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M56 20a42 42 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M56 20a42 42 0 1 0 .1 0z"/><circle class="fl" fill="#e5402a" cx="56" cy="62" r="27"/><circle class="fl" fill="#fbf7ec" cx="56" cy="62" r="13"/><path class="ln" style="stroke-width:7" d="M56 62l44-44M88 18h14v14"/></svg><div class="lbl" style="font-size:49px">قرارات أفضل</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.267;
+      K.slide(tl, ".s16-head", 0.05, { y: 30 });
+      K.pop(tl, "#s16-i0", 3.74, { rot: -2.5 });
+      K.pop(tl, "#s16-i1", 4.87, { rot: 1.8 });
+      K.pop(tl, "#s16-i2", 5.97, { rot: -1.2 });
+
+      K.out(tl, ".s16-head, .s16-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

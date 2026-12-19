@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    #s02-n { left: 60px; width: 960px; top: 1010px; text-align: center; direction: ltr; font: 900 195px/1.1 "Rubik", sans-serif; color: #f6f0df; text-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45); opacity: 0; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk" id="s02-n"><span id="s02-v">100</span>%</div>
+    <div class="chalk s02-c" id="s02-l" style="top:1234.4px; font-size:70px">من قدرات <span class="num">Claude</span></div>
+    <div class="chalk s02-c" id="s02-s" style="top:1324.4px; font-size:52px; color:#e9e2cf">الأداة العظيمة اللي غيّرت حياتنا</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.9;
+      K.show(tl, "#s02-n", 0.8700000000000001);
+      K.count(tl, "#s02-v", 100, 150, 0.8700000000000001, 0.7);
+      tl.to("#s02-n", { color: "#e5402a", duration: 0.05 }, 1.57);
+      K.shake(tl, "#s02-n", 1.57, 9);
+      K.slide(tl, "#s02-l", 3.01, { y: 30 });
+      K.slide(tl, "#s02-s", 4.34, { y: 30 });
+
+      K.out(tl, "#s02-n, #s02-l, #s02-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

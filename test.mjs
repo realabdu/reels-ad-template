@@ -98,4 +98,28 @@ const cutNow = (await import(moved)).default.cuts;
 assert.deepEqual(drift(tmp, { ...t, cuts: cutNow }).added, [[10.25, 11]]); // the second the cut now uses beyond what was locked (and finished)
 assert.ok(page(tmp, t).includes("the number is late"));
 rmSync(tmp, { recursive: true });
+
+// 6. the course format: a small lesson whose config makes the three faults the build must name (docs/COURSE.md, "What the build warns about")
+const { plan } = await import("./engine/course.mjs");
+const les = mkdtempSync(join(tmpdir(), "lesson-"));
+mkdirSync(join(les, "work")); mkdirSync(join(les, "assets"));
+writeFileSync(join(les, "assets/screen.mp4"), ""); // only its presence is read
+writeFileSync(join(les, "work/silences.json"), JSON.stringify({ duration: 20, silences: [[0, 1], [5, 6], [10, 11], [15, 20]] }));
+const lw = [["a", 1.2, 2], ["b", 3, 4.8], ["c", 6.2, 7], ["d", 8, 9.8], ["e", 11.2, 12], ["f", 13, 14.8]].map(([word, start, end]) => ({ word, start, end }));
+writeFileSync(join(les, "words.json"), JSON.stringify({ segments: [{ words: lw }] }));
+writeFileSync(join(les, "work/cursor.json"), JSON.stringify([[7.9, 0.9, 0.05, 0, 1], [8, 0.9, 0.05, 1, 1], [8.1, 0.9, 0.05, 0, 1], [9, 0.3, 0.3, 1, 1], [9.1, 0.3, 0.3, 0, 1], [12, 0.5, 0.5, 0, 1], [14, 0.6, 0.5, 0, 1]]));
+writeFileSync(join(les, "config.mjs"), `export default {
+  takes: [[0.8, 15.2]], drop: [[11.1, 11.9]],
+  modes: [["full", 0], ["screen", 5.5]],
+  zooms: [[7, 9.5, [0.1, 0.1, 0.6, 0.6]]], // the click at 8 is at the top right, outside the box; the one at 9 is inside
+  fix: [[3.9, "B"]], // 0.9 s from any word's start
+};`);
+const lp = await plan(les);
+assert.ok(lp.notes.some((n) => /^zoom 7 to 9.5: the click at 8 lands outside its box/.test(n)), "a click outside a zoom's box is named");
+assert.ok(!lp.notes.some((n) => /click.*\b9\b.*outside/.test(n)), "a click inside the box is not");
+assert.ok(lp.notes.some((n) => n.startsWith('the word "e" at 11.2 lies mostly inside a drop')), "a captioned word inside a drop is named");
+assert.ok(lp.notes.some((n) => n.startsWith("fix at 3.9: no word within 0.4 s")));
+assert.equal(lp.fast.length, 0); // silence is cut, never played fast, unless config.mjs says fast: true
+assert.ok(lp.words.every((w) => typeof w.raw === "number")); // whisper's own second, for fix and key
+rmSync(les, { recursive: true });
 console.log("ok");

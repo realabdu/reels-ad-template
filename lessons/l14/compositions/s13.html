@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s13-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s13-i { opacity: 0; }
+    .s13-i svg.art, .s13-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s13-i .lbl { direction: rtl; }
+    #s13-n { left: 60px; width: 960px; top: 1010px; text-align: center; direction: ltr; font: 900 300px/1.1 "Rubik", sans-serif; color: #f6f0df; text-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45); opacity: 0; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk" id="s13-n"><span id="s13-v">0</span></div>
+    <div class="chalk s13-c" id="s13-l" style="top:1352px; font-size:70px">تطبيقات من جهازك</div>
+    <div class="chalk s13-c" id="s13-s" style="top:1442px; font-size:52px; color:#e9e2cf">جرّبوا عليها <span class="num">Computer Use</span></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.333;
+      K.show(tl, "#s13-n", 0.17000000000000004);
+      K.count(tl, "#s13-v", 0, 3, 0.17000000000000004, 0.7);
+      tl.to("#s13-n", { color: "#e5402a", duration: 0.05 }, 0.87);
+      K.shake(tl, "#s13-n", 0.87, 9);
+      K.slide(tl, "#s13-l", 1.12, { y: 30 });
+      K.slide(tl, "#s13-s", 2.67, { y: 30 });
+
+      K.out(tl, "#s13-n, #s13-l, #s13-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s13"] = K.retime("s13", tl);
+    })();
+  </script>
+</template>

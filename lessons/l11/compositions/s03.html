@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s03-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s03-i { opacity: 0; }
+    .s03-i svg.art, .s03-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s03-i .lbl { direction: rtl; }
+    #s03-k { left: 100px; top: 1030px; width: 880px; height: 190px; opacity: 0; }
+    #s03-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s03-k svg.art, #s03-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s03-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="sh" transform="translate(6 7)" d="M44 8h34l18 18v62H44z"/><path class="fl" fill="#c9c4b6" d="M44 8h34l18 18v62H44z"/><path class="sh" transform="translate(6 7)" d="M24 28h34l18 18v66H24z"/><path class="fl" fill="#fbf7ec" d="M24 28h34l18 18v66H24z"/><path class="ln" d="M58 28v18h18M34 64h30M34 78h30M34 92h18"/></svg><span style="font-size:76px">المهارات <span class="num">Skills</span></span></div>
+    <div class="chalk s03-c" id="s03-d" style="top:1262px; font-size:68px">ملفات تثبت في <span class="num">Claude</span></div>
+    <div class="chalk s03-c" id="s03-m" style="top:1370px; font-size:56px; color:#e9e2cf">معرفة <span class="hl-red">متخصصة</span> في مجال معين</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 13.833;
+      K.pop(tl, "#s03-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s03-d", 1.27, { y: 30 });
+      K.slide(tl, "#s03-m", 11.37, { y: 30 });
+
+      K.out(tl, "#s03-k, #s03-d, #s03-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s03"] = K.retime("s03", tl);
+    })();
+  </script>
+</template>

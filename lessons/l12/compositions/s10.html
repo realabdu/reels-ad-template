@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s10-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s10-i { opacity: 0; }
+    .s10-i svg.art, .s10-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s10-i .lbl { direction: rtl; }
+    #s10-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s10-c s10-head" style="top:992px; font-size:66px">وين تستعملها؟</div>
+    <div class="stk c-butter s10-i" id="s10-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M10 34h36l10 12h54v54H10z"/><path class="fl" fill="#f6b93b" d="M10 34h36l10 12h54v54H10z"/><path class="ln" d="M10 56h100"/></svg><div class="lbl" style="font-size:56px; bottom:12px">داخل المشروع</div></div>
+    <div class="stk c-mint s10-i" id="s10-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22M42 52h36M42 68h36M42 84h22"/></svg><div class="lbl" style="font-size:56px; bottom:12px">برا المشروع</div></div>
+    <div class="chalk" id="s10-vs">أو</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.366;
+      K.slide(tl, ".s10-head", 0.05, { y: 30 });
+      K.pop(tl, "#s10-a", 1.51, { rot: 2 });
+      K.pop(tl, "#s10-b", 3.41, { rot: -2 });
+      K.pop(tl, "#s10-vs", 3.16);
+
+      K.out(tl, ".s10-head, .s10-i, #s10-vs, #s10-am, #s10-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

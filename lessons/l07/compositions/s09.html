@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s09-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s09-i { opacity: 0; }
+    .s09-i svg.art, .s09-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s09-i .lbl { direction: rtl; }
+    .s09-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s09-c s09-head" style="top:992px; font-size:66px"><span class="num">3</span> عناصر في البرومت</div>
+    <div class="stk c-mint s09-i" id="s09-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M10 24c18-6 34-4 50 6c16-10 32-12 50-6v72c-18-6-34-4-50 6c-16-10-32-12-50-6z"/><path class="fl" fill="#f7e29b" d="M10 24c18-6 34-4 50 6c16-10 32-12 50-6v72c-18-6-34-4-50 6c-16-10-32-12-50-6z"/><path class="ln" d="M60 30v72M24 46c8-2 16-2 24 2M24 64c8-2 16-2 24 2M72 48c8-4 16-4 24-2M72 66c8-4 16-4 24-2"/></svg><div class="lbl" style="font-size:50px">السياق</div></div>
+    <div class="stk c-peach s09-i" id="s09-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M56 20a42 42 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M56 20a42 42 0 1 0 .1 0z"/><circle class="fl" fill="#e5402a" cx="56" cy="62" r="27"/><circle class="fl" fill="#fbf7ec" cx="56" cy="62" r="13"/><path class="ln" style="stroke-width:7" d="M56 62l44-44M88 18h14v14"/></svg><div class="lbl" style="font-size:50px">الأمر</div></div>
+    <div class="stk c-sky s09-i" id="s09-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22M42 52h36M42 68h36M42 84h22"/></svg><div class="lbl" style="font-size:50px">شكل المخرج</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 5.733;
+      K.slide(tl, ".s09-head", 0.05, { y: 30 });
+      K.pop(tl, "#s09-i0", 2.94, { rot: -2.5 });
+      K.pop(tl, "#s09-i1", 3.74, { rot: 1.8 });
+      K.pop(tl, "#s09-i2", 4.47, { rot: -1.2 });
+
+      K.out(tl, ".s09-head, .s09-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

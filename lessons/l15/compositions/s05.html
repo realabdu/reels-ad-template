@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s05-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s05-i { opacity: 0; }
+    .s05-i svg.art, .s05-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s05-i .lbl { direction: rtl; }
+    #s05-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s05-c s05-head" style="top:992px; font-size:66px">تشتغل على أكثر من شي</div>
+    <div class="stk c-butter s05-i" id="s05-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M12 20h96v60H58L34 102V80H12z"/><path class="fl" fill="#c3e0f2" d="M12 20h96v60H58L34 102V80H12z"/><circle cx="40" cy="50" r="6" fill="#1d1a17"/><circle cx="60" cy="50" r="6" fill="#1d1a17"/><circle cx="80" cy="50" r="6" fill="#1d1a17"/></svg><div class="lbl" style="font-size:56px; bottom:12px"><span class="num">chat</span></div></div>
+    <div class="stk c-mint s05-i" id="s05-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M30 10h40l22 22v78H30z"/><path class="fl" fill="#fbf7ec" d="M30 10h40l22 22v78H30z"/><path class="ln" d="M70 10v22h22M42 52h36M42 68h36M42 84h22"/></svg><div class="lbl" style="font-size:56px; bottom:12px">ملف</div></div>
+    <div class="chalk" id="s05-vs">و</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 5.833;
+      K.slide(tl, ".s05-head", 0.05, { y: 30 });
+      K.pop(tl, "#s05-a", 3.34, { rot: 2 });
+      K.pop(tl, "#s05-b", 4.57, { rot: -2 });
+      K.pop(tl, "#s05-vs", 4.32);
+
+      K.out(tl, ".s05-head, .s05-i, #s05-vs, #s05-am, #s05-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s05"] = K.retime("s05", tl);
+    })();
+  </script>
+</template>

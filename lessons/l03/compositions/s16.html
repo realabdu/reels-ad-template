@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s16-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s16-i { opacity: 0; }
+    .s16-i svg.art, .s16-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s16-i .lbl { direction: rtl; }
+    .s16-r { left: 100px; width: 880px; height: 100px; border-radius: 18px; opacity: 0; }
+    .s16-r > span { position: absolute; right: 122px; left: 20px; top: 0; line-height: 104px; text-align: right; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    .s16-r b { position: absolute; right: 10px; top: 7px; width: 78px; height: 78px; border-radius: 50%; background: #e5402a; border: 4px solid #1d1a17; color: #fff; text-align: center; font: 900 46px/72px "Rubik", sans-serif; }
+    .s16-r b.ok { background: #1f8a4c; } .s16-r b.no { background: #1d1a17; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s16-c s16-head" style="top:992px; font-size:66px">أطلب منكم أمرين</div>
+    <div class="stk c-paper s16-r" id="s16-r0" style="top:1090px"><b class="">1</b><span style="font-size:54px">حمّلوا <span class="num">Claude</span> على اللابتوب</span></div>
+    <div class="stk c-butter s16-r" id="s16-r1" style="top:1208px"><b class="">2</b><span style="font-size:54px">حمّلوا <span class="num">Claude</span> على الجوال</span></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.367;
+      K.slide(tl, ".s16-head", 0.05, { y: 30 });
+      K.slide(tl, "#s16-r0", 3.57, { x: 140, y: 0, rot: -0.8 });
+      K.slide(tl, "#s16-r1", 6.64, { x: 140, y: 0, rot: 0.6 });
+
+      K.out(tl, ".s16-head, .s16-r", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s16"] = K.retime("s16", tl);
+    })();
+  </script>
+</template>

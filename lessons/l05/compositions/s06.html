@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s06-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s06-i { opacity: 0; }
+    .s06-i svg.art, .s06-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s06-i .lbl { direction: rtl; }
+    #s06-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s06-c s06-head" style="top:992px; font-size:66px">أداة ونماذج</div>
+    <div class="stk c-butter s06-i" id="s06-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M24 22h72v54H24z"/><path class="fl" fill="#fbf7ec" d="M24 22h72v54H24z"/><path class="fl" fill="#8ec5e8" d="M32 30h56v38H32z"/><path class="sh" transform="translate(6 7)" d="M10 80h100l-8 16H18z"/><path class="fl" fill="#c9c4b6" d="M10 80h100l-8 16H18z"/><path class="ln" d="M50 88h20"/></svg><div class="lbl" style="font-size:45px; bottom:12px">الأداة: <span class="num">Claude</span></div></div>
+    <div class="stk c-mint s06-i" id="s06-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="fl" fill="#f4b6c0" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="ln" d="M42 44c6 0 8 6 4 10M44 68c4-4 10-2 10 4M78 44c-6 0-8 6-4 10M76 68c-4-4-10-2-10 4"/></svg><div class="lbl" style="font-size:56px; bottom:12px">النماذج</div></div>
+    <div class="chalk" id="s06-vs">و</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.734;
+      K.slide(tl, ".s06-head", 0.05, { y: 30 });
+      K.pop(tl, "#s06-a", 1.24, { rot: 2 });
+      K.pop(tl, "#s06-b", 2.84, { rot: -2 });
+      K.pop(tl, "#s06-vs", 2.59);
+
+      K.out(tl, ".s06-head, .s06-i, #s06-vs, #s06-am, #s06-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

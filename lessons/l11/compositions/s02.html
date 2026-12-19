@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    #s02-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s02-c s02-head" style="top:992px; font-size:66px">لها نوعين</div>
+    <div class="stk c-butter s02-i" id="s02-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M14 34h28a12 12 0 1 1 24 0h28v26a12 12 0 1 0 0 24v24H14z"/><path class="fl" fill="#bfe5c6" d="M14 34h28a12 12 0 1 1 24 0h28v26a12 12 0 1 0 0 24v24H14z"/></svg><div class="lbl" style="font-size:53px; bottom:12px"><span class="num">Connectors</span></div></div>
+    <div class="stk c-mint s02-i" id="s02-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M10 24c18-6 34-4 50 6c16-10 32-12 50-6v72c-18-6-34-4-50 6c-16-10-32-12-50-6z"/><path class="fl" fill="#f7e29b" d="M10 24c18-6 34-4 50 6c16-10 32-12 50-6v72c-18-6-34-4-50 6c-16-10-32-12-50-6z"/><path class="ln" d="M60 30v72M24 46c8-2 16-2 24 2M24 64c8-2 16-2 24 2M72 48c8-4 16-4 24-2M72 66c8-4 16-4 24-2"/></svg><div class="lbl" style="font-size:56px; bottom:12px">المهارات</div></div>
+    <div class="chalk" id="s02-vs">و</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 10.634;
+      K.slide(tl, ".s02-head", 0.05, { y: 30 });
+      K.pop(tl, "#s02-a", 4.11, { rot: 2 });
+      K.pop(tl, "#s02-b", 9.91, { rot: -2 });
+      K.pop(tl, "#s02-vs", 9.66);
+
+      K.out(tl, ".s02-head, .s02-i, #s02-vs, #s02-am, #s02-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

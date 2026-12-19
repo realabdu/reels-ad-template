@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s14-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s14-i { opacity: 0; }
+    .s14-i svg.art, .s14-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s14-i .lbl { direction: rtl; }
+    .s14-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s14-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s14-c s14-head" style="top:1000px; font-size:66px">إذا نزل أي تحديث</div>
+    <div class="stk c-sky s14-i" id="s14-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path d="M94 60a34 34 0 1 1-12-26" fill="none" stroke="#1d1a17" stroke-width="13" stroke-linecap="round"/><path class="fl" fill="#1d1a17" d="M72 12l22 22l-30 6z"/></svg><div class="lbl" style="font-size:45px; bottom:10px">تحديث جديد</div></div>
+    <div class="stk c-butter s14-i" id="s14-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="fl" fill="#f7e29b" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="ln" d="M44 94h32M48 106h24M52 62l8-14l8 14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">تفهمه</div></div>
+    <div class="s14-a" id="s14-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s14-i" id="s14-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 12a48 48 0 1 0 .1 0z"/><path class="fl" fill="#2fae66" d="M60 12a48 48 0 1 0 .1 0z"/><path d="M38 62l15 15l30-33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lbl" style="font-size:45px; bottom:10px">تتعامل معه</div></div>
+    <div class="s14-a" id="s14-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 11.067;
+      K.slide(tl, ".s14-head", 0.05, { y: 30 });
+      K.pop(tl, "#s14-i0", 1.31, { rot: 2.4 });
+      K.show(tl, "#s14-a1", 5.890000000000001);
+      K.pop(tl, "#s14-i1", 6.07, { rot: -1.8 });
+      K.show(tl, "#s14-a2", 6.930000000000001);
+      K.pop(tl, "#s14-i2", 7.11, { rot: 1.2 });
+
+      K.out(tl, ".s14-head, .s14-i, .s14-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s14"] = K.retime("s14", tl);
+    })();
+  </script>
+</template>

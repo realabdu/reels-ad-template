@@ -1,0 +1,33 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s19-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s19-i { opacity: 0; }
+    .s19-i svg.art, .s19-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s19-i .lbl { direction: rtl; }
+    .s19-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s19-c s19-head" style="top:992px; font-size:66px">اليوم الوضع تغيّر</div>
+    <div class="stk c-mint s19-i" id="s19-i0" style="left:553px; top:1100px; width:300px; height:330px"><img class="s19-img" src="assets/logos/openai.svg" style="top:18px;width:200px;height:200px" /><div class="lbl" style="font-size:50px"><span class="num">OpenAI</span></div></div>
+    <div class="stk c-peach s19-i" id="s19-i1" style="left:227px; top:1100px; width:300px; height:330px"><img class="s19-img" src="assets/logos/anthropic.svg" style="top:18px;width:200px;height:200px" /><div class="lbl" style="font-size:44px"><span class="num">Anthropic</span></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 9.8;
+      K.slide(tl, ".s19-head", 0.05, { y: 30 });
+      K.pop(tl, "#s19-i0", 3.74, { rot: -2.5 });
+      K.pop(tl, "#s19-i1", 5.94, { rot: 1.8 });
+
+      K.out(tl, ".s19-head, .s19-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s19"] = K.retime("s19", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s04-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s04-i { opacity: 0; }
+    .s04-i svg.art, .s04-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s04-i .lbl { direction: rtl; }
+    .s04-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s04-c s04-head" style="top:992px; font-size:66px">أي موقع</div>
+    <div class="stk c-mint s04-i" id="s04-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M10 24h100v72H10z"/><path class="fl" fill="#fbf7ec" d="M10 24h100v72H10z"/><path class="ln" d="M10 26l50 40l50-40"/></svg><div class="lbl" style="font-size:50px">إيميل</div></div>
+    <div class="stk c-peach s04-i" id="s04-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M84 10a26 26 0 0 0-24 36L14 92l14 14l46-46a26 26 0 0 0 34-32L92 44L76 28l16-16a26 26 0 0 0-8-2z"/><path class="fl" fill="#c9c4b6" d="M84 10a26 26 0 0 0-24 36L14 92l14 14l46-46a26 26 0 0 0 34-32L92 44L76 28l16-16a26 26 0 0 0-8-2z"/></svg><div class="lbl" style="font-size:50px">أداة</div></div>
+    <div class="stk c-sky s04-i" id="s04-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M12 20h96v60H58L34 102V80H12z"/><path class="fl" fill="#c3e0f2" d="M12 20h96v60H58L34 102V80H12z"/><circle cx="40" cy="50" r="6" fill="#1d1a17"/><circle cx="60" cy="50" r="6" fill="#1d1a17"/><circle cx="80" cy="50" r="6" fill="#1d1a17"/></svg><div class="lbl" style="font-size:50px"><span class="num">Twitter</span></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.767;
+      K.slide(tl, ".s04-head", 0.05, { y: 30 });
+      K.pop(tl, "#s04-i0", 1.64, { rot: -2.5 });
+      K.pop(tl, "#s04-i1", 3.21, { rot: 1.8 });
+      K.pop(tl, "#s04-i2", 4.91, { rot: -1.2 });
+
+      K.out(tl, ".s04-head, .s04-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s04"] = K.retime("s04", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,44 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s17-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s17-i { opacity: 0; }
+    .s17-i svg.art, .s17-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s17-i .lbl { direction: rtl; }
+    .s17-col { top: 1090px; width: 213px; text-align: center; font-size: 50px; direction: rtl; opacity: 0; }
+    .s17-row { left: 70px; width: 940px; height: 94px; border-radius: 18px; opacity: 0; }
+    .s17-row .nm { position: absolute; right: 0; width: 290px; top: 0; line-height: 98px; text-align: center; font-size: 54px; color: #1d1a17; direction: rtl; white-space: nowrap; }
+    .s17-row .cell { position: absolute; top: 26px; height: 34px; display: flex; gap: 8px; justify-content: center; direction: ltr; }
+    .s17-row .cell i { width: 52px; height: 34px; border-radius: 8px; border: 4px solid #1d1a17; background: rgba(29, 26, 23, 0.1); }
+    .s17-row .cell i.on { background: #1d1a17; } .s17-row .cell i.hi { background: #e5402a; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s17-c s17-head" style="top:992px; font-size:66px">الثلاثة جنب بعض</div>
+    <div class="chalk s17-col" style="left:507px">الذكاء</div>
+    <div class="chalk s17-col" style="left:294px">السرعة</div>
+    <div class="chalk s17-col" style="left:81px">التكلفة</div>
+    <div class="stk c-butter s17-row" id="s17-row0" style="top:1160px"><div class="nm"><span class="num">Sonnet</span></div><div class="cell" style="left:437px; width:213px"><i class="on"></i><i class=""></i><i class=""></i></div><div class="cell" style="left:224px; width:213px"><i class="hi"></i><i class="hi"></i><i class="hi"></i></div><div class="cell" style="left:11px; width:213px"><i class="on"></i><i class=""></i><i class=""></i></div></div>
+    <div class="stk c-sky s17-row" id="s17-row1" style="top:1270px"><div class="nm"><span class="num">Opus</span></div><div class="cell" style="left:437px; width:213px"><i class="on"></i><i class="on"></i><i class=""></i></div><div class="cell" style="left:224px; width:213px"><i class="on"></i><i class="on"></i><i class=""></i></div><div class="cell" style="left:11px; width:213px"><i class="on"></i><i class="on"></i><i class=""></i></div></div>
+    <div class="stk c-mint s17-row" id="s17-row2" style="top:1380px"><div class="nm"><span class="num">Fable</span></div><div class="cell" style="left:437px; width:213px"><i class="hi"></i><i class="hi"></i><i class="hi"></i></div><div class="cell" style="left:224px; width:213px"><i class="on"></i><i class=""></i><i class=""></i></div><div class="cell" style="left:11px; width:213px"><i class="hi"></i><i class="hi"></i><i class="hi"></i></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7;
+      K.slide(tl, ".s17-head", 0.05, { y: 30 });
+      K.slide(tl, ".s17-col", 0.15, { y: 20 });
+      K.slide(tl, "#s17-row0", 0.14, { x: 120, y: 0 });
+      K.slide(tl, "#s17-row1", 0.64, { x: 120, y: 0 });
+      K.slide(tl, "#s17-row2", 1.97, { x: 120, y: 0 });
+
+      K.out(tl, ".s17-head, .s17-col, .s17-row", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s17"] = K.retime("s17", tl);
+    })();
+  </script>
+</template>

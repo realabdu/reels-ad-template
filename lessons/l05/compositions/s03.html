@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s03-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s03-i { opacity: 0; }
+    .s03-i svg.art, .s03-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s03-i .lbl { direction: rtl; }
+    .s03-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s03-c s03-head" style="top:992px; font-size:66px">نماذج <span class="num">Claude</span></div>
+    <div class="stk c-mint s03-i" id="s03-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="fl" fill="#e5402a" d="M40 76l-22 8l10 20zM80 76l22 8l-10 20z"/><path class="sh" transform="translate(6 7)" d="M60 8c22 18 26 52 16 80H44C34 60 38 26 60 8z"/><path class="fl" fill="#fbf7ec" d="M60 8c22 18 26 52 16 80H44C34 60 38 26 60 8z"/><circle class="fl" fill="#8ec5e8" cx="60" cy="46" r="11"/><path class="fl" fill="#f6b93b" d="M50 90h20l-10 24z"/></svg><div class="lbl" style="font-size:50px"><span class="num">Fable</span></div></div>
+    <div class="stk c-peach s03-i" id="s03-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="fl" fill="#f4b6c0" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="ln" d="M42 44c6 0 8 6 4 10M44 68c4-4 10-2 10 4M78 44c-6 0-8 6-4 10M76 68c-4-4-10-2-10 4"/></svg><div class="lbl" style="font-size:50px"><span class="num">Opus</span></div></div>
+    <div class="stk c-sky s03-i" id="s03-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M68 8L26 66h28l-10 46l50-62H64z"/><path class="fl" fill="#f6b93b" d="M68 8L26 66h28l-10 46l50-62H64z"/></svg><div class="lbl" style="font-size:50px"><span class="num">Sonnet</span></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.3;
+      K.slide(tl, ".s03-head", 0.05, { y: 30 });
+      K.pop(tl, "#s03-i0", 2.31, { rot: -2.5 });
+      K.pop(tl, "#s03-i1", 3.27, { rot: 1.8 });
+      K.pop(tl, "#s03-i2", 4.54, { rot: -1.2 });
+
+      K.out(tl, ".s03-head, .s03-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s03"] = K.retime("s03", tl);
+    })();
+  </script>
+</template>

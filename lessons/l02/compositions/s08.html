@@ -1,0 +1,39 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s08-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s08-i { opacity: 0; }
+    .s08-i svg.art, .s08-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s08-i .lbl { direction: rtl; }
+    #s08-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s08-c s08-head" style="top:992px; font-size:66px">من ضمن باقة <span class="num">Pro</span>؟</div>
+    <div class="stk c-peach s08-i" id="s08-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 6c6 34 20 48 54 54c-34 6-48 20-54 54c-6-34-20-48-54-54c34-6 48-20 54-54z"/><path class="fl" fill="#f6b93b" d="M60 6c6 34 20 48 54 54c-34 6-48 20-54 54c-6-34-20-48-54-54c34-6 48-20 54-54z"/></svg><div class="lbl" style="font-size:56px; bottom:12px"><span class="num">Fable</span></div></div>
+    <div class="xb" id="s08-am" style="left:920px; top:1074px; opacity:0; scale:1.25"></div>
+    <div class="stk c-mint s08-i" id="s08-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/><path class="fl" fill="#f6b93b" d="M60 8l15 34l37 4l-28 25l8 37l-32-19l-32 19l8-37L8 46l37-4z"/></svg><div class="lbl" style="font-size:56px; bottom:12px"><span class="num">Opus</span></div></div>
+    <div class="tb" id="s08-bm" style="left:80px; top:1074px; opacity:0; scale:1.25"></div>
+    <div class="chalk" id="s08-vs">أو</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 5.533;
+      K.slide(tl, ".s08-head", 0.05, { y: 30 });
+      K.pop(tl, "#s08-a", 0.05, { rot: 2 });
+      K.pop(tl, "#s08-b", 1.47, { rot: -2 });
+      K.pop(tl, "#s08-vs", 1.22);
+      K.stamp(tl, "#s08-am", 0.55, { rot: 8, shake: "#s08-a", amp: 5 });
+      K.stamp(tl, "#s08-bm", 1.97, { rot: -8, shake: "#s08-b", amp: 5 });
+
+      K.out(tl, ".s08-head, .s08-i, #s08-vs, #s08-am, #s08-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

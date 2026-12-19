@@ -1,0 +1,33 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    .s02-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s02-c s02-head" style="top:992px; font-size:66px">ليش المجانية سيئة؟</div>
+    <div class="stk c-mint s02-i" id="s02-i0" style="left:553px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="fl" fill="#f4b6c0" d="M58 26c-8-12-30-8-30 8c-12 4-14 22-2 28c-6 14 8 28 22 20c2 6 10 6 10 0zM62 26c8-12 30-8 30 8c12 4 14 22 2 28c6 14-8 28-22 20c-2 6-10 6-10 0z"/><path class="ln" d="M42 44c6 0 8 6 4 10M44 68c4-4 10-2 10 4M78 44c-6 0-8 6-4 10M76 68c-4-4-10-2-10 4"/></svg><div class="lbl" style="font-size:36px">مو أفضل النماذج</div></div>
+    <div class="stk c-peach s02-i" id="s02-i1" style="left:227px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#fbf7ec" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#f6b93b" d="M40 100c4-14 16-14 20-26c4 12 16 12 20 26z"/></svg><div class="lbl" style="font-size:39px">الحد غير منطقي</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 9.367;
+      K.slide(tl, ".s02-head", 0.05, { y: 30 });
+      K.pop(tl, "#s02-i0", 1.01, { rot: -2.5 });
+      K.pop(tl, "#s02-i1", 3.47, { rot: 1.8 });
+
+      K.out(tl, ".s02-head, .s02-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

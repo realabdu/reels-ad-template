@@ -1,0 +1,33 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s02-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s02-i { opacity: 0; }
+    .s02-i svg.art, .s02-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s02-i .lbl { direction: rtl; }
+    .s02-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s02-c s02-head" style="top:992px; font-size:66px">بيوصلك تنبيه</div>
+    <div class="stk c-mint s02-i" id="s02-i0" style="left:553px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M10 24h100v72H10z"/><path class="fl" fill="#fbf7ec" d="M10 24h100v72H10z"/><path class="ln" d="M10 26l50 40l50-40"/></svg><div class="lbl" style="font-size:50px"><span class="num">email</span></div></div>
+    <div class="stk c-peach s02-i" id="s02-i1" style="left:227px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M12 20h96v60H58L34 102V80H12z"/><path class="fl" fill="#c3e0f2" d="M12 20h96v60H58L34 102V80H12z"/><circle cx="40" cy="50" r="6" fill="#1d1a17"/><circle cx="60" cy="50" r="6" fill="#1d1a17"/><circle cx="80" cy="50" r="6" fill="#1d1a17"/></svg><div class="lbl" style="font-size:50px"><span class="num">WhatsApp</span></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.3;
+      K.slide(tl, ".s02-head", 0.05, { y: 30 });
+      K.pop(tl, "#s02-i0", 1.61, { rot: -2.5 });
+      K.pop(tl, "#s02-i1", 2.54, { rot: 1.8 });
+
+      K.out(tl, ".s02-head, .s02-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s02"] = K.retime("s02", tl);
+    })();
+  </script>
+</template>

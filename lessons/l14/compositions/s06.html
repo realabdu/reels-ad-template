@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s06-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s06-i { opacity: 0; }
+    .s06-i svg.art, .s06-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s06-i .lbl { direction: rtl; }
+    #s06-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s06-c s06-head" style="top:992px; font-size:66px"><span class="num">mouse</span> و <span class="num">keyboard</span></div>
+    <div class="stk c-butter s06-i" id="s06-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="fl" fill="#d3c8f4" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="sh" transform="translate(6 7)" d="M60 16a22 22 0 1 0 .1 0z"/><path class="fl" fill="#f8cdb9" d="M60 16a22 22 0 1 0 .1 0z"/></svg><div class="lbl" style="font-size:56px; bottom:12px">أنت</div></div>
+    <div class="stk c-mint s06-i" id="s06-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="ln" d="M60 12v16"/><circle cx="60" cy="10" r="6" fill="#e5402a" stroke="#1d1a17" stroke-width="4"/><path class="sh" transform="translate(6 7)" d="M22 28h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/><path class="fl" fill="#9ed8cb" d="M22 28h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/><circle class="fl" fill="#fbf7ec" cx="42" cy="56" r="11"/><circle class="fl" fill="#fbf7ec" cx="78" cy="56" r="11"/><circle cx="42" cy="56" r="4" fill="#1d1a17"/><circle cx="78" cy="56" r="4" fill="#1d1a17"/><path class="ln" d="M44 82h32"/></svg><div class="lbl" style="font-size:56px; bottom:12px"><span class="num">Claude</span></div></div>
+    <div class="chalk" id="s06-vs">=</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 6.766;
+      K.slide(tl, ".s06-head", 0.05, { y: 30 });
+      K.pop(tl, "#s06-a", 1.04, { rot: 2 });
+      K.pop(tl, "#s06-b", 3.54, { rot: -2 });
+      K.pop(tl, "#s06-vs", 3.29);
+
+      K.out(tl, ".s06-head, .s06-i, #s06-vs, #s06-am, #s06-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

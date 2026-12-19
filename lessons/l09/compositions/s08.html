@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s08-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s08-i { opacity: 0; }
+    .s08-i svg.art, .s08-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s08-i .lbl { direction: rtl; }
+    .s08-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s08-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s08-c s08-head" style="top:1000px; font-size:66px">المهارة</div>
+    <div class="stk c-sky s08-i" id="s08-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M12 20h96v60H58L34 102V80H12z"/><path class="fl" fill="#c3e0f2" d="M12 20h96v60H58L34 102V80H12z"/><circle cx="40" cy="50" r="6" fill="#1d1a17"/><circle cx="60" cy="50" r="6" fill="#1d1a17"/><circle cx="80" cy="50" r="6" fill="#1d1a17"/></svg><div class="lbl" style="font-size:41px; bottom:10px">اشرح مشكلتك</div></div>
+    <div class="stk c-butter s08-i" id="s08-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="fl" fill="#f7e29b" d="M60 10a34 34 0 0 0-20 61v13h40V71a34 34 0 0 0-20-61z"/><path class="ln" d="M44 94h32M48 106h24M52 62l8-14l8 14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">اقترح حل</div></div>
+    <div class="s08-a" id="s08-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s08-i" id="s08-i2" style="left:81px; top:1120px; width:250px; height:290px"><img class="s08-img" src="assets/logos/claude.svg" style="top:16px;width:170px;height:170px" /><div class="lbl" style="font-size:32px; bottom:10px"><span class="num">Claude</span> ينفّذ</div></div>
+    <div class="s08-a" id="s08-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.867;
+      K.slide(tl, ".s08-head", 0.05, { y: 30 });
+      K.pop(tl, "#s08-i0", 2.81, { rot: 2.4 });
+      K.show(tl, "#s08-a1", 4.13);
+      K.pop(tl, "#s08-i1", 4.31, { rot: -1.8 });
+      K.show(tl, "#s08-a2", 5.53);
+      K.pop(tl, "#s08-i2", 5.71, { rot: 1.2 });
+
+      K.out(tl, ".s08-head, .s08-i, .s08-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s08"] = K.retime("s08", tl);
+    })();
+  </script>
+</template>

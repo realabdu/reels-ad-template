@@ -28,3 +28,21 @@ ads/*/timeline.html
 # the shared B-roll library: its clips stay on your disk like the footage (86 MB); the stills and the manifest are in git.
 # A clip an ad uses is copied into ads/<slug>/broll/, which is in git.
 broll/**/video/
+
+# the course format: a lesson's footage and build output stay on your disk, like an ad's (rebuilt by `node lesson.mjs build <slug>`)
+lessons/*/assets/
+lessons/*/work/
+lessons/*/renders/
+lessons/*/snap/
+lessons/*/index.html
+lessons/*/cues.txt
+lessons/*/compositions/captions.html
+lessons/*/words.json
+lessons/*/.hyperframes/
+lessons/*/.media/
+lessons/*/.thumbnails/
+lessons/*/.transcode-cache/
+lessons/*/.waveform-cache/
+
+# a stray build log
+.tmp

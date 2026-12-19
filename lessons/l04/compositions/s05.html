@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s05-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s05-i { opacity: 0; }
+    .s05-i svg.art, .s05-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s05-i .lbl { direction: rtl; }
+    #s05-k { left: 100px; top: 1030px; width: 880px; height: 190px; opacity: 0; }
+    #s05-k > span { position: absolute; left: 20px; right: 170px; top: 0; line-height: 190px; text-align: center; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    #s05-k svg.art, #s05-k img { position: absolute; left: auto; right: 22px; top: 22px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-butter" id="s05-k"><svg class="art" viewBox="0 0 120 120" style="width:146px;height:146px"><path class="ln" d="M60 12v16"/><circle cx="60" cy="10" r="6" fill="#e5402a" stroke="#1d1a17" stroke-width="4"/><path class="sh" transform="translate(6 7)" d="M22 28h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/><path class="fl" fill="#9ed8cb" d="M22 28h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/><circle class="fl" fill="#fbf7ec" cx="42" cy="56" r="11"/><circle class="fl" fill="#fbf7ec" cx="78" cy="56" r="11"/><circle cx="42" cy="56" r="4" fill="#1d1a17"/><circle cx="78" cy="56" r="4" fill="#1d1a17"/><path class="ln" d="M44 82h32"/></svg><span style="font-size:90px"><span class="num">Claude Duet</span></span></div>
+    <div class="chalk s05-c" id="s05-d" style="top:1262px; font-size:68px">المساعد الشخصي حق <span class="num">Claude</span></div>
+    <div class="chalk s05-c" id="s05-m" style="top:1370px; font-size:56px; color:#e9e2cf">توه نازل</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.766;
+      K.pop(tl, "#s05-k", 0.05, { rot: -1.5 });
+      K.slide(tl, "#s05-d", 1.27, { y: 30 });
+      K.slide(tl, "#s05-m", 2.44, { y: 30 });
+
+      K.out(tl, "#s05-k, #s05-d, #s05-m", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s05"] = K.retime("s05", tl);
+    })();
+  </script>
+</template>

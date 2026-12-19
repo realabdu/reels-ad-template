@@ -1,0 +1,32 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s10-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s10-i { opacity: 0; }
+    .s10-i svg.art, .s10-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s10-i .lbl { direction: rtl; }
+    #s10-k { left: 90px; top: 1099.56px; width: 900px; height: 246.88px; opacity: 0; }
+    #s10-k .tx { position: absolute; left: 230px; right: 30px; top: 31px; text-align: center; direction: rtl; font-size: 67px; line-height: 1.32; color: #1d1a17; white-space: nowrap; }
+    #s10-k .tx div { white-space: nowrap; }
+    #s10-k svg.art, #s10-k img { position: absolute; left: 28px; right: auto; top: 22.439999999999998px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="stk c-paper" id="s10-k"><svg class="art" viewBox="0 0 120 120" style="width:190px;height:190px"><path class="sh" transform="translate(6 7)" d="M14 34h28a12 12 0 1 1 24 0h28v26a12 12 0 1 0 0 24v24H14z"/><path class="fl" fill="#bfe5c6" d="M14 34h28a12 12 0 1 1 24 0h28v26a12 12 0 1 0 0 24v24H14z"/></svg><div class="tx"><div>النوع الأول:</div><div><span class="hl-red">سوق</span> إضافات <span class="num">Claude</span></div></div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.366;
+      K.pop(tl, "#s10-k", 0.05, { rot: -1.2 });
+
+      K.out(tl, "#s10-k, #s10-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s10"] = K.retime("s10", tl);
+    })();
+  </script>
+</template>

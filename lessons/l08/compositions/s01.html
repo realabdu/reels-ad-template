@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s01-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s01-i { opacity: 0; }
+    .s01-i svg.art, .s01-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s01-i .lbl { direction: rtl; }
+    .s01-i .lbl { bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s01-c s01-head" style="top:992px; font-size:66px">مشكلة <span class="num">PowerPoint</span></div>
+    <div class="stk c-mint s01-i" id="s01-i0" style="left:716px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#fbf7ec" d="M26 10h68v10c0 22-22 26-22 40s22 18 22 40v10H26v-10c0-22 22-26 22-40S26 42 26 20z"/><path class="fl" fill="#f6b93b" d="M40 100c4-14 16-14 20-26c4 12 16 12 20 26z"/></svg><div class="lbl" style="font-size:50px">قديم جدا</div></div>
+    <div class="stk c-peach s01-i" id="s01-i1" style="left:390px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M60 14a46 46 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M60 14a46 46 0 1 0 .1 0z"/><path class="ln" style="stroke-width:7" d="M60 34v28l18 12"/><circle cx="60" cy="62" r="5" fill="#e5402a"/></svg><div class="lbl" style="font-size:50px">بطيء جدا</div></div>
+    <div class="stk c-sky s01-i" id="s01-i2" style="left:64px; top:1100px; width:300px; height:330px"><svg class="art" viewBox="0 0 120 120" style="top:18px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M14 34h28a12 12 0 1 1 24 0h28v26a12 12 0 1 0 0 24v24H14z"/><path class="fl" fill="#bfe5c6" d="M14 34h28a12 12 0 1 1 24 0h28v26a12 12 0 1 0 0 24v24H14z"/></svg><div class="lbl" style="font-size:50px">صعب الربط</div></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 8.9;
+      K.slide(tl, ".s01-head", 0.05, { y: 30 });
+      K.pop(tl, "#s01-i0", 2.21, { rot: -2.5 });
+      K.pop(tl, "#s01-i1", 3.74, { rot: 1.8 });
+      K.pop(tl, "#s01-i2", 7.94, { rot: -1.2 });
+
+      K.out(tl, ".s01-head, .s01-i", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s01"] = K.retime("s01", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,35 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s01-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s01-i { opacity: 0; }
+    .s01-i svg.art, .s01-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s01-i .lbl { direction: rtl; }
+    #s01-vs { left: 500px; top: 1215px; width: 80px; font-size: 64px; text-align: center; opacity: 0; color: #f6f0df; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s01-c s01-head" style="top:992px; font-size:66px">خاصيتين</div>
+    <div class="stk c-butter s01-i" id="s01-a" style="left:580px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M12 22h96v78H12z"/><path class="fl" fill="#fbf7ec" d="M12 22h96v78H12z"/><path class="fl" fill="#c9c4b6" d="M12 22h96v20H12z"/><circle cx="24" cy="32" r="4" fill="#e5402a"/><circle cx="36" cy="32" r="4" fill="#f6b93b"/><circle cx="48" cy="32" r="4" fill="#2fae66"/><path class="ln" d="M26 58h46M26 72h68M26 86h34"/></svg><div class="lbl" style="font-size:51px; bottom:12px">يستخدم المتصفح</div></div>
+    <div class="stk c-mint s01-i" id="s01-b" style="left:100px; top:1100px; width:400px; height:340px"><svg class="art" viewBox="0 0 120 120" style="top:20px;width:200px;height:200px"><path class="sh" transform="translate(6 7)" d="M24 22h72v54H24z"/><path class="fl" fill="#fbf7ec" d="M24 22h72v54H24z"/><path class="fl" fill="#8ec5e8" d="M32 30h56v38H32z"/><path class="sh" transform="translate(6 7)" d="M10 80h100l-8 16H18z"/><path class="fl" fill="#c9c4b6" d="M10 80h100l-8 16H18z"/><path class="ln" d="M50 88h20"/></svg><div class="lbl" style="font-size:56px; bottom:12px">يستخدم جهازك</div></div>
+    <div class="chalk" id="s01-vs">و</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 11.7;
+      K.slide(tl, ".s01-head", 0.05, { y: 30 });
+      K.pop(tl, "#s01-a", 2.27, { rot: 2 });
+      K.pop(tl, "#s01-b", 5.24, { rot: -2 });
+      K.pop(tl, "#s01-vs", 4.99);
+
+      K.out(tl, ".s01-head, .s01-i, #s01-vs, #s01-am, #s01-bm", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s01"] = K.retime("s01", tl);
+    })();
+  </script>
+</template>

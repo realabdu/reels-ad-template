@@ -1,0 +1,34 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s06-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s06-i { opacity: 0; }
+    .s06-i svg.art, .s06-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s06-i .lbl { direction: rtl; }
+    #s06-n { left: 60px; width: 960px; top: 1040px; text-align: center; direction: ltr; font: 900 300px/1.1 "Rubik", sans-serif; color: #f6f0df; text-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45); opacity: 0; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk" id="s06-n"><span id="s06-v">0</span></div>
+    <div class="chalk s06-c" id="s06-l" style="top:1382px; font-size:66px">ساعة يشتغل لإنجاز المهام عنك</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 3.8;
+      K.show(tl, "#s06-n", 0.47);
+      K.count(tl, "#s06-v", 0, 24, 0.47, 0.7);
+      tl.to("#s06-n", { color: "#e5402a", duration: 0.05 }, 1.17);
+      K.shake(tl, "#s06-n", 1.17, 9);
+      K.slide(tl, "#s06-l", 1.42, { y: 30 });
+
+      K.out(tl, "#s06-n, #s06-l, #s06-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s23-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s23-i { opacity: 0; }
+    .s23-i svg.art, .s23-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s23-i .lbl { direction: rtl; }
+    #s23-n { left: 490px; top: 1000px; width: 108px; height: 108px; border-radius: 50%; opacity: 0; }
+    #s23-n b { position: absolute; inset: 0; text-align: center; font: 900 68px/104px "Rubik", sans-serif; color: #fff; }
+    #s23-u { position: absolute; left: 200px; top: 1273.96px; width: 680px; height: 40px; }
+  </style>
+  <div id="root" data-composition-id="s23" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div id="s23-n" class="stk c-red"><b>2</b></div>
+    <div class="chalk s23-c" id="s23-t" style="top:1130px; font-size:118px">المخرج</div>
+    <svg id="s23-u" viewBox="0 0 680 40"><path class="ring" d="M10 22c110-16 220 14 330 0s220-14 330 2"/></svg>
+    <div class="chalk s23-c" id="s23-s" style="top:1325.96px; font-size:60px; color:#e9e2cf">ايش تتوقع تطلع لك؟</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 7.066;
+      K.pop(tl, "#s23-n", 0.05, { rot: -6 });
+      K.slide(tl, "#s23-t", 0.18, { y: 50 });
+      K.draw(tl, "#s23-u path", 0.5, 0.4);
+      K.slide(tl, "#s23-s", 3.61, { y: 30 });
+
+      K.out(tl, "#s23-n, #s23-t, #s23-u, #s23-s", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s23"] = K.retime("s23", tl);
+    })();
+  </script>
+</template>

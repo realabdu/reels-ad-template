@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s09-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s09-i { opacity: 0; }
+    .s09-i svg.art, .s09-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s09-i .lbl { direction: rtl; }
+    .s09-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s09-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s09-c s09-head" style="top:1000px; font-size:66px">بالاختصار</div>
+    <div class="stk c-sky s09-i" id="s09-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="fl" fill="#d3c8f4" d="M22 108c0-24 16-38 38-38s38 14 38 38z"/><path class="sh" transform="translate(6 7)" d="M60 16a22 22 0 1 0 .1 0z"/><path class="fl" fill="#f8cdb9" d="M60 16a22 22 0 1 0 .1 0z"/></svg><div class="lbl" style="font-size:48px; bottom:10px">أنت</div></div>
+    <div class="stk c-butter s09-i" id="s09-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="ln" d="M60 12v16"/><circle cx="60" cy="10" r="6" fill="#e5402a" stroke="#1d1a17" stroke-width="4"/><path class="sh" transform="translate(6 7)" d="M22 28h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/><path class="fl" fill="#9ed8cb" d="M22 28h76a8 8 0 0 1 8 8v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z"/><circle class="fl" fill="#fbf7ec" cx="42" cy="56" r="11"/><circle class="fl" fill="#fbf7ec" cx="78" cy="56" r="11"/><circle cx="42" cy="56" r="4" fill="#1d1a17"/><circle cx="78" cy="56" r="4" fill="#1d1a17"/><path class="ln" d="M44 82h32"/></svg><div class="lbl" style="font-size:37px; bottom:10px">مدير المشروع</div></div>
+    <div class="s09-a" id="s09-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s09-i" id="s09-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M56 104c0-18 10-28 26-28s26 10 26 28z"/><path class="fl" fill="#c9c4b6" d="M56 104c0-18 10-28 26-28s26 10 26 28z"/><circle class="fl" fill="#c9c4b6" cx="82" cy="52" r="15"/><path class="sh" transform="translate(6 7)" d="M12 108c0-22 13-34 32-34s32 12 32 34z"/><path class="fl" fill="#d3c8f4" d="M12 108c0-22 13-34 32-34s32 12 32 34z"/><circle class="fl" fill="#f8cdb9" cx="44" cy="44" r="19"/></svg><div class="lbl" style="font-size:32px; bottom:10px">موظفين على جنب</div></div>
+    <div class="s09-a" id="s09-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 10.7;
+      K.slide(tl, ".s09-head", 0.05, { y: 30 });
+      K.pop(tl, "#s09-i0", 1.54, { rot: 2.4 });
+      K.show(tl, "#s09-a1", 2.63);
+      K.pop(tl, "#s09-i1", 2.81, { rot: -1.8 });
+      K.show(tl, "#s09-a2", 6.33);
+      K.pop(tl, "#s09-i2", 6.51, { rot: 1.2 });
+
+      K.out(tl, ".s09-head, .s09-i, .s09-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s09"] = K.retime("s09", tl);
+    })();
+  </script>
+</template>

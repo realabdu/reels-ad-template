@@ -1,0 +1,38 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s06-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s06-i { opacity: 0; }
+    .s06-i svg.art, .s06-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s06-i .lbl { direction: rtl; }
+    .s06-r { left: 100px; width: 880px; height: 100px; border-radius: 18px; opacity: 0; }
+    .s06-r > span { position: absolute; right: 122px; left: 20px; top: 0; line-height: 104px; text-align: right; direction: rtl; white-space: nowrap; color: #1d1a17; }
+    .s06-r b { position: absolute; right: 10px; top: 7px; width: 78px; height: 78px; border-radius: 50%; background: #e5402a; border: 4px solid #1d1a17; color: #fff; text-align: center; font: 900 46px/72px "Rubik", sans-serif; }
+    .s06-r b.ok { background: #1f8a4c; } .s06-r b.no { background: #1d1a17; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s06-c s06-head" style="top:992px; font-size:66px">ومن الويب ما يقدر</div>
+    <div class="stk c-paper s06-r" id="s06-r0" style="top:1090px"><b class="no">✕</b><span style="font-size:54px">يتحكم بجهازك</span></div>
+    <div class="stk c-butter s06-r" id="s06-r1" style="top:1208px"><b class="no">✕</b><span style="font-size:54px">يفتح المتصفح</span></div>
+    <div class="stk c-mint s06-r" id="s06-r2" style="top:1326px"><b class="no">✕</b><span style="font-size:54px">ينجز مهام داخل الجهاز</span></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 9.434;
+      K.slide(tl, ".s06-head", 0.05, { y: 30 });
+      K.slide(tl, "#s06-r0", 3.01, { x: 140, y: 0, rot: -0.8 });
+      K.slide(tl, "#s06-r1", 4.51, { x: 140, y: 0, rot: 0.6 });
+      K.slide(tl, "#s06-r2", 7.11, { x: 140, y: 0, rot: -0.5 });
+
+      K.out(tl, ".s06-head, .s06-r", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s06"] = K.retime("s06", tl);
+    })();
+  </script>
+</template>

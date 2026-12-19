@@ -1,0 +1,36 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s07-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s07-i { opacity: 0; }
+    .s07-i svg.art, .s07-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s07-i .lbl { direction: rtl; }
+    .s07-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s07-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s07-c s07-head" style="top:1000px; font-size:66px">حدود أعلى.. وهي نوعين</div>
+    <div class="stk c-sky s07-i" id="s07-i0" style="left:582px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M60 14a46 46 0 1 0 .1 0z"/><path class="fl" fill="#fbf7ec" d="M60 14a46 46 0 1 0 .1 0z"/><path class="ln" style="stroke-width:7" d="M60 34v28l18 12"/><circle cx="60" cy="62" r="5" fill="#e5402a"/></svg><div class="lbl" style="font-size:43px; bottom:10px">كل <span class="num">5</span> ساعات</div></div>
+    <div class="stk c-butter s07-i" id="s07-i1" style="left:248px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M14 22h92v84H14z"/><path class="fl" fill="#fbf7ec" d="M14 22h92v84H14z"/><path class="fl" fill="#e5402a" d="M14 22h92v22H14z"/><path class="ln" d="M36 12v18M84 12v18M30 62h14M54 62h14M78 62h14M30 84h14M54 84h14"/></svg><div class="lbl" style="font-size:48px; bottom:10px">أسبوعي</div></div>
+    <div class="s07-a" id="s07-a1" style="left:498px">+</div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 17.266;
+      K.slide(tl, ".s07-head", 0.05, { y: 30 });
+      K.pop(tl, "#s07-i0", 4.04, { rot: 2.4 });
+      K.show(tl, "#s07-a1", 11.13);
+      K.pop(tl, "#s07-i1", 11.31, { rot: -1.8 });
+
+      K.out(tl, ".s07-head, .s07-i, .s07-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s07"] = K.retime("s07", tl);
+    })();
+  </script>
+</template>

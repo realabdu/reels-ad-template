@@ -1,0 +1,40 @@
+<!-- Written by engine/course-scenes.mjs from config.mjs on every build: change the scene there, not here. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Lalezar"; src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-wght.ttf") format("truetype"); font-weight: 300 900; }
+    #root { position: absolute; inset: 0; }
+    .s17-c { left: 60px; width: 960px; text-align: center; direction: rtl; opacity: 0; }
+    .s17-i { opacity: 0; }
+    .s17-i svg.art, .s17-i img { position: absolute; left: 50%; translate: -50% 0; }
+    .s17-i .lbl { direction: rtl; }
+    .s17-a { position: absolute; top: 1225px; width: 84px; height: 80px; opacity: 0; color: #f6f0df; font: 900 76px/80px "Rubik", sans-serif; text-align: center; }
+    .s17-a svg { position: absolute; left: 8px; top: 10px; width: 68px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+   <div class="k-scene">
+    <div class="chalk s17-c s17-head" style="top:1000px; font-size:66px">وبكذا</div>
+    <div class="stk c-sky s17-i" id="s17-i0" style="left:749px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M44 8h34l18 18v62H44z"/><path class="fl" fill="#c9c4b6" d="M44 8h34l18 18v62H44z"/><path class="sh" transform="translate(6 7)" d="M24 28h34l18 18v66H24z"/><path class="fl" fill="#fbf7ec" d="M24 28h34l18 18v66H24z"/><path class="ln" d="M58 28v18h18M34 64h30M34 78h30M34 92h18"/></svg><div class="lbl" style="font-size:37px; bottom:10px">ملفات مبعثرة</div></div>
+    <div class="stk c-butter s17-i" id="s17-i1" style="left:415px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M22 66h18v34H22zM50 44h18v56H50zM78 22h18v78H78z"/><path class="fl" fill="#8ec5e8" d="M22 66h18v34H22z"/><path class="fl" fill="#f6b93b" d="M50 44h18v56H50z"/><path class="fl" fill="#e5402a" d="M78 22h18v78H78z"/><path class="ln" style="stroke-width:7" d="M10 14v90h102"/></svg><div class="lbl" style="font-size:30px; bottom:10px">داشبورد تفاعلية</div></div>
+    <div class="s17-a" id="s17-a1" style="left:665px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+    <div class="stk c-lav s17-i" id="s17-i2" style="left:81px; top:1120px; width:250px; height:290px"><svg class="art" viewBox="0 0 120 120" style="top:16px;width:170px;height:170px"><path class="sh" transform="translate(6 7)" d="M50 12a36 36 0 1 0 .1 0z"/><path class="fl" fill="#c3e0f2" d="M50 12a36 36 0 1 0 .1 0z"/><path class="ln" style="stroke-width:13" d="M78 78l28 28"/><path class="ln" d="M34 42a18 18 0 0 1 14-12"/></svg><div class="lbl" style="font-size:32px; bottom:10px">تحليل المبيعات</div></div>
+    <div class="s17-a" id="s17-a2" style="left:331px"><svg viewBox="0 0 68 60"><path class="chalk-line" style="stroke-width:8" d="M64 30H8M28 10L8 30l20 20"/></svg></div>
+
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), LEN = 10.8;
+      K.slide(tl, ".s17-head", 0.05, { y: 30 });
+      K.pop(tl, "#s17-i0", 1.91, { rot: 2.4 });
+      K.show(tl, "#s17-a1", 4.19);
+      K.pop(tl, "#s17-i1", 4.37, { rot: -1.8 });
+      K.show(tl, "#s17-a2", 7.260000000000001);
+      K.pop(tl, "#s17-i2", 7.44, { rot: 1.2 });
+
+      K.out(tl, ".s17-head, .s17-i, .s17-a", LEN - 0.22, { y: 30, scale: 0.9 });
+      window.__timelines["s17"] = K.retime("s17", tl);
+    })();
+  </script>
+</template>

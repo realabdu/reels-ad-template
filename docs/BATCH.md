@@ -1,5 +1,7 @@
 # A batch: several reels from one shoot
 
+(Course lessons have their own batch notes: `docs/COURSE.md`, "A batch of lessons".)
+
 The playbook (`.claude/skills/make-ad/SKILL.md`) makes one film. This page is what changes when four or five are made at once on one
 machine, and how the person sees them and gets them. Everything here was learned on the December 2026 batch of five organic reels;
 each rule names the thing that went wrong without it.
